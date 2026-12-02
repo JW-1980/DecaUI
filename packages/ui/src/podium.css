@@ -1,0 +1,192 @@
+/*
+ * De schil van de app (ontwerpverkenning 12-2026, design/verkenning-premium): de kop als zwevende band, een
+ * naadloos kader van menu en statusbalk, en het "podium" — één afgerond vlak met gloed en ruitje waar de inhoud
+ * op ligt. Alle kleuren komen uit de themakleuren (color-mix), zodat elk thema een passend podium krijgt;
+ * licht en donker hebben daarnaast met de hand afgestemde waarden.
+ */
+:root {
+  --podium-gloed-1: color-mix(in srgb, var(--color-primary) 34%, transparent);
+  --podium-gloed-2: color-mix(in srgb, var(--color-tertiary) 24%, transparent);
+  --podium-gloed-3: color-mix(in srgb, var(--color-tertiary) 22%, transparent);
+  --podium-gloed-4: color-mix(in srgb, var(--color-secondary) 20%, transparent);
+  --podium-van: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface-container-lowest));
+  --podium-naar: color-mix(in srgb, var(--color-tertiary) 7%, var(--color-surface-container-lowest));
+  --podium-rand: color-mix(in srgb, var(--color-surface-container-lowest) 80%, transparent);
+  --podium-ruit: color-mix(in srgb, var(--color-primary) 6%, transparent);
+  --podium-schaduw: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 30px 54px -38px color-mix(in srgb, var(--color-primary) 50%, transparent), 0 2px 6px rgb(20 22 60 / 0.04);
+}
+:root:is([data-theme="light"], :not([data-theme])) {
+  --podium-gloed-1: rgb(126 136 255 / 0.52);
+  --podium-gloed-2: rgb(196 172 250 / 0.4);
+  --podium-gloed-3: rgb(222 176 236 / 0.46);
+  --podium-gloed-4: rgb(176 170 255 / 0.3);
+  --podium-van: #fbfaff;
+  --podium-naar: #fbf2f4;
+}
+:root[data-theme="dark"] {
+  --podium-gloed-1: rgb(88 102 255 / 0.5);
+  --podium-gloed-2: rgb(168 120 240 / 0.28);
+  --podium-gloed-3: rgb(190 130 220 / 0.26);
+  --podium-gloed-4: rgb(110 100 255 / 0.22);
+  --podium-van: #161c4a;
+  --podium-naar: #131238;
+  --podium-rand: rgb(255 255 255 / 0.1);
+  --podium-ruit: rgb(190 196 255 / 0.07);
+  --podium-schaduw: 0 30px 54px -38px rgb(0 0 0 / 0.8);
+}
+
+/* De pagina-achtergrond krijgt een zachte gloed in de hoeken; het kader zelf heeft geen lijnen meer. */
+[data-weergave="pagina"] {
+  background-color: var(--color-surface);
+  background-image:
+    radial-gradient(1000px 560px at 104% -8%, color-mix(in srgb, var(--color-tertiary) 14%, transparent), transparent 62%),
+    radial-gradient(900px 640px at -6% 104%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 62%);
+}
+[data-weergave="statusbalk"] {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+/* Het podium. */
+[data-weergave="podium"] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0 0.75rem 0.5rem 0;
+  border: 1px solid var(--podium-rand);
+  border-radius: 1.375rem;
+  box-shadow: var(--podium-schaduw);
+  background:
+    radial-gradient(700px 420px at 2% -4%, var(--podium-gloed-1), transparent 66%),
+    radial-gradient(560px 360px at 102% -4%, var(--podium-gloed-2), transparent 62%),
+    radial-gradient(760px 420px at 62% 104%, var(--podium-gloed-3), transparent 66%),
+    radial-gradient(520px 520px at -4% 100%, var(--podium-gloed-4), transparent 66%),
+    linear-gradient(160deg, var(--podium-van), var(--podium-naar));
+}
+[data-weergave="podium"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(var(--podium-ruit) 1px, transparent 1px), linear-gradient(90deg, var(--podium-ruit) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+@media (max-width: 1023px) {
+  [data-weergave="podium"] {
+    margin: 0 0.5rem 0.5rem;
+    border-radius: 1rem;
+  }
+}
+@media print {
+  [data-weergave="podium"] {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: none;
+    overflow: visible;
+  }
+  [data-weergave="podium"]::before {
+    display: none;
+  }
+}
+
+/* Kaarten liggen vlak op het podium: crèmewit, dunne rand, geen schaduw. */
+[data-weergave="podium"] [data-kaart] {
+  border-color: color-mix(in srgb, var(--color-on-surface) 9%, transparent);
+  background-color: color-mix(in srgb, var(--color-surface-container-lowest) 92%, transparent);
+}
+[data-weergave="podium"] [data-kaart-accent] {
+  display: none;
+}
+
+/*
+ * De kop als zwevende band (ONTWERP-REGIE-1, kop B, 30-11-2026): één rij met merk, Bestand, zoeken en de
+ * schermknoppen, op een eigen afgerond vlak boven zijbalk en podium. Ruim afstand tot het podium eronder.
+ */
+[data-weergave="balk"] {
+  margin: 0.75rem 0.75rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-outline-variant) 70%, transparent);
+  border-radius: 1rem;
+  background-color: color-mix(in srgb, var(--color-surface-container-lowest) 88%, transparent);
+  box-shadow: 0 1px 2px rgb(20 22 60 / 0.06), 0 6px 20px -12px color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+:root[data-theme="dark"] [data-weergave="balk"] {
+  box-shadow: 0 6px 20px -12px rgb(0 0 0 / 0.7);
+}
+@media (max-width: 1023px) {
+  [data-weergave="balk"] {
+    margin: 0.5rem 0.5rem 0.75rem;
+  }
+}
+@media print {
+  [data-weergave="balk"] {
+    display: none;
+  }
+}
+[data-weergave="administratiekiezer"] button,
+[data-weergave="administratiekiezer"] [role="combobox"] {
+  border-radius: 0.75rem;
+}
+
+/* Een formulier is op het podium een vlak kaartvlak: geen schaduw, geen dikke rand links, een rustige kop. */
+[data-weergave="podium"] [data-formulierwerkvlak] {
+  box-shadow: none;
+  border-color: color-mix(in srgb, var(--color-on-surface) 9%, transparent);
+  background-color: color-mix(in srgb, var(--color-surface-container-lowest) 92%, transparent);
+}
+[data-weergave="podium"] [data-werkvlak-accent] {
+  display: none;
+}
+[data-weergave="podium"] [data-formulierwerkvlak] > :nth-child(2) {
+  background-color: transparent;
+}
+
+/* Kerncijfer als hero: het ene getal bovenaan een scherm, op een kaart met de gloed van het thema. */
+.kerncijfer-hero {
+  background:
+    radial-gradient(520px 260px at 0% 0%, color-mix(in srgb, var(--color-primary-container) 20%, transparent), transparent 70%),
+    radial-gradient(420px 240px at 100% 100%, color-mix(in srgb, var(--color-tertiary-container) 20%, transparent), transparent 70%),
+    color-mix(in srgb, var(--color-surface-container-lowest) 90%, transparent);
+}
+.kerncijfer-hero-waarde [data-bedrag],
+.kerncijfer-hero-waarde {
+  font-size: 2.75rem;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+@media (min-width: 40rem) {
+  .kerncijfer-hero-waarde [data-bedrag],
+  .kerncijfer-hero-waarde {
+    font-size: 3.25rem;
+  }
+}
+
+/*
+ * Vensters op het podium (DESIGN-PODIUM-1, VENSTER-PODIUM-1, akkoord operator 02-12-2026). Een venster staat in
+ * een portal onder `body`, buiten `[data-weergave="podium"]`; zonder deze regels houden kaarten daarin hun
+ * accentlijn en schaduwloze witte vlak van vóór het podium. Een venster is zelf een klein podium: afgerond vlak met
+ * de zachte verloop van het thema en zonder accentlijnen; de kaarten erin liggen vlak, zoals op het podium.
+ */
+[role="dialog"] [data-kaart] {
+  border-color: color-mix(in srgb, var(--color-on-surface) 9%, transparent);
+  background-color: color-mix(in srgb, var(--color-surface-container-lowest) 92%, transparent);
+}
+[role="dialog"] [data-kaart-accent],
+[data-wizard-accent],
+[data-dialoog-accent] {
+  display: none;
+}
+@media (min-width: 40rem) {
+  [data-wizard-venster] {
+    border-radius: 1.25rem;
+    border-color: var(--podium-rand);
+    background-image: linear-gradient(160deg, var(--podium-van), var(--podium-naar));
+    box-shadow: var(--podium-schaduw), 0 24px 60px -24px rgb(20 22 60 / 0.35);
+  }
+}
+[data-wizard-venster] [data-wizard-voet] {
+  background-color: transparent;
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@boekhouder/weergave",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "Weergavethema's en lettertypen (besluiten THEMA-1, THEMA-3, LETTER-1), gedeeld door web, desktop en mobiel",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint src",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.12.0",
+    "globals": "17.13.0",
+    "jsdom": "30.1.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.71.2",
+    "vitest": "5.0.4"
+  }
+}

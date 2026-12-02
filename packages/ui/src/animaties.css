@@ -1,0 +1,438 @@
+/*
+ * Gedeelde animatielaag (docs/ANIMATIES-FO.md). Alleen transform en opacity (GPU-vriendelijk), geen
+ * JS-lussen waar CSS volstaat. Uitzetten via het contract:
+ *   html.animaties-uit                   → alles uit (de enige schakelaar *Animaties*, KEUZE-1-A6/B2;
+ *                                          de vroegere categorieën bestaan niet meer)
+ * prefers-reduced-motion wordt bewust niet gevolgd (besluit operator 09-11-2026); de basisregel voor
+ * html.animaties-uit staat in tokens.css.
+ * Tijden: micro 120–180 ms, panelen 180–220 ms, pagina 200 ms (onder de ~250 ms van de bronnen).
+ */
+:root {
+  --anim-snel: 120ms;
+  --anim-normaal: 180ms;
+  --anim-traag: 220ms;
+  --anim-uit: cubic-bezier(0.2, 0, 0, 1);
+  --anim-in: cubic-bezier(0.3, 0, 1, 1);
+}
+
+@media screen {
+  /* Micro: knop indrukken. */
+  .anim-druk {
+    transition: transform var(--anim-snel) var(--anim-uit), background-color var(--anim-snel) ease, box-shadow var(--anim-snel) ease;
+  }
+  .anim-druk:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* Micro: focusrand die zacht naar buiten schuift. */
+  .anim-focus:focus-visible {
+    animation: anim-focus-in var(--anim-normaal) var(--anim-uit);
+  }
+  @keyframes anim-focus-in {
+    from { outline-offset: 0; }
+    to { outline-offset: 2px; }
+  }
+
+  /* Micro: bolletje van een schakelaar; de positie zet de component (Tailwind `translate`). */
+  .anim-schakelaar-bol {
+    transition: translate var(--anim-normaal) var(--anim-uit), transform var(--anim-normaal) var(--anim-uit);
+  }
+
+  /* Laden: skelet met glans. */
+  .anim-skelet {
+    position: relative;
+    overflow: hidden;
+  }
+  .anim-skelet::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-surface-container-lowest) 60%, transparent), transparent);
+    animation: anim-glans 1.4s ease-in-out infinite;
+  }
+  @keyframes anim-glans {
+    to { transform: translateX(100%); }
+  }
+
+  /* Micro: het glinsterpunt op een werkende AI-knop (AI-KNOP-4). Rustig: één korte flonkering per
+     vier seconden, alleen transform en opacity; een uitgeschakelde knop heeft geen glinsterpunt. */
+  .anim-ai-glinster {
+    animation: anim-ai-glinster 4s var(--anim-uit) infinite;
+  }
+  @keyframes anim-ai-glinster {
+    0%, 70%, 100% { opacity: 0.55; transform: scale(0.8) rotate(0deg); }
+    80% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+    90% { opacity: 0.8; transform: scale(0.95) rotate(90deg); }
+  }
+
+  /* Pagina-overgang bij navigatie. */
+  .anim-pagina {
+    animation: anim-rijzen var(--anim-traag) var(--anim-uit) both;
+  }
+  @keyframes anim-rijzen {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Lijstitems in (met optionele vertraging) en uit. */
+  .anim-lijst-in {
+    animation: anim-rijzen var(--anim-normaal) var(--anim-uit) both;
+    animation-delay: var(--anim-vertraging, 0ms);
+  }
+  .anim-lijst-uit,
+  [data-fase="uit"].anim-in-uit {
+    animation: anim-wegvallen var(--anim-snel) var(--anim-in) both;
+  }
+  [data-fase="in"].anim-in-uit {
+    animation: anim-rijzen var(--anim-normaal) var(--anim-uit) both;
+  }
+  @keyframes anim-wegvallen {
+    to { opacity: 0; transform: scale(0.98); }
+  }
+
+  /* Toast van onderaf. */
+  .anim-toast {
+    animation: anim-toast-in var(--anim-traag) var(--anim-uit) both;
+  }
+  /* Aftelring van een ongedaan-toast (Toast, immersieve standaard Stapel met diepte). */
+  @keyframes toast-aftel {
+    from { stroke-dashoffset: var(--aftel-van, 0); }
+    to { stroke-dashoffset: 50.27; }
+  }
+  @keyframes anim-toast-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Succesvinkje dat zich tekent. */
+  .anim-vinkje-cirkel,
+  .anim-vinkje-pad {
+    stroke-dasharray: 64;
+    stroke-dashoffset: 0;
+    animation: anim-teken 420ms var(--anim-uit) both;
+  }
+  .anim-vinkje-pad {
+    animation-delay: 160ms;
+  }
+  @keyframes anim-teken {
+    from { stroke-dashoffset: 64; }
+  }
+
+  /* Tips en coachmarks: zacht verschijnen. */
+  .anim-tip {
+    animation: anim-tip-in 260ms var(--anim-uit) both;
+    animation-delay: var(--anim-vertraging, 120ms);
+  }
+  @keyframes anim-tip-in {
+    from { opacity: 0; transform: translateY(4px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Modals en panelen (Radix zet data-state; Radix wacht op animationend bij sluiten). */
+  .anim-overlay[data-state="open"] { animation: anim-vervagen-in var(--anim-normaal) ease-out both; }
+  .anim-overlay[data-state="closed"] { animation: anim-vervagen-uit var(--anim-snel) ease-in both; }
+  .anim-dialoog[data-state="open"] { animation: anim-dialoog-in var(--anim-traag) var(--anim-uit) both; }
+  .anim-dialoog[data-state="closed"] { animation: anim-dialoog-uit var(--anim-snel) var(--anim-in) both; }
+  @keyframes anim-vervagen-in { from { opacity: 0; } }
+  @keyframes anim-vervagen-uit { to { opacity: 0; } }
+  /* De dialoog staat gecentreerd met de CSS-eigenschap `translate` (Tailwind 4: -translate-x-1/2,
+     -translate-y-1/2). De keyframes animeren daarom alleen `transform`, dat er bovenop komt; een
+     translate(-50%,-50%) hier verschoof het venster een halve breedte extra (buiten beeld op een telefoon). */
+  @keyframes anim-dialoog-in {
+    from { opacity: 0; transform: translateY(1%) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes anim-dialoog-uit {
+    to { opacity: 0; transform: translateY(0.5%) scale(0.98); }
+  }
+  .anim-paneel-rechts[data-state="open"] { animation: anim-van-rechts var(--anim-traag) var(--anim-uit) both; }
+  .anim-paneel-rechts[data-state="closed"] { animation: anim-naar-rechts var(--anim-snel) var(--anim-in) both; }
+  @keyframes anim-naar-rechts { to { opacity: 0; transform: translateX(16px); } }
+  @keyframes anim-van-rechts { from { opacity: 0; transform: translateX(16px); } }
+
+  /* Lade: een blad dat van onderen omhoog schuift (bewaargeschiedenis in de statusbalk). */
+  .anim-lade[data-state="open"] { animation: anim-lade-in var(--anim-traag) var(--anim-uit) both; }
+  .anim-lade[data-state="closed"] { animation: anim-lade-uit var(--anim-snel) var(--anim-in) both; }
+  @keyframes anim-lade-in { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
+  @keyframes anim-lade-uit { to { opacity: 0; transform: translateY(100%); } }
+
+  /* Tabs-indicator: één balk die met transform verschuift (zet --anim-tab-x en --anim-tab-b). */
+  .anim-tab-indicator {
+    transform: translateX(var(--anim-tab-x, 0)) scaleX(var(--anim-tab-b, 1));
+    transform-origin: left;
+    transition: transform var(--anim-traag) var(--anim-uit);
+  }
+
+  /* Tabs-indicator zonder JS: op een `role="tablist"` met `.anim-tabs` tekent de geselecteerde tab
+     zijn onderstreping als ::after die vanuit het midden openschuift (transform). Zonder beweging staat
+     de streep er direct; de eigen `border-b-2` wordt dan door de streep vervangen. */
+  .anim-tabs [role="tab"] {
+    position: relative;
+  }
+  .anim-tabs [role="tab"][aria-selected="true"] {
+    border-bottom-color: transparent;
+  }
+  .anim-tabs [role="tab"][aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--color-primary);
+    animation: anim-tab-streep var(--anim-traag) var(--anim-uit) both;
+  }
+  @keyframes anim-tab-streep {
+    from { transform: scaleX(0.2); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+
+  /* Zijbalk: het actieve item krijgt een balkje dat inschuift. */
+  .anim-nav [aria-current="page"] {
+    position: relative;
+  }
+  .anim-nav [aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--color-primary);
+    animation: anim-nav-balk var(--anim-normaal) var(--anim-uit) both;
+  }
+  @keyframes anim-nav-balk {
+    from { transform: scaleY(0); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+
+  /* Premium: zachte glans en diepte. */
+  .anim-premium-kaart {
+    transition: transform var(--anim-normaal) var(--anim-uit), box-shadow var(--anim-normaal) ease;
+  }
+  .anim-premium-kaart:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px -12px color-mix(in srgb, var(--color-primary) 35%, transparent);
+  }
+
+  /* Formulierbasis (KEUZE-1, standaardvarianten uit keuze.json). De eindtoestand zet de component met
+     Tailwind (scale, translate, opacity); hier staat alleen de overgang, zodat html.animaties-uit direct
+     de eindtoestand geeft. */
+  /* Selectievakje "Tekenend vinkje": het vinkje opent van links naar rechts (transform), hoogstens 200 ms. */
+  .anim-vinkje-teken {
+    transform-origin: left center;
+    transition: transform var(--anim-normaal) var(--anim-uit), opacity var(--anim-snel) ease;
+  }
+  /* Schakelaar "Standtekst die meeschuift": Aan en Uit wisselen met een korte verticale schuif. */
+  .anim-schakelaar-stand {
+    transition: transform var(--anim-normaal) var(--anim-uit), opacity var(--anim-snel) ease;
+  }
+  /* Zoekveld "Aantal als pil in het veld": de pil veert kort bij een nieuw aantal. */
+  .anim-zoek-pil {
+    animation: anim-zoek-pil var(--anim-traag) var(--anim-uit);
+  }
+  @keyframes anim-zoek-pil {
+    0% { transform: scale(0.85); }
+    60% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+  /* Kalender "Gekozen dag groeit in": de keuze verschijnt in de cel zelf, 160 ms. */
+  .anim-dag-gekozen {
+    animation: anim-dag-in 160ms var(--anim-uit) both;
+  }
+  @keyframes anim-dag-in {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Ronde 30-11-2026 (ANIMATIES-FO §7.1, de 'later'-items). Alleen transform en opacity. */
+  /* #18 Typindicator: drie puntjes lichten om beurten op; speelt alleen zolang de typmelding er staat (hoogstens enkele seconden). */
+  .anim-typpuntjes > span {
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background: currentColor;
+    animation: anim-typpunt 1.2s ease-in-out infinite;
+  }
+  .anim-typpuntjes > span:nth-child(2) { animation-delay: 0.2s; }
+  .anim-typpuntjes > span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes anim-typpunt {
+    0%, 80%, 100% { opacity: 0.25; }
+    40% { opacity: 1; }
+  }
+  /* #32 Keuzerondje: het gekozen rondje veert kort (de stip zelf is de eigen weergave van de browser). */
+  .anim-radio:checked {
+    animation: anim-radio-in var(--anim-normaal) var(--anim-uit);
+  }
+  @keyframes anim-radio-in {
+    0% { transform: scale(0.8); }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  /* #33 Accordeon: het geopende paneel rijst zacht in (Meer.../minder, inklapbare kaarten). */
+  .anim-uitklap {
+    animation: anim-rijzen var(--anim-normaal) var(--anim-uit) both;
+  }
+  /* #34 Menu klapt uit; bij Radix (data-state) ook netjes dicht. */
+  .anim-menu {
+    transform-origin: top left;
+    animation: anim-menu-in var(--anim-normaal) var(--anim-uit) both;
+  }
+  .anim-menu[data-state="closed"] {
+    animation: anim-menu-uit var(--anim-snel) var(--anim-in) both;
+  }
+  @keyframes anim-menu-in {
+    from { opacity: 0; transform: scale(0.96) translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes anim-menu-uit {
+    to { opacity: 0; transform: scale(0.98); }
+  }
+  /* #38 Schudden bij een fout bij inloggen: eenmalig, 300 ms, kleine uitslag; de foutmelding staat er altijd als tekst. */
+  .anim-schud {
+    animation: anim-schud 300ms ease-in-out;
+  }
+  @keyframes anim-schud {
+    0%, 100% { transform: none; }
+    20%, 60% { transform: translateX(-4px); }
+    40%, 80% { transform: translateX(4px); }
+  }
+  /* #65 Vergrendelscherm vervaagt in. */
+  .anim-vervagen {
+    animation: anim-vervagen-in var(--anim-traag) ease-out both;
+  }
+  /* #44 Dropzone: het pictogram groeit iets als er een bestand boven hangt (schaal zet de component). */
+  .anim-dropzone-icoon {
+    transition: scale var(--anim-normaal) var(--anim-uit), transform var(--anim-normaal) var(--anim-uit), background-color var(--anim-snel) ease;
+  }
+  /* Reactiedraad (REACTIEDRAAD-1, KEUZE-1). Standaard *Antwoordveld klapt uit* staat in het component zelf (Tailwind:
+     transition op grid-template-rows en opacity met `starting:`, 250 ms). Accent *Telefoon: draad als volgend scherm*
+     (familie overlay): het scherm schuift in 250 ms van rechts, alleen transform en opacity. html.animaties-uit zet
+     het direct klaar via de basisregel in tokens.css. */
+  .anim-reactie-scherm {
+    animation: anim-reactie-scherm 250ms var(--anim-uit) both;
+  }
+  @keyframes anim-reactie-scherm {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* --- Uitzetten: de basisregel in tokens.css (html.animaties-uit *) zet alle beweging stil; dit is de rest. --- */
+  html.animaties-uit .anim-skelet::after {
+    display: none;
+  }
+  html.animaties-uit .anim-typpuntjes > span {
+    animation: none;
+    opacity: 0.6;
+  }
+  html.animaties-uit .anim-druk:active,
+  html.animaties-uit .anim-premium-kaart:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/*
+ * Statusbalkonderdelen (STITCH-CATALOGUS-2, KEUZE-1). Statusitem, Bewaarstatus, Verbindingsstatus en Syncstatus:
+ * standaardvariant *Toestand vloeit over* (familie toestand): bij een wisseling vloeien pictogram en tekst op dezelfde
+ * plek in (opacity en een kleine schaal), niets beweegt in rust. AiStatusitem: *Vullende chip* (familie vulling): de
+ * vulling groeit eenmaal tot de waarde en volgt daarna alleen een nieuwe waarde. Alleen transform en opacity.
+ */
+@media screen {
+  .anim-statusitem-icoon {
+    animation: anim-statusitem-icoon var(--anim-normaal) var(--anim-uit) both;
+  }
+  .anim-statusitem-tekst {
+    animation: anim-statusitem-tekst var(--anim-normaal) var(--anim-uit) both;
+  }
+  @keyframes anim-statusitem-icoon {
+    from { opacity: 0; transform: scale(0.7); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes anim-statusitem-tekst {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .anim-ai-vulling {
+    transition: transform var(--anim-traag) var(--anim-uit);
+    animation: anim-ai-vulling-in var(--anim-traag) var(--anim-uit);
+  }
+  @keyframes anim-ai-vulling-in {
+    from { transform: scaleX(0); }
+  }
+  html.animaties-uit .anim-statusitem-icoon,
+  html.animaties-uit .anim-statusitem-tekst,
+  html.animaties-uit .anim-ai-vulling {
+    animation: none;
+    transition: none;
+  }
+
+  /* Ronde 30-11-2026, deel 2 (afgewezen items na Stitch, ANIMATIES-FO §7.1). */
+  /* #19 Luisterstreepjes: drie streepjes die als geluidsgolf op en neer gaan (scaleY). */
+  .anim-luisteren > span {
+    display: inline-block;
+    width: 3px;
+    height: 12px;
+    border-radius: 9999px;
+    background: var(--color-secondary);
+    transform: scaleY(0.5);
+    transform-origin: center;
+    animation: anim-luister 900ms ease-in-out infinite;
+  }
+  .anim-luisteren > span:nth-child(2) { animation-delay: 150ms; }
+  .anim-luisteren > span:nth-child(3) { animation-delay: 300ms; }
+  @keyframes anim-luister {
+    0%, 100% { transform: scaleY(0.35); }
+    50% { transform: scaleY(1); }
+  }
+  /* #35 Tooltip: na een korte pauze invagen van 4px lager. */
+  .anim-tooltip {
+    animation: anim-tooltip-in var(--anim-normaal) var(--anim-uit) 300ms both;
+  }
+  @keyframes anim-tooltip-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+  /* #55 Rijmarkering na opslaan: een laag over elke cel die in ongeveer een seconde uitdooft. */
+  .anim-rij-bewaard > td,
+  .anim-rij-bewaard > th {
+    position: relative;
+  }
+  .anim-rij-bewaard > td::after,
+  .anim-rij-bewaard > th::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--color-secondary) 12%, transparent);
+    opacity: 0;
+    animation: anim-rij-bewaard 1100ms ease-out both;
+  }
+  @keyframes anim-rij-bewaard {
+    0%, 25% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  /* #59 Naar-boven-knop: vaagt in en schuift 8px omhoog. */
+  .anim-naar-boven {
+    animation: anim-naar-boven-in var(--anim-traag) var(--anim-uit) both;
+  }
+  @keyframes anim-naar-boven-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  /* #64 Vasthouden: de vulling groeit met scaleX; de duur zet de component. */
+  .anim-vasthoud-vulling {
+    transition-property: transform;
+    transition-timing-function: linear;
+  }
+  html.animaties-uit .anim-luisteren > span,
+  html.animaties-uit .anim-tooltip,
+  html.animaties-uit .anim-rij-bewaard > td::after,
+  html.animaties-uit .anim-rij-bewaard > th::after,
+  html.animaties-uit .anim-naar-boven {
+    animation: none;
+  }
+}

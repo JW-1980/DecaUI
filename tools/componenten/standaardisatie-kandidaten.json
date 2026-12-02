@@ -1,0 +1,4213 @@
+[
+  {
+    "id": "zijmenu",
+    "titel": "Zijmenu (linker hoofdnavigatie)",
+    "prioriteit": "HOOG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/app/frame/Hoofdnavigatie.tsx",
+      "apps/web/src/gemeenschap/ChatShell.tsx",
+      "apps/mobiel/src/App.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/app/frame/Hoofdnavigatie.tsx",
+    "ronde": 1
+  },
+  {
+    "id": "bovenbalk",
+    "titel": "Bovenbalk (topbalk)",
+    "prioriteit": "HOOG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/app/frame/Bovenbalk.tsx",
+      "apps/mobiel/src/ui.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/app/frame/Bovenbalk.tsx",
+    "ronde": 1
+  },
+  {
+    "id": "statusbalk",
+    "titel": "Statusbalk (onderbalk)",
+    "prioriteit": "HOOG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/app/frame/Statusbalk.tsx",
+      "apps/web/src/app/frame/Statusitems.tsx",
+      "apps/web/src/app/frame/PortaalSchil.tsx",
+      "apps/web/src/gemeenschap/ChatShell.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/app/frame/Statusbalk.tsx",
+    "ronde": 1
+  },
+  {
+    "id": "commandopalet",
+    "titel": "Commandopalet",
+    "prioriteit": "HOOG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/app/Commandopalet.tsx",
+      "apps/mobiel/src/Commandopalet.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/app/Commandopalet.tsx",
+    "ronde": 1
+  },
+  {
+    "id": "selectievakje",
+    "titel": "Selectievakje",
+    "prioriteit": "HOOG",
+    "patroon": "type=[{]?[\"']checkbox[\"']",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 193,
+    "voorbeelden": [
+      "apps/mobiel/src/AnimatiesKaart.tsx",
+      "apps/web/src/paginas/BetaalrunPagina.tsx",
+      "apps/web/src/paginas/InkoopPagina.tsx",
+      "apps/web/src/paginas/SalarisK5Paginas.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "kop",
+    "titel": "Kop en tekst (typografie)",
+    "prioriteit": "HOOG",
+    "patroon": "<h[1-6][\\s>]",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 298,
+    "voorbeelden": [
+      "apps/mobiel/src/AdministratieKiezer.tsx",
+      "apps/web/src/gemeenschap/organisatie/AdminVestigingen.tsx",
+      "apps/web/src/paginas/GegevensImportPagina.tsx",
+      "apps/web/src/paginas/StrippenkaartenPagina.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "gegevenslijst",
+    "titel": "Gegevenslijst (sleutel-waarde) (bestaand, adoptie)",
+    "prioriteit": "HOOG",
+    "patroon": "<dl\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 137,
+    "voorbeelden": [
+      "apps/mobiel/src/Diagnostiek.tsx",
+      "apps/web/src/paginas/BtwXbrlKaart.tsx",
+      "apps/web/src/paginas/Leveranciersscore.tsx",
+      "apps/web/src/paginas/TransitoriaPagina.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Gegevenslijst.tsx",
+    "ronde": 1,
+    "component": "Gegevenslijst",
+    "soort": "bestaat-in-packages-ui"
+  },
+  {
+    "id": "veldgroep",
+    "titel": "Veldgroep (fieldset met legenda) (bestaand, adoptie)",
+    "prioriteit": "HOOG",
+    "patroon": "<fieldset\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 104,
+    "voorbeelden": [
+      "apps/mobiel/src/HubActies.tsx",
+      "apps/web/src/paginas/BtwCodesPagina.tsx",
+      "apps/web/src/paginas/InkoopgoedkeuringPagina.tsx",
+      "apps/web/src/paginas/SalarisPaginas.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Veldgroep.tsx",
+    "ronde": 1,
+    "component": "Veldgroep",
+    "soort": "bestaat-in-packages-ui"
+  },
+  {
+    "id": "uitklapper",
+    "titel": "Uitklapper (accordeon/details)",
+    "prioriteit": "HOOG",
+    "patroon": "<details\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 48,
+    "voorbeelden": [
+      "apps/mobiel/src/Codes.tsx",
+      "apps/web/src/paginas/AiLusFoutenKaart.tsx",
+      "apps/web/src/paginas/DocumentVerzenden.tsx",
+      "apps/web/src/paginas/TotpHulp.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Uitklapper.tsx",
+    "ronde": 1,
+    "soort": "bestaat-in-packages-ui",
+    "inCatalogus": true,
+    "reden": "in packages/ui als Uitklapper (COMPONENT-STANDAARD-1, 30-11-2026); de controle meldt dit patroon niet meer als kandidaat."
+  },
+  {
+    "id": "kerncijfer",
+    "titel": "Kerncijfer-tegel (KPI)",
+    "prioriteit": "HOOG",
+    "patroon": "function (Kerncijfer|Kpi[A-Za-z]*|Tegel|Stat[A-Z][a-z]*)\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 12,
+    "voorbeelden": [
+      "apps/web/src/paginas/BeleggingenPagina.tsx",
+      "apps/web/src/paginas/DashboardLiquiditeit.tsx",
+      "apps/web/src/paginas/PrivacyTellingen.tsx",
+      "apps/web/src/paginas/VerplichtingenPagina.tsx"
+    ],
+    "bestaatEenmalig": "apps/mobiel/src/Kerncijfers.tsx",
+    "ronde": 1
+  },
+  {
+    "id": "datumveld",
+    "titel": "Datumveld (bestaand, adoptie)",
+    "prioriteit": "HOOG",
+    "patroon": "<input[^>]*type=[{]?[\"'](date|datetime-local|month)[\"']",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 146,
+    "voorbeelden": [
+      "apps/mobiel/src/MeerSchermen.tsx",
+      "apps/web/src/paginas/EnableBankingKaart.tsx",
+      "apps/web/src/paginas/Mijlpalen.tsx",
+      "apps/web/src/paginas/VastleggenPagina.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Invoer.tsx",
+    "ronde": 1
+  },
+  {
+    "id": "toast",
+    "titel": "Toast (tijdelijke melding)",
+    "prioriteit": "HOOG",
+    "patroon": "aria-live|role=[\"']status[\"']",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 214,
+    "voorbeelden": [
+      "apps/mobiel/src/App.tsx",
+      "apps/web/src/gemeenschap/organisatie/Vestigingen.tsx",
+      "apps/web/src/paginas/GegevensImportPagina.tsx",
+      "apps/web/src/paginas/RapportOnderdelen.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "meldingencentrum",
+    "titel": "Meldingenbel en meldingencentrum",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/MeldingenPagina.tsx",
+      "apps/web/src/app/App.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/paginas/MeldingenPagina.tsx",
+    "ronde": 1
+  },
+  {
+    "id": "keuzerondjes",
+    "titel": "Keuzerondjes",
+    "prioriteit": "MIDDEL",
+    "patroon": "type=[{]?[\"']radio[\"']",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 53,
+    "voorbeelden": [
+      "apps/mobiel/src/HubActies.tsx",
+      "apps/web/src/paginas/BtwXbrlKaart.tsx",
+      "apps/web/src/paginas/InkoopProjectInstellingen.tsx",
+      "apps/web/src/paginas/SalarisAutoKaart.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "tekstvak",
+    "titel": "Tekstvak (bestaand, adoptie)",
+    "prioriteit": "MIDDEL",
+    "patroon": "<textarea\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 54,
+    "voorbeelden": [
+      "apps/mobiel/src/Codes.tsx",
+      "apps/web/src/gemeenschap/experthulp/Hulpvragerprofiel.tsx",
+      "apps/web/src/paginas/DeclaratiesPagina.tsx",
+      "apps/web/src/paginas/PartnerKoppelenPagina.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Invoer.tsx",
+    "ronde": 1
+  },
+  {
+    "id": "laadindicator",
+    "titel": "Laadindicator (spinner) (bestaand, adoptie)",
+    "prioriteit": "MIDDEL",
+    "patroon": "animate-spin",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 75,
+    "voorbeelden": [
+      "apps/web/src/app/frame/AutosaveStatus.tsx",
+      "apps/web/src/paginas/BtwAfrondingsmethodeKaart.tsx",
+      "apps/web/src/paginas/InkoopPagina.tsx",
+      "apps/web/src/paginas/RollenPagina.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Laadindicator.tsx",
+    "ronde": 1,
+    "component": "Laadindicator",
+    "soort": "bestaat-in-packages-ui"
+  },
+  {
+    "id": "koppeling",
+    "titel": "Koppeling (link)",
+    "prioriteit": "MIDDEL",
+    "patroon": "<a\\s[^>]*href=",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 130,
+    "voorbeelden": [
+      "apps/web/src/app/App.tsx",
+      "apps/web/src/paginas/AiCloudWizard.tsx",
+      "apps/web/src/paginas/DashboardOpenstaand.tsx",
+      "apps/web/src/paginas/PartnerKoppelenPagina.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "knoppengroep",
+    "titel": "Knoppengroep en segmentknop (bestaand, adoptie)",
+    "prioriteit": "MIDDEL",
+    "patroon": "aria-pressed",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 49,
+    "voorbeelden": [
+      "apps/mobiel/src/AdministratieKiezer.tsx",
+      "apps/mobiel/src/Scannen.tsx",
+      "apps/web/src/paginas/ControleAnalysesPagina.tsx",
+      "apps/web/src/paginas/PartnertipsKaart.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Knoppengroep.tsx",
+    "ronde": 1,
+    "component": "Knoppengroep",
+    "soort": "bestaat-in-packages-ui"
+  },
+  {
+    "id": "menu",
+    "titel": "Menu (dropdown)",
+    "prioriteit": "MIDDEL",
+    "patroon": "role=[\"']menu[\"']|aria-haspopup",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 9,
+    "voorbeelden": [
+      "apps/web/src/app/Commandopalet.tsx",
+      "apps/web/src/app/IkWil.tsx",
+      "apps/web/src/app/frame/Statusitems.tsx",
+      "apps/web/src/gemeenschap/ThreadPage.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/app/BestandMenu.tsx",
+    "ronde": 1
+  },
+  {
+    "id": "tooltip",
+    "titel": "Tooltip en uitlegpopover",
+    "prioriteit": "MIDDEL",
+    "patroon": "role=[\"']tooltip[\"']",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 1,
+    "voorbeelden": [
+      "apps/web/src/hulp/Begrip.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/hulp/Begrip.tsx",
+    "ronde": 1
+  },
+  {
+    "id": "zoekveld",
+    "titel": "Zoekveld",
+    "prioriteit": "MIDDEL",
+    "patroon": "type=[{]?[\"']search[\"']|role=[\"']search[\"']",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 18,
+    "voorbeelden": [
+      "apps/mobiel/src/Gemeenschap.tsx",
+      "apps/web/src/gemeenschap/AdminAssistent.tsx",
+      "apps/web/src/paginas/LedenContributiePagina.tsx",
+      "apps/web/src/paginas/RekeningschemaPagina.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "bestandskiezer",
+    "titel": "Bestandskiezer (upload)",
+    "prioriteit": "MIDDEL",
+    "patroon": "type=[{]?[\"']file[\"']",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 17,
+    "voorbeelden": [
+      "apps/mobiel/src/Codes.tsx",
+      "apps/web/src/paginas/DocumentVerzenden.tsx",
+      "apps/web/src/paginas/PraktijkKoppelenKaart.tsx",
+      "apps/web/src/paginas/VoorstellenPagina.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "teller",
+    "titel": "Teller-badge",
+    "prioriteit": "MIDDEL",
+    "patroon": "UnreadPill|nav-teller|MeldingenBel",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 8,
+    "voorbeelden": [
+      "apps/mobiel/src/App.tsx",
+      "apps/web/src/app/App.tsx",
+      "apps/web/src/gemeenschap/InboxPage.tsx",
+      "apps/web/src/gemeenschap/componenten.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/gemeenschap/componenten.tsx",
+    "ronde": 1
+  },
+  {
+    "id": "chip",
+    "titel": "Chip (filterlabel)",
+    "prioriteit": "MIDDEL",
+    "patroon": "[Cc]hip",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 31,
+    "voorbeelden": [
+      "apps/mobiel/src/Btw.tsx",
+      "apps/mobiel/src/Onderdelen.tsx",
+      "apps/web/src/app/App.tsx",
+      "apps/web/src/gemeenschap/experthulp/meekijken/MeekijkPaneel.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "systeembalk",
+    "titel": "Systeembalk (paginabrede banner)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/app/Modusbalk.tsx",
+      "apps/web/src/app/Beveiligingsmeldingbalk.tsx",
+      "apps/web/src/app/NieuweVersie.tsx",
+      "apps/mobiel/src/App.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "chatbericht",
+    "titel": "Chatbericht en berichtinvoer",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/gemeenschap/componenten.tsx",
+      "apps/web/src/gemeenschap/RoomPage.tsx",
+      "apps/mobiel/src/Gemeenschap.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/gemeenschap/componenten.tsx",
+    "ronde": 1
+  },
+  {
+    "id": "lijst",
+    "titel": "Lijst (opsomming en itemlijst)",
+    "prioriteit": "MIDDEL",
+    "patroon": "<(ul|ol)\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 311,
+    "voorbeelden": [
+      "apps/mobiel/src/AdministratieKiezer.tsx",
+      "apps/web/src/paginas/BankDownloadHulp.tsx",
+      "apps/web/src/paginas/InkoopgoedkeuringPagina.tsx",
+      "apps/web/src/paginas/TotpHulp.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "avatar",
+    "titel": "Avatar (initialen)",
+    "prioriteit": "LAAG",
+    "patroon": "<Avatar\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 5,
+    "voorbeelden": [
+      "apps/web/src/gemeenschap/BlockedPage.tsx",
+      "apps/web/src/gemeenschap/ChatShell.tsx",
+      "apps/web/src/gemeenschap/InboxPage.tsx",
+      "apps/web/src/gemeenschap/RoomPage.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/gemeenschap/componenten.tsx",
+    "ronde": 1
+  },
+  {
+    "id": "bestandstegel",
+    "titel": "Bestandstegel (bijlage)",
+    "prioriteit": "LAAG",
+    "patroon": "[Bb]ijlage",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 18,
+    "voorbeelden": [
+      "apps/mobiel/src/MeerSchermen.tsx",
+      "apps/web/src/paginas/DocumentExternDelen.tsx",
+      "apps/web/src/paginas/ImapAccounts.tsx",
+      "apps/web/src/paginas/InkooporderPagina.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "codetekst",
+    "titel": "Codetekst (inline code en codeblok)",
+    "prioriteit": "LAAG",
+    "patroon": "<code\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 13,
+    "voorbeelden": [
+      "apps/mobiel/src/WatWordtVerstuurd.tsx",
+      "apps/web/src/gemeenschap/experthulp/TranscriptKaart.tsx",
+      "apps/web/src/paginas/CloudApp.tsx",
+      "apps/web/src/paginas/PeppolVerzenden.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "toets",
+    "titel": "Toetsaanduiding (kbd)",
+    "prioriteit": "LAAG",
+    "patroon": "<kbd\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 3,
+    "voorbeelden": [
+      "apps/web/src/app/BestandMenu.tsx",
+      "apps/web/src/app/Commandopalet.tsx",
+      "apps/web/src/paginas/InkoopPagina.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Kbd.tsx",
+    "ronde": 1,
+    "soort": "bestaat-in-packages-ui",
+    "inCatalogus": true,
+    "reden": "gedekt door het bestaande component Kbd (KBD-1, 30-11-2026); geen tweede component Toets."
+  },
+  {
+    "id": "scheidingslijn",
+    "titel": "Scheidingslijn",
+    "prioriteit": "LAAG",
+    "patroon": "<hr\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 2,
+    "voorbeelden": [
+      "apps/web/src/paginas/BeveiligingPagina.tsx",
+      "apps/web/src/paginas/Emailinstellingen.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "broodkruimels",
+    "titel": "Broodkruimels",
+    "prioriteit": "LAAG",
+    "patroon": "[Bb]roodkruimel|[Bb]readcrumb",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 1,
+    "voorbeelden": [
+      "apps/web/src/paginas/CryptoBoekingPagina.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "tijdlijn",
+    "titel": "Tijdlijn",
+    "prioriteit": "LAAG",
+    "patroon": "[Tt]ijdlijn",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 4,
+    "voorbeelden": [
+      "apps/web/src/paginas/ExterneToegangPagina.tsx",
+      "apps/web/src/paginas/InkoopgoedkeuringPagina.tsx",
+      "apps/web/src/paginas/WttaPagina.tsx",
+      "apps/web/src/paginas/medewerkerportaal/PortaalInhoud.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "beoordeling",
+    "titel": "Beoordeling (sterren)",
+    "prioriteit": "LAAG",
+    "patroon": "role=[\"']radiogroup[\"'][^\\n]*\\n[^\\n]*\\n[^\\n]*\\n[^\\n]*type=\"radio\"|beo\\.sterren",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 6,
+    "voorbeelden": [
+      "apps/web/src/gemeenschap/experthulp/AdminBeoordelingen.tsx",
+      "apps/web/src/gemeenschap/experthulp/Beoordelen.tsx",
+      "apps/web/src/gemeenschap/experthulp/Gedeeld2.tsx",
+      "apps/web/src/gemeenschap/experthulp/MijnBeoordelingen.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/gemeenschap/experthulp/Beoordelen.tsx",
+    "ronde": 1
+  },
+  {
+    "id": "raster",
+    "titel": "Raster en paginacontainer",
+    "prioriteit": "LAAG",
+    "patroon": "grid-cols-",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 305,
+    "voorbeelden": [
+      "apps/web/src/app/App.tsx",
+      "apps/web/src/paginas/CloudAanbiedersKaart.tsx",
+      "apps/web/src/paginas/LedenContributiePagina.tsx",
+      "apps/web/src/paginas/TerugkerendeFacturenKaart.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1,
+    "inCatalogus": true,
+    "reden": "ronde 3: krijgt een catalogussectie (frameworkdekking Bootstrap 5.3, Tailwind en Material 3).",
+    "ruis": true,
+    "soort": "los-herhaald"
+  },
+  {
+    "id": "blade-bouwstenen",
+    "titel": "Blade-bouwstenen voor backend en Hub-beheer",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "server/backend/resources/views",
+      "server/chat/resources/views"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "server/backend/resources/views/fiscaal/wijzigingen.blade.php",
+      "server/backend/resources/views/uitgevers/dashboard.blade.php",
+      "server/chat/resources/views/beheer/layout.blade.php"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "tabbladen",
+    "titel": "Tabbladen (kandidaat in immersief/nieuw.mjs)",
+    "prioriteit": "HOOG",
+    "patroon": "role=\"tablist\"",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 29,
+    "voorbeelden": [
+      "apps/mobiel/src/Gemeenschap.tsx",
+      "apps/web/src/gemeenschap/experthulp/ExperthulpPage.tsx",
+      "apps/web/src/paginas/InkoopgoedkeuringPagina.tsx",
+      "apps/web/src/paginas/PraktijkControledossier.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "schakelaar",
+    "titel": "Schakelaar (kandidaat in immersief/nieuw.mjs)",
+    "prioriteit": "HOOG",
+    "patroon": "role=\"switch\"",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 30,
+    "voorbeelden": [
+      "apps/mobiel/src/AnimatiesKaart.tsx",
+      "apps/web/src/paginas/AnimatiesKaart.tsx",
+      "apps/web/src/paginas/GeplandeAiTakenPagina.tsx",
+      "apps/web/src/paginas/TabelKaart.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 1
+  },
+  {
+    "id": "wachtwoordveld",
+    "titel": "Wachtwoordveld",
+    "prioriteit": "HOOG",
+    "patroon": "type=\"password\"",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 26,
+    "voorbeelden": [
+      "packages/ui/src/componenten/Wachtwoordveld.tsx",
+      "apps/web/src/gemeenschap/ChatAuth.tsx",
+      "apps/web/src/gemeenschap/AssistentInstellingen.tsx",
+      "apps/web/src/gemeenschap/e2ee/SleutelKaart.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Wachtwoordveld.tsx",
+    "ronde": 2,
+    "bron": "beide",
+    "inCatalogus": true,
+    "soort": "bestaat-in-packages-ui-zonder-catalogussectie"
+  },
+  {
+    "id": "codeveld",
+    "titel": "Codeveld (tweede factor, verse code)",
+    "prioriteit": "HOOG",
+    "patroon": "autoComplete=\"one-time-code\"",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 19,
+    "voorbeelden": [
+      "packages/ui/src/componenten/Codeveld.tsx",
+      "apps/web/src/app/VerseCodeVenster.tsx",
+      "apps/web/src/gemeenschap/organisatie/OrganisatiePage.tsx",
+      "apps/mobiel/src/HubBeheer.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Codeveld.tsx",
+    "ronde": 2,
+    "bron": "beide",
+    "inCatalogus": true,
+    "soort": "bestaat-in-packages-ui-zonder-catalogussectie"
+  },
+  {
+    "id": "kopieerknop",
+    "titel": "Kopieerknop",
+    "prioriteit": "MIDDEL",
+    "patroon": "navigator\\.clipboard|kopieerNaarKlembord",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 35,
+    "voorbeelden": [
+      "packages/ui/src/componenten/Knop.tsx",
+      "packages/ui/src/klembord.ts",
+      "apps/web/src/paginas/BetaallinkKaart.tsx",
+      "apps/web/src/paginas/dossier/LinkKopieren.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Knop.tsx",
+    "ronde": 2,
+    "bron": "beide",
+    "inCatalogus": true,
+    "soort": "bestaat-in-packages-ui-zonder-catalogussectie"
+  },
+  {
+    "id": "ai-voorstel",
+    "titel": "AI-voorstel ter beoordeling",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "packages/ui/src/componenten/AiToverknop.tsx",
+      "apps/web/src/paginas/AiTaakKnop.tsx",
+      "apps/web/src/paginas/HuishoudCategorieAi.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/AiToverknop.tsx",
+    "ronde": 2,
+    "bron": "beide",
+    "inCatalogus": true,
+    "soort": "bestaat-in-packages-ui-zonder-catalogussectie"
+  },
+  {
+    "id": "meer-uitleg",
+    "titel": "Korte uitleg met 'meer…'",
+    "prioriteit": "HOOG",
+    "patroon": "aria-expanded=\\{\\w*[Mm]eer\\w*\\}|tg?\\(\"[\\w.]*\\.(?:meer|minder|hulpMeer|hulpMinder)\"\\)|<(?:MeerTekst|KorteUitleg)\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 63,
+    "voorbeelden": [
+      "apps/web/src/paginas/controle/Acc60Gedeeld.tsx",
+      "apps/web/src/gemeenschap/experthulp/Prikbord.tsx",
+      "apps/web/src/paginas/CryptoPagina.tsx",
+      "apps/web/src/paginas/cloud/DesktopAanmelden.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/MeerUitleg.tsx",
+    "ronde": 2,
+    "bron": "beide",
+    "inCatalogus": true,
+    "soort": "bestaat-in-packages-ui",
+    "reden": "in packages/ui als MeerUitleg (COMPONENT-STANDAARD-1, 30-11-2026); de controle meldt dit patroon niet meer als kandidaat."
+  },
+  {
+    "id": "statusregel",
+    "titel": "Statusregel (inline uitkomst van een handeling)",
+    "prioriteit": "HOOG",
+    "patroon": "<(?:p|span)\\b[^>]*role=\"(?:status|alert)\"[^>]*text-status-|<(?:p|span)\\b[^>]*text-status-[\\w-]+[^>]*role=\"(?:status|alert)\"",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 86,
+    "voorbeelden": [
+      "apps/web/src/paginas/dossier/DossierActies.tsx",
+      "apps/web/src/gemeenschap/ActieKaart.tsx",
+      "apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx",
+      "packages/ui/src/componenten/Paginering.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": true,
+    "soort": "los-herhaald"
+  },
+  {
+    "id": "actiedialoog",
+    "titel": "Actiedialoog (bevestigen of bewaren met bezig en fout)",
+    "prioriteit": "HOOG",
+    "patroon": "<BevestigDialoog\\b|<BewaarDialoog\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 21,
+    "voorbeelden": [
+      "apps/web/src/paginas/dossier/BevestigDialoog.tsx",
+      "apps/web/src/gemeenschap/componenten.tsx",
+      "apps/web/src/paginas/PrijslijstenPagina.tsx",
+      "packages/ui/src/componenten/Dialoog.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Actiedialoog.tsx",
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": true,
+    "soort": "bestaat-in-packages-ui",
+    "reden": "in packages/ui als Actiedialoog (COMPONENT-STANDAARD-1, 30-11-2026); de controle meldt dit patroon niet meer als kandidaat."
+  },
+  {
+    "id": "binnenvak",
+    "titel": "Binnenvak (omlijnd blok binnen een kaart of formulier)",
+    "prioriteit": "HOOG",
+    "patroon": "className=\"(?=[^\"]*\\bborder\\b)(?=[^\"]*\\bborder-outline-variant\\b)(?=[^\"]*\\brounded-(?:md|lg)\\b)(?=[^\"]*(?:^|\\s)p-[2345](?:\\s|\"|$))(?![^\"]*\\b(?:overflow-\\w+|fixed|absolute|sticky|bg-status-\\w+|shadow\\w*)\\b)[^\"]*\"",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 218,
+    "voorbeelden": [
+      "apps/web/src/paginas/AccountPagina.tsx",
+      "apps/web/src/paginas/IncassoKaarten.tsx",
+      "apps/web/src/paginas/BankFactuurKoppeling.tsx",
+      "apps/web/src/paginas/winkel/Privacylabel.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": true,
+    "ruis": true,
+    "soort": "los-herhaald"
+  },
+  {
+    "id": "periodekiezer",
+    "titel": "Periodekiezer (boekjaar, maand, tijdvak) (bestaand, adoptie)",
+    "prioriteit": "HOOG",
+    "patroon": "<(?:select|Keuzelijst)\\b[^<]*?value=\\{\\w*(?:[Jj]aar|[Pp]eriode|[Tt]ijdvak|[Mm]aand)\\w*\\}|opties=\\{[^}]*\\b(?:jaren|boekjaren)\\.map\\(",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 29,
+    "voorbeelden": [
+      "apps/mobiel/src/MeerSchermen.tsx",
+      "apps/web/src/paginas/VrijwilligersPagina.tsx",
+      "apps/web/src/paginas/GiftenPagina.tsx",
+      "apps/web/src/paginas/cloud/CloudBtwAangifte.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Periodekiezer.tsx",
+    "ronde": 2,
+    "bron": "beide",
+    "inCatalogus": true,
+    "soort": "bestaat-in-packages-ui",
+    "eerderBouwsel": "apps/mobiel/src/MeerSchermen.tsx",
+    "component": "Periodekiezer"
+  },
+  {
+    "id": "datumbereik",
+    "titel": "Datumbereik (van en tot, met voorinstellingen) (bestaand, adoptie)",
+    "prioriteit": "HOOG",
+    "patroon": "(?:[Vv]an|[Bb]egin|[Vv]anaf|[Ss]tart)\\w*[\"'][\\s\\S]{0,300}?type=\"date\"[\\s\\S]{0,500}?(?:[Tt]ot|[Ee]ind|t\\/m)\\w*[\"'][\\s\\S]{0,300}?type=\"date\"",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 39,
+    "voorbeelden": [
+      "apps/web/src/paginas/kantoor/Acc60Termijnkalender.tsx",
+      "apps/web/src/paginas/AuditlogPagina.tsx",
+      "apps/web/src/paginas/BankMutatiesPagina.tsx",
+      "apps/web/src/paginas/RapportbouwerPagina.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Datumbereik.tsx",
+    "ronde": 2,
+    "bron": "beide",
+    "inCatalogus": true,
+    "soort": "bestaat-in-packages-ui",
+    "component": "Datumbereik"
+  },
+  {
+    "id": "datumweergave",
+    "titel": "Datum- en tijdweergave",
+    "prioriteit": "HOOG",
+    "patroon": "\\bformatDatum(?:Tijd)?\\(",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 148,
+    "voorbeelden": [
+      "packages/ui/src/format.ts",
+      "apps/web/src/app/frame/AutosaveStatus.tsx",
+      "apps/web/src/gemeenschap/RoomPage.tsx",
+      "apps/web/src/paginas/Kladstatus.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "beide",
+    "inCatalogus": true,
+    "ruis": true,
+    "soort": "los-herhaald"
+  },
+  {
+    "id": "boomweergave",
+    "titel": "Boomweergave",
+    "prioriteit": "HOOG",
+    "patroon": "role=\"tree(?:item)?\"",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 0,
+    "voorbeelden": [
+      "data/rgs/rgs-taxonomie-structuur.csv"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "nieuw-patroon-uit-de-markt"
+  },
+  {
+    "id": "boomtabel",
+    "titel": "Boomtabel (rubrieken met subtotalen)",
+    "prioriteit": "HOOG",
+    "patroon": "role=\"treegrid\"",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 0,
+    "voorbeelden": [
+      "packages/ui/src/tabel/DataTabel.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "nieuw-patroon-uit-de-markt"
+  },
+  {
+    "id": "adresveld",
+    "titel": "Adresveld (postcode, huisnummer, straat, plaats) (bestaand, adoptie)",
+    "prioriteit": "HOOG",
+    "patroon": "value=\\{[\\w.]*(?:postcode|huisnummer|straat)\\w*\\}",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 11,
+    "voorbeelden": [
+      "apps/web/src/paginas/AdministratieFormulier.tsx",
+      "apps/web/src/paginas/BedrijfsgegevensKaart.tsx",
+      "apps/web/src/gemeenschap/organisatie/OrganisatieFormulier.tsx",
+      "packages/ui/src/componenten/BriefDocument.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Adresveld.tsx",
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "bestaat-in-packages-ui",
+    "component": "Adresveld"
+  },
+  {
+    "id": "maskerveld",
+    "titel": "Nummerveld met vaste notatie (btw-id, KvK, BSN) (bestaand, adoptie)",
+    "prioriteit": "HOOG",
+    "patroon": "value=\\{[\\w.]*(?:btwId|btwNummer|btw_id|btwnummer|vatId|kvk|Kvk|KvK|bsn|Bsn|BSN)\\w*\\}",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 15,
+    "voorbeelden": [
+      "apps/web/src/paginas/AdministratieFormulier.tsx",
+      "apps/web/src/paginas/MedewerkersPagina.tsx",
+      "apps/web/src/paginas/ViesControleKaart.tsx",
+      "apps/web/src/paginas/ExterneToegangPagina.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Maskerveld.tsx",
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "bestaat-in-packages-ui",
+    "component": "Maskerveld"
+  },
+  {
+    "id": "ibanveld",
+    "titel": "IBAN-veld en IBAN-weergave",
+    "prioriteit": "HOOG",
+    "patroon": "value=\\{[\\w.]*[Ii]ban\\w*\\}",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 10,
+    "voorbeelden": [
+      "apps/web/src/paginas/IbanVeld.tsx",
+      "packages/ui/src/iban.ts",
+      "apps/web/src/paginas/BankrekeningenPagina.tsx",
+      "apps/web/src/paginas/InkoopPagina.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/IbanVeld.tsx",
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "bestaat-in-packages-ui",
+    "reden": "in packages/ui als IbanVeld (COMPONENT-STANDAARD-1, 30-11-2026); de controle meldt dit patroon niet meer als kandidaat."
+  },
+  {
+    "id": "invoerraster",
+    "titel": "Invoerraster (bewerkbare regels)",
+    "prioriteit": "HOOG",
+    "patroon": "<(?:td|TabelCel)\\b[^>]*>\\s*<(?:input|Invoerveld|Bedragveld|Getalveld|Keuzelijst|select)\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 18,
+    "voorbeelden": [
+      "apps/web/src/paginas/FactuurPagina.tsx",
+      "apps/web/src/paginas/BudgetPagina.tsx",
+      "apps/web/src/paginas/BetaalrunPagina.tsx",
+      "apps/web/src/paginas/BinnengekomenVerkopenPagina.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "los-herhaald"
+  },
+  {
+    "id": "documentviewer",
+    "titel": "Documentviewer (pdf en beeld)",
+    "prioriteit": "HOOG",
+    "patroon": "<iframe\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 2,
+    "voorbeelden": [
+      "apps/web/src/paginas/InkoopScanPagina.tsx",
+      "apps/web/src/paginas/SalarisPaginas.tsx",
+      "apps/web/src/paginas/medewerkerportaal/PortaalInhoud.tsx",
+      "apps/web/src/paginas/DocumentenBijlage.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "los-herhaald"
+  },
+  {
+    "id": "lijst-detail",
+    "titel": "Lijst-detailweergave",
+    "prioriteit": "HOOG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/InkoopScanPagina.tsx",
+      "apps/web/src/paginas/BankMutatiesPagina.tsx",
+      "apps/web/src/paginas/BankMutatieDetails.tsx",
+      "apps/web/src/paginas/MeldingenPagina.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "los-herhaald"
+  },
+  {
+    "id": "ai-label",
+    "titel": "AI-herkomstlabel",
+    "prioriteit": "HOOG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "packages/ui/src/componenten/AiToverknop.tsx",
+      "apps/web/src/paginas/AiTaakKnop.tsx",
+      "ai/AGENTEN.md"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "nieuw-patroon-uit-de-markt"
+  },
+  {
+    "id": "controleoverzicht",
+    "titel": "Controleoverzicht vóór verzenden",
+    "prioriteit": "HOOG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/BtwIndienen.tsx",
+      "apps/web/src/paginas/BtwVoorbereidingAi.tsx",
+      "data/belasting/btw-controlepunten.csv"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "los-herhaald"
+  },
+  {
+    "id": "onbekend-waarde",
+    "titel": "Weergave van een onbekende of ontbrekende waarde",
+    "prioriteit": "HOOG",
+    "patroon": "[\"'>]Onbekend[\"'<]|\"ONBEKEND\"|\\?\\?\\s*\"—\"",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 58,
+    "voorbeelden": [
+      "apps/web/src/paginas/KasPagina.tsx",
+      "apps/web/src/paginas/VasteActivaPagina.tsx",
+      "apps/web/src/gemeenschap/ActieKaart.tsx",
+      "apps/mobiel/src/Diagnostiek.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "ruis": true,
+    "soort": "los-herhaald"
+  },
+  {
+    "id": "sla-over-link",
+    "titel": "Sla-over-link (naar de inhoud)",
+    "prioriteit": "HOOG",
+    "patroon": "#hoofdinhoud|[Nn]aar de inhoud|focus:not-sr-only",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 3,
+    "voorbeelden": [
+      "apps/web/src/app/Frame.tsx",
+      "apps/web/src/app/App.tsx",
+      "apps/web/src/gemeenschap/ChatShell.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "los-herhaald"
+  },
+  {
+    "id": "pictogramknop",
+    "titel": "Pictogramknop (knop zonder zichtbare tekst)",
+    "prioriteit": "MIDDEL",
+    "patroon": "<button\\b[^>]*>\\s*<[A-Z]\\w*\\s+size=\\{\\d+\\}[^>]*\\/>\\s*<\\/button>",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 20,
+    "voorbeelden": [
+      "apps/web/src/app/Frame.tsx",
+      "apps/web/src/app/MenuAanpassen.tsx",
+      "apps/web/src/app/frame/Bovenbalk.tsx",
+      "apps/mobiel/src/Meer.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "beide",
+    "inCatalogus": true,
+    "soort": "los-herhaald"
+  },
+  {
+    "id": "sectiekop-met-acties",
+    "titel": "Sectiekop met acties of status rechts",
+    "prioriteit": "MIDDEL",
+    "patroon": "<div className=\"[^\"]*\\bjustify-between\\b[^\"]*\">\\s*(?:<div[^>]*>\\s*)?<h[2-4]\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 41,
+    "voorbeelden": [
+      "apps/web/src/paginas/controle/Acc60Gedeeld.tsx",
+      "apps/web/src/paginas/medewerkerportaal/PortaalInhoud.tsx",
+      "apps/web/src/gemeenschap/AdminPage.tsx",
+      "apps/web/src/app/IkWil.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Sectiekop.tsx",
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": true,
+    "soort": "bestaat-in-packages-ui",
+    "reden": "in packages/ui als Sectiekop (COMPONENT-STANDAARD-1, 30-11-2026); de controle meldt dit patroon niet meer als kandidaat."
+  },
+  {
+    "id": "tijdveld",
+    "titel": "Tijdveld (bestaand, adoptie)",
+    "prioriteit": "MIDDEL",
+    "patroon": "type=\"time\"",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 5,
+    "voorbeelden": [
+      "apps/web/src/paginas/GeplandeAiTakenPagina.tsx",
+      "apps/web/src/paginas/MeldingsinstellingenPagina.tsx",
+      "apps/web/src/paginas/BoekhoudbotPagina.tsx",
+      "apps/mobiel/src/Instellingen.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Tijdveld.tsx",
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "bestaat-in-packages-ui",
+    "component": "Tijdveld"
+  },
+  {
+    "id": "tagveld",
+    "titel": "Tagveld (meerdere waarden typen als chips)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/dossier/OntvangerChips.tsx",
+      "apps/web/src/paginas/dossier/DossierSamensteller.tsx",
+      "apps/web/src/paginas/dossier/DossierDetail.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/paginas/dossier/OntvangerChips.tsx",
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "bestaat-eenmalig"
+  },
+  {
+    "id": "schermvullende-kaartpagina",
+    "titel": "Schermvullende kaartpagina (aanmelden, vergrendeld, fout)",
+    "prioriteit": "MIDDEL",
+    "patroon": "<main\\b[^>]*\\b(?:min-h-screen|h-screen)\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 8,
+    "voorbeelden": [
+      "apps/web/src/app/App.tsx",
+      "apps/web/src/app/Foutgrens.tsx",
+      "apps/web/src/paginas/KiesWerkwijze.tsx",
+      "apps/web/src/paginas/Gebruiksmelding.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "beide",
+    "inCatalogus": true,
+    "soort": "los-herhaald"
+  },
+  {
+    "id": "qr-code",
+    "titel": "QR-code met alternatieve tekst",
+    "prioriteit": "MIDDEL",
+    "patroon": "qrcode-generator|<QrCode\\b|<img\\b[^>]*\\b[Qq]r\\w*",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 9,
+    "voorbeelden": [
+      "apps/web/src/paginas/medewerkerportaal/QrCode.tsx",
+      "apps/web/src/paginas/TelefoonKoppelenPagina.tsx",
+      "apps/web/src/paginas/BeveiligingPagina.tsx",
+      "apps/web/src/paginas/ToegangWizard.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/QrCode.tsx",
+    "ronde": 2,
+    "bron": "beide",
+    "inCatalogus": true,
+    "soort": "bestaat-in-packages-ui",
+    "reden": "in packages/ui als QrCode (COMPONENT-STANDAARD-1, 30-11-2026); de controle meldt dit patroon niet meer als kandidaat."
+  },
+  {
+    "id": "pictogram",
+    "titel": "Pictogram (maat en toegankelijkheid)",
+    "prioriteit": "MIDDEL",
+    "patroon": "from \"lucide-react\"",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 464,
+    "voorbeelden": [
+      "apps/web/src/app/frame/Bovenbalk.tsx",
+      "packages/ui/src/componenten/Knop.tsx",
+      "server/chat/resources/views/beheer/partials/icoon.blade.php"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "beide",
+    "inCatalogus": true,
+    "ruis": true,
+    "soort": "los-herhaald"
+  },
+  {
+    "id": "actiefout-melding",
+    "titel": "Foutmelding bij een mislukte handeling (AppFout)",
+    "prioriteit": "HOOG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/GegevensImportPagina.tsx",
+      "apps/web/src/paginas/ReservesFondsenPagina.tsx",
+      "apps/web/src/paginas/huishoudGedeeld.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "reden": "gedekt: de weergave is Melding (catalogussectie melding met de varianten 'Opnieuw proberen' en 'Foutcode kopiëren'; prop foutcode bestaat). Het werk is een dunne AppFout-omhulling in apps/web naast LaadFout en adoptie, geen nieuwe sectie."
+  },
+  {
+    "id": "laadfout-appfout",
+    "titel": "Laadfout met herstel en uitleg bij geen toegang",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/gedeeld.tsx",
+      "apps/web/src/paginas/kantoor/Acc60Gedeeld.tsx",
+      "apps/web/src/paginas/wbso/wbso-hulp.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/paginas/gedeeld.tsx",
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "bestaat-eenmalig",
+    "reden": "gedekt: toestanden heeft 'Geen toegang met slot' en 'Fout met opnieuw proberen'; LaadFout bestaat. Opruimen van de vier varianten is adoptie."
+  },
+  {
+    "id": "uitlegregel",
+    "titel": "Uitlegregel met infopictogram",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/LedenContributiePagina.tsx",
+      "apps/web/src/paginas/GiftenPagina.tsx",
+      "apps/web/src/app/frame/Statusbalk.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/paginas/LedenContributiePagina.tsx",
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "reden": "gedekt: gedempte kleine tekst valt onder kop (Kop en tekst) en de hulptekst van invoerveld; een pictogram ervoor is een prop van Tekst, geen eigen sectie. Later opnieuw bekijken als Tekst wordt gebouwd."
+  },
+  {
+    "id": "afdrukknop",
+    "titel": "Afdrukknop",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/JaarrekeningPagina.tsx",
+      "apps/web/src/paginas/RapportAfdruk.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "reden": "gedekt: TabelWerkbalk heeft de prop afdrukken (Tabelhulp.tsx) en Knop met icoon dekt de knop; een prop of hulpfunctie, geen eigen weergave."
+  },
+  {
+    "id": "klad-status",
+    "titel": "Klad- en herstelstatus bij een formulier",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/Kladstatus.tsx",
+      "apps/web/src/paginas/Herstelregel.tsx",
+      "apps/web/src/app/frame/AutosaveStatus.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/paginas/Kladstatus.tsx",
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "bestaat-eenmalig",
+    "reden": "niet nu: bestaat eenmalig en is niet los nagebouwd (richtlijn niet gehaald); bewaarstatus is ook variant van formuliervoet, bovenbalk en statusbalk. Verhuizen naar packages/ui later; de herstelknoppen van 36 px halen de aanraakmaat niet (bevinding). Ronde 3: gedekt door de nieuwe sectie bewaarstatus."
+  },
+  {
+    "id": "meerregelige-tekst",
+    "titel": "Meerregelige gebruikerstekst",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/gemeenschap/RoomPage.tsx",
+      "apps/web/src/gemeenschap/experthulp/Prikbord.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "reden": "gedekt: kop (Kop en tekst) breekt al af met overflow-wrap:anywhere; het behouden van regeleinden is een prop van Tekst."
+  },
+  {
+    "id": "navigatierij",
+    "titel": "Navigatierij (pictogram, titel, omschrijving, pijl)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/mobiel/src/Meer.tsx",
+      "apps/mobiel/src/Kerncijfers.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "reden": "gedekt: lijst (itemlijst met pictogramvlak, titel, omschrijving, meta en actie); de mobiele app heeft eigen basiscomponenten (open punt ronde 1)."
+  },
+  {
+    "id": "filterpaneel",
+    "titel": "Filterpaneel achter een menuknop",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/controle/Acc60Gedeeld.tsx",
+      "apps/web/src/paginas/MeldingenPagina.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/paginas/controle/Acc60Gedeeld.tsx",
+    "ronde": 2,
+    "bron": "beide",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "reden": "gedekt: TabelWerkbalk (filters, Filters-knop met teller, kolomkeuze) en tabelhulp-varianten 'Filterpaneel vouwt open' en 'Filterteller rolt mee'. Adoptie buiten tabellen; Escape en klik-buiten ontbreken in de losse versies (bevinding van het codedeel)."
+  },
+  {
+    "id": "genummerde-stapsectie",
+    "titel": "Genummerde stapsectie (koppelstappen)",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/PlaidKaart.tsx",
+      "apps/web/src/paginas/PontoKaart.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/paginas/PlaidKaart.tsx",
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "bestaat-eenmalig",
+    "reden": "later: LAAG, één domein; mogelijk een variant van stapper. Ronde 3: blijft buiten; gedekt door stapper variant 'Verticaal met groeiende lijn'."
+  },
+  {
+    "id": "vingerafdruk-blok",
+    "titel": "Vingerafdruk in groepen van vier",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/medewerkerportaal/Vingerafdruk.tsx",
+      "apps/web/src/gemeenschap/e2ee/Vingerafdruk.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/paginas/medewerkerportaal/Vingerafdruk.tsx",
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "bestaat-eenmalig",
+    "reden": "later: LAAG; samenvoegen van de twee versies is opruimwerk. Ronde 3: gedekt door controleoverzicht variant 'Vingerafdruk en verse code'."
+  },
+  {
+    "id": "reactiebalk",
+    "titel": "Reactiebalk met emoji-kiezer (Hub)",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/gemeenschap/RoomPage.tsx",
+      "apps/web/src/gemeenschap/ThreadPage.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "reden": "gedekt: chatbericht variant 'Reacties die opveren'; het duplicaat opruimen en pijltjestoetsen toevoegen is een bevinding."
+  },
+  {
+    "id": "antwoordbalk",
+    "titel": "Antwoordbalk boven de berichtinvoer (Hub)",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/gemeenschap/RoomPage.tsx",
+      "apps/web/src/gemeenschap/ThreadPage.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "reden": "gedekt: chatbericht variant 'Citaat springt naar het origineel'; de harde tekst is een I10-bevinding."
+  },
+  {
+    "id": "pictogramtegel",
+    "titel": "Pictogramtegel (mobiel)",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/mobiel/src/Meer.tsx",
+      "apps/mobiel/src/Onboarding.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "reden": "gedekt: Kaart (prop icoonvlak) en het pictogramvlak van lijst."
+  },
+  {
+    "id": "blade-codeveld-verse-code",
+    "titel": "Codeveld voor de verse tweede-factorcode (Blade)",
+    "prioriteit": "HOOG",
+    "patroon": null,
+    "mappen": [
+      "server/backend/resources/views",
+      "server/chat/resources/views"
+    ],
+    "aantalBestanden": 31,
+    "voorbeelden": [
+      "server/backend/resources/views/beheer/accounts.blade.php",
+      "server/backend/resources/views/samenwerken/_code.blade.php"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "bladePatroon": "name=\"twee_factor_code\"",
+    "extensie": ".blade.php",
+    "bladeVormVan": "codeveld",
+    "reden": "Blade-vorm van codeveld."
+  },
+  {
+    "id": "blade-bevestiging-gevoelige-handeling",
+    "titel": "Bevestigingsblok voor gevoelige handelingen (Blade)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "server/backend/resources/views"
+    ],
+    "aantalBestanden": 12,
+    "voorbeelden": [
+      "server/backend/resources/views/beheer/accounts.blade.php",
+      "server/backend/resources/views/fiscaal/wijzigingen.blade.php"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "bladePatroon": "<input[^>]*name=\"bevestigd?\"",
+    "extensie": ".blade.php",
+    "bladeVormVan": "actiedialoog",
+    "reden": "Blade-vorm van actiedialoog (met de verse code van codeveld)."
+  },
+  {
+    "id": "blade-statuslabel",
+    "titel": "Statuslabel of pil (Blade)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "server/backend/resources/views",
+      "server/chat/resources/views"
+    ],
+    "aantalBestanden": 23,
+    "voorbeelden": [
+      "server/chat/resources/views/beheer/partials/pil.blade.php",
+      "server/backend/resources/views/uitgevers/_status.blade.php"
+    ],
+    "bestaatEenmalig": "server/chat/resources/views/beheer/partials/pil.blade.php",
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "bladePatroon": "class=\"[^\"]*\\b(?:chip|badge|st-chip|bh-pil|zt-pil|status-pil|pil)\\b",
+    "extensie": ".blade.php",
+    "bladeVormVan": "statuslabel",
+    "reden": "Blade-vorm van statuslabel (bestaande catalogussectie)."
+  },
+  {
+    "id": "blade-pictogram",
+    "titel": "Pictogram (Blade)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "server/backend/resources/views",
+      "server/chat/resources/views"
+    ],
+    "aantalBestanden": 45,
+    "voorbeelden": [
+      "server/chat/resources/views/beheer/partials/icoon.blade.php",
+      "server/backend/resources/views/beheer/statistieken/_icoon.blade.php"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "bladePatroon": "@include\\(.beheer\\.(?:partials\\.icoon|statistieken\\._icoon)|Iconen::svg|\\$icoon\\(|<svg\\b",
+    "extensie": ".blade.php",
+    "bladeVormVan": "pictogram",
+    "reden": "Blade-vorm van pictogram."
+  },
+  {
+    "id": "blade-datumweergave",
+    "titel": "Datum- en tijdweergave (Blade)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "server/backend/resources/views",
+      "server/chat/resources/views"
+    ],
+    "aantalBestanden": 41,
+    "voorbeelden": [
+      "server/backend/resources/views/adverteerder/facturen.blade.php",
+      "server/backend/resources/views/beheer/aanmeldinstellingen.blade.php"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "bladePatroon": "->format\\('d-m-Y(?: H:i)?'\\)",
+    "extensie": ".blade.php",
+    "bladeVormVan": "datumweergave",
+    "reden": "Blade-vorm van datumweergave."
+  },
+  {
+    "id": "blade-bedrag",
+    "titel": "Bedragweergave (Blade)",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "server/backend/resources/views"
+    ],
+    "aantalBestanden": 10,
+    "voorbeelden": [
+      "server/backend/resources/views/adverteerder/_factuur.blade.php",
+      "server/backend/resources/views/adverteerder/facturen.blade.php"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "bladePatroon": "Geld::tekst\\(",
+    "extensie": ".blade.php",
+    "bladeVormVan": "bedrag",
+    "reden": "Blade-vorm van bedrag (bestaande catalogussectie)."
+  },
+  {
+    "id": "blade-paginakop-hub",
+    "titel": "Paginakop van het Hub-beheer (Blade)",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "server/chat/resources/views"
+    ],
+    "aantalBestanden": 8,
+    "voorbeelden": [
+      "server/chat/resources/views/beheer/ruimtes.blade.php",
+      "server/chat/resources/views/beheer/dashboard.blade.php"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "bladePatroon": "class=\"paginakop(?:-acties)?\"",
+    "extensie": ".blade.php",
+    "bladeVormVan": "paginakop",
+    "reden": "Blade-vorm van paginakop (bestaande catalogussectie)."
+  },
+  {
+    "id": "blade-eenkaartpagina-hub",
+    "titel": "Aanmeldpagina met één kaart (Hub, Blade)",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "server/chat/resources/views"
+    ],
+    "aantalBestanden": 4,
+    "voorbeelden": [
+      "server/chat/resources/views/beheer/login.blade.php",
+      "server/chat/resources/views/beheer/twee-factor.blade.php"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "bladePatroon": "class=\"auth-(?:pagina|kaart|merk)\"",
+    "extensie": ".blade.php",
+    "bladeVormVan": "schermvullende-kaartpagina",
+    "reden": "Blade-vorm van schermvullende-kaartpagina."
+  },
+  {
+    "id": "blade-mailbouwstenen",
+    "titel": "E-mailbouwstenen: layout en actieknop (Blade)",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "server/backend/resources/views/mail",
+      "server/chat/resources/views/mail"
+    ],
+    "aantalBestanden": 5,
+    "voorbeelden": [
+      "server/backend/resources/views/mail/layout.blade.php",
+      "server/chat/resources/views/mail/layout.blade.php"
+    ],
+    "bestaatEenmalig": "server/backend/resources/views/mail/layout.blade.php",
+    "ronde": 2,
+    "bron": "code",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "bladePatroon": "display:\\s?inline-block;\\s?padding:12px 20px|<td style=\"background-color:#00288e; border-radius:6px;\">",
+    "extensie": ".blade.php",
+    "reden": "niet nu: e-mail heeft geen React-tegenhanger in de catalogus en de twee servers delen geen bestanden; LAAG."
+  },
+  {
+    "id": "bulkactiebalk",
+    "titel": "Bulkactiebalk",
+    "prioriteit": "HOOG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/IncassoPagina.tsx",
+      "apps/web/src/paginas/BankMutatiesPagina.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "reden": "gedekt: selectievakje variant 'Selectie met som' (kopvakje, teller, totaal, knop uit zonder selectie) en datatabel variant 'Selectie met lopende som'."
+  },
+  {
+    "id": "resultaatscherm",
+    "titel": "Resultaat- en bevestigingsscherm",
+    "prioriteit": "HOOG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/mobiel/src/Scannen.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": "nieuw-patroon-uit-de-markt",
+    "reden": "gedekt: toestanden 'Gelukt' en wizard 'Voltooien met bevestiging'; het kenmerk na indienen hoort in controleoverzicht (toestand 'verzonden met kenmerk')."
+  },
+  {
+    "id": "foutenoverzicht",
+    "titel": "Foutenoverzicht",
+    "prioriteit": "HOOG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": "nieuw-patroon-uit-de-markt",
+    "reden": "gedekt: veldfout variant 'Samenvatting met sprong' (fouten als links boven het formulier)."
+  },
+  {
+    "id": "onderbalk-navigatie",
+    "titel": "Onderste navigatiebalk (mobiel)",
+    "prioriteit": "HOOG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/mobiel/src/App.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "reden": "gedekt: zijmenu variant 'Telefoon: onderbalk met glijder' en knoppengroep variant 'Onderbalk op de telefoon'."
+  },
+  {
+    "id": "verschilweergave",
+    "titel": "Verschilweergave (oud tegen nieuw)",
+    "prioriteit": "HOOG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/GeschiedenisPaneel.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": "los-herhaald",
+    "reden": "gedekt: revisiehistorie varianten 'Onthullend verschil' en 'Naast elkaar vergelijken'; akkoord of afwijzen zit in ai-voorstel."
+  },
+  {
+    "id": "formulierindeling",
+    "titel": "Formulierindeling",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: veldgroep, invoerveld (label boven het veld) en formuliervoet; de kolomindeling valt onder raster (ronde 1, bewust niet nu)."
+  },
+  {
+    "id": "kalender",
+    "titel": "Kalender (altijd zichtbaar maandraster)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/kantoor/Acc60Termijnkalender.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "nieuw-patroon-uit-de-markt",
+    "reden": "ronde 3: krijgt een catalogussectie (frameworkdekking Bootstrap 5.3, Tailwind en Material 3). Eerder: later: nieuw patroon uit de markt; wacht op het besluit of Datumveld een kalenderpopover krijgt (ronde 1, open punt 2)."
+  },
+  {
+    "id": "popover",
+    "titel": "Popover (algemeen)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: tooltip (uitlegpopover, toggletip), menu en tabelhulp (kolomkeuze, filterpaneel)."
+  },
+  {
+    "id": "opgemaakte-tekst",
+    "titel": "Opgemaakte tekst (HTML-inhoud)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/hulp/handleiding.json",
+      "apps/web/src/gemeenschap/PrivacyPage.tsx",
+      "packages/ui/src/componenten/HulpPaneel.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "nieuw-patroon-uit-de-markt",
+    "reden": "ronde 3: krijgt een catalogussectie (frameworkdekking Bootstrap 5.3, Tailwind en Material 3). Eerder: later: geen los bouwsel gevonden; hulp (HulpPaneel) toont de handleiding. Eerst nagaan hoe de handleiding wordt opgemaakt."
+  },
+  {
+    "id": "opmaakeditor",
+    "titel": "Opmaakeditor",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/mobiel/src/Onderdelen.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": "nieuw-patroon-uit-de-markt",
+    "reden": "later: nieuw patroon uit de markt; welke opmaak een factuurtekst of e-mail mag hebben is niet vastgelegd (besluit nodig, G4). Ronde 3: blijft later; Bootstrap 5.3, Tailwind en Material 3 hebben geen opmaakeditor en welke opmaak mag is niet besloten."
+  },
+  {
+    "id": "paginasjabloon",
+    "titel": "Paginasjabloon (lijst, detail, formulier, overzicht)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "niet nu: overlapt raster (ronde 1, paginacontainer, bewust niet nu); lijst-detail en schermvullende-kaartpagina dekken de twee concrete sjablonen. Ronde 3: gedekt door de nieuwe sectie appschil."
+  },
+  {
+    "id": "werkbalk",
+    "titel": "Werkbalk",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/app/formulierWerkbalk.tsx",
+      "apps/mobiel/src/Postvak.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: TabelWerkbalk (tabelhulp) en knoppengroep; te weinig losse bouwsels. Ronde 3: gedekt door de nieuwe sectie commandobalk."
+  },
+  {
+    "id": "datumdelen",
+    "titel": "Datum in losse delen",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: Datumveld is al een getypte datum zonder kalender (dd-mm-jjjj), wat het doel van losse delen dekt."
+  },
+  {
+    "id": "focusring",
+    "titel": "Focusring",
+    "prioriteit": "MIDDEL",
+    "patroon": "focus-visible:(outline|ring)",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 82,
+    "voorbeelden": [
+      "apps/web/src/app/Frame.tsx",
+      "apps/web/src/app/IkWil.tsx",
+      "apps/web/src/app/IkWilAanpassen.tsx",
+      "apps/web/src/app/LokaleAi.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "los-herhaald",
+    "reden": "ronde 3: krijgt een catalogussectie (frameworkdekking Bootstrap 5.3, Tailwind en Material 3). Eerder: niet nu: geen component maar een token (focus-visible:outline-secondary in packages/ui); de wisselende focusstijl is een bevinding.",
+    "ruis": true
+  },
+  {
+    "id": "persoonskaart",
+    "titel": "Persoonskaart",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: avatar variant 'Profielkaart'."
+  },
+  {
+    "id": "sorteerlijst",
+    "titel": "Sorteerlijst (herordenen)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/app/MenuAanpassen.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: sleepzones variant 'Volgorde met het toetsenbord' en takenlijst variant 'Volgorde aanpassen'."
+  },
+  {
+    "id": "sparkline",
+    "titel": "Sparkline",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: kaart variant 'Scannende rand met sparkline' en grafiek variant 'Kerncijfer met sparkline'."
+  },
+  {
+    "id": "contextmenu",
+    "titel": "Contextmenu (rechtsklik)",
+    "prioriteit": "MIDDEL",
+    "patroon": "onContextMenu",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 0,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "nieuw-patroon-uit-de-markt",
+    "reden": "ronde 3: krijgt een catalogussectie (frameworkdekking Bootstrap 5.3, Tailwind en Material 3). Eerder: later: nieuw patroon uit de markt, 3 bronfamilies; menu variant 'Rijmenu met verankering' dekt de knopvorm."
+  },
+  {
+    "id": "gesplitste-knop",
+    "titel": "Gesplitste knop",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: knoppengroep variant 'Gesplitste knop met zacht menu'."
+  },
+  {
+    "id": "inhoudsopgave",
+    "titel": "Inhoudsopgave / ankernavigatie",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/hulp/handleiding.json",
+      "packages/ui/src/componenten/HulpPaneel.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "nieuw-patroon-uit-de-markt",
+    "reden": "ronde 3: krijgt een catalogussectie (frameworkdekking Bootstrap 5.3, Tailwind en Material 3). Eerder: later: nieuw patroon uit de markt; kop variant 'Ankerlink bij de kop' dekt een deel."
+  },
+  {
+    "id": "markering",
+    "titel": "Markering (zoekterm, bronfragment)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/InkoopScanPagina.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: tabelhulp 'Zoekterm zonder resultaat', keuzelijst 'Zoekbaar met markering' en zijmenu 'Zoeken met markering'."
+  },
+  {
+    "id": "meerkeuzelijst",
+    "titel": "Meervoudige keuzelijst",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "packages/ui/src/componenten/Invoer.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: keuzelijst (MeervoudigeKeuzelijst en variant 'Meervoudig met chips')."
+  },
+  {
+    "id": "menubalk",
+    "titel": "Menubalk (desktop)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/app/BestandMenu.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/app/BestandMenu.tsx",
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": "bestaat-eenmalig",
+    "reden": "later: eenmalig, niet los nagebouwd; menu dekt het uitklapdeel. Ronde 3: gedekt door de nieuwe sectie commandobalk."
+  },
+  {
+    "id": "overloopmenu",
+    "titel": "Overloopmenu",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/StrippenkaartenPagina.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: menu en tabbladen variant 'Scrollbaar met zachte randen'; 1 bestand."
+  },
+  {
+    "id": "rondleiding",
+    "titel": "Rondleiding / uitleg-tip",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: tipprompt variant 'Tip met pijl' en 'Zwevende tip'."
+  },
+  {
+    "id": "alleen-lezen-veld",
+    "titel": "Alleen-lezenweergave van een veld",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/app/VerseCodeVenster.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: getalveld variant 'Berekend en alleen-lezen' en gegevenslijst; readOnly gaat door op Invoerveld. Of het overal gelijk oogt is niet nagegaan."
+  },
+  {
+    "id": "bulletdiagram",
+    "titel": "Bulletdiagram",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "later: 2 bronfamilies; niet nagegaan of Grafiek dit kan. Ronde 3: blijft later; niet in Bootstrap, Tailwind of Material 3; uitbreiding van grafiek."
+  },
+  {
+    "id": "gebruikersmenu",
+    "titel": "Gebruikersmenu (afmelden)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/CloudaccountKaart.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "nieuw-patroon-uit-de-markt",
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026). Eerder: later: menu en bovenbalk dekken de vorm; 1 bestand."
+  },
+  {
+    "id": "staafdiagram-gestapeld",
+    "titel": "Gestapeld en gegroepeerd staafdiagram",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "later: een uitbreiding van Grafiek, geen eigen sectie; of Grafiek het kan is niet nagegaan. Ronde 3: blijft later; uitbreiding van grafiek, niet in de drie frameworks."
+  },
+  {
+    "id": "grote-lijst",
+    "titel": "Grote lijsten (virtualisatie)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "niet nu: §3.4 vraagt eerst een meting. Ronde 3: blijft niet nu; virtualisatie is gedrag, geen zichtbaar component, en §3.4 vraagt eerst een meting."
+  },
+  {
+    "id": "inline-laden",
+    "titel": "Inline laden en knop met bezigstand",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "packages/ui/src/componenten/Knop.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: Knop bezig en knop variant 'Bezig en opgeslagen'; laadindicator variant 'Knop die meebeweegt'."
+  },
+  {
+    "id": "instellingenrij",
+    "titel": "Instellingenrij",
+    "prioriteit": "MIDDEL",
+    "patroon": "function ([A-Z][A-Za-z]*)?Schakelaars?\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 8,
+    "voorbeelden": [
+      "apps/web/src/paginas/AiGeheugenPagina.tsx",
+      "apps/web/src/paginas/AnimatiesKaart.tsx",
+      "apps/web/src/paginas/AnoniemeTellingKaart.tsx",
+      "apps/web/src/paginas/BankmapKaart.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "los-herhaald",
+    "reden": "ronde 3: krijgt een catalogussectie (frameworkdekking Bootstrap 5.3, Tailwind en Material 3). Eerder: later: 2 bestanden; schakelaar variant 'Hoofdschakelaar met groep' dekt een deel."
+  },
+  {
+    "id": "knoplink",
+    "titel": "Knoplink",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/BriefEditor.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "later: koppeling variant 'Magneetknop' en 'Linktegel' dekken een deel; 1 bestand. Ronde 3: gedekt door koppeling (variant 'Magneetknop') en knop; Knop heeft geen href, een link in knopvorm is een kwestie van koppeling."
+  },
+  {
+    "id": "orientatiepunten",
+    "titel": "Paginaoriëntatiepunten (landmarks)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "niet nu: geen zichtbaar component; regel voor de schil (zijmenu, bovenbalk, statusbalk). Ronde 3: gedekt door de nieuwe sectie appschil."
+  },
+  {
+    "id": "reactie",
+    "titel": "Reactie / notitie met auteur",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/PraktijkControledossier.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: chatbericht en tijdlijn. Ronde 3: gedekt door de nieuwe sectie reactiedraad."
+  },
+  {
+    "id": "telefoonveld",
+    "titel": "Telefoonnummerveld",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/RelatiekaartVelden.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "later: 4 bestanden (onder de grens van vijf); invoerveld met type=tel. Ronde 3: blijft later; Bootstrap, Tailwind en Material 3 hebben geen telefoonveld; invoerveld type=tel volstaat."
+  },
+  {
+    "id": "ter-plaatse-bewerken",
+    "titel": "Ter plaatse bewerken",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/PraktijkWerkPagina.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: gegevenslijst variant 'Inline wijzigen'; voor regels in een tabel: invoerraster."
+  },
+  {
+    "id": "terug-link",
+    "titel": "Terug-link",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: Paginakop heeft terug en variant 'Terug-link en binnenschuivende titel'; broodkruimels variant 'Terugbalk telefoon'."
+  },
+  {
+    "id": "verdeelbalk",
+    "titel": "Verdeelbalk (verstelbare panelen)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": "nieuw-patroon-uit-de-markt",
+    "reden": "later: nieuw patroon uit de markt; lijst-detail eerst met vaste kolommen. Ronde 3: blijft later; niet in de drie frameworks."
+  },
+  {
+    "id": "zwevende-actieknop",
+    "titel": "Zwevende actieknop",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: menu variant 'Telefoon: snelmenu uit de plusknop'."
+  },
+  {
+    "id": "boomkeuze",
+    "titel": "Boomkeuzelijst",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": "nieuw-patroon-uit-de-markt",
+    "reden": "later: volgt op boomweergave. Ronde 3: blijft later; volgt op boomweergave."
+  },
+  {
+    "id": "camera-opname",
+    "titel": "Camera en afbeelding toevoegen",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/gemeenschap/experthulp/GesprekProvider.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "niet nu: de documentscanner van de mobiele app is native (ML Kit); bestandskiezer dekt de webvorm. Ronde 3: valt af; native in de mobiele app."
+  },
+  {
+    "id": "codescanner",
+    "titel": "Codescanner (QR)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/mobiel/src/Codes.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "niet nu: native in de mobiele app (§0.4 rij Mobiele metgezel). Ronde 3: valt af; native in de mobiele app."
+  },
+  {
+    "id": "exportknop",
+    "titel": "Exporteren en importeren",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/AuditlogPagina.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: TabelWerkbalk heeft onExporteren en exporteerLabel (Tabelhulp.tsx); verder Knop met icoon."
+  },
+  {
+    "id": "klikbare-kaart",
+    "titel": "Klikbare kaart",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: kaart variant 'Klikbare kaart' (één link, één focusstaat)."
+  },
+  {
+    "id": "staaflijst",
+    "titel": "Staaflijst",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: grafiek variant 'Horizontale balken met bedragen'."
+  },
+  {
+    "id": "tekenteller",
+    "titel": "Tekenteller",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: invoerveld variant 'Tekenteller'."
+  },
+  {
+    "id": "trek-om-te-verversen",
+    "titel": "Trek om te verversen",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: laadindicator variant 'Trek om te vernieuwen'."
+  },
+  {
+    "id": "verplicht-aanduiding",
+    "titel": "Verplicht/optioneel-aanduiding",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "packages/ui/src/componenten/Invoer.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "gedekt: Invoerveld prop labelMeta."
+  },
+  {
+    "id": "voorwaardenbouwer",
+    "titel": "Voorwaardenbouwer",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/FiscaleWizards.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "later: 1 bronfamilie, 2 bestanden. Ronde 3: blijft later; niet in de drie frameworks."
+  },
+  {
+    "id": "afbeelding",
+    "titel": "Afbeelding (bestaand, adoptie)",
+    "prioriteit": "LAAG",
+    "patroon": "<img\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 14,
+    "voorbeelden": [
+      "apps/web/src/app/frame/Bovenbalk.tsx",
+      "apps/web/src/gemeenschap/experthulp/Gedeeld2.tsx",
+      "apps/web/src/paginas/BeveiligingPagina.tsx",
+      "apps/web/src/paginas/DrukklaarBlad.tsx"
+    ],
+    "bestaatEenmalig": "packages/ui/src/componenten/Afbeelding.tsx",
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "bestaat-in-packages-ui",
+    "reden": "ronde 3: krijgt een catalogussectie (frameworkdekking Bootstrap 5.3, Tailwind en Material 3). Eerder: later: LAAG; weinig beeld in de app; logo's en bonnen hebben eigen elementen.",
+    "component": "Afbeelding"
+  },
+  {
+    "id": "schuifregelaar",
+    "titel": "Schuifregelaar",
+    "prioriteit": "LAAG",
+    "patroon": "type=\"range\"",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 0,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "nieuw-patroon-uit-de-markt",
+    "reden": "ronde 3: krijgt een catalogussectie (frameworkdekking Bootstrap 5.3, Tailwind en Material 3). Eerder: later: LAAG; bedragen en percentages worden exact getypt (I1)."
+  },
+  {
+    "id": "carrousel",
+    "titel": "Carrousel",
+    "prioriteit": "LAAG",
+    "patroon": "<BannerCarrousel\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 0,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "bestaat-in-packages-ui-zonder-catalogussectie",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (frameworkdekking Bootstrap 5.3, Tailwind en Material 3). Eerder: later: LAAG; BannerCarrousel bestaat (koppeling onder bannerkaart); carrousels verbergen inhoud."
+  },
+  {
+    "id": "lijstvak",
+    "titel": "Lijstvak (zichtbare keuzelijst)",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "later: LAAG; keuzelijst en zoekkeuze dekken de praktijk. Ronde 3: gedekt door keuzelijst (Bootstrap 'List group' valt onder lijst)."
+  },
+  {
+    "id": "voortgangsring",
+    "titel": "Voortgangsring",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "later: LAAG; voortgangsbalk en de ringvarianten van percentage dekken dit. Ronde 3: gedekt door percentage variant 'Vullende ring' en avatar variant 'Voortgangsring' (Material 'Progress indicators' circulair)."
+  },
+  {
+    "id": "avatargroep",
+    "titel": "Avatargroep",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "later: LAAG; avatar variant 'Waaier'. Ronde 3: gedekt door avatar variant 'Waaier'."
+  },
+  {
+    "id": "drukbaar",
+    "titel": "Drukbaar basiselement",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "later: LAAG; bouwsteen voor componentbouwers, geen zichtbaar patroon. Ronde 3: valt af; bouwsteen, geen zichtbaar component."
+  },
+  {
+    "id": "rasterweergave",
+    "titel": "Rasterweergave van items",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/winkel/WinkelOverzicht.tsx",
+      "apps/web/src/gemeenschap/experthulp/GidsPage.tsx",
+      "apps/web/src/app/IkWil.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "los-herhaald",
+    "reden": "ronde 3: krijgt een catalogussectie (frameworkdekking Bootstrap 5.3, Tailwind en Material 3). Eerder: later: LAAG; lijst en tabel volstaan."
+  },
+  {
+    "id": "stapinvoer",
+    "titel": "Stapinvoer (+/-)",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "later: LAAG; getalveld variant 'Pijltoetsen met tik'. Ronde 3: gedekt door getalveld variant 'Pijltoetsen met tik'."
+  },
+  {
+    "id": "stipbadge",
+    "titel": "Stipbadge",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "later: LAAG; teller dekt de meeste gevallen. Ronde 3: gedekt door teller en pictogram variant 'Pictogram met statusstip' (Material 'Badges' klein)."
+  },
+  {
+    "id": "navigatiemenu",
+    "titel": "Navigatiemenu / megamenu",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "later: LAAG; alleen de publieke website (Blade). Ronde 3: valt af; alleen de publieke website (Blade)."
+  },
+  {
+    "id": "productwisselaar",
+    "titel": "Appstarter / productwisselaar",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "later: LAAG; er is één app. Ronde 3: valt af; er is één app."
+  },
+  {
+    "id": "letterindex",
+    "titel": "Letterindex",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "later: LAAG; zoeken dekt dit. Ronde 3: blijft later; niet in de drie frameworks, zoeken dekt dit."
+  },
+  {
+    "id": "sluitknop",
+    "titel": "Sluitknop",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "later: LAAG; zit in Dialoog en Melding; pictogramknop dekt de losse vorm. Ronde 3: gedekt door pictogramknop (variant 'Menu wordt kruis') en de sluitknop in Dialoog en Melding (Bootstrap 'Close button')."
+  },
+  {
+    "id": "titelbalk",
+    "titel": "Venstertitelbalk",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [],
+    "bestaatEenmalig": null,
+    "ronde": 2,
+    "bron": "web",
+    "inCatalogus": false,
+    "soort": null,
+    "reden": "later: LAAG; niet vastgesteld dat de desktop een eigen titelbalk krijgt. Ronde 3: blijft later; niet vastgesteld dat de desktop een eigen titelbalk krijgt."
+  },
+  {
+    "id": "statusitem",
+    "titel": "Statusitem (onderdeel van de statusbalk)",
+    "prioriteit": "HOOG",
+    "patroon": "<Statusitem\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 6,
+    "voorbeelden": [
+      "apps/web/src/app/App.tsx",
+      "apps/web/src/app/frame/AutosaveStatus.tsx",
+      "apps/web/src/app/frame/Statusbalk.tsx",
+      "apps/web/src/app/frame/Statusitems.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "los-herhaald",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "verbindingsstatus",
+    "titel": "Verbindingsstatus (online, offline, verbinden)",
+    "prioriteit": "HOOG",
+    "patroon": "<Verbindingsstatus\\b|function OnlineStatus\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 5,
+    "voorbeelden": [
+      "apps/web/src/app/App.tsx",
+      "apps/web/src/app/frame/Statusitems.tsx",
+      "apps/web/src/gemeenschap/ChatShell.tsx",
+      "apps/web/src/gemeenschap/RoomPage.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "los-herhaald",
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "bewaarstatus",
+    "titel": "Bewaarstatus (automatisch bewaren en bewaargeschiedenis)",
+    "prioriteit": "HOOG",
+    "patroon": "<AutosaveStatus\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 2,
+    "voorbeelden": [
+      "apps/web/src/app/App.tsx",
+      "apps/web/src/app/StartZonderAdministratie.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/app/frame/AutosaveStatus.tsx",
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "bestaat-eenmalig",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "ai-statusitem",
+    "titel": "AI-stand in de statusbalk",
+    "prioriteit": "MIDDEL",
+    "patroon": "<LokaleAiChip\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 1,
+    "voorbeelden": [
+      "apps/web/src/app/App.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/app/LokaleAi.tsx",
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "bestaat-eenmalig",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "syncstatus",
+    "titel": "Syncstatus",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/SynchronisatiePagina.tsx",
+      "packages/contracts/src/index.ts"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "nieuw-patroon-uit-de-markt",
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "commandobalk",
+    "titel": "Commandobalk (Bestand, ongedaan maken, opnieuw, geschiedenis)",
+    "prioriteit": "MIDDEL",
+    "patroon": "<FormulierWerkbalk\\b|<BestandMenu\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 1,
+    "voorbeelden": [
+      "apps/web/src/app/Frame.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/app/Frame.tsx",
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "bestaat-eenmalig",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "uitbreidingstegel",
+    "titel": "Uitbreidingstegel (winkel)",
+    "prioriteit": "MIDDEL",
+    "patroon": "<UitbreidingKaart\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 1,
+    "voorbeelden": [
+      "apps/web/src/paginas/winkel/WinkelOverzicht.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/paginas/winkel/WinkelOverzicht.tsx",
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "bestaat-eenmalig",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "uitbreidingskop",
+    "titel": "Detailkop van een uitbreiding",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/winkel/WinkelDetail.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/paginas/winkel/WinkelDetail.tsx",
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "bestaat-eenmalig",
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "privacylabel",
+    "titel": "Privacylabel van een uitbreiding",
+    "prioriteit": "MIDDEL",
+    "patroon": "<Privacylabel\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 3,
+    "voorbeelden": [
+      "apps/web/src/paginas/winkel/GeinstalleerdLijst.tsx",
+      "apps/web/src/paginas/winkel/Toestemming.tsx",
+      "apps/web/src/paginas/winkel/WinkelDetail.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/paginas/winkel/Privacylabel.tsx",
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "bestaat-eenmalig",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "toestemmingsblok",
+    "titel": "Toestemmingsblok (rechten en toestemming geven)",
+    "prioriteit": "HOOG",
+    "patroon": "<Toestemming(VanWinkel|Dialoog)?\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 10,
+    "voorbeelden": [
+      "apps/web/src/gemeenschap/AssistentInstellingen.tsx",
+      "apps/web/src/gemeenschap/AssistentPage.tsx",
+      "apps/web/src/paginas/AiCentrum.tsx",
+      "apps/web/src/paginas/GegevensImportPagina.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "los-herhaald",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "expertkaart",
+    "titel": "Expertkaart (aanbod van een expert)",
+    "prioriteit": "MIDDEL",
+    "patroon": "<ExpertProfielKop\\b|<Aanbodkaart\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 2,
+    "voorbeelden": [
+      "apps/web/src/gemeenschap/experthulp/GidsPage.tsx",
+      "apps/web/src/gemeenschap/organisatie/AanbodStap.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "los-herhaald",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "gidsvermelding",
+    "titel": "Gidsvermelding (praktijk in de gids)",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/gemeenschap/experthulp/GidsPage.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/gemeenschap/experthulp/GidsPage.tsx",
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "bestaat-eenmalig",
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "expertprofiel",
+    "titel": "Expertprofiel (detail van een vermelding)",
+    "prioriteit": "LAAG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/gemeenschap/experthulp/GidsPage.tsx",
+      "apps/web/src/gemeenschap/experthulp/Hulpvragerprofiel.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/gemeenschap/experthulp/GidsPage.tsx",
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "bestaat-eenmalig",
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "beoordelingssamenvatting",
+    "titel": "Beoordelingssamenvatting (gemiddelde met aantal)",
+    "prioriteit": "MIDDEL",
+    "patroon": "<BeoordelingRegel\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 5,
+    "voorbeelden": [
+      "apps/web/src/gemeenschap/experthulp/Beoordelen.tsx",
+      "apps/web/src/gemeenschap/experthulp/ExperthulpPage.tsx",
+      "apps/web/src/gemeenschap/experthulp/GidsPage.tsx",
+      "apps/web/src/gemeenschap/experthulp/HulpVragenPage.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "los-herhaald",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "recensie",
+    "titel": "Recensie (één beoordeling met tekst)",
+    "prioriteit": "MIDDEL",
+    "patroon": "<BeoordelingLijst\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 4,
+    "voorbeelden": [
+      "apps/web/src/gemeenschap/experthulp/Beoordelen.tsx",
+      "apps/web/src/gemeenschap/experthulp/GidsPage.tsx",
+      "apps/web/src/gemeenschap/experthulp/HulpVragenPage.tsx",
+      "apps/web/src/gemeenschap/experthulp/Prikbord.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "los-herhaald",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "reactiedraad",
+    "titel": "Reactiedraad (reacties en antwoorden in niveaus)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "server/chat/app/Http/Controllers/Api/ExtensionReviewController.php",
+      "apps/web/src/paginas/PraktijkControledossier.tsx",
+      "apps/web/src/gemeenschap/experthulp/Prikbord.tsx",
+      "apps/web/src/gemeenschap/RoomPage.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "nieuw-patroon-uit-de-markt",
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "ai-ronde",
+    "titel": "AI-ronde (wat de AI in één ronde deed, met terugdraaien)",
+    "prioriteit": "HOOG",
+    "patroon": "<AiRondesKaart\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 1,
+    "voorbeelden": [
+      "apps/web/src/paginas/AiWerkvoorraadPagina.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/paginas/AiRondesKaart.tsx",
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "bestaat-eenmalig",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "ai-taakregel",
+    "titel": "AI-taakregel (een afgerond AI-voorstel met herkomst)",
+    "prioriteit": "HOOG",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/paginas/AiGeschiedenisPagina.tsx",
+      "apps/web/src/paginas/AiGeschiedenisData.ts",
+      "apps/web/src/paginas/McpLeeslogboekKaart.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/paginas/AiGeschiedenisPagina.tsx",
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "bestaat-eenmalig",
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "ai-geheugenvraag",
+    "titel": "AI-geheugenvraag (onthouden?)",
+    "prioriteit": "MIDDEL",
+    "patroon": "<GeheugenVraag\\b|<GewoonteKaart\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 2,
+    "voorbeelden": [
+      "apps/web/src/app/App.tsx",
+      "apps/web/src/paginas/AiTaakKnop.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/paginas/AiGeheugenPagina.tsx",
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "bestaat-eenmalig",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "geplande-ai-taak",
+    "titel": "Geplande AI-taak",
+    "prioriteit": "LAAG",
+    "patroon": "<PlanKnop\\b|<PlanDialoog\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 5,
+    "voorbeelden": [
+      "apps/web/src/paginas/BtwAangiftePagina.tsx",
+      "apps/web/src/paginas/DebiteurenPagina.tsx",
+      "apps/web/src/paginas/GeplandeAiTakenPagina.tsx",
+      "apps/web/src/paginas/MeldingenPagina.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 3,
+    "bron": "operator",
+    "inCatalogus": true,
+    "soort": "los-herhaald",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (door de operator genoemd, 25-11-2026)."
+  },
+  {
+    "id": "hulpklassen",
+    "titel": "Hulpklassen voor tekst en zichtbaarheid",
+    "prioriteit": "MIDDEL",
+    "patroon": "\\bsr-only\\b|\\btruncate\\b|line-clamp-",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 122,
+    "voorbeelden": [
+      "apps/web/src/app/Commandopalet.tsx",
+      "apps/web/src/app/Frame.tsx",
+      "apps/web/src/app/LokaleAi.tsx",
+      "apps/web/src/app/MenuAanpassen.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 3,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "los-herhaald",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (frameworkdekking Bootstrap 5.3, Tailwind en Material 3)."
+  },
+  {
+    "id": "ontwerpschaal",
+    "titel": "Ontwerpschalen (schaduw, afronding, ruimte, lagen)",
+    "prioriteit": "LAAG",
+    "patroon": "\\bshadow-(sm|md|lg|xl|2xl)\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 12,
+    "voorbeelden": [
+      "apps/web/src/app/BestandMenu.tsx",
+      "apps/web/src/app/LokaleAi.tsx",
+      "apps/web/src/app/formulierWerkbalk.tsx",
+      "apps/web/src/app/frame/Bovenbalk.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 3,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "los-herhaald",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (frameworkdekking Bootstrap 5.3, Tailwind en Material 3)."
+  },
+  {
+    "id": "appschil",
+    "titel": "Appschil (vaste indeling van het scherm)",
+    "prioriteit": "HOOG",
+    "patroon": "<Frame\\b|<PortaalSchil\\b|<ChatShell\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 19,
+    "voorbeelden": [
+      "apps/web/src/app/App.tsx",
+      "apps/web/src/app/StartZonderAdministratie.tsx",
+      "apps/web/src/gemeenschap/AdminPage.tsx",
+      "apps/web/src/gemeenschap/AssistentInstellingen.tsx"
+    ],
+    "bestaatEenmalig": null,
+    "ronde": 3,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "los-herhaald",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (frameworkdekking Bootstrap 5.3, Tailwind en Material 3)."
+  },
+  {
+    "id": "detailpaneel",
+    "titel": "Detailpaneel (rechterpaneel)",
+    "prioriteit": "MIDDEL",
+    "patroon": null,
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": null,
+    "voorbeelden": [
+      "apps/web/src/app/Frame.tsx",
+      "apps/web/src/app/frame/Bovenbalk.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/app/Frame.tsx",
+    "ronde": 3,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "bestaat-eenmalig",
+    "reden": "ronde 3: krijgt een catalogussectie (frameworkdekking Bootstrap 5.3, Tailwind en Material 3)."
+  },
+  {
+    "id": "themakiezer",
+    "titel": "Themakiezer (licht, donker en meer)",
+    "prioriteit": "LAAG",
+    "patroon": "<ThemaKaart\\b",
+    "mappen": [
+      "apps/web/src",
+      "apps/mobiel/src",
+      "packages/chat-client/src",
+      "packages/vergrendelen/src",
+      "packages/weergave/src"
+    ],
+    "aantalBestanden": 1,
+    "voorbeelden": [
+      "apps/web/src/paginas/OverPagina.tsx"
+    ],
+    "bestaatEenmalig": "apps/web/src/paginas/ThemaKaart.tsx",
+    "ronde": 3,
+    "bron": "web",
+    "inCatalogus": true,
+    "soort": "bestaat-eenmalig",
+    "ruis": true,
+    "reden": "ronde 3: krijgt een catalogussectie (frameworkdekking Bootstrap 5.3, Tailwind en Material 3)."
+  }
+]
