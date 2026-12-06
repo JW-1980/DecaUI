@@ -1,0 +1,2330 @@
+/*
+ * Ontwerptokens uit design/DESIGN.md (VASTGESTELD 2026-10-15). Tailwind CSS 4 maakt van elke
+ * variabele in @theme een CSS-variabele op :root én een hulpklasse (bg-primary, text-on-surface, …).
+ * Wijzig hier niets zonder dat DESIGN.md eerst is aangepast.
+ *
+ * `static`: Tailwind geeft ook tokens uit die geen hulpklasse gebruikt. Het eigen thema en de
+ * tabelkleuren lezen elk token uit de stylesheet; zonder `static` ontbraken er zestien (THEMA-1).
+ */
+@theme static {
+  --color-surface: #f6f2ec;
+  --color-surface-dim: #e3ddd2;
+  --color-surface-bright: #fbf8f3;
+  --color-surface-container-lowest: #fffefb;
+  --color-surface-container-low: #f3f0f7;
+  --color-surface-container: #ebe8f4;
+  --color-surface-container-high: #e3dfef;
+  --color-surface-container-highest: #dbd6ea;
+  --color-on-surface: #14162b;
+  --color-on-surface-variant: #3d4056;
+  --color-inverse-surface: #1f2340;
+  --color-inverse-on-surface: #eceeff;
+  /* D-1: rand van invoervelden, selects en checkboxen (4,07:1 op surface-container-low). */
+  --color-outline: #757684;
+  /* Alleen voor decoratieve scheidingslijnen en kaartranden. */
+  --color-outline-variant: #ddd9e3;
+  --color-surface-tint: #2b3bc4;
+  /* Focusring van invoervelden en zachte schaduw van het formulierwerkvlak (zichtbaarheid-02). */
+  --shadow-veld-focus: 0 0 0 4px color-mix(in srgb, var(--color-secondary) 20%, transparent);
+  --shadow-werkvlak: 0 1px 2px rgb(11 28 48 / 0.06), 0 8px 24px -12px rgb(11 28 48 / 0.18);
+  --color-primary: #2b3bc4;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #4a5cf0;
+  --color-on-primary-container: #f2f3ff;
+  --color-inverse-primary: #b9c1ff;
+  --color-secondary: #3f51e0;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #7f93ff;
+  --color-on-secondary-container: #0b1038;
+  --color-tertiary: #6b4fc4;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #7a5ad6;
+  --color-on-tertiary-container: #ffffff;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-background: #f6f2ec;
+  --color-on-background: #14162b;
+  --color-surface-variant: #dbd6ea;
+  /* Deklaag achter vensters (Dialoog); donkerder dan elk vlak in elk thema. */
+  --color-overlay: #0d1030;
+  /* Uitgeschakelde bediening: zichtbaar, maar zonder de kleur van een actie. */
+  --color-disabled-vlak: #ebe8f4;
+  --color-on-disabled: #3d4056;
+  /* Afwisselende rijkleur van tabellen (zebra); licht, maar duidelijk zichtbaar op een kaart. */
+  --color-tabel-zebra: #f8f6fb;
+
+  --color-status-succes-tekst: #047857;
+  --color-status-succes-vlak: #ecfdf5;
+  --color-status-succes-rand: #a7f3d0;
+  --color-status-aandacht-tekst: #b45309;
+  --color-status-aandacht-vlak: #fffbeb;
+  --color-status-aandacht-rand: #fde68a;
+  --color-status-kritiek-tekst: #b91c1c;
+  --color-status-kritiek-vlak: #fef2f2;
+  --color-status-kritiek-rand: #fecaca;
+  --color-status-info-tekst: #2b3bc4;
+  --color-status-info-vlak: #eef0ff;
+  --color-status-info-rand: #c9d0ff;
+
+  --font-sans: "Inter Variable", "Inter", system-ui, "Segoe UI", sans-serif;
+  /* LETTER-1: koppen; per thema in te stellen, standaard hetzelfde lettertype als de tekst. */
+  --font-kop: "Inter Variable", "Inter", system-ui, "Segoe UI", sans-serif;
+  /*
+   * LETTER-1: codes die de gebruiker overtypt (herstelcodes, TOTP-geheim, vingerafdrukken) staan altijd in JetBrains
+   * Mono, ongeacht thema of eigen keuze, zodat 0 en O, 1 en l niet te verwarren zijn.
+   */
+  --font-code: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+  /* D-3: alleen in kolommen en kerncijfers die uitlijning vragen. */
+  /* Bedragen en kerncijfers staan in het gewone lettertype met tabelcijfers (ontwerpronde 12-2026): geen monospace. */
+  --font-mono: "Inter Variable", "Inter", system-ui, "Segoe UI", sans-serif;
+
+  /*
+   * Lettergroottes en regelhoogtes in rem (16px = 1rem; de px-waarde uit design/DESIGN.md staat
+   * erachter). Zo volgen ze de tekstgrootte van de gebruiker (TEKST-1) en de lettergrootte van de
+   * browser (WCAG 1.4.4), samen met de afstanden, die in Tailwind al rem zijn.
+   */
+  --text-headline-lg: 1.75rem; /* 28px */
+  --text-headline-lg--line-height: 2.125rem; /* 34px */
+  --text-headline-lg--letter-spacing: -0.022em;
+  --text-headline-lg--font-weight: 600;
+  --text-headline-md: 1.25rem; /* 20px */
+  --text-headline-md--line-height: 1.75rem; /* 28px */
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md--font-weight: 600;
+  --text-headline-sm: 1rem; /* 16px */
+  --text-headline-sm--line-height: 1.5rem; /* 24px */
+  --text-headline-sm--letter-spacing: -0.005em;
+  --text-headline-sm--font-weight: 600;
+  /*
+   * F-167 (review 19-10-2026): de schermen gebruiken `text-title-lg`, `text-title-sm` en
+   * `text-label-lg` al sinds het begin, maar deze drie treden van de schaal ontbraken. Tailwind CSS 4
+   * maakt alleen hulpklassen voor tokens in `@theme`, dus die koppen en labels stonden op het formaat
+   * en gewicht van de bodytekst. De waarden vullen de bestaande schaal in (18/13/14 px) en staan
+   * gelijk in `design/DESIGN.md`.
+   */
+  --text-title-lg: 1.125rem; /* 18px */
+  --text-title-lg--line-height: 1.5rem; /* 24px */
+  --text-title-lg--font-weight: 600;
+  --text-title-md: 0.875rem; /* 14px */
+  --text-title-md--line-height: 1.25rem; /* 20px */
+  --text-title-md--font-weight: 600;
+  --text-title-sm: 0.8125rem; /* 13px */
+  --text-title-sm--line-height: 1.125rem; /* 18px */
+  --text-title-sm--font-weight: 600;
+  --text-body-lg: 0.9375rem; /* 15px */
+  --text-body-lg--line-height: 1.375rem; /* 22px */
+  --text-body-md: 0.8125rem; /* 13px */
+  --text-body-md--line-height: 1.125rem; /* 18px */
+  --text-body-sm: 0.75rem; /* 12px */
+  --text-body-sm--line-height: 1rem; /* 16px */
+  --text-label-md: 0.75rem; /* 12px */
+  --text-label-md--line-height: 1rem; /* 16px */
+  --text-label-md--letter-spacing: 0.01em;
+  --text-label-md--font-weight: 500;
+  --text-label-lg: 0.875rem; /* 14px */
+  --text-label-lg--line-height: 1.25rem; /* 20px */
+  --text-label-lg--letter-spacing: 0.01em;
+  --text-label-lg--font-weight: 500;
+  --text-label-sm: 0.6875rem; /* 11px */
+  --text-label-sm--line-height: 0.875rem; /* 14px */
+  --text-label-sm--letter-spacing: 0.02em;
+  --text-label-sm--font-weight: 600;
+  --text-numeric-table: 0.8125rem; /* 13px */
+  --text-numeric-table--line-height: 1.125rem; /* 18px */
+  --text-numeric-table--font-weight: 500;
+  --text-numeric-stat: 1.625rem; /* 26px */
+  --text-numeric-stat--line-height: 2rem; /* 32px */
+  --text-numeric-stat--letter-spacing: -0.025em;
+  --text-numeric-stat--font-weight: 600;
+
+  --spacing-gutter: 1rem;
+  --spacing-gutter-compact: 0.5rem;
+  --spacing-marge: 1.5rem;
+  --spacing-marge-paneel: 1rem;
+
+  /* Maatvoering uit het voorstel (DESIGN.md §4: nog niet tegen het scherm gemeten). */
+  --spacing-bovenbalk: 4rem;
+  --spacing-zijbalk: 15rem;
+  /* Ingeklapte zijbalk: alleen de pictogrammen, met dezelfde 40px-rijen als het open menu.
+     De voorgestelde maat uit DESIGN.md §4 voor de iconenbalk (56 px) is hier de gekozen breedte. */
+  --spacing-zijbalk-inklap: 3.5rem;
+  --spacing-detailpaneel: 21.25rem;
+  --spacing-statusbalk: 2rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    color: var(--color-on-surface);
+    background: var(--color-surface);
+    font-family: var(--font-sans);
+  }
+  /* LETTER-1: koppen in het kopletterype; bedragen en nummers (`font-mono`) met cijfers van gelijke breedte. */
+  :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-kop);
+  }
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+  /* Besluit operator 09-11-2026 (docs/ANIMATIES-FO.md): de eigen schakelaar bepaalt de beweging, niet
+     prefers-reduced-motion. "Alle animaties uit" maakt alles direct klaar (gebeurtenissen blijven komen). */
+  html.animaties-uit *,
+  html.animaties-uit *::before,
+  html.animaties-uit *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * Vulling van een voortgangsbalk als kleurverloop (primair naar secundair, of de aandachtskleur
+ * naar een lichtere tint). Ze gebruikt alleen themakleuren, dus ze volgt elk thema.
+ */
+.voortgang-vulling {
+  background-image: linear-gradient(90deg, var(--color-primary-container), var(--color-secondary));
+}
+.voortgang-vulling-secundair {
+  background-image: linear-gradient(90deg, var(--color-secondary), color-mix(in srgb, var(--color-secondary) 55%, #0e9f9a));
+}
+.voortgang-vulling-aandacht {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-status-aandacht-tekst),
+    color-mix(in srgb, var(--color-status-aandacht-tekst) 55%, #f59e0b)
+  );
+}
+
+/* Streepjes op een grote voortgangsbalk; de beweging staat uit bij "minder beweging". */
+@keyframes voortgang-streepjes {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 1.5rem 0;
+  }
+}
+.voortgang-streepjes {
+  background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.22) 0 0.5rem, transparent 0.5rem 1rem);
+  background-size: 1.5rem 100%;
+  animation: voortgang-streepjes 1s linear infinite;
+}
+/* Streepjes bovenop het kleurverloop: alleen de streeplaag schuift, het verloop blijft staan. */
+@keyframes voortgang-streepjes-verloop {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 1.5rem 0, 0 0;
+  }
+}
+.voortgang-vulling.voortgang-streepjes {
+  background-image:
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.22) 0 0.5rem, transparent 0.5rem 1rem),
+    linear-gradient(90deg, var(--color-primary-container), var(--color-secondary));
+  background-size: 1.5rem 100%, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  animation: voortgang-streepjes-verloop 1s linear infinite;
+}
+.voortgang-vulling-aandacht.voortgang-streepjes {
+  background-image:
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.22) 0 0.5rem, transparent 0.5rem 1rem),
+    linear-gradient(90deg, var(--color-status-aandacht-tekst), color-mix(in srgb, var(--color-status-aandacht-tekst) 55%, #f59e0b));
+}
+/* ANIM-1: uit via de eigen schakelaar, niet via het OS. */
+:root.animaties-uit {
+  .voortgang-streepjes {
+    animation: none;
+  }
+}
+
+/*
+ * Verloopbalk van de computertest (AI-HW-1, ontwerp lai-05): donkerblauw via blauw naar turquoise,
+ * met een lichte glans die meeschuift. De eindkleur mengt de secundaire kleur van het thema met
+ * turquoise, zodat de balk in elk thema (ook donker en hoog contrast) bij het palet past. Bij
+ * "minder beweging" staan glans en schuivende balk stil; de breedte blijft de voortgang tonen.
+ */
+.voortgang-verloop {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(
+    90deg,
+    var(--color-primary) 0%,
+    var(--color-secondary) 55%,
+    color-mix(in srgb, var(--color-secondary) 35%, #0e9f9a) 100%
+  );
+}
+@keyframes voortgang-glans {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+.voortgang-verloop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  animation: voortgang-glans 1.8s ease-in-out infinite;
+}
+@keyframes voortgang-onbepaald {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+.voortgang-onbepaald {
+  animation: voortgang-onbepaald 1.6s ease-in-out infinite;
+}
+:root.animaties-uit {
+  .voortgang-verloop::after {
+    animation: none;
+    display: none;
+  }
+  .voortgang-onbepaald {
+    animation: none;
+  }
+}
+
+/*
+ * Tekstgrootte (besluit TEKST-1, UI-spec §2.3). `apps/web/src/app/Tekstgrootte.tsx` zet
+ * `data-tekstgrootte`; omdat lettergroottes, regelhoogtes en afstanden in rem staan, schaalt de hele
+ * indeling mee. Een percentage vermenigvuldigt met de lettergrootte van de browser, zodat die
+ * instelling blijft gelden. Alleen op het scherm: afdrukken blijven op de standaardgrootte. De
+ * percentages zijn gelijk aan `TEKSTGROOTTE_PROCENT` (getest in `Tekstgrootte.test.tsx`).
+ */
+@media screen {
+  :root[data-tekstgrootte="groot"] {
+    font-size: 115%;
+  }
+  :root[data-tekstgrootte="groter"] {
+    font-size: 130%;
+  }
+  :root[data-tekstgrootte="grootst"] {
+    font-size: 150%;
+  }
+}
+
+/*
+ * Donker thema (UI-spec §2.2, V102). Afgeleid van de lichte tokens uit DESIGN.md; alle kleurtokens
+ * worden hier overschreven, zodat geen enkel vlak per ongeluk licht blijft. De combinaties zijn met
+ * de WCAG-contrastformule gemeten in `apps/web/src/app/tokensContrast.test.ts`.
+ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-surface: #0a0d1c;
+  --color-surface-dim: #070914;
+  --color-surface-bright: #2a2f5a;
+  --color-surface-container-lowest: #121738;
+  --color-surface-container-low: #181e48;
+  --color-surface-container: #1f2656;
+  --color-surface-container-high: #2a3266;
+  --color-surface-container-highest: #343d78;
+  --color-on-surface: #eef0fb;
+  --color-on-surface-variant: #c4c9e4;
+  --color-inverse-surface: #eef0fb;
+  --color-inverse-on-surface: #0a0d1c;
+  --color-outline: #8a91b8;
+  --color-outline-variant: #2e3563;
+  --color-surface-tint: #9aa8ff;
+  --color-primary: #9aa8ff;
+  --color-on-primary: #0b1038;
+  --color-primary-container: #7f8fff;
+  --color-on-primary-container: #0b1038;
+  --color-inverse-primary: #2b3bc4;
+  --color-secondary: #8d9dff;
+  --color-on-secondary: #0b1038;
+  --color-secondary-container: #4a5cf0;
+  --color-on-secondary-container: #ffffff;
+  --color-tertiary: #d3b8f5;
+  --color-on-tertiary: #2a1650;
+  --color-tertiary-container: #5a3f96;
+  --color-on-tertiary-container: #f1e6ff;
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-background: #0a0d1c;
+  --color-on-background: #eef0fb;
+  --color-surface-variant: #343d78;
+  --color-overlay: #000000;
+  --color-disabled-vlak: #242b5c;
+  --color-on-disabled: #c4c9e4;
+  --color-tabel-zebra: #1a1f4d;
+
+  --color-status-succes-tekst: #6ee7b7;
+  --color-status-succes-vlak: #0c2a22;
+  --color-status-succes-rand: #2f7f68;
+  --color-status-aandacht-tekst: #fcd34d;
+  --color-status-aandacht-vlak: #332408;
+  --color-status-aandacht-rand: #8a6a1f;
+  --color-status-kritiek-tekst: #fca5a5;
+  --color-status-kritiek-vlak: #3a1212;
+  --color-status-kritiek-rand: #9b3a3a;
+  --color-status-info-tekst: #a9b6ff;
+  --color-status-info-vlak: #141b4d;
+  --color-status-info-rand: #3a46a0;
+}
+
+/*
+ * Hoog contrast (UI-spec §2.2, V102): zwarte vlakken, witte tekst en felle accenten. Alle
+ * tekstcombinaties halen ten minste 7:1 (WCAG AAA) en zijn eveneens in de contrasttest gemeten.
+ */
+:root[data-theme="high-contrast"] {
+  color-scheme: dark;
+
+  --color-surface: #000000;
+  --color-surface-dim: #000000;
+  --color-surface-bright: #1a1a1a;
+  --color-surface-container-lowest: #000000;
+  --color-surface-container-low: #0a0a0a;
+  --color-surface-container: #0a0a0a;
+  --color-surface-container-high: #111111;
+  --color-surface-container-highest: #1a1a1a;
+  --color-on-surface: #ffffff;
+  --color-on-surface-variant: #ffffff;
+  --color-inverse-surface: #ffffff;
+  --color-inverse-on-surface: #000000;
+  --color-outline: #ffffff;
+  --color-outline-variant: #ffffff;
+  --color-surface-tint: #ffff00;
+  --color-primary: #ffff00;
+  --color-on-primary: #000000;
+  --color-primary-container: #ffff00;
+  --color-on-primary-container: #000000;
+  --color-inverse-primary: #ffff00;
+  --color-secondary: #00ffff;
+  --color-on-secondary: #000000;
+  --color-secondary-container: #00ffff;
+  --color-on-secondary-container: #000000;
+  --color-tertiary: #ffff00;
+  --color-on-tertiary: #000000;
+  --color-tertiary-container: #ffff00;
+  --color-on-tertiary-container: #000000;
+  --color-error: #ff8080;
+  --color-on-error: #000000;
+  --color-error-container: #ff8080;
+  --color-on-error-container: #000000;
+  --color-background: #000000;
+  --color-on-background: #ffffff;
+  --color-surface-variant: #1a1a1a;
+  --color-overlay: #000000;
+  --color-disabled-vlak: #ffffff;
+  --color-on-disabled: #000000;
+  --color-tabel-zebra: #1a1a1a;
+
+  --color-status-succes-tekst: #00ff00;
+  --color-status-succes-vlak: #000000;
+  --color-status-succes-rand: #00ff00;
+  --color-status-aandacht-tekst: #ffff00;
+  --color-status-aandacht-vlak: #000000;
+  --color-status-aandacht-rand: #ffff00;
+  --color-status-kritiek-tekst: #ff8080;
+  --color-status-kritiek-vlak: #000000;
+  --color-status-kritiek-rand: #ff8080;
+  --color-status-info-tekst: #00ffff;
+  --color-status-info-vlak: #000000;
+  --color-status-info-rand: #00ffff;
+}
+
+/*
+ * Hoog contrast, uitgeschakelde bediening (audit 20-11-2026). `on-disabled` is hier zwart en is gemeten op
+ * `disabled-vlak` (wit). Bediening die de uitgeschakelde tekstkleur draagt zonder dat vlak (de secundaire knop,
+ * de tekstknop, de gevaarknop, een uitgeschakeld menu-item) stond daardoor zwart op een zwart vlak: het label was
+ * onzichtbaar (1,00:1). In dit thema krijgt elk zulk element daarom het uitgeschakelde vlak erbij, net als de
+ * primaire knop. De tokenwaarden en de andere thema's blijven ongewijzigd.
+ */
+:root[data-theme="high-contrast"]
+  :is(
+    .text-on-disabled,
+    .disabled\:text-on-disabled:disabled,
+    .data-\[disabled\]\:text-on-disabled[data-disabled]
+  ) {
+  background-color: var(--color-disabled-vlak);
+}
+
+/*
+ * Kleurenblindvriendelijk (besluit operator THEMA-1, 25-10-2026). Het lichte thema met een andere
+ * statusset, afgeleid van het palet van Okabe en Ito: succes blauw, aandacht oranjebruin, kritiek
+ * magenta en info bijna zwart. Geen rood-groenpaar: na simulatie van protanopie, deuteranopie en
+ * tritanopie (Machado e.a., 2009) liggen de vier tekstkleuren onderling minstens ΔE 20 uit elkaar
+ * (gemeten in apps/web/src/app/tokensContrast.test.ts); icoon en tekst blijven altijd mee (D-4).
+ */
+:root[data-theme="colorblind"] {
+  color-scheme: light;
+
+  --color-surface: #f7f8fa;
+  --color-surface-dim: #d5d9e0;
+  --color-surface-bright: #f7f8fa;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f1f3f6;
+  --color-surface-container: #e8ebf0;
+  --color-surface-container-high: #dfe3ea;
+  --color-surface-container-highest: #d5dae3;
+  --color-on-surface: #111827;
+  --color-on-surface-variant: #414a58;
+  --color-inverse-surface: #1f2937;
+  --color-inverse-on-surface: #f1f3f6;
+  --color-outline: #6b7280;
+  --color-outline-variant: #c7cbd3;
+  --color-surface-tint: #1f3a8a;
+  --color-primary: #1f3a8a;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #2c4ba8;
+  --color-on-primary-container: #ffffff;
+  --color-inverse-primary: #b8c8ff;
+  --color-secondary: #1d4ed8;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #2f5fd0;
+  --color-on-secondary-container: #ffffff;
+  --color-tertiary: #374151;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #4b5563;
+  --color-on-tertiary-container: #ffffff;
+  --color-error: #c2185b;
+  --color-on-error: #ffffff;
+  --color-error-container: #fbe9f2;
+  --color-on-error-container: #8a1040;
+  --color-background: #f7f8fa;
+  --color-on-background: #111827;
+  --color-surface-variant: #d5dae3;
+  --color-overlay: #111827;
+  --color-disabled-vlak: #e8ebf0;
+  --color-on-disabled: #414a58;
+  --color-tabel-zebra: #f1f3f6;
+
+  --color-status-succes-tekst: #0b5cad;
+  --color-status-succes-vlak: #e8f1fb;
+  --color-status-succes-rand: #9cc3ec;
+  --color-status-aandacht-tekst: #9a4a00;
+  --color-status-aandacht-vlak: #fdf1e4;
+  --color-status-aandacht-rand: #f2c391;
+  --color-status-kritiek-tekst: #c2185b;
+  --color-status-kritiek-vlak: #fbe9f2;
+  --color-status-kritiek-rand: #eaa6c8;
+  --color-status-info-tekst: #111827;
+  --color-status-info-vlak: #eef0f4;
+  --color-status-info-rand: #c3c9d3;
+}
+
+/*
+ * Marine en amber (besluit operator THEMA-1): een donker premiumthema met diep marineblauwe vlakken,
+ * gebroken witte tekst en amber als enige accentkleur. Kaarten zijn iets lichter dan de pagina.
+ */
+:root[data-theme="navy"] {
+  color-scheme: dark;
+
+  --color-surface: #0a1428;
+  --color-surface-dim: #070f1f;
+  --color-surface-bright: #2a3a5c;
+  --color-surface-container-lowest: #111d38;
+  --color-surface-container-low: #15233f;
+  --color-surface-container: #1a2a4a;
+  --color-surface-container-high: #213256;
+  --color-surface-container-highest: #2a3c63;
+  --color-on-surface: #eef2fa;
+  --color-on-surface-variant: #b4bfd6;
+  --color-inverse-surface: #eef2fa;
+  --color-inverse-on-surface: #0a1428;
+  --color-outline: #8392b3;
+  --color-outline-variant: #2a3a5c;
+  --color-surface-tint: #f2b544;
+  --color-primary: #f2b544;
+  --color-on-primary: #1a1206;
+  --color-primary-container: #d99a2b;
+  --color-on-primary-container: #1a1206;
+  --color-inverse-primary: #7a4f00;
+  --color-secondary: #e6c27a;
+  --color-on-secondary: #1a1206;
+  --color-secondary-container: #c9a35a;
+  --color-on-secondary-container: #1a1206;
+  --color-tertiary: #9fb4e0;
+  --color-on-tertiary: #0a1428;
+  --color-tertiary-container: #2a3c63;
+  --color-on-tertiary-container: #dbe4f7;
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-background: #0a1428;
+  --color-on-background: #eef2fa;
+  --color-surface-variant: #2a3c63;
+  --color-overlay: #000000;
+  --color-disabled-vlak: #213256;
+  --color-on-disabled: #b4bfd6;
+  --color-tabel-zebra: #182848;
+
+  --color-status-succes-tekst: #6ee7b7;
+  --color-status-succes-vlak: #0c2a2a;
+  --color-status-succes-rand: #2f7f68;
+  --color-status-aandacht-tekst: #fcd34d;
+  --color-status-aandacht-vlak: #2e2410;
+  --color-status-aandacht-rand: #8a6a1f;
+  --color-status-kritiek-tekst: #fca5a5;
+  --color-status-kritiek-vlak: #351525;
+  --color-status-kritiek-rand: #9b3a3a;
+  --color-status-info-tekst: #93c5fd;
+  --color-status-info-vlak: #0f2547;
+  --color-status-info-rand: #2f5f9e;
+}
+
+/*
+ * Levendig (besluit operator THEMA-1): een licht thema in violet en zeegroen. Kleurverlopen en
+ * micro-animaties staan in het blok "Effecten van het thema Levendig" verderop; dit blok bevat alleen
+ * de kleuren, zodat de contrastmeting dezelfde regels volgt als bij de andere thema's.
+ */
+:root[data-theme="vivid"] {
+  color-scheme: light;
+
+  --color-surface: #f7f6fe;
+  --color-surface-dim: #d9d4f0;
+  --color-surface-bright: #f7f6fe;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f0ff;
+  --color-surface-container: #ebe6ff;
+  --color-surface-container-high: #e2dbff;
+  --color-surface-container-highest: #d9d0fc;
+  --color-on-surface: #1b1435;
+  --color-on-surface-variant: #4a4466;
+  --color-inverse-surface: #2b2350;
+  --color-inverse-on-surface: #f3f0ff;
+  --color-outline: #77708f;
+  --color-outline-variant: #d9d6ee;
+  --color-surface-tint: #4b2bb3;
+  --color-primary: #4b2bb3;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #5f3fd0;
+  --color-on-primary-container: #ffffff;
+  --color-inverse-primary: #c9b8ff;
+  --color-secondary: #0f6e78;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #117a85;
+  --color-on-secondary-container: #ffffff;
+  --color-tertiary: #8a2f6b;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #a8478a;
+  --color-on-tertiary-container: #ffffff;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-background: #f7f6fe;
+  --color-on-background: #1b1435;
+  --color-surface-variant: #e2dbff;
+  --color-overlay: #1b1435;
+  --color-disabled-vlak: #ebe6ff;
+  --color-on-disabled: #4a4466;
+  --color-tabel-zebra: #f5f3fe;
+
+  --color-status-succes-tekst: #047857;
+  --color-status-succes-vlak: #ecfdf5;
+  --color-status-succes-rand: #a7f3d0;
+  --color-status-aandacht-tekst: #b45309;
+  --color-status-aandacht-vlak: #fffbeb;
+  --color-status-aandacht-rand: #fde68a;
+  --color-status-kritiek-tekst: #b91c1c;
+  --color-status-kritiek-vlak: #fef2f2;
+  --color-status-kritiek-rand: #fecaca;
+  --color-status-info-tekst: #1d4ed8;
+  --color-status-info-vlak: #eff6ff;
+  --color-status-info-rand: #bfdbfe;
+
+  /*
+   * Verlopen voor de mobiele app (THEMA-3c): dezelfde verlopen als de effecten van Levendig verderop, als variabele,
+   * zodat de mobiele app ze zonder Tailwind-klassen kan gebruiken. In het web gelden de `--weergave-*`-regels alleen
+   * voor Verloop Licht en Nocturne Ledger; Levendig houdt daar zijn eigen effecten (THEMA-1e) ongewijzigd.
+   */
+  --weergave-pagina: linear-gradient(135deg, #f7f6fe 0%, #eef1f9 100%);
+  --weergave-knop: linear-gradient(90deg, #4b2bb3 0%, #0f6e78 50%, #4b2bb3 100%);
+  --weergave-band: linear-gradient(90deg, #4b2bb3 0%, #0f6e78 100%);
+}
+
+/*
+ * Verloop Licht (besluit operator THEMA-3, 02-11-2026; Google Stitch-project 3090691600756896196,
+ * ontwerpsysteem "Verloop Licht"): een licht thema met koel getinte vlakken, diep koningsblauw als
+ * hoofdkleur, Nederlands blauw als interactiekleur en zeegroen als accent. De kleuren komen uit het
+ * Stitch-ontwerp (designMd en namedColors); zebra, deklaag, uitgeschakelde bediening en statuskleuren
+ * staan niet in Stitch en volgen het lichte standaardblok. Het kleurverloop staat bij de effecten verderop.
+ */
+:root[data-theme="gradient"] {
+  color-scheme: light;
+
+  --color-surface: #f6f7ff;
+  --color-surface-dim: #d4d8f7;
+  --color-surface-bright: #f6f7ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #eef1ff;
+  --color-surface-container: #ececff;
+  --color-surface-container-high: #e4e7ff;
+  --color-surface-container-highest: #dde1ff;
+  --color-on-surface: #0b1230;
+  --color-on-surface-variant: #454a63;
+  --color-inverse-surface: #2a2f47;
+  --color-inverse-on-surface: #efefff;
+  --color-outline: #757684;
+  --color-outline-variant: #c5c5d4;
+  --color-surface-tint: #3d57ba;
+  --color-primary: #00288e;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #0051d5;
+  --color-on-primary-container: #ffffff;
+  --color-inverse-primary: #b8c4ff;
+  --color-secondary: #0051d5;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #dbe1ff;
+  --color-on-secondary-container: #00174b;
+  --color-tertiary: #0b6b6e;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #a2f0f3;
+  --color-on-tertiary-container: #002021;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-background: #f6f7ff;
+  --color-on-background: #0b1230;
+  --color-surface-variant: #dde1ff;
+  --color-overlay: #0b1230;
+  --color-disabled-vlak: #ececff;
+  --color-on-disabled: #454a63;
+  --color-tabel-zebra: #f3f2ff;
+
+  /* Statuschips uit Stitch: afgeletterd zeegroen, in behandeling blauw, aandacht rood (12% en 10% over wit). */
+  --color-status-succes-tekst: #0b6b6e;
+  --color-status-succes-vlak: #e2edee;
+  --color-status-succes-rand: #aacbcc;
+  --color-status-aandacht-tekst: #b45309;
+  --color-status-aandacht-vlak: #fffbeb;
+  --color-status-aandacht-rand: #fde68a;
+  --color-status-kritiek-tekst: #ba1a1a;
+  --color-status-kritiek-vlak: #f8e8e8;
+  --color-status-kritiek-rand: #eababa;
+  --color-status-info-tekst: #0051d5;
+  --color-status-info-vlak: #e6eefb;
+  --color-status-info-rand: #b2cbf2;
+
+  /* LETTER-1: Stitch gebruikt Manrope voor alles, met tabelcijfers voor bedragen. */
+  --font-sans: "Manrope Variable", "Manrope", system-ui, "Segoe UI", sans-serif;
+  --font-kop: "Manrope Variable", "Manrope", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "Manrope Variable", "Manrope", system-ui, "Segoe UI", sans-serif;
+
+  /*
+   * Verlopen en diepte (THEMA-3c). De pagina krijgt een koel getint canvas met zachte lichtvlekken in Nederlands
+   * blauw en zeegroen; balken een verloop van wit naar het zijvlak; kaarten een zachte schaduw. Lopende tekst staat
+   * altijd op een kaart, niet op het verloop zelf.
+   */
+  --weergave-pagina:
+    radial-gradient(1100px 640px at 100% -8%, rgb(0 81 213 / 0.2), transparent 62%),
+    radial-gradient(900px 580px at -6% 108%, rgb(11 107 110 / 0.17), transparent 60%),
+    repeating-linear-gradient(0deg, rgb(0 40 142 / 0.05) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, rgb(0 40 142 / 0.05) 0 1px, transparent 1px 24px),
+    linear-gradient(180deg, #ffffff 0%, #f6f7ff 100%);
+  --weergave-balk: linear-gradient(180deg, #ffffff 0%, #f6f7ff 100%);
+  --weergave-zijbalk: radial-gradient(420px 380px at 0% 100%, rgb(11 107 110 / 0.16), transparent 70%), radial-gradient(360px 300px at 100% 0%, rgb(0 81 213 / 0.1), transparent 70%), linear-gradient(180deg, #f6f7ff 0%, #e9eeff 100%);
+  --weergave-kaart: linear-gradient(180deg, #ffffff 0%, #fbfbff 100%);
+  --weergave-accent: linear-gradient(135deg, rgb(11 107 110 / 0.12) 0%, rgb(0 81 213 / 0.12) 100%);
+  --weergave-knop: linear-gradient(90deg, #00288e 0%, #0051d5 55%, #0b6b6e 100%);
+  --weergave-schaduw-kaart: 0 2px 8px -2px rgb(0 40 142 / 0.05), 0 1px 3px 0 rgb(0 0 0 / 0.02);
+  --weergave-schaduw-venster: 0 20px 32px -6px rgb(11 18 48 / 0.14), 0 8px 16px -4px rgb(0 40 142 / 0.06);
+  --weergave-gloed-knop: 0 6px 16px -6px rgb(0 40 142 / 0.45);
+  --weergave-focus: 0 0 0 4px rgb(0 81 213 / 0.15);
+  --weergave-merk: linear-gradient(135deg, #00288e 0%, #0051d5 55%, #0b6b6e 100%);
+  --weergave-merk-tekst: #ffffff;
+  --weergave-band: linear-gradient(90deg, #00288e 0%, #0051d5 55%, #0b6b6e 100%);
+  --weergave-menu-actief: linear-gradient(90deg, rgb(0 81 213 / 0.16) 0%, rgb(11 107 110 / 0.08) 100%);
+}
+
+/*
+ * Nocturne Ledger (besluit operator THEMA-3, 02-11-2026; Google Stitch-project 6083873989051161434,
+ * ontwerpsysteem "Nocturne Ledger"): een donker thema met diep marineblauwe lagen, scherpe randen en
+ * lichtgevende koele accenten (blauw, ijsblauw, lavendel). Kleuren uit het Stitch-ontwerp; zebra,
+ * deklaag, uitgeschakelde bediening en statuskleuren volgen het donkere standaardblok.
+ */
+:root[data-theme="nocturne"] {
+  color-scheme: dark;
+
+  --color-surface: #0b1020;
+  --color-surface-dim: #050d23;
+  --color-surface-bright: #313850;
+  --color-surface-container-lowest: #121a30;
+  --color-surface-container-low: #131b31;
+  --color-surface-container: #18223c;
+  --color-surface-container-high: #212940;
+  --color-surface-container-highest: #2c344b;
+  --color-on-surface: #e6ebff;
+  --color-on-surface-variant: #b3bcdc;
+  --color-inverse-surface: #dae1ff;
+  --color-inverse-on-surface: #283047;
+  --color-outline: #8d97b8;
+  --color-outline-variant: #3c4767;
+  --color-surface-tint: #aac7ff;
+  --color-primary: #aac7ff;
+  --color-on-primary: #001a44;
+  --color-primary-container: #8fd6e8;
+  --color-on-primary-container: #001a44;
+  --color-inverse-primary: #415f90;
+  --color-secondary: #8fd6e8;
+  --color-on-secondary: #003640;
+  --color-secondary-container: #006070;
+  --color-on-secondary-container: #a9edff;
+  --color-tertiary: #d6c2ff;
+  --color-on-tertiary: #372759;
+  --color-tertiary-container: #4e3e71;
+  --color-on-tertiary-container: #eaddff;
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-background: #0b1020;
+  --color-on-background: #e6ebff;
+  --color-surface-variant: #2c344b;
+  --color-overlay: #000000;
+  --color-disabled-vlak: #212940;
+  --color-on-disabled: #b3bcdc;
+  --color-tabel-zebra: #18223c;
+
+  /* Betekeniskleuren uit Stitch: zacht mint, warm oker, koel koraal; vlakken 12% over de kaart. */
+  --color-status-succes-tekst: #5eead4;
+  --color-status-succes-vlak: #1b3344;
+  --color-status-succes-rand: #2f7f74;
+  --color-status-aandacht-tekst: #fde047;
+  --color-status-aandacht-vlak: #2e3233;
+  --color-status-aandacht-rand: #8a7a1f;
+  --color-status-kritiek-tekst: #f87171;
+  --color-status-kritiek-vlak: #2e2438;
+  --color-status-kritiek-rand: #9b3a3a;
+  --color-status-info-tekst: #aac7ff;
+  --color-status-info-vlak: #1a2544;
+  --color-status-info-rand: #52608a;
+
+  /* LETTER-1: koppen Manrope, tekst Hanken Grotesk, bedragen en nummers JetBrains Mono (Stitch). */
+  --font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, "Segoe UI", sans-serif;
+  --font-kop: "Manrope Variable", "Manrope", system-ui, "Segoe UI", sans-serif;
+  /* Bedragen en kerncijfers staan in het gewone lettertype met tabelcijfers (ontwerpronde 12-2026): geen monospace. */
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  /*
+   * Verlopen en diepte (THEMA-3c). Een zachte koele gloed boven in het midden en een diepe blauwe vlek linksonder
+   * op het canvas; kaarten met een lichtrand bovenaan en een diepe getinte schaduw; de hoofdknop van ijsblauw naar
+   * cyaan met een gloed bij aanwijzen.
+   */
+  --weergave-pagina:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgb(30 48 86 / 0.55) 0%, transparent 70%),
+    radial-gradient(720px 360px at 50% -6%, rgb(0 96 112 / 0.22), transparent 70%),
+    radial-gradient(800px 520px at 0% 100%, rgb(22 34 68 / 0.75), transparent 70%),
+    radial-gradient(640px 420px at 100% 70%, rgb(13 70 78 / 0.28), transparent 70%),
+    repeating-linear-gradient(0deg, rgb(60 71 103 / 0.12) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(90deg, rgb(60 71 103 / 0.12) 0 1px, transparent 1px 32px),
+    linear-gradient(180deg, #0d1326 0%, #0b1020 100%);
+  --weergave-balk: linear-gradient(180deg, #141d36 0%, #0f1629 100%);
+  --weergave-zijbalk: radial-gradient(260px 220px at 15% 8%, rgb(143 214 232 / 0.1), transparent 70%), linear-gradient(170deg, #0f1730 0%, #11234c 60%, #0d3a48 100%);
+  --weergave-kaart: linear-gradient(180deg, rgb(230 235 255 / 0.035) 0%, transparent 45%);
+  --weergave-accent: linear-gradient(155deg, rgb(17 35 76 / 0.7) 0%, rgb(13 70 78 / 0.45) 100%);
+  --weergave-knop: linear-gradient(135deg, #aac7ff 0%, #8fd6e8 100%);
+  --weergave-schaduw-kaart: inset 0 1px 0 0 rgb(230 235 255 / 0.05), 0 8px 24px -4px rgb(4 7 15 / 0.6);
+  --weergave-schaduw-venster: 0 16px 40px -8px rgb(2 4 10 / 0.8), 0 0 0 1px rgb(170 199 255 / 0.1);
+  --weergave-gloed-knop: 0 0 16px rgb(143 214 232 / 0.4);
+  --weergave-focus: 0 0 0 3px rgb(143 214 232 / 0.25);
+  --weergave-merk: linear-gradient(135deg, #aac7ff 0%, #8fd6e8 100%);
+  --weergave-merk-tekst: #001a44;
+  --weergave-band: linear-gradient(90deg, #aac7ff 0%, #8fd6e8 100%);
+  --weergave-menu-actief: linear-gradient(90deg, rgb(27 58 138 / 0.6) 0%, rgb(15 95 102 / 0.35) 100%);
+}
+
+/*
+ * Warm Oranje (verzoek operator 14-11-2026, naar de aangeleverde Stitch-schermen): een licht, plat thema met
+ * warm crèmewitte vlakken, witte kaarten, oranje als hoofdkleur en warm bruingrijze secundaire tekst. Het oranje
+ * van de schermen (#f08a24) haalt met witte tekst geen 4,5:1; daarom is de knopkleur een dieper oranje (#c2410c,
+ * 5,2:1 op wit) en is primary-container een diep roestoranje (#9a3412) voor knoppen bij aanwijzen.
+ */
+:root[data-theme="orange"] {
+  color-scheme: light;
+
+  --color-surface: #f8f6f3;
+  --color-surface-dim: #e6dfd6;
+  --color-surface-bright: #fdfcfa;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #fbf8f4;
+  --color-surface-container: #f4efe8;
+  --color-surface-container-high: #efe8df;
+  --color-surface-container-highest: #e9e1d6;
+  --color-on-surface: #1f1a16;
+  --color-on-surface-variant: #6b5a4c;
+  --color-inverse-surface: #352c25;
+  --color-inverse-on-surface: #faf4ee;
+  --color-outline: #84776c;
+  --color-outline-variant: #e4dbd1;
+  --color-surface-tint: #c2410c;
+  --color-primary: #c2410c;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #9a3412;
+  --color-on-primary-container: #ffffff;
+  --color-inverse-primary: #fdba74;
+  --color-secondary: #b45309;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #fff4e8;
+  --color-on-secondary-container: #7c2d12;
+  --color-tertiary: #5b4a3d;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #efe6dc;
+  --color-on-tertiary-container: #3d2f25;
+  --color-error: #b91c1c;
+  --color-on-error: #ffffff;
+  --color-error-container: #fee2e2;
+  --color-on-error-container: #7f1d1d;
+  --color-background: #f8f6f3;
+  --color-on-background: #1f1a16;
+  --color-surface-variant: #efe6dc;
+  --color-overlay: #1f1a16;
+  --color-disabled-vlak: #f1ebe4;
+  --color-on-disabled: #6b5a4c;
+  --color-tabel-zebra: #faf6f1;
+
+  --color-status-succes-tekst: #047857;
+  --color-status-succes-vlak: #ecfdf3;
+  --color-status-succes-rand: #a7f3d0;
+  --color-status-aandacht-tekst: #b45309;
+  --color-status-aandacht-vlak: #fff7ed;
+  --color-status-aandacht-rand: #fed7aa;
+  --color-status-kritiek-tekst: #b91c1c;
+  --color-status-kritiek-vlak: #fef2f2;
+  --color-status-kritiek-rand: #fecaca;
+  --color-status-info-tekst: #1d4ed8;
+  --color-status-info-vlak: #eff6ff;
+  --color-status-info-rand: #bfdbfe;
+
+  /* LETTER-1: de schermen gebruiken één geometrische letter; Manrope met tabelcijfers voor bedragen. */
+  --font-sans: "Manrope Variable", "Manrope", system-ui, "Segoe UI", sans-serif;
+  --font-kop: "Manrope Variable", "Manrope", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "Manrope Variable", "Manrope", system-ui, "Segoe UI", sans-serif;
+}
+
+/*
+ * Zacht glas (besluiten GLAS-2 en ZACHTGLAS-1 t/m ZACHTGLAS-8, operator 29-11-2026; Stitch-voorstel
+ * `premium-25-huis-zand-glas-blauw-gloed`, design/REVIEW.md). Een lichte, zandkleurige ondergrond met een zachte
+ * blauwe gloed waar de matglazen vlakken (kaarten, zijbalk, bovenbalk, statusbalk) doorheen schemeren. Het is een extra
+ * thema; de bestaande thema's blijven de standaard.
+ *
+ * De kleurtokens hieronder zijn effen waarden: het glas zelf (doorschijnende vlakken met vervaging) staat in de regels
+ * onderaan dit bestand en rekent met `--color-surface-container-lowest` als basis. Effen tokens houden de menu's,
+ * invoervelden en keuzelijsten ondoorzichtig en laten de contrasttest (`tokensContrast.test.ts`) werken. Het huisblauw
+ * blijft de hoofdkleur (#00288e, wit erop 12,4:1); het verloop van de knoppen en de actieve menuregel loopt van #1e40af
+ * naar #316bf3 (wit erop 8,7:1 en 4,6:1).
+ * Tekst direct op de gloed haalt 4,5:1 doordat de gloeden licht en gedempt zijn (gemeten in
+ * `apps/web/src/app/zachtGlasContrast.test.ts`).
+ *
+ * LETTER-1 en ZACHTGLAS-8: lopende tekst in Inter; koppen en bedragen in Plus Jakarta Sans met tabelcijfers.
+ */
+:root[data-theme="zachtglas"] {
+  color-scheme: light;
+
+  --color-surface: #e8e0d2;
+  --color-surface-dim: #d9cfbf;
+  --color-surface-bright: #f4f0e8;
+  --color-surface-container-lowest: #fbf9f4;
+  --color-surface-container-low: #f4f0e8;
+  --color-surface-container: #ece6da;
+  --color-surface-container-high: #e4dccd;
+  --color-surface-container-highest: #dcd3c2;
+  --color-on-surface: #1c1b19;
+  --color-on-surface-variant: #3b372f;
+  --color-inverse-surface: #2b2925;
+  --color-inverse-on-surface: #f4f0e8;
+  --color-outline: #7a7367;
+  --color-outline-variant: #d6cdbd;
+  --color-surface-tint: #00288e;
+  --color-primary: #00288e;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #1e40af;
+  --color-on-primary-container: #dbe4ff;
+  --color-inverse-primary: #a8b8ff;
+  --color-secondary: #0051d5;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #316bf3;
+  --color-on-secondary-container: #ffffff;
+  --color-tertiary: #3d3a35;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #e4dccd;
+  --color-on-tertiary-container: #2b2925;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-background: #e8e0d2;
+  --color-on-background: #1c1b19;
+  --color-surface-variant: #e4dccd;
+  --color-overlay: #1c1b19;
+  --color-disabled-vlak: #ece6da;
+  --color-on-disabled: #3b372f;
+  --color-tabel-zebra: #f6f2ea;
+
+  --color-status-succes-tekst: #036046;
+  --color-status-succes-vlak: #ecfdf5;
+  --color-status-succes-rand: #a7f3d0;
+  --color-status-aandacht-tekst: #8b3e07;
+  --color-status-aandacht-vlak: #fffbeb;
+  --color-status-aandacht-rand: #fde68a;
+  --color-status-kritiek-tekst: #a61919;
+  --color-status-kritiek-vlak: #fef2f2;
+  --color-status-kritiek-rand: #fecaca;
+  --color-status-info-tekst: #1b48c7;
+  --color-status-info-vlak: #eff6ff;
+  --color-status-info-rand: #bfdbfe;
+
+  --font-sans: "Inter Variable", "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-kop: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, "Segoe UI", sans-serif;
+
+  /*
+   * Gloed en verloop. De gloeden zijn licht en gedempt (hoogstens 45% dekking, die elkaar nauwelijks overlappen), zodat
+   * secundaire tekst die direct op de pagina staat 4,5:1 houdt. Zand blijft de hoofdkleur van de achtergrond.
+   */
+  --weergave-pagina:
+    radial-gradient(52rem 34rem at 6% -4%, rgb(111 143 255 / 0.44), transparent 66%),
+    radial-gradient(56rem 38rem at 92% 48%, rgb(79 111 230 / 0.32), transparent 68%),
+    radial-gradient(60rem 34rem at 28% 108%, rgb(168 184 255 / 0.45), transparent 66%),
+    linear-gradient(135deg, #d9cfbf 0%, #e8e0d2 55%, #f4f0e8 100%);
+  --weergave-knop: linear-gradient(100deg, #1e40af 0%, #316bf3 100%);
+  --weergave-menu-actief: linear-gradient(100deg, #1e40af 0%, #316bf3 100%);
+  --weergave-merk: linear-gradient(135deg, #1e40af 0%, #316bf3 100%);
+  --weergave-schaduw-kaart: 0 10px 30px -10px rgb(60 44 20 / 0.2), inset 0 1px 0 rgb(255 255 255 / 0.65);
+  --weergave-schaduw-venster: 0 24px 48px -12px rgb(30 40 80 / 0.28);
+  --weergave-gloed-knop: 0 6px 16px -6px rgb(30 64 175 / 0.5);
+  --weergave-focus: 0 0 0 4px rgb(49 107 243 / 0.25);
+  --zachtglas-kaart: 62%;
+  --zachtglas-balk: 40%;
+  --zachtglas-vervaging: 18px;
+}
+
+/*
+ * Loop (besluit THEMA-LOOP-1, operator 30-11-2026: een extra thema geheel gebaseerd op watvindenwijvan.nl, zowel de
+ * elementen als de kleuren en het lettertype). De waarden zijn gemeten in de eigen stylesheets van de website
+ * (https://watvindenwijvan.nl/build/assets/app-*.css, opgehaald 29-11-2026), thema "Loop" (licht): neutraal grijs, wit en
+ * indigo. Pagina #dcdad6, kaarten #ffffff, verdiept #ceccc7, inkt #0b0b0d (zacht #3b3b40, stil #5c5c64), lijn #c9c7c2,
+ * hoofdkleur #5338f0 (wit erop 6,6:1), accent #7a5cff, accent-sterk #3a20c9, zachte tinten #e9e5ff en #ece8ff, focus
+ * #5338f0, en de betekeniskleuren van de site (tekst) met hun zachte tinten (vlak). Het merkverloop van de site
+ * (`linear-gradient(92deg, #5338f0, #7a5cff 38%, #5adbd7 72%, #ff9f7c)`) staat alleen als dunne band onder de bovenbalk:
+ * er staat geen tekst op, de knoppen zijn effen indigo.
+ *
+ * Afwijkingen van de site, gemeten in `apps/web/src/app/tokensContrast.test.ts` (WCAG 2.1 AA):
+ * - rand van invoervelden (`--color-outline`): #6f6d68 in plaats van de lijn #807e79 van de site (die haalt op #dcdad6
+ *   2,9:1 en dus niet de 3:1 voor niet-tekst, 1.4.11); #6f6d68 haalt 3,7:1 op de pagina;
+ * - `--color-error`: #aa2739 in plaats van #b42b3d (4,49:1 op de pagina); de statustekst `--color-status-kritiek-tekst` blijft het rood van de site;
+ * - `--color-secondary`: #7656fa in plaats van het accent #7a5cff (wit erop 4,4:1, nu 4,7:1; op de pagina 3,4:1).
+ *
+ * Vormen (de site: kaarten 24 px, invoervelden 14 px, panelen 32 px, matte vervaging van 14 px op zwevende balken):
+ * themagebonden regels onderaan dit bestand, zodat de componenten zelf ongewijzigd blijven.
+ * Lettertype: Geist voor alles (LETTER-1); met `tnum` zijn alle cijfers even breed (gemeten, `packages/weergave`).
+ */
+:root[data-theme="loop"] {
+  color-scheme: light;
+
+  --color-surface: #dcdad6;
+  --color-surface-dim: #ceccc7;
+  --color-surface-bright: #e8e6e2;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #e6e4e0;
+  --color-surface-container: #d8d6d1;
+  --color-surface-container-high: #d2d0cb;
+  --color-surface-container-highest: #ceccc7;
+  --color-on-surface: #0b0b0d;
+  --color-on-surface-variant: #3b3b40;
+  --color-inverse-surface: #17171a;
+  --color-inverse-on-surface: #f2f0ec;
+  --color-outline: #6f6d68;
+  --color-outline-variant: #c9c7c2;
+  --color-surface-tint: #5338f0;
+  --color-primary: #5338f0;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #3a20c9;
+  --color-on-primary-container: #ffffff;
+  --color-inverse-primary: #b9acff;
+  --color-secondary: #7656fa;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #ece8ff;
+  --color-on-secondary-container: #3a20c9;
+  --color-tertiary: #3b3b40;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #e9e5ff;
+  --color-on-tertiary-container: #3a20c9;
+  --color-error: #aa2739;
+  --color-on-error: #ffffff;
+  --color-error-container: #f9dde0;
+  --color-on-error-container: #7d1a28;
+  --color-background: #dcdad6;
+  --color-on-background: #0b0b0d;
+  --color-surface-variant: #d2d0cb;
+  --color-overlay: #0b0b0d;
+  --color-disabled-vlak: #d2d0cb;
+  --color-on-disabled: #3b3b40;
+  --color-tabel-zebra: #f4f2ee;
+
+  /* Betekeniskleuren van de site: tekst in de kleur zelf, vlak in de zachte tint; de rand is een tussentint. */
+  --color-status-succes-tekst: #0f6b45;
+  --color-status-succes-vlak: #ddf2e5;
+  --color-status-succes-rand: #a6d6b9;
+  --color-status-aandacht-tekst: #755000;
+  --color-status-aandacht-vlak: #fbebcb;
+  --color-status-aandacht-rand: #e6c982;
+  --color-status-kritiek-tekst: #b42b3d;
+  --color-status-kritiek-vlak: #f9dde0;
+  --color-status-kritiek-rand: #ebabb3;
+  --color-status-info-tekst: #2a4fa8;
+  --color-status-info-vlak: #e5eafb;
+  --color-status-info-rand: #b4c2ee;
+
+  /* LETTER-1: de website zet alles in Geist; met tabelcijfers voor bedragen en nummers. */
+  --font-sans: "Geist Variable", "Geist", system-ui, "Segoe UI", sans-serif;
+  --font-kop: "Geist Variable", "Geist", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "Geist Variable", "Geist", system-ui, "Segoe UI", sans-serif;
+
+  /* Het merkverloop van de site: alleen decoratief (band onder de bovenbalk), nooit onder tekst. */
+  --weergave-merk: linear-gradient(92deg, #5338f0 0%, #7a5cff 38%, #5adbd7 72%, #ff9f7c 100%);
+  --weergave-focus: 0 0 0 4px rgb(83 56 240 / 0.22);
+  --loop-vervaging: 14px;
+  --loop-balk: 72%;
+  /* Pilknoppen zoals op de site (besluit operator 30-11-2026, LOOP-PIL-1); andere thema's houden 0.5rem via de terugval in Knop. */
+  --knop-radius: 9999px;
+}
+
+/*
+ * Vaste kleuren voor vergrendelen (besluit operator THEMA-1i, 25-10-2026). Onder een eigen thema
+ * gebruiken het vergrendelscherm, de afschermlaag en de waarschuwing vóór het vergrendelen (klasse
+ * `vast-thema`) het geteste lichte of donkere tokenblok, naar het kleurschema van het eigen thema
+ * (`data-kleurschema` op het document). Zo kan een eigen thema deze schermen niet onleesbaar of
+ * misleidend maken. De waarden zijn gelijk aan `@theme` en het donkere blok; de contrasttest bewaakt dat.
+ * Alleen op het scherm: op papier geldt de afdrukreset (wit vlak, zwarte tekst). Ook de tekstkleur staat
+ * hier, zodat tekst zonder eigen klasse niet de kleur van het eigen thema erft.
+ */
+@media screen {
+  :root[data-theme="custom"] .vast-thema {
+    color-scheme: light;
+    color: var(--color-on-surface);
+
+    --color-surface: #f6f2ec;
+    --color-surface-dim: #e3ddd2;
+    --color-surface-bright: #fbf8f3;
+    --color-surface-container-lowest: #fffefb;
+    --color-surface-container-low: #f3f0f7;
+    --color-surface-container: #ebe8f4;
+    --color-surface-container-high: #e3dfef;
+    --color-surface-container-highest: #dbd6ea;
+    --color-on-surface: #14162b;
+    --color-on-surface-variant: #3d4056;
+    --color-inverse-surface: #1f2340;
+    --color-inverse-on-surface: #eceeff;
+    --color-outline: #757684;
+    --color-outline-variant: #ddd9e3;
+    --color-surface-tint: #2b3bc4;
+    --color-primary: #2b3bc4;
+    --color-on-primary: #ffffff;
+    --color-primary-container: #4a5cf0;
+    --color-on-primary-container: #f2f3ff;
+    --color-inverse-primary: #b9c1ff;
+    --color-secondary: #3f51e0;
+    --color-on-secondary: #ffffff;
+    --color-secondary-container: #7f93ff;
+    --color-on-secondary-container: #0b1038;
+    --color-tertiary: #6b4fc4;
+    --color-on-tertiary: #ffffff;
+    --color-tertiary-container: #7a5ad6;
+    --color-on-tertiary-container: #ffffff;
+    --color-error: #ba1a1a;
+    --color-on-error: #ffffff;
+    --color-error-container: #ffdad6;
+    --color-on-error-container: #93000a;
+    --color-background: #f6f2ec;
+    --color-on-background: #14162b;
+    --color-surface-variant: #dbd6ea;
+    --color-overlay: #0d1030;
+    --color-disabled-vlak: #ebe8f4;
+    --color-on-disabled: #3d4056;
+    --color-tabel-zebra: #f8f6fb;
+    --color-status-succes-tekst: #047857;
+    --color-status-succes-vlak: #ecfdf5;
+    --color-status-succes-rand: #a7f3d0;
+    --color-status-aandacht-tekst: #b45309;
+    --color-status-aandacht-vlak: #fffbeb;
+    --color-status-aandacht-rand: #fde68a;
+    --color-status-kritiek-tekst: #b91c1c;
+    --color-status-kritiek-vlak: #fef2f2;
+    --color-status-kritiek-rand: #fecaca;
+    --color-status-info-tekst: #2b3bc4;
+    --color-status-info-vlak: #eef0ff;
+    --color-status-info-rand: #c9d0ff;
+  }
+
+  :root[data-theme="custom"][data-kleurschema="dark"] .vast-thema {
+    color-scheme: dark;
+    color: var(--color-on-surface);
+
+    --color-surface: #0a0d1c;
+    --color-surface-dim: #070914;
+    --color-surface-bright: #2a2f5a;
+    --color-surface-container-lowest: #121738;
+    --color-surface-container-low: #181e48;
+    --color-surface-container: #1f2656;
+    --color-surface-container-high: #2a3266;
+    --color-surface-container-highest: #343d78;
+    --color-on-surface: #eef0fb;
+    --color-on-surface-variant: #c4c9e4;
+    --color-inverse-surface: #eef0fb;
+    --color-inverse-on-surface: #0a0d1c;
+    --color-outline: #8a91b8;
+    --color-outline-variant: #2e3563;
+    --color-surface-tint: #9aa8ff;
+    --color-primary: #9aa8ff;
+    --color-on-primary: #0b1038;
+    --color-primary-container: #7f8fff;
+    --color-on-primary-container: #0b1038;
+    --color-inverse-primary: #2b3bc4;
+    --color-secondary: #8d9dff;
+    --color-on-secondary: #0b1038;
+    --color-secondary-container: #4a5cf0;
+    --color-on-secondary-container: #ffffff;
+    --color-tertiary: #d3b8f5;
+    --color-on-tertiary: #2a1650;
+    --color-tertiary-container: #5a3f96;
+    --color-on-tertiary-container: #f1e6ff;
+    --color-error: #ffb4ab;
+    --color-on-error: #690005;
+    --color-error-container: #93000a;
+    --color-on-error-container: #ffdad6;
+    --color-background: #0a0d1c;
+    --color-on-background: #eef0fb;
+    --color-surface-variant: #343d78;
+    --color-overlay: #000000;
+    --color-disabled-vlak: #242b5c;
+    --color-on-disabled: #c4c9e4;
+    --color-tabel-zebra: #1a1f4d;
+    --color-status-succes-tekst: #6ee7b7;
+    --color-status-succes-vlak: #0c2a22;
+    --color-status-succes-rand: #2f7f68;
+    --color-status-aandacht-tekst: #fcd34d;
+    --color-status-aandacht-vlak: #332408;
+    --color-status-aandacht-rand: #8a6a1f;
+    --color-status-kritiek-tekst: #fca5a5;
+    --color-status-kritiek-vlak: #3a1212;
+    --color-status-kritiek-rand: #9b3a3a;
+    --color-status-info-tekst: #a9b6ff;
+    --color-status-info-vlak: #141b4d;
+    --color-status-info-rand: #3a46a0;
+  }
+}
+
+/*
+ * Tabellen (besluit operator THEMA-1): rijen wisselen standaard licht van kleur. De gebruiker kan de
+ * zebra uitzetten (`data-zebra="uit"` op het document) en per thema twee eigen rijkleuren kiezen
+ * (`--tabel-rij` en `--tabel-rij-afwisselend`, gezet door apps/web/src/app/Thema.tsx). Een rij of cel
+ * met een eigen achtergrondklasse (geselecteerd, groepskop) houdt die: hulpklassen staan in een latere
+ * laag en winnen dus altijd van deze basisregel.
+ */
+@layer base {
+  tbody > tr:nth-child(odd) {
+    background-color: var(--tabel-rij, transparent);
+  }
+  tbody > tr:nth-child(even) {
+    background-color: var(--tabel-rij-afwisselend, var(--color-tabel-zebra));
+  }
+  :root[data-zebra="uit"] tbody > tr:nth-child(even) {
+    background-color: var(--tabel-rij, transparent);
+  }
+  /*
+   * Een geselecteerde of gemarkeerde rij (THEMA-1h): een balk van 4 px in de hoofdkleur op de eerste
+   * cel, net als een gemarkeerde post in het journaal, zodat de rij ook naast de zebra opvalt. Een
+   * inzet-schaduw verandert de kolombreedte niet.
+   */
+  tbody > tr[data-gemarkeerd] > :first-child {
+    box-shadow: inset 4px 0 0 var(--color-primary);
+  }
+  /* Op papier geen gekleurde rijen: geen toner op vlakken en geen eigen schermkleur. */
+  @media print {
+    :root tbody > tr:nth-child(n),
+    :root[data-zebra] tbody > tr:nth-child(n) {
+      background-color: transparent;
+    }
+    tbody > tr[data-gemarkeerd] > :first-child {
+      box-shadow: none;
+    }
+  }
+}
+
+/*
+ * De kaartvariant van een tabel (componentcatalogus 23-11-2026): op een telefoon wordt elke rij een
+ * kaart en staat de kolomnaam uit `TabelCel.label` vóór de waarde. De kopregel verdwijnt dan volledig:
+ * anders staat de kolomnaam dubbel in de accessibility tree en blijven verborgen sorteerknoppen
+ * focusbaar. `DataTabel` toont op die breedte een zichtbare sorteerkeuze. Op een breder scherm blijft
+ * het een gewone tabel en zijn de cel-labels verborgen. De zebra wordt hier uitgezet: kaarten hebben
+ * al een eigen rand en vlak.
+ */
+@media (max-width: 640px) {
+  table[data-variant="kaarten"],
+  table[data-variant="kaarten"] tbody,
+  table[data-variant="kaarten"] tr,
+  table[data-variant="kaarten"] td,
+  table[data-variant="kaarten"] th {
+    display: block;
+    width: 100%;
+  }
+  table[data-variant="kaarten"] thead {
+    display: none;
+  }
+  table[data-variant="kaarten"] tbody > tr {
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 0.5rem;
+    background-color: var(--color-surface-container-lowest);
+    padding: 0.25rem 0.75rem;
+  }
+  table[data-variant="kaarten"] tbody > tr > td,
+  table[data-variant="kaarten"] tbody > tr > th {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-bottom: 0;
+    padding: 0.375rem 0;
+    text-align: right;
+  }
+  table[data-variant="kaarten"] tbody > tr > td [data-cel-label] {
+    display: inline-block;
+    flex: 0 0 auto;
+    min-width: 7rem;
+    color: var(--color-on-surface-variant);
+    font-size: var(--text-label-md, 0.8125rem);
+    text-align: left;
+  }
+  table[data-variant="kaarten"] tbody > tr > [data-label]:last-child {
+    border-bottom: 0;
+  }
+  table[data-variant="kaarten"] tbody > tr[data-gemarkeerd] > :first-child {
+    box-shadow: inset 4px 0 0 var(--color-primary);
+  }
+}
+
+/*
+ * Effecten van het thema Levendig: kleurverlopen op gevulde accentvlakken en kaartkoppen, en korte
+ * micro-animaties. Alleen op het scherm; *Alle animaties uit* (ANIM-1) zet alle overgangen uit.
+ *
+ * Het thema wijkt voor een immersief component (THEMA-IMMERSIEF-1, docs/THEMA-IMMERSIEF-FO.md §4): elke effectregel
+ * hier en in de twee blokken hierna eindigt op `:where(:not([data-immersief], [data-immersief] *))`, zodat verloop,
+ * schaduw, optillen en verschijnen niet op het eigen effect van het component stapelen. `:where()` voegt geen
+ * specificiteit toe, dus de volgorde tussen deze regels en de hulpklassen blijft gelijk. De kleurtokens gelden wel.
+ */
+@layer components {
+  @media screen {
+    :root[data-theme="vivid"] {
+      background-image: linear-gradient(135deg, var(--color-surface) 0%, color-mix(in srgb, var(--color-secondary) 4%, var(--color-surface)) 100%);
+    }
+    :root[data-theme="vivid"] .bg-primary:not(:disabled):where(:not([data-immersief], [data-immersief] *)) {
+      background-image: linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 50%, var(--color-primary) 100%);
+      background-size: 200% 100%;
+      background-position: 0% 0%;
+      transition:
+        background-position 300ms ease,
+        box-shadow 150ms ease,
+        transform 150ms ease;
+    }
+    :root[data-theme="vivid"] :is(button, a).bg-primary:not(:disabled):hover:where(:not([data-immersief], [data-immersief] *)) {
+      background-position: 100% 0%;
+      box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--color-primary) 55%, transparent);
+      transform: translateY(-1px);
+    }
+    :root[data-theme="vivid"] :is(button, a, summary, [role="tab"], [role="menuitem"], input, select, textarea):where(:not([data-immersief], [data-immersief] *)) {
+      transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease,
+        box-shadow 150ms ease,
+        transform 150ms ease;
+    }
+    :root[data-theme="vivid"] button:not(:disabled):active:where(:not([data-immersief], [data-immersief] *)) {
+      transform: translateY(0) scale(0.98);
+    }
+    :root[data-theme="vivid"] [data-kaart]:where(:not([data-immersief], [data-immersief] *)) {
+      background-image: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+      background-repeat: no-repeat;
+      background-size: 100% 3px;
+      transition:
+        box-shadow 200ms ease,
+        border-color 200ms ease;
+    }
+    :root[data-theme="vivid"] [data-kaart]:hover:where(:not([data-immersief], [data-immersief] *)) {
+      border-color: var(--color-outline);
+      box-shadow: 0 8px 24px -16px color-mix(in srgb, var(--color-primary) 45%, transparent);
+    }
+    :root[data-theme="vivid"] tbody > tr:where(:not([data-immersief], [data-immersief] *)) {
+      transition: background-color 120ms ease;
+    }
+    :root[data-theme="vivid"] tbody > tr:hover:where(:not([data-immersief], [data-immersief] *)) {
+      background-color: var(--color-surface-container-low);
+    }
+    :root[data-theme="vivid"] :is([role="dialog"], [role="alertdialog"]):where(:not([data-immersief], [data-immersief] *)) {
+      animation: levendig-verschijn 180ms ease-out;
+    }
+    @keyframes levendig-verschijn {
+      from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+}
+
+/*
+ * Verlopen en diepte per thema (THEMA-3c). Een thema dat ze gebruikt zet de variabelen `--weergave-*` in zijn
+ * tokenblok; is een variabele niet gezet, dan verandert er niets (`none` als terugval). Dezelfde variabelen gebruikt de
+ * mobiele app. Alleen op het scherm: op papier geldt de afdrukreset. Knoptekst op `--weergave-knop` haalt 4,5:1 op
+ * beide uiteinden (gemeten in apps/web/src/app/tokensContrast.test.ts).
+ */
+@layer components {
+  @media screen {
+    :root:is([data-theme="gradient"], [data-theme="nocturne"]) [data-weergave="pagina"]:where(:not([data-immersief], [data-immersief] *)) {
+      background-image: var(--weergave-pagina, none);
+    }
+    :root:is([data-theme="gradient"], [data-theme="nocturne"]) [data-weergave="balk"]:where(:not([data-immersief], [data-immersief] *)) {
+      background-image: var(--weergave-balk, none);
+    }
+    :root:is([data-theme="gradient"], [data-theme="nocturne"]) [data-weergave="zijbalk"]:where(:not([data-immersief], [data-immersief] *)) {
+      background-image: var(--weergave-zijbalk, none);
+    }
+    :root:is([data-theme="gradient"], [data-theme="nocturne"]) [data-kaart]:where(:not([data-immersief], [data-immersief] *)) {
+      background-image: var(--weergave-kaart, none);
+      box-shadow: var(--weergave-schaduw-kaart, none);
+    }
+    :root:is([data-theme="gradient"], [data-theme="nocturne"]) [data-accent]:where(:not([data-immersief], [data-immersief] *)) {
+      background-image: var(--weergave-band, none), var(--weergave-accent, none);
+      background-size: 100% 4px, 100% 100%;
+      background-repeat: no-repeat;
+    }
+    /* De icoonkleur zet het web met `text-on-primary`; `--weergave-merk-tekst` is voor de mobiele app. */
+    :root:is([data-theme="gradient"], [data-theme="nocturne"]) [data-weergave="logo"]:where(:not([data-immersief], [data-immersief] *)) {
+      background-image: var(--weergave-merk, none);
+    }
+    :root:is([data-theme="gradient"], [data-theme="nocturne"]) [data-weergave="zijbalk"] a[aria-current="page"]:where(:not([data-immersief], [data-immersief] *)) {
+      background-image: var(--weergave-menu-actief, none);
+    }
+    :root:is([data-theme="gradient"], [data-theme="nocturne"]) .bg-primary:not(:disabled):where(:not([data-immersief], [data-immersief] *)) {
+      background-image: var(--weergave-knop, none);
+      transition: box-shadow 150ms ease;
+    }
+    :root:is([data-theme="gradient"], [data-theme="nocturne"]) :is(button, a).bg-primary:not(:disabled):hover:where(:not([data-immersief], [data-immersief] *)) {
+      box-shadow: var(--weergave-gloed-knop, none);
+    }
+    :root:is([data-theme="gradient"], [data-theme="nocturne"]) :is([role="dialog"], [role="alertdialog"]):where(:not([data-immersief], [data-immersief] *)) {
+      box-shadow: var(--weergave-schaduw-venster, none);
+    }
+    :root:is([data-theme="gradient"], [data-theme="nocturne"]) :is(input, select, textarea):focus-visible:where(:not([data-immersief], [data-immersief] *)) {
+      box-shadow: var(--weergave-focus, none);
+    }
+  }
+}
+
+/*
+ * Effecten van de thema's Verloop Licht en Nocturne Ledger (oorspronkelijk besluit THEMA-2a "Verloop", samengevoegd met THEMA-3, 02-11-2026): kleurverlopen op de paginaachtergrond,
+ * de hoofdknop, de kaartkop en de hero van het aanmeldscherm en de onboarding, plus korte
+ * micro-animaties die oorzaak en gevolg tonen (aanwijzen, indrukken, verschijnen). Alleen op het
+ * scherm; *Alle animaties uit* (ANIM-1) zet alle beweging via de basisregel uit en op papier staat alles
+ * stil. Nooit een verloop achter lopende tekst: de hero en de knop zijn de enige vlakken met een
+ * verloop, en de tekst erop haalt op elk uiteinde 4,5:1 (gemeten in
+ * `apps/web/src/app/tokensContrast.test.ts`). De regels staan in de laag `components`, zodat een
+ * hulpklasse (een geselecteerde rij, een eigen afronding) altijd wint.
+ */
+@layer components {
+  @media screen {
+    :root[data-theme="gradient"] {
+      background-image:
+        radial-gradient(68rem 38rem at 6% -12%, color-mix(in srgb, var(--color-secondary) 11%, transparent), transparent 70%),
+        radial-gradient(52rem 30rem at 100% 0%, color-mix(in srgb, var(--color-tertiary) 9%, transparent), transparent 72%);
+      background-repeat: no-repeat;
+    }
+    :root[data-theme="nocturne"] {
+      background-image:
+        radial-gradient(68rem 38rem at 6% -12%, color-mix(in srgb, var(--color-secondary) 14%, transparent), transparent 70%),
+        radial-gradient(52rem 30rem at 100% 0%, color-mix(in srgb, var(--color-tertiary) 12%, transparent), transparent 72%);
+      background-repeat: no-repeat;
+    }
+
+    /* De hoofdknop: een lopend verloop dat bij aanwijzen doorschuift. */
+    :is(:root[data-theme="gradient"], :root[data-theme="nocturne"]) :is(button, a).bg-primary:not(:disabled):where(:not([data-immersief], [data-immersief] *)) {
+      background-image: linear-gradient(
+        100deg,
+        var(--color-primary) 0%,
+        var(--color-secondary) 52%,
+        var(--color-tertiary) 100%
+      );
+      background-size: 190% 100%;
+      background-position: 0% 50%;
+      transition:
+        background-position 260ms ease,
+        box-shadow 160ms ease,
+        transform 160ms ease;
+    }
+    @media (hover: hover) {
+      :is(:root[data-theme="gradient"], :root[data-theme="nocturne"]) :is(button, a).bg-primary:not(:disabled):hover:where(:not([data-immersief], [data-immersief] *)) {
+        background-position: 100% 50%;
+        transform: translateY(-1px);
+      }
+    }
+
+    /* Indrukken: een korte terugvering, zodat de klik voelbaar is. */
+    :is(:root[data-theme="gradient"], :root[data-theme="nocturne"])
+      :is(button, [role="button"], summary, [role="tab"], [role="menuitem"]):where(:not([data-immersief], [data-immersief] *)) {
+      transition:
+        background-color 140ms ease,
+        border-color 140ms ease,
+        color 140ms ease,
+        box-shadow 140ms ease,
+        transform 140ms ease;
+    }
+    :is(:root[data-theme="gradient"], :root[data-theme="nocturne"]) :is(button, [role="button"]):not(:disabled):active:where(:not([data-immersief], [data-immersief] *)) {
+      transform: translateY(0) scale(0.985);
+    }
+
+    /* Kaarten: verloop en schaduw komen uit `--weergave-kaart` en `--weergave-schaduw-kaart` (THEMA-3c, hierboven);
+       bij aanwijzen wordt de rand iets duidelijker. */
+    @media (hover: hover) {
+      :is(:root[data-theme="gradient"], :root[data-theme="nocturne"]) [data-kaart]:hover:where(:not([data-immersief], [data-immersief] *)) {
+        border-color: var(--color-outline);
+      }
+    }
+
+    /* Tabelrijen: lichten op onder de aanwijzer. */
+    :is(:root[data-theme="gradient"], :root[data-theme="nocturne"]) tbody > tr:where(:not([data-immersief], [data-immersief] *)) {
+      transition: background-color 120ms ease;
+    }
+    @media (hover: hover) {
+      :is(:root[data-theme="gradient"], :root[data-theme="nocturne"]) tbody > tr:hover:where(:not([data-immersief], [data-immersief] *)) {
+        background-color: var(--color-surface-container-low);
+      }
+    }
+
+    /* Een venster verschijnt met een korte verschuiving. */
+    :is(:root[data-theme="gradient"], :root[data-theme="nocturne"]) :is([role="dialog"], [role="alertdialog"]):where(:not([data-immersief], [data-immersief] *)) {
+      animation: verloop-verschijn 180ms ease-out;
+    }
+
+    /*
+     * De hero van het aanmeldscherm en de onboarding. Zonder het thema Verloop is het een gewoon
+     * vlak in de kleuren van het gekozen thema (leesbaar in elk thema, ook hoog contrast en eigen);
+     * onder Verloop krijgt het de diepe merkkleur met een fijn lijnpatroon. De tekst erft de kleur
+     * van de hero, zodat er geen witte tekst op een licht vlak kan staan.
+     */
+    .verloop-hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background-color: var(--color-surface-container-high);
+      color: var(--color-on-surface);
+    }
+    :root[data-theme="gradient"] .verloop-hero:where(:not([data-immersief], [data-immersief] *)),
+    :root[data-theme="nocturne"] .verloop-hero:where(:not([data-immersief], [data-immersief] *)) {
+      color: #ffffff;
+    }
+    :root[data-theme="gradient"] .verloop-hero:where(:not([data-immersief], [data-immersief] *)) {
+      background-image:
+        radial-gradient(120% 95% at 8% -12%, #1b45c8 0%, transparent 56%),
+        radial-gradient(95% 85% at 96% 0%, #0e7c80 0%, transparent 62%),
+        linear-gradient(150deg, #00288e 0%, #0f3fb8 46%, #0b6b6e 100%);
+    }
+    :root[data-theme="nocturne"] .verloop-hero:where(:not([data-immersief], [data-immersief] *)) {
+      background-image:
+        radial-gradient(120% 95% at 8% -12%, #1b3a8a 0%, transparent 56%),
+        radial-gradient(95% 85% at 96% 0%, #0f5f66 0%, transparent 62%),
+        linear-gradient(150deg, #0b1020 0%, #14264f 48%, #0f4f58 100%);
+    }
+    :is(:root[data-theme="gradient"], :root[data-theme="nocturne"]) .verloop-hero:where(:not([data-immersief], [data-immersief] *))::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+      background-size: 2.5rem 2.5rem;
+      pointer-events: none;
+    }
+    .verloop-hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /*
+     * Een onderdeel komt kort omhoog. Alleen `transform`: de inhoud blijft altijd zichtbaar, ook
+     * tijdens de vertraging (geen onzichtbare kop bij het eerste beeld). De vertraging zet de
+     * aanroeper met `style={{ "--verloop-vertraging": "80ms" }}`; zonder waarde start het meteen.
+     */
+    :is(:root[data-theme="gradient"], :root[data-theme="nocturne"]) .verloop-rijzen:where(:not([data-immersief], [data-immersief] *)) {
+      animation: verloop-rijzen 260ms ease-out both;
+      animation-delay: var(--verloop-vertraging, 0ms);
+    }
+
+    /* Een actief segment van de stapindicator in de onboarding. */
+    :is(:root[data-theme="gradient"], :root[data-theme="nocturne"]) .verloop-stap-segment[data-actief]:where(:not([data-immersief], [data-immersief] *)) {
+      background-image: linear-gradient(90deg, var(--color-primary), var(--color-secondary) 60%, var(--color-tertiary));
+    }
+
+    @keyframes verloop-verschijn {
+      from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes verloop-rijzen {
+      from {
+        transform: translateY(8px);
+      }
+      to {
+        transform: none;
+      }
+    }
+  }
+
+  :root.animaties-uit {
+    .verloop-rijzen {
+      animation: none;
+    }
+  }
+
+  /* Op papier geen verloop en geen schaduw: wit vlak met zwarte tekst. De themaselectoren staan er
+     bij, zodat deze regel ook wint van `:root[data-theme="gradient"] .verloop-hero` hierboven. */
+  @media print {
+    .verloop-hero,
+    :root[data-theme="gradient"] .verloop-hero,
+    :root[data-theme="nocturne"] .verloop-hero {
+      background-image: none;
+      background-color: #ffffff;
+      color: #000000;
+    }
+    .verloop-hero::before {
+      display: none;
+    }
+    :is(:root[data-theme="gradient"], :root[data-theme="nocturne"]) :is([data-kaart], .verloop-stap-segment) {
+      background-image: none;
+    }
+  }
+}
+
+/*
+ * Het papieren rapport (RapportContainer) en het sjabloonvoorbeeld zijn een document, geen
+ * schermvlak: zij houden ook in het donkere en hoogcontrastthema de lichte tokenwaarden, zodat de
+ * harde witte papierachtergrond en de tekst- en statuskleuren van de inhoud leesbaar blijven. Deze
+ * waarden zijn gelijk aan het lichte tokenblok; `apps/web/src/app/tokensContrast.test.ts` bewaakt
+ * die gelijkheid.
+ */
+.rapportdocument,
+.sjabloon-document-preview {
+  color-scheme: light;
+
+  --color-surface: #f6f2ec;
+  --color-surface-container-lowest: #fffefb;
+  --color-surface-container-low: #f3f0f7;
+  --color-background: #f6f2ec;
+  --color-on-surface: #14162b;
+  --color-on-surface-variant: #3d4056;
+  --color-outline: #757684;
+  --color-outline-variant: #ddd9e3;
+  --color-primary: #2b3bc4;
+  --color-status-succes-tekst: #047857;
+  --color-status-succes-vlak: #ecfdf5;
+  --color-status-succes-rand: #a7f3d0;
+  --color-status-aandacht-tekst: #b45309;
+  --color-status-aandacht-vlak: #fffbeb;
+  --color-status-aandacht-rand: #fde68a;
+  --color-status-kritiek-tekst: #b91c1c;
+  --color-status-kritiek-vlak: #fef2f2;
+  --color-status-kritiek-rand: #fecaca;
+  --color-status-info-tekst: #2b3bc4;
+  --color-status-info-vlak: #eef0ff;
+  --color-status-info-rand: #c9d0ff;
+}
+
+/*
+ * Papier op het scherm (rapport, een factuur of offerte en het voorbeeld van een sjabloon: een wit vel
+ * met donkere tekst, ook op een donker scherm): altijd de lichte zebra en nooit een eigen rijkleur.
+ */
+.factuurdocument,
+.rapportdocument,
+.sjabloon-document-preview {
+  --tabel-rij: initial;
+  --tabel-rij-afwisselend: initial;
+  --color-tabel-zebra: #f8f6fb;
+}
+
+/*
+ * De toverstafknop (besluit AI-KLEUR-1, design/DESIGN.md §3.5). Paars, zodat AI opvalt tussen de
+ * blauwe knoppen, maar dieper dan Tailwind purple-600 zodat de knop de hoofdactie niet overstemt.
+ * Beschikbaar: gevuld. Niet beschikbaar: licht getint met donkere tekst en een gestippelde rand,
+ * want het label ("Limiet bereikt", "AI is niet ingesteld") is informatie en moet 4,5:1 halen.
+ * Geen `--color-*`-token: deze kleuren gelden alleen voor deze ene knop, en de thema's hieronder
+ * zetten ze elk zelf. Contrast (WCAG 2.1): licht 7,1:1 (wit op #6d28d9) en 8,2:1 (#5b21b6 op
+ * #f5f3ff); donker 8,7:1 (#1e1b4b op #c4b5fd) en 10,0:1 (#c4b5fd op #101418). De test
+ * `apps/web/src/app/aiKleuren.test.ts` meet elk thema na.
+ */
+:root {
+  --ai-vlak: #6d28d9;
+  --ai-tekst: #ffffff;
+  --ai-vlak-hover: #5b21b6;
+  --ai-uit-vlak: #f5f3ff;
+  --ai-uit-tekst: #5b21b6;
+  --ai-uit-rand: #8b5cf6;
+  --ai-uit-vlak-hover: #ede9fe;
+  --ai-focus: #6d28d9;
+  /* AI-KNOP-4: verloop naar een lichtere tint, zachte gloed en het glinsterpunt. */
+  --ai-vlak-verloop: #7c3aed;
+  --ai-gloed: rgb(109 40 217 / 0.28);
+  --ai-glinster: #ffffff;
+}
+:root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) {
+  --ai-vlak: #c4b5fd;
+  --ai-tekst: #1e1b4b;
+  --ai-vlak-hover: #ddd6fe;
+  --ai-uit-vlak: transparent;
+  --ai-uit-tekst: #c4b5fd;
+  --ai-uit-rand: #8b5cf6;
+  --ai-uit-vlak-hover: rgb(139 92 246 / 0.18);
+  --ai-focus: #c4b5fd;
+  --ai-vlak-verloop: #ddd6fe;
+  --ai-gloed: rgb(196 181 253 / 0.30);
+  --ai-glinster: #1e1b4b;
+}
+/* Levendig heeft zelf een paarse hoofdkleur (#4b2bb3); fuchsia houdt de AI-knop daar herkenbaar. */
+:root[data-theme="vivid"] {
+  --ai-vlak: #a21caf;
+  --ai-tekst: #ffffff;
+  --ai-vlak-hover: #86198f;
+  --ai-uit-vlak: #fdf4ff;
+  --ai-uit-tekst: #86198f;
+  --ai-uit-rand: #d946ef;
+  --ai-uit-vlak-hover: #fae8ff;
+  --ai-focus: #a21caf;
+  --ai-vlak-verloop: #a21caf;
+  --ai-gloed: rgb(162 28 175 / 0.28);
+  --ai-glinster: #ffffff;
+}
+/* Hoog contrast: de kleuren van het thema zelf (geel op zwart), geen paars. */
+:root[data-theme="high-contrast"] {
+  --ai-vlak: #ffff00;
+  --ai-tekst: #000000;
+  --ai-vlak-hover: #ffffff;
+  --ai-uit-vlak: #000000;
+  --ai-uit-tekst: #ffffff;
+  --ai-uit-rand: #ffffff;
+  --ai-uit-vlak-hover: #1a1a1a;
+  --ai-focus: #ffff00;
+  /* Hoog contrast: geen verloop en geen gloed. */
+  --ai-vlak-verloop: #ffff00;
+  --ai-gloed: transparent;
+  --ai-glinster: #000000;
+}
+/* Windows Hoog contrast (forced colors): systeemkleuren, en de niet-beschikbare knop in GrayText. */
+@media (forced-colors: active) {
+  .ai-toverknop:not([data-ai-aan]) {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+
+/*
+ * Immersietokens (besluit operator THEMA-IMMERSIEF-1, 25-11-2026; docs/THEMA-IMMERSIEF-FO.md, design/DESIGN.md §3.6).
+ * Het component gaat boven het thema: een immersief component (attribuut `data-immersief` op zijn wortel) houdt
+ * zijn ontwerp, en het thema levert de kleuren die het daarvoor nodig heeft. Elke waarde is afgeleid van de
+ * kleurtokens van het actieve thema, zodat elk vast thema en het eigen thema ze vanzelf heeft. Een thema dat
+ * een andere waarde nodig heeft, zet alleen de ruwe variabele `--immersie-thema-*` (stops, tekst, dekking van glas en
+ * sterke gloed); een papiervlak zet de stops terug.
+ *
+ * De afleiding staat ook op `[data-immersief]` zelf: een eigen eigenschap rekent `var()` uit op het element waar
+ * zij staat, dus zo volgt een immersief component ook een vlak dat de kleurtokens lokaal overschrijft (het
+ * papieren rapport, de vergrendelschermen van THEMA-1i). Geen `@theme`-tokens: het zijn geen hulpklassen, en
+ * het eigen thema hoeft ze niet te kiezen (zij volgen uit zijn kleuren). `apps/web/src/app/kleurcontrast.ts`
+ * (`immersieKleuren`) rekent dezelfde afleiding na; `immersieTokens.test.ts` bewaakt dat beide gelijk blijven.
+ *
+ * Mengen gebeurt in sRGB, net als de kleurverlopen van de componenten (hexkleuren worden in sRGB geïnterpoleerd).
+ */
+:root,
+[data-immersief] {
+  /* Kleurstops van een accentverloop: diep, helder en de vleug. */
+  --immersie-accent-1: var(--immersie-thema-accent-1, var(--color-primary));
+  --immersie-accent-2: var(--immersie-thema-accent-2, var(--color-secondary));
+  --immersie-accent-3: var(--immersie-thema-accent-3, var(--color-tertiary));
+  /* Tekst en pictogrammen op elk punt van het accentverloop. */
+  --immersie-op-accent: var(--immersie-thema-op-accent, var(--color-on-primary));
+  /* Glans die over een accentvlak schuift (decoratief, nooit onder tekst). */
+  --immersie-glans: color-mix(in srgb, var(--immersie-op-accent) 35%, transparent);
+  /* Gloed en lichtvlek (bijvoorbeeld rond `--mx`/`--my`), zacht en sterk; onder tekst alleen op pagina, kaart of zacht getint vlak. */
+  --immersie-gloed: color-mix(in srgb, var(--immersie-accent-2) 16%, transparent);
+  --immersie-gloed-sterk: var(--immersie-thema-gloed-sterk, color-mix(in srgb, var(--immersie-accent-2) 35%, transparent));
+  /* Getinte schaduw onder een zwevend vlak. */
+  --immersie-schaduw: color-mix(in srgb, var(--color-overlay) 14%, transparent);
+  /* Matglas: het kaartvlak op 72% dekking; altijd samen met `backdrop-filter` gebruiken. */
+  --immersie-glas: var(--immersie-thema-glas, color-mix(in srgb, var(--color-surface-container-lowest) 72%, transparent));
+  /* Decoratieve rand in de accentkleur; een rand die een bediening aanwijst blijft `--color-outline`. */
+  --immersie-rand: color-mix(in srgb, var(--immersie-accent-2) 45%, var(--color-surface-container-lowest));
+}
+/*
+ * Het lichte standaardthema: de stops zijn precies de kleuren waarmee de immersieve varianten zijn ontworpen
+ * (#2b3bc4, #4a5cf0, #7a4fd0 en wit), zodat het vervangen van zo'n vaste kleur door het token in dit thema
+ * niets verandert. Het lichte tokenblok zelf blijft ongewijzigd (THEMA-1f).
+ */
+:root:is(:not([data-theme]), [data-theme="light"]) {
+  --immersie-thema-accent-2: var(--color-primary-container);
+  --immersie-thema-accent-3: #7a4fd0;
+}
+/*
+ * Dekking van matglas en sterke gloed per thema (design/DESIGN.md §3.6). Secundaire tekst haalt 4,5:1 op het glas boven
+ * elk vlak en boven zwart en wit, en op de sterke gloed boven pagina, kaart en zacht getint vlak (gemeten in
+ * `immersieTokens.test.ts`; `IMMERSIE_THEMA_DEKKING` in `kleurcontrast.ts` houdt dezelfde waarden). Licht en Levendig
+ * halen dat met 72% en 35%. De waarden staan ook op `[data-immersief]`, zodat de menging op het component zelf wordt
+ * uitgerekend en een vlak volgt dat de kleurtokens lokaal overschrijft (het papieren rapport).
+ */
+:root:is([data-theme="dark"], [data-theme="colorblind"], [data-theme="gradient"]),
+:root:is([data-theme="dark"], [data-theme="colorblind"], [data-theme="gradient"]) [data-immersief] {
+  --immersie-thema-glas: color-mix(in srgb, var(--color-surface-container-lowest) 74%, transparent);
+}
+:root:is([data-theme="navy"], [data-theme="nocturne"]),
+:root:is([data-theme="navy"], [data-theme="nocturne"]) [data-immersief] {
+  --immersie-thema-glas: color-mix(in srgb, var(--color-surface-container-lowest) 80%, transparent);
+  --immersie-thema-gloed-sterk: color-mix(in srgb, var(--immersie-accent-2) 26%, transparent);
+}
+:root:is([data-theme="dark"], [data-theme="gradient"]),
+:root:is([data-theme="dark"], [data-theme="gradient"]) [data-immersief] {
+  --immersie-thema-gloed-sterk: color-mix(in srgb, var(--immersie-accent-2) 32%, transparent);
+}
+:root[data-theme="orange"],
+:root[data-theme="orange"] [data-immersief] {
+  --immersie-thema-glas: color-mix(in srgb, var(--color-surface-container-lowest) 84%, transparent);
+  --immersie-thema-gloed-sterk: color-mix(in srgb, var(--immersie-accent-2) 22%, transparent);
+}
+:root[data-theme="zachtglas"],
+:root[data-theme="zachtglas"] [data-immersief] {
+  --immersie-thema-glas: color-mix(in srgb, var(--color-surface-container-lowest) 84%, transparent);
+  --immersie-thema-gloed-sterk: color-mix(in srgb, var(--immersie-accent-2) 22%, transparent);
+}
+:root[data-theme="loop"],
+:root[data-theme="loop"] [data-immersief] {
+  --immersie-thema-glas: color-mix(in srgb, var(--color-surface-container-lowest) 84%, transparent);
+  --immersie-thema-gloed-sterk: color-mix(in srgb, var(--immersie-accent-2) 22%, transparent);
+}
+/* Hoog contrast: geen zachte gloed, glans of schaduw; het glas is een effen vlak. */
+:root[data-theme="high-contrast"],
+:root[data-theme="high-contrast"] [data-immersief] {
+  --immersie-glans: transparent;
+  --immersie-gloed: transparent;
+  --immersie-gloed-sterk: transparent;
+  --immersie-schaduw: transparent;
+  --immersie-glas: var(--color-surface-container-lowest);
+  --immersie-rand: var(--color-outline);
+}
+/* Papier op het scherm houdt de lichte stops, ook in een donker thema (zoals de tokens hierboven). */
+.rapportdocument,
+.sjabloon-document-preview {
+  --immersie-thema-accent-1: #2b3bc4;
+  --immersie-thema-accent-2: #4a5cf0;
+  --immersie-thema-accent-3: #7a4fd0;
+  --immersie-thema-op-accent: #ffffff;
+}
+
+/*
+ * Bannerbeeld (B-12, UI-spec §5.9b): elke banner heeft een licht en een donker bestand in de bundel; de donkere
+ * thema's tonen het donkere beeld. De app zet altijd `data-theme` (ook bij "Volg het systeem"); zonder dat
+ * attribuut volgt het beeld `prefers-color-scheme`. Het verborgen beeld is `display: none` en `loading="lazy"`;
+ * beide bestanden zijn lokaal, er is nooit een verzoek naar een server. Afdrukken blijft licht.
+ */
+.banner-beeld-donker {
+  display: none;
+}
+:root:is([data-theme="dark"], [data-theme="high-contrast"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) .banner-beeld-licht {
+  display: none;
+}
+:root:is([data-theme="dark"], [data-theme="high-contrast"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) .banner-beeld-donker {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .banner-beeld-licht {
+    display: none;
+  }
+  :root:not([data-theme]) .banner-beeld-donker {
+    display: block;
+  }
+}
+@media print {
+  .banner-beeld-licht {
+    display: block !important;
+  }
+  .banner-beeld-donker {
+    display: none !important;
+  }
+}
+
+/*
+ * Afdrukken (ADR-0007, UI-spec §10): één beperkte tokenreset, geen eigen opmaaktaal. Alle vlakken
+ * gaan naar wit en alle tekst naar zwart, zodat papier en PDF geen tonerzware achtergronden en geen
+ * onleesbare donkere-themakleuren krijgen. Gevulde elementen (badges, knoppen) krijgen de lichte
+ * tokenwaarden terug; `print-color-adjust: exact` laat hun kleur staan.
+ */
+@media print {
+  :root,
+  :root[data-theme="light"],
+  :root[data-theme="dark"],
+  :root[data-theme="high-contrast"],
+  :root[data-theme="colorblind"],
+  :root[data-theme="navy"],
+  :root[data-theme="vivid"],
+  :root[data-theme="gradient"],
+  :root[data-theme="nocturne"],
+  :root[data-theme="orange"],
+  :root[data-theme="zachtglas"],
+  :root[data-theme="loop"],
+  :root[data-theme="custom"],
+  .dark {
+    color-scheme: light;
+
+    --color-surface: #ffffff;
+    --color-surface-dim: #ffffff;
+    --color-surface-bright: #ffffff;
+    --color-surface-container-lowest: #fffefb;
+    --color-surface-container-low: #ffffff;
+    --color-surface-container: #ffffff;
+    --color-surface-container-high: #ffffff;
+    --color-surface-container-highest: #ffffff;
+    --color-background: #ffffff;
+    --color-surface-variant: #ffffff;
+    --color-on-surface: #000000;
+    --color-on-background: #000000;
+    --color-on-surface-variant: #111111;
+    /* Een invers vlak is op papier geen donker vlak: het wordt wit met zwarte tekst. */
+    --color-inverse-surface: #ffffff;
+    --color-inverse-on-surface: #000000;
+    --color-disabled-vlak: #ebe8f4;
+    --color-on-disabled: #3d4056;
+    --color-overlay: #0d1030;
+    --color-outline: #757684;
+    --color-outline-variant: #ddd9e3;
+    --color-surface-tint: #2b3bc4;
+    --color-primary: #2b3bc4;
+    --color-on-primary: #ffffff;
+    --color-primary-container: #4a5cf0;
+    --color-on-primary-container: #f2f3ff;
+    --color-inverse-primary: #000000;
+    --color-secondary: #3f51e0;
+    --color-on-secondary: #ffffff;
+    --color-secondary-container: #7f93ff;
+    --color-on-secondary-container: #0b1038;
+    --color-tertiary: #6b4fc4;
+    --color-on-tertiary: #ffffff;
+    --color-tertiary-container: #7a5ad6;
+    --color-on-tertiary-container: #ffffff;
+    --color-error: #ba1a1a;
+    --color-on-error: #ffffff;
+    --color-error-container: #ffdad6;
+    --color-on-error-container: #93000a;
+    --color-status-succes-tekst: #047857;
+    --color-status-succes-vlak: #ffffff;
+    --color-status-succes-rand: #a7f3d0;
+    --color-status-aandacht-tekst: #b45309;
+    --color-status-aandacht-vlak: #ffffff;
+    --color-status-aandacht-rand: #fde68a;
+    --color-status-kritiek-tekst: #b91c1c;
+    --color-status-kritiek-vlak: #ffffff;
+    --color-status-kritiek-rand: #fecaca;
+    --color-status-info-tekst: #2b3bc4;
+    --color-status-info-vlak: #ffffff;
+    --color-status-info-rand: #c9d0ff;
+    --color-tabel-zebra: #ffffff;
+  }
+  html,
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/*
+ * Frostglas in grote vensters (verzoek van de operator 10-11-2026; design/REVIEW.md, sectie *Frostglas
+ * in grote vensters*). Het venster van `Dialoog` is een doorschijnend vlak met een achtergrondvervaging
+ * en de deklaag eronder vervaagt sterker, zodat het venster als glas boven de pagina staat.
+ *
+ * De dekking van 88% is de grens: elke tekstkleur op het venster houdt daarmee minstens 4,5:1, ook waar
+ * het dashboard erachter donkere vlakken heeft (gemeten in `apps/web/src/app/glasContrast.test.ts`).
+ * Het effect is nooit de enige drager van betekenis; status blijft icoon + tekst + kleur (D-4).
+ *
+ * Uit zonder glas: `:root[data-glas="uit"]` (Instellingen → Over → Glas effect), het thema Hoog
+ * contrast, `prefers-reduced-transparency` en geforceerde systeemkleuren. Zonder ondersteuning voor
+ * `backdrop-filter` is het vlak effen: een doorschijnend vlak zonder vervaging zou de tekst laten
+ * wegvallen tegen wat erachter staat.
+ */
+.glas-paneel {
+  background-color: color-mix(in srgb, var(--color-surface-container-lowest) 88%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+}
+.glas-deklaag {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+:root[data-glas="uit"] .glas-paneel,
+:root[data-glas="uit"] .glas-deklaag,
+:root[data-theme="high-contrast"] .glas-paneel,
+:root[data-theme="high-contrast"] .glas-deklaag {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-glas="uit"] .glas-paneel,
+:root[data-theme="high-contrast"] .glas-paneel {
+  background-color: var(--color-surface-container-lowest);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glas-paneel {
+    background-color: var(--color-surface-container-lowest);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .glas-deklaag {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .glas-paneel {
+    background-color: Canvas;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .glas-deklaag {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .glas-paneel {
+    background-color: var(--color-surface-container-lowest);
+  }
+}
+@media print {
+  .glas-paneel,
+  .glas-deklaag {
+    background-color: #ffffff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/*
+ * Zacht glas: de vlakken. Alleen op het scherm; op papier geldt de afdrukreset (wit vlak, zwarte tekst). De gloed ligt op
+ * de paginaachtergrond (`--weergave-pagina`); kaarten, zijbalk, bovenbalk, commandobalk en statusbalk zijn matglas
+ * (het effen vlak van het thema op een deel van zijn dekking, met vervaging van wat erachter ligt). Menu's, invoervelden
+ * en vensters blijven effen; het venster van `Dialoog` houdt zijn eigen glas (GLAS-1).
+ *
+ * De achtergrondkleur van de vlakken staat buiten een laag, zodat zij de hulpklassen `bg-surface-container-lowest` van de
+ * componenten wint; de gradients staan in de laag `components` (de hulpklassen zetten geen `background-image`).
+ *
+ * Uit zonder glas: `:root[data-glas="uit"]` (Instellingen → Over → Glas effect), `prefers-reduced-transparency`,
+ * geforceerde systeemkleuren en een browser zonder `backdrop-filter`: de vlakken zijn dan effen en de gloed blijft staan.
+ * Het effect is nooit de enige drager van betekenis (D-4).
+ */
+@layer components {
+  @media screen {
+    :root[data-theme="zachtglas"] [data-weergave="pagina"]:where(:not([data-immersief], [data-immersief] *)) {
+      background-image: var(--weergave-pagina, none);
+    }
+    :root[data-theme="zachtglas"] .bg-primary:not(:disabled):where(:not([data-immersief], [data-immersief] *)) {
+      background-image: var(--weergave-knop, none);
+      transition: box-shadow 150ms ease;
+    }
+    :root[data-theme="zachtglas"] :is(button, a).bg-primary:not(:disabled):hover:where(:not([data-immersief], [data-immersief] *)) {
+      box-shadow: var(--weergave-gloed-knop, none);
+    }
+    :root[data-theme="zachtglas"] [data-weergave="logo"]:where(:not([data-immersief], [data-immersief] *)) {
+      background-image: var(--weergave-merk, none);
+    }
+    :root[data-theme="zachtglas"] :is([role="dialog"], [role="alertdialog"]):where(:not([data-immersief], [data-immersief] *)) {
+      box-shadow: var(--weergave-schaduw-venster, none);
+    }
+    :root[data-theme="zachtglas"] :is(input, select, textarea):focus-visible:where(:not([data-immersief], [data-immersief] *)) {
+      box-shadow: var(--weergave-focus, none);
+    }
+  }
+}
+@media screen {
+  :root[data-theme="zachtglas"] [data-kaart] {
+    background-color: color-mix(in srgb, var(--color-surface-container-lowest) var(--zachtglas-kaart), transparent);
+    -webkit-backdrop-filter: blur(var(--zachtglas-vervaging)) saturate(140%);
+    backdrop-filter: blur(var(--zachtglas-vervaging)) saturate(140%);
+    border-color: rgb(255 255 255 / 0.7);
+    box-shadow: var(--weergave-schaduw-kaart);
+  }
+  :root[data-theme="zachtglas"] [data-kaart][data-als-link]:hover {
+    background-color: color-mix(in srgb, var(--color-surface-container-lowest) 80%, transparent);
+  }
+  :root[data-theme="zachtglas"] :is([data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+    background-color: color-mix(in srgb, var(--color-surface-container-lowest) var(--zachtglas-balk), transparent);
+    -webkit-backdrop-filter: blur(calc(var(--zachtglas-vervaging) * 0.8)) saturate(140%);
+    backdrop-filter: blur(calc(var(--zachtglas-vervaging) * 0.8)) saturate(140%);
+    border-color: rgb(255 255 255 / 0.6);
+  }
+  /* De actieve menuregel: het huisblauw met witte tekst; pictogram en teller erven de kleur. */
+  :root[data-theme="zachtglas"] [data-weergave="zijbalk"] :is(a, button)[aria-current="page"] {
+    background-color: var(--color-primary);
+    background-image: var(--weergave-menu-actief, none);
+    box-shadow: none;
+    color: var(--color-on-primary);
+  }
+  :root[data-theme="zachtglas"] [data-weergave="zijbalk"] :is(a, button)[aria-current="page"] * {
+    color: inherit;
+  }
+}
+:root[data-theme="zachtglas"][data-glas="uit"] :is([data-kaart], [data-kaart][data-als-link]:hover, [data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+  background-color: var(--color-surface-container-lowest);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-theme="zachtglas"] :is([data-kaart], [data-kaart][data-als-link]:hover, [data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+    background-color: var(--color-surface-container-lowest);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  :root[data-theme="zachtglas"] :is([data-kaart], [data-kaart][data-als-link]:hover, [data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+    background-color: Canvas;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  :root[data-theme="zachtglas"] :is([data-kaart], [data-kaart][data-als-link]:hover, [data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+    background-color: var(--color-surface-container-lowest);
+  }
+}
+
+/*
+ * Loop: de vormen van de website. Alleen op het scherm; op papier geldt de afdrukreset. Kaarten 24 px, invoervelden 14 px,
+ * vensters 32 px; de bovenbalk, de zijbalk en de statusbalk zweven als licht doorschijnend vlak met 14 px vervaging en de
+ * bovenbalk krijgt het merkverloop als dunne band. Uit zonder glas: `:root[data-glas="uit"]`, `prefers-reduced-transparency`,
+ * geforceerde systeemkleuren en een browser zonder `backdrop-filter` (de vlakken zijn dan effen). Het effect is nooit de
+ * enige drager van betekenis (D-4).
+ */
+@media screen {
+  :root[data-theme="loop"] [data-kaart] {
+    border-radius: 24px;
+  }
+  :root[data-theme="loop"] :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]), select, textarea) {
+    border-radius: 14px;
+  }
+  :root[data-theme="loop"] :is([role="dialog"], [role="alertdialog"]):where(:not([data-immersief], [data-immersief] *)) {
+    border-radius: 32px;
+  }
+  :root[data-theme="loop"] :is([data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+    background-color: color-mix(in srgb, var(--color-surface-container-lowest) var(--loop-balk), transparent);
+    -webkit-backdrop-filter: blur(var(--loop-vervaging));
+    backdrop-filter: blur(var(--loop-vervaging));
+  }
+  :root[data-theme="loop"] [data-weergave="balk"]:where(:not([data-immersief], [data-immersief] *)) {
+    background-image: var(--weergave-merk, none);
+    background-size: 100% 3px;
+    background-position: left bottom;
+    background-repeat: no-repeat;
+  }
+}
+:root[data-theme="loop"][data-glas="uit"] :is([data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+  background-color: var(--color-surface-container-lowest);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-theme="loop"] :is([data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+    background-color: var(--color-surface-container-lowest);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  :root[data-theme="loop"] :is([data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+    background-color: Canvas;
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  :root[data-theme="loop"] :is([data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+    background-color: var(--color-surface-container-lowest);
+  }
+}
+
+/*
+ * Immersieve componenten: voorkeuren en toegankelijkheid gaan vóór het effect (THEMA-IMMERSIEF-1,
+ * docs/THEMA-IMMERSIEF-FO.md §5). Dit is de enige plek waar het thema boven het component gaat. De regels werken op
+ * `[data-immersief]` en alles daarbinnen en gebruiken `!important`, omdat de eigen opmaak van het component
+ * (vervaging, beweging) anders zou winnen; zij zetten alleen effecten uit, geen kleur of indeling.
+ *
+ * Beweging. "Alle animaties uit" (ANIM-1, `html.animaties-uit`) maakt elke animatie al direct klaar via de
+ * basisregel bovenaan; hier komen de aanwijshaken bij (kantelen en meeschuiven zetten waarden in de inline stijl).
+ * Er is sinds KEUZE-1-A6/B2 één schakelaar *Animaties*; er bestaat geen aparte categorie Premium meer. De regel
+ * hieronder herhaalt de basisregel buiten de laag voor de immersieve componenten: de animatie springt naar haar
+ * eindtoestand, zodat niets onzichtbaar blijft. `prefers-reduced-motion` volgt de app bewust niet (besluit operator 09-11-2026).
+ */
+:root.animaties-uit :is([data-immersief], [data-immersief] *),
+:root.animaties-uit :is([data-immersief], [data-immersief] *)::before,
+:root.animaties-uit :is([data-immersief], [data-immersief] *)::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+:root.animaties-uit :is([data-immersief][data-im-tilt], [data-immersief] [data-im-tilt]) {
+  --rx: 0deg !important;
+  --ry: 0deg !important;
+}
+:root.animaties-uit :is([data-immersief][data-im-magneet], [data-immersief] [data-im-magneet]) {
+  translate: none !important;
+}
+
+/*
+ * Matglas. Glas uit (`data-glas="uit"`), Hoog contrast, `prefers-reduced-transparency`, geforceerde systeemkleuren en
+ * een browser zonder `backdrop-filter`: geen vervaging en het glasvlak `--immersie-glas` wordt effen, net als
+ * `.glas-paneel` hierboven. Een component dat een vaste doorschijnende kleur gebruikt in plaats van het token, blijft
+ * doorschijnend; daarom vraagt het contract het token voor elk glasvlak.
+ */
+:root:is([data-glas="uit"], [data-theme="high-contrast"]),
+:root:is([data-glas="uit"], [data-theme="high-contrast"]) [data-immersief] {
+  --immersie-glas: var(--color-surface-container-lowest);
+}
+:root:is([data-glas="uit"], [data-theme="high-contrast"]) :is([data-immersief], [data-immersief] *),
+:root:is([data-glas="uit"], [data-theme="high-contrast"]) :is([data-immersief], [data-immersief] *)::before,
+:root:is([data-glas="uit"], [data-theme="high-contrast"]) :is([data-immersief], [data-immersief] *)::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-immersief] {
+    --immersie-glas: var(--color-surface-container-lowest);
+  }
+  :is([data-immersief], [data-immersief] *),
+  :is([data-immersief], [data-immersief] *)::before,
+  :is([data-immersief], [data-immersief] *)::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+@media (forced-colors: active) {
+  :root,
+  [data-immersief] {
+    --immersie-glas: Canvas;
+  }
+  :is([data-immersief], [data-immersief] *),
+  :is([data-immersief], [data-immersief] *)::before,
+  :is([data-immersief], [data-immersief] *)::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  :root,
+  [data-immersief] {
+    --immersie-glas: var(--color-surface-container-lowest);
+  }
+}
+
+/*
+ * Afdrukken: licht en zonder effecten. De stops worden de lichte waarden (de afdrukreset zet de kleurtokens al
+ * licht), gloed, glans en schaduw verdwijnen, glas is wit, en niets beweegt of vervaagt.
+ */
+@media print {
+  :root,
+  :root[data-theme],
+  [data-immersief] {
+    --immersie-thema-accent-1: #2b3bc4;
+    --immersie-thema-accent-2: #4a5cf0;
+    --immersie-thema-accent-3: #7a4fd0;
+    --immersie-thema-op-accent: #ffffff;
+    --immersie-glans: transparent;
+    --immersie-gloed: transparent;
+    --immersie-gloed-sterk: transparent;
+    --immersie-schaduw: transparent;
+    --immersie-glas: #ffffff;
+  }
+  :is([data-immersief], [data-immersief] *),
+  :is([data-immersief], [data-immersief] *)::before,
+  :is([data-immersief], [data-immersief] *)::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+}
+
+/*
+ * Loop: de vormen van de huisstijl (kaarten 24px, velden 14px, ronde knoppen, zachte kaartschaduw) en de indeling:
+ * de grote vlakken zijn vierkant en zweven met witruimte op het papier; de kopbalk en de commandobalk vormen samen
+ * één kop. Bewust buiten een laag: Tailwind-hulpklassen (`rounded-md`) zouden een regel in een laag anders
+ * overschrijven. Alleen op het scherm en alleen in dit thema; de andere thema's en de afdruk veranderen niet.
+ */
+@media screen {
+  :root[data-theme="loop"] :is(button, a):is(.anim-druk, .min-h-11).rounded-md:not(.w-full, [role="menuitem"], [role="tab"], [aria-current]):where(:not([data-immersief], [data-immersief] *)) {
+    border-radius: 999px;
+  }
+  :root[data-theme="loop"] :is(input:not([type="checkbox"], [type="radio"]), select, textarea):where(:not([data-immersief], [data-immersief] *)) {
+    border-radius: 14px;
+  }
+  :root[data-theme="loop"] [data-kaart]:where(:not([data-immersief], [data-immersief] *)),
+  :root[data-theme="loop"] [data-ikwil-tegel] {
+    border-radius: 24px;
+  }
+  :root[data-theme="loop"] [data-kaart]:where(:not([data-immersief], [data-immersief] *)) {
+    border-color: transparent;
+    box-shadow: 0 1px 0 #0b0b0d08, 0 18px 40px -34px #0b0b0d59;
+  }
+  :root[data-theme="loop"] [data-kaart-accent]:where(:not([data-immersief], [data-immersief] *)) {
+    left: 1.5rem;
+    right: 1.5rem;
+    border-radius: 0 0 999px 999px;
+  }
+
+  :root[data-theme="loop"] [data-weergave="pagina"] {
+    padding: 0.75rem;
+    row-gap: 0;
+  }
+  :root[data-theme="loop"] [data-weergave="pagina"] :is([data-weergave="balk"], [data-weergave="commandobalk"], [data-weergave="zijbalk"], footer[aria-label]) {
+    border: 1px solid transparent;
+    border-radius: 0;
+    box-shadow: 0 1px 0 #0b0b0d08, 0 18px 40px -34px #0b0b0d59;
+  }
+  :root[data-theme="loop"] [data-weergave="pagina"] [data-weergave="commandobalk"] {
+    margin-bottom: 0.75rem;
+    border-top: 1px solid var(--color-outline-variant);
+  }
+  :root[data-theme="loop"] [data-weergave="pagina"] [data-weergave="werkrij"] {
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+}

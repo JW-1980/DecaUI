@@ -1,0 +1,140 @@
+[
+  {
+    "regel": "tabel",
+    "pad": "apps/web/src/paginas/TijdvakAfsluitlijstKaart.tsx",
+    "aantal": 1,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Tabel of DataTabel uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "tabel",
+    "pad": "apps/web/src/paginas/controle/Acc60BtwControles.tsx",
+    "aantal": 4,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Tabel of DataTabel uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "tabel",
+    "pad": "apps/web/src/paginas/controle/Acc60Controlespoor.tsx",
+    "aantal": 6,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Tabel of DataTabel uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "tabel",
+    "pad": "apps/web/src/paginas/controle/Acc60Eliminatielijst.tsx",
+    "aantal": 2,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Tabel of DataTabel uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "tabel",
+    "pad": "apps/web/src/paginas/controle/Acc60FiscaleSignalen.tsx",
+    "aantal": 5,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Tabel of DataTabel uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "tabel",
+    "pad": "apps/web/src/paginas/controle/Acc60Kastelling.tsx",
+    "aantal": 3,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Tabel of DataTabel uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "tabel",
+    "pad": "apps/web/src/paginas/controle/Acc60Saldobevestigingen.tsx",
+    "aantal": 1,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Tabel of DataTabel uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "tabel",
+    "pad": "apps/web/src/paginas/controle/Acc60Voorraadtelling.tsx",
+    "aantal": 3,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Tabel of DataTabel uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "tabel",
+    "pad": "apps/web/src/paginas/kantoor/Acc60Bulkoverzichten.tsx",
+    "aantal": 1,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Tabel of DataTabel uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "tabel",
+    "pad": "apps/web/src/paginas/kantoor/Acc60Sjablonen.tsx",
+    "aantal": 1,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Tabel of DataTabel uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "tabel",
+    "pad": "apps/web/src/paginas/kantoor/Acc60Vraagherinneringen.tsx",
+    "aantal": 1,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Tabel of DataTabel uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "keuzelijst",
+    "pad": "apps/web/src/paginas/ExportcentrumPagina.tsx",
+    "aantal": 2,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Keuzelijst uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "keuzelijst",
+    "pad": "apps/web/src/paginas/PraktijkVoorstelKaart.tsx",
+    "aantal": 2,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Keuzelijst uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "keuzelijst",
+    "pad": "apps/web/src/paginas/controle/Acc60BtwControles.tsx",
+    "aantal": 2,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Keuzelijst uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "keuzelijst",
+    "pad": "apps/web/src/paginas/controle/Acc60Controlespoor.tsx",
+    "aantal": 1,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Keuzelijst uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "keuzelijst",
+    "pad": "apps/web/src/paginas/controle/Acc60FiscaleSignalen.tsx",
+    "aantal": 1,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Keuzelijst uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "keuzelijst",
+    "pad": "apps/web/src/paginas/kantoor/Acc60Bulkoverzichten.tsx",
+    "aantal": 1,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Keuzelijst uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "tekstvak",
+    "pad": "apps/web/src/assistent/AssistentAppPagina.tsx",
+    "aantal": 1,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Tekstvak uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "tekstvak",
+    "pad": "apps/web/src/paginas/GiftenPagina.tsx",
+    "aantal": 1,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Tekstvak uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "tekstvak",
+    "pad": "apps/web/src/paginas/kantoor/Acc60Sjablonen.tsx",
+    "aantal": 1,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Tekstvak uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "tekstvak",
+    "pad": "apps/web/src/paginas/kantoor/Acc60Vraagherinneringen.tsx",
+    "aantal": 1,
+    "reden": "Nieuw uit origin/main (merge 25-11-2026, 545 commits); nog niet omgezet naar het gedeelde component Tekstvak uit @boekhouder/ui. Open punt in VOORTGANG.md: omzetten en deze uitzondering verwijderen."
+  },
+  {
+    "regel": "tabel",
+    "pad": "apps/web/src/paginas/LeveringenPagina.tsx",
+    "aantal": 1,
+    "reden": "Afdruklayout van de pakbon (de tabel in het printvenster met de regels van de levering), geen schermtabel: afdrukken vraagt een eigen vaste kolomopbouw zonder sorteren, zoeken, paginering of schermstijl van Tabel of DataTabel. Terechte uitzondering; bij een toekomstig gedeeld afdrukcomponent voor pakbonnen opnieuw beoordelen."
+  },
+  {
+    "regel": "dialoog",
+    "pad": "apps/web/src/paginas/MeldingenPagina.tsx",
+    "aantal": 2,
+    "reden": "Geen eigen dialoog: de twee voorkomens zijn de CSS-selector '[role=\"dialog\"]' in de sneltoetsafhandeling, die nagaat of een ander venster open is (MC-VENSTER-1). Het venster zelf is de Dialoog uit @boekhouder/ui."
+  }
+]
