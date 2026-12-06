@@ -1,4 +1,4 @@
-import type { SyncStatus } from "@boekhouder/contracts";
+import type { SyncStatus } from "../contracten";
 import { AlertTriangle, ArrowDownUp, CheckCircle2, CloudOff, RefreshCw } from "lucide-react";
 import type { ReactNode } from "react";
 import { Statusitem, type StatusitemToon } from "./Statusitem";

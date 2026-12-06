@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import type { Revisie } from "@boekhouder/contracts";
+import type { Revisie } from "../contracten";
 import { Revisiehistorie } from "../index";
 
 function revisie(over: Partial<Revisie> = {}): Revisie {

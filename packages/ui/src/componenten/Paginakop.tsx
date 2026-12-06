@@ -65,8 +65,10 @@ export function Paginakop({ titel, intro, introMeer, acties, hulp, terug, status
           )}
         </div>
       ) : null}
-      <div className="grid items-end gap-3 @4xl:grid-cols-[minmax(0,1fr)_max-content]">
-        <div>
+      {/* Titel en acties delen een regel zolang de titel minstens 20rem houdt; anders gaan de acties eronder. Een
+          raster met `max-content` voor de acties drukte de titel bij veel filtervelden tot één woord per regel. */}
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0 flex-[1_1_20rem]">
           {hulp || status ? (
             <div className="flex flex-wrap items-center gap-2">
               <h1 className={compact ? "text-headline-md text-on-surface" : "text-headline-lg text-on-surface"}>{titel}</h1>
@@ -86,7 +88,7 @@ export function Paginakop({ titel, intro, introMeer, acties, hulp, terug, status
             )
           ) : null}
         </div>
-        {acties ? <div className="flex flex-wrap items-center gap-2 @4xl:justify-end print:hidden">{acties}</div> : null}
+        {acties ? <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2 print:hidden">{acties}</div> : null}
       </div>
     </div>
   );

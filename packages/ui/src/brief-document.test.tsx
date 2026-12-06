@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import type { ZakelijkeBrief } from "@boekhouder/contracts";
+import type { ZakelijkeBrief } from "./contracten";
 import { BriefDocument } from "./componenten/BriefDocument";
 
 const testBrief: ZakelijkeBrief = {

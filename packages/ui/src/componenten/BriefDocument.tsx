@@ -2,14 +2,18 @@ import type { ReactNode } from "react";
 import {
   DONKERE_INKT,
   isGeldigeHexKleur,
+  maakRegioRegisterRegels,
+  maakStatutaireRegisterzin,
   merkTekstKleur,
+  standaardDocumentTaalVoorRegio,
   vulBriefIndelingAan,
   type ActieveHuisstijl,
   type BriefIndeling,
   type BriefSectie,
+  type DocumentTaal,
   type SjabloonRegio,
   type ZakelijkeBrief,
-} from "@boekhouder/contracts";
+} from "../contracten";
 import { formatDatum } from "../format";
 import { Melding } from "./Status";
 
@@ -119,6 +123,43 @@ const BRIEF_LABELS_PER_REGIO: Record<SjabloonRegio, BriefLabels> = {
   },
 };
 
+function briefLabelsVoorRegioEnTaal(regio: SjabloonRegio, taal: DocumentTaal): BriefLabels {
+  const thuisLand = regio === "EU" ? "" : regio;
+  if (taal === "fr") {
+    return {
+      kvk: "BCE / KBO",
+      btw: "TVA",
+      iban: "IBAN",
+      email: "E-mail",
+      tel: "Tél.",
+      tav: "À l'attention de",
+      datum: "Date",
+      kenmerk: "Notre référence",
+      factuurNummer: "Facture n°",
+      vervalDatum: "Échéance",
+      betreft: "Objet",
+      vorderingTitel: "Aperçu de la créance",
+      openstaandBedrag: "Montant ouvert",
+      incassokosten:
+        regio === "BE"
+          ? "Indemnité forfaitaire / frais de recouvrement"
+          : "Frais de recouvrement",
+      bijlagen: "Annexes",
+      thuisLand,
+    };
+  }
+  if (taal === "de") {
+    return { ...BRIEF_LABELS_PER_REGIO.DE, thuisLand };
+  }
+  if (taal === "en") {
+    return { ...BRIEF_LABELS_PER_REGIO.EU, thuisLand };
+  }
+  if (regio === "BE") {
+    return BRIEF_LABELS_PER_REGIO.BE;
+  }
+  return { ...BRIEF_LABELS_PER_REGIO.NL, thuisLand };
+}
+
 export interface AdresblokProps {
   naam: string;
   adres: string;
@@ -177,6 +218,8 @@ export interface BriefDocumentProps {
   brief: ZakelijkeBrief;
   /** Regio voor gelokaliseerde documentlabels op het papier (NL, BE, DE, EU). Standaard NL. */
   regio?: SjabloonRegio;
+  /** Optionele documenttaal (`nl`, `fr`, `de`, `en`); overschrijft de standaardtaal van de regio. */
+  taal?: DocumentTaal;
   /** Actieve of bevroren huisstijl (kleuren, lettertype, marge, koppositie, logo en voettekst). */
   huisstijl?: Partial<ActieveHuisstijl> | null;
   /** Volgorde en zichtbaarheid van de DIN 5008-onderdelen. */
@@ -206,7 +249,8 @@ export interface BriefDocumentProps {
  */
 export function BriefDocument({
   brief,
-  regio = "NL",
+  regio,
+  taal,
   huisstijl,
   briefIndeling,
   lettergroottePt,
@@ -218,10 +262,28 @@ export function BriefDocument({
   bijlagenTitel,
 }: BriefDocumentProps) {
   const { afzender, geadresseerde } = brief;
-  const labels = BRIEF_LABELS_PER_REGIO[regio] ?? BRIEF_LABELS_PER_REGIO.NL;
-  const effectieveBijlagenTitel = bijlagenTitel ?? labels.bijlagen;
-
   const stijl = huisstijl ?? {};
+  const effectieveRegio: SjabloonRegio = regio ?? stijl.regioProfiel ?? "NL";
+  const effectieveTaal: DocumentTaal =
+    taal ??
+    brief.taal ??
+    stijl.documentTaal ??
+    standaardDocumentTaalVoorRegio(effectieveRegio);
+  const labels = briefLabelsVoorRegioEnTaal(effectieveRegio, effectieveTaal);
+  const effectieveBijlagenTitel = bijlagenTitel ?? labels.bijlagen;
+  const effectieveRegisters = afzender.regioRegisters ?? stijl.regioRegisters ?? null;
+  const registerRegels = maakRegioRegisterRegels({
+    regio: effectieveRegio,
+    taal: effectieveTaal,
+    regioRegisters: effectieveRegisters,
+  });
+  const statutaireRegisterzin = maakStatutaireRegisterzin(
+    effectieveRegio,
+    effectieveTaal,
+    effectieveRegisters,
+  );
+  const toonLegacyKvk =
+    stijl.toonKvk !== false && Boolean(afzender.kvk) && registerRegels.length === 0;
   const primaireKleur = stijl.primaireKleur ?? null;
   const accentKleur = stijl.accentKleur ?? primaireKleur;
   const lettertype = stijl.lettertype ? BRIEF_LETTERTYPEN[stijl.lettertype] : undefined;
@@ -317,11 +379,16 @@ export function BriefDocument({
         </div>
 
         <div className={`text-body-sm text-on-surface-variant ${metaUitlijning} space-y-0.5`}>
-          {afzender.kvk ? (
+          {toonLegacyKvk ? (
             <p>
               {labels.kvk}: {afzender.kvk}
             </p>
           ) : null}
+          {registerRegels.map((r) => (
+            <p key={`${r.label}-${r.waarde}`}>
+              {r.kortLabel ? `${r.kortLabel}: ${r.waarde}` : `${r.label}: ${r.waarde}`}
+            </p>
+          ))}
           {afzender.btwId ? (
             <p>
               {labels.btw}: {afzender.btwId}
@@ -567,7 +634,9 @@ export function BriefDocument({
           );
         }
         break;
-      case "voettekst":
+      case "voettekst": {
+        const toonStatutaireZin =
+          statutaireRegisterzin && (!voetnoot || !voetnoot.includes(statutaireRegisterzin));
         gerenderdeSecties.push(
           <footer
             key="voettekst"
@@ -576,15 +645,24 @@ export function BriefDocument({
             style={isGeldigeHexKleur(primaireKleur) ? { borderColor: primaireKleur } : undefined}
           >
             {voetnoot ? <p className="text-on-surface-variant">{voetnoot}</p> : null}
+            {toonStatutaireZin ? (
+              <p className="text-on-surface-variant">{statutaireRegisterzin}</p>
+            ) : null}
             <div className="flex flex-wrap justify-between gap-2">
               <span>{afzender.naam}</span>
-              <span>{afzender.iban ? `${labels.iban}: ${afzender.iban}` : ""}</span>
-              <span>{afzender.kvk ? `${labels.kvk}: ${afzender.kvk}` : ""}</span>
-              <span>{afzender.btwId ? `${labels.btw}: ${afzender.btwId}` : ""}</span>
+              {afzender.iban ? <span>{`${labels.iban}: ${afzender.iban}`}</span> : null}
+              {toonLegacyKvk ? <span>{`${labels.kvk}: ${afzender.kvk}`}</span> : null}
+              {registerRegels.map((r) => (
+                <span key={`${r.label}-${r.waarde}`}>
+                  {r.kortLabel ? `${r.kortLabel}: ${r.waarde}` : `${r.label}: ${r.waarde}`}
+                </span>
+              ))}
+              {afzender.btwId ? <span>{`${labels.btw}: ${afzender.btwId}`}</span> : null}
             </div>
           </footer>,
         );
         break;
+      }
     }
   }
 
@@ -601,7 +679,9 @@ export function BriefDocument({
       ) : null}
 
       <article
-        data-regio={regio}
+        lang={effectieveTaal}
+        data-regio={effectieveRegio}
+        data-taal={effectieveTaal}
         className={`briefdocument sjabloon-document-preview mx-auto bg-surface-container-lowest text-on-surface p-8 sm:p-12 text-body-md border border-outline-variant shadow-sm transition-all rounded-lg print:border-none print:shadow-none print:p-0 print:m-0 print:w-full ${
           printModus ? "max-w-[210mm] min-h-[297mm]" : "w-full"
         }`}

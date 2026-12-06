@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import type { AiKnopToestand } from "@boekhouder/contracts";
+import type { AiKnopToestand } from "./contracten";
 import { act, fireEvent } from "@testing-library/react";
 import {
   AI_CENTRUM_HREF,

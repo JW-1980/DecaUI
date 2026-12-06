@@ -1,7 +1,7 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Sorteerbaar, SorteerKop, TabelGeenResultaat, TabelWerkbalk, useSorteerStaat, useTabelSortering } from "../index";
+import { Sorteerbaar, SorteerKeuze, SorteerKop, TabelGeenResultaat, TabelWerkbalk, useSorteerStaat, useTabelSortering } from "../index";
 import { controleerToegankelijkheid } from "../test/axe";
 
 const DATA = [
@@ -268,5 +268,18 @@ describe("useSorteerStaat (hiërarchische tabel)", () => {
     expect(screen.getByRole("columnheader", { name: /Rekening/ })).toHaveAttribute("aria-sort", "descending");
     expect(rijtekst()[1]).toBe("0200100.00");
     expect(rijtekst().at(-1)).toBe("Totaal355.00");
+  });
+});
+
+describe("SorteerKeuze", () => {
+  it("zet kolom en richting en terug naar de standaardvolgorde", () => {
+    const wijzig = vi.fn();
+    render(<SorteerKeuze kolommen={[{ id: "k0", label: "Periode" }]} staat={{ kolom: "k0", richting: "aflopend" }} onWijzig={wijzig} />);
+    const lijst = screen.getByLabelText("Sorteren") as HTMLSelectElement;
+    expect(lijst.value).toBe("k0:aflopend");
+    fireEvent.change(lijst, { target: { value: "k0:oplopend" } });
+    expect(wijzig).toHaveBeenLastCalledWith({ kolom: "k0", richting: "oplopend" });
+    fireEvent.change(lijst, { target: { value: "" } });
+    expect(wijzig).toHaveBeenLastCalledWith(null);
   });
 });

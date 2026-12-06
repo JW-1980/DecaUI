@@ -1,4 +1,4 @@
-import { alsAppFout } from "@boekhouder/contracts";
+import { alsAppFout } from "../contracten";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Dialoog } from "./Dialoog";
 import { Knop } from "./Knop";
