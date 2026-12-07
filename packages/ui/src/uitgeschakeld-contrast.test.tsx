@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { Knop, type KnopVariant } from "./componenten/Knop";
 
@@ -10,7 +11,7 @@ import { Knop, type KnopVariant } from "./componenten/Knop";
  * dat vlak niet en stonden daar zwart op zwart (1,00:1). De test leest de echte tokens en de echte klassen van
  * `Knop`, bepaalt het vlak onder de uitgeschakelde tekst en meet het contrast.
  */
-const CSS = readFileSync(resolve(process.cwd(), "src/tokens.css"), "utf8");
+const CSS = readFileSync(resolve(fileURLToPath(new URL(".", import.meta.url)), "tokens.css"), "utf8");
 const TOKEN = /--color-([a-z0-9-]+):\s*(#[0-9a-fA-F]{6})\s*;/g;
 
 function tokens(selector: string): Map<string, string> {

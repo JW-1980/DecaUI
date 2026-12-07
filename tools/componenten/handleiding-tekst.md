@@ -25,7 +25,7 @@ bevestiging, een kanteling, een rimpel bij klikken).
 
 Dit document is **gegenereerd** door `tools/componenten/genereer-handleiding.mjs`. Wijzig de generator, deze
 bron (`tools/componenten/handleiding-tekst.md`) of de koppeling (`tools/componenten/component-koppeling.mjs`), niet
-het gegenereerde bestand. `pnpm componenten:handleiding` controleert dat het document actueel is.
+het gegenereerde bestand. `pnpm componenten:handleiding` controleert dat het document actueel is (alleen in boekhouderv3; in DecaUI: `npm run handleiding`, weigert hier zonder apps/).
 
 ## 2. De catalogus bekijken
 
@@ -119,7 +119,7 @@ Volg deze stappen in deze volgorde. Een stap overslaan maakt de oplevering onvol
    `genereer-catalogus.mjs`) en aan [`COMPONENTEN.md`](COMPONENTEN.md). Haal de variant pas uit het immersieve
    blok als een besluit dat zegt; anders noemt de catalogus hem "gebouwd" in de noot.
 9. **Poorten.** Draai en rapporteer met de uitvoer (`CLAUDE.md` §6.2):
-   `pnpm componenten:controleer`, `pnpm componenten:gebruik`,
+   `pnpm componenten:controleer`, `pnpm componenten:gebruik` (alleen in boekhouderv3; in DecaUI: `npm run handleiding`, weigert hier zonder apps/),
    `pnpm --filter @boekhouder/ui typecheck`, `lint` en `test`, en dezelfde drie voor elk geraakt app-pakket
    (`@boekhouder/web`, `@boekhouder/mobiel`). Raakt het een scherm, dan ook Playwright. Een deelrun heet
    **gedeeltelijk**.
@@ -170,7 +170,7 @@ componenten").
 **Importeer altijd uit `@boekhouder/ui`**, niet via een relatief pad naar `packages/ui/src`. De telling van het
 gebruik hieronder kijkt alleen naar imports uit `@boekhouder/ui`.
 
-**De gebruikscontrole** (`pnpm componenten:gebruik`, bron `tools/componenten/controleer-gebruik.mjs`) kent drie
+**De gebruikscontrole** (`pnpm componenten:gebruik` (alleen in boekhouderv3; in DecaUI: `npm run handleiding`, weigert hier zonder apps/), bron `tools/componenten/controleer-gebruik.mjs`) kent drie
 niveaus:
 
 - *blokkeert*: er bestaat al een gedeeld component (nu `<table>` → Tabel of DataTabel, `<select>` → Keuzelijst,

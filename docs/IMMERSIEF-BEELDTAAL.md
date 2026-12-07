@@ -4,7 +4,7 @@ Status: `VOORSTEL` (ontwerp, 25-11-2026). De regels en de keuze zijn een voorste
 product gebouwd. Wel gebouwd (25-11-2026): de catalogus toont de keuze per variant en bewaakt haar met een test (§13,
 punten 12 en 13); de beslispunten staan ook op een beslispagina voor de operator.
 Gegevensbestand: [`tools/componenten/immersief/keuze.json`](../tools/componenten/immersief/keuze.json). Achtergrond:
-[`IMMERSIEF-HANDLEIDING.md`](IMMERSIEF-HANDLEIDING.md), [`ANIMATIES-FO.md`](ANIMATIES-FO.md),
+[`IMMERSIEF-HANDLEIDING.md`](IMMERSIEF-HANDLEIDING.md), `ANIMATIES-FO.md` (boekhouderv3: ANIMATIES-FO.md),
 [`THEMA-IMMERSIEF-FO.md`](THEMA-IMMERSIEF-FO.md), [`tools/componenten/immersief/README.md`](../tools/componenten/immersief/README.md).
 
 ## 1. Het probleem
@@ -302,8 +302,8 @@ beslispagina voor de operator (CLAUDE.md §4.14), samen met de open vragen van `
 - Microsoft Learn, *Motion in Windows*: <https://learn.microsoft.com/en-us/windows/apps/design/motion/>
 - W3C, *Understanding SC 2.2.2 Pause, Stop, Hide*: <https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html>
 - W3C, *Understanding SC 2.3.3 Animation from Interactions*: <https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html>
-- In de repository: [`ANIMATIES-FO.md`](ANIMATIES-FO.md) §1, §4 en §7; [`THEMA-IMMERSIEF-FO.md`](THEMA-IMMERSIEF-FO.md) §5, §8 en §10;
-  [`UI-UX-ONTWERPSPECIFICATIE.md`](../ui-ux/UI-UX-ONTWERPSPECIFICATIE.md) §1, §2 en §5;
+- In de repository: `ANIMATIES-FO.md` (boekhouderv3: ANIMATIES-FO.md) §1, §4 en §7; [`THEMA-IMMERSIEF-FO.md`](THEMA-IMMERSIEF-FO.md) §5, §8 en §10;
+  `UI-UX-ONTWERPSPECIFICATIE.md` (boekhouderv3: ../ui-ux/UI-UX-ONTWERPSPECIFICATIE.md) §1, §2 en §5;
   `packages/ui/src/animaties/voorkeur.ts` en `packages/ui/src/animaties.css`.
 
 ## 15. Keuze per component

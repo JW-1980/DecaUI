@@ -1,11 +1,15 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { controleerToegankelijkheid } from "../test/axe";
 import { installeerNepIntersectionObserver } from "../test/intersectionObserver";
 import { BANNER_AFBEELDINGEN, BANNER_AFBEELDINGEN_DONKER, BannerKaart, isBannerAfbeelding } from "./BannerKaart";
 import { VERTONING_ZICHTBAAR_DEEL, VERTONING_ZICHTBAAR_MS } from "./useZichtbareVertoning";
+
+/** packages/ui/src, onafhankelijk van de werkmap waarin de test start. */
+const SRC_MAP = resolve(fileURLToPath(new URL(".", import.meta.url)), "..");
 
 const UITLEG = {
   knopLabel: "Waarom zie ik dit?",
@@ -85,7 +89,7 @@ describe("BannerKaart (DG-B29)", () => {
     expect(bestanden).toHaveLength(6);
     for (const sleutel of bestanden) {
       // Vitest draait vanuit packages/ui (in jsdom is import.meta.url geen file-URL).
-      const svg = readFileSync(resolve(process.cwd(), "src/assets/banners", `${sleutel}.svg`), "utf8");
+      const svg = readFileSync(resolve(SRC_MAP, "assets/banners", `${sleutel}.svg`), "utf8");
       expect(svg).toContain('width="728" height="90"');
       for (const verboden of ["<animate", "<script", "href=", "@keyframes", "url(", "<text"]) {
         expect(svg, `${sleutel} bevat ${verboden}`).not.toContain(verboden);
@@ -95,7 +99,7 @@ describe("BannerKaart (DG-B29)", () => {
 });
 
 describe("BannerKaart: vormgeving volgens het Stitch-ontwerp (B-12, UI-spec §5.9b)", () => {
-  const css = readFileSync(resolve(process.cwd(), "src/tokens.css"), "utf8");
+  const css = readFileSync(resolve(SRC_MAP, "tokens.css"), "utf8");
 
   it("heeft naast het lichte beeld een eigen donker beeld per plaatshouder, uit lokale bestanden", () => {
     const { container } = kaart({ afbeelding: "plaatshouder-2" });
@@ -123,7 +127,7 @@ describe("BannerKaart: vormgeving volgens het Stitch-ontwerp (B-12, UI-spec §5.
   it("de donkere SVG's gebruiken alleen kleuren uit het donkere tokenblok", () => {
     const blok = css.slice(css.indexOf(':root[data-theme="dark"]'), css.indexOf(':root[data-theme="high-contrast"]')).toLowerCase();
     for (const sleutel of Object.keys(BANNER_AFBEELDINGEN)) {
-      const svg = readFileSync(resolve(process.cwd(), "src/assets/banners", `${sleutel}-donker.svg`), "utf8").toLowerCase();
+      const svg = readFileSync(resolve(SRC_MAP, "assets/banners", `${sleutel}-donker.svg`), "utf8").toLowerCase();
       for (const kleur of svg.match(/#[0-9a-f]{6}/g) ?? []) {
         expect(blok, `${sleutel}-donker gebruikt ${kleur}`).toContain(kleur);
       }

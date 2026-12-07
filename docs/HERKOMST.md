@@ -40,7 +40,7 @@ De pakketbeheerder is npm met workspaces (`packages/ui`, `packages/weergave`). E
 - Alle overige onderdelen van boekhouderv3, waaronder `apps/`, `server/`, `crates/`, `design/`, `ui-ux/`, `docs/BESLUITEN.md` en de rest van `data/` en `ai/`.
 - `packages/contracts`, `ai/` en `data/sjablonen`.
 - Licentiebestand van de bron: boekhouderv3 heeft geen licentiebestand.
-- Overzicht van licenties van afhankelijkheden (third-party notices): nog niet samengesteld.
+- Licenties van afhankelijkheden: samengesteld in `THIRD-PARTY-NOTICES.md` (278 pakketten uit `package-lock.json`). Aandachtspunten daarin: `claygl` heeft een onbekende licentie, `axe-core` (dev) is MPL-2.0 en een aantal pakketten levert geen licentiebestand mee. Dit is niet juridisch beoordeeld.
 
 ## Status van verificatie
 
@@ -56,11 +56,11 @@ De pakketbeheerder is npm met workspaces (`packages/ui`, `packages/weergave`). E
 
 ## Gebroken verwijzingen in de gekopieerde documenten
 
-Ongeveer 270 linkdoelen in de gekopieerde documenten wijzen naar bestanden die alleen in boekhouderv3 bestaan en hier niet zijn gekopieerd. Het gaat vooral om `../apps/...`, verder om `BESLUITEN.md`, `ANIMATIES-FO.md`, `STITCH_POLICY.md`, `design/REVIEW.md`, `ai/AGENTEN.md`, `ui-ux/...`, `server/...` en `data/...csv`. Ze zijn niet aangepast, omdat de documenten anders van de bron zouden afwijken.
+Ongeveer 270 linkdoelen in de gekopieerde documenten wijzen naar bestanden die alleen in boekhouderv3 bestaan en hier niet zijn gekopieerd. Het gaat vooral om `../apps/...`, verder om `BESLUITEN.md`, `ANIMATIES-FO.md`, `STITCH_POLICY.md`, `design/REVIEW.md`, `ai/AGENTEN.md`, `ui-ux/...`, `server/...` en `data/...csv`. In `docs/*.md` zijn deze links omgezet naar gewone tekst met de vermelding `(boekhouderv3: <pad>)`, zodat ze niet als werkende links verschijnen. `docs/componenten.html` is niet aangepast. De documenten wijken hierdoor van de bron af.
 
 ## Open vragen
 
 1. Licentie: `LICENSE.md` is een niet-commerciële, source-available licentie met oningevulde plaatshouders (contact, toepasselijk recht). Boekhouderv3 heeft geen licentiebestand. Of de gekopieerde code onder deze licentie mag vallen, is een open vraag voor de eigenaar en is hier niet besloten.
-2. Hoe moeten de gebroken verwijzingen worden afgehandeld (laten staan, herschrijven of de doeldocumenten alsnog kopiëren)? Niet besloten.
+2. Moeten de doeldocumenten uit boekhouderv3 alsnog worden gekopieerd? De verwijzingen zijn nu tekst; dit is niet besloten.
 3. Hoe wordt de kopie bijgehouden ten opzichte van de bron? Niet besloten.
 4. E-mailadressen en persoonsgegevens in demo-data zijn alleen geneutraliseerd door vervanging van het domein; dat zij fictief zijn, is niet geverifieerd.

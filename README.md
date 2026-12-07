@@ -13,6 +13,7 @@ document voordat je iets uit dit repository gebruikt of aanpast.
 - `packages/weergave`: weergavelogica
 - `tools/componenten`: catalogusgenerator en immersieve varianten
 - `docs/`, `design/`, `data/koppelingen/`: componentdocumentatie, ontwerpsysteem, beeldtaal en testgegevens
+- [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md): licenties van pakketten van derden en de genoemde lettertypen
 
 ## Installeren
 

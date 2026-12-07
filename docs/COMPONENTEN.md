@@ -236,7 +236,7 @@ tests: `verfijningen.test.ts` (9 tests) en `verfijningen-componenten.test.tsx` (
 
 Op verzoek van de operator zijn kaarten, vensters, meerstapsformulieren en invoervelden opvallender en
 meeslepender gemaakt. De ontwerpen staan in Stitch-project `13070974347343456167`; het verdict en de
-herkomst staan in [`design/REVIEW.md`](../design/REVIEW.md), sectie *Componenten: uitgesproken en
+herkomst staan in `design/REVIEW.md` (boekhouderv3: ../design/REVIEW.md), sectie *Componenten: uitgesproken en
 meeslepend*. De drie referentiebladen zijn:
 
 - `design/stitch/componenten-immersief-01-kaarten-invoer.{png,html}` (licht);

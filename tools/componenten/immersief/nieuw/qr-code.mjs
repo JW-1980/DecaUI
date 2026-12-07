@@ -10,7 +10,17 @@ const N = "nw-qr-code-";
 const X = "im-x-qr-code-";
 
 const require = createRequire(import.meta.url);
-const qrcode = require(fileURLToPath(new URL("../../../../packages/ui/node_modules/qrcode-generator/dist/qrcode.js", import.meta.url)));
+const zoekPaden = [
+  fileURLToPath(new URL("../../../../packages/ui/", import.meta.url)),
+  fileURLToPath(new URL("../../../../", import.meta.url)),
+];
+let qrcodePad;
+try {
+  qrcodePad = require.resolve("qrcode-generator", { paths: zoekPaden });
+} catch {
+  throw new Error("Het pakket qrcode-generator is niet gevonden (gezocht in packages/ui en in de hoofdmap). Draai eerst `npm install` in de hoofdmap van de repository.");
+}
+const qrcode = require(qrcodePad);
 
 const RAND = 4; // stille zone van vier modules (QR-norm)
 const VOORBEELD = "VOORBEELD: geen echte koppelcode";

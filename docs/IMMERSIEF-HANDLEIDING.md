@@ -66,11 +66,11 @@ Volg deze stappen in deze volgorde. Een stap overslaan maakt de oplevering onvol
    besluit, geen bonus.
 2. **Ontwerp laten accepteren** (`CLAUDE.md` §4.12, besluit ONTWERP-REGIE-1). Claude maakt het ontwerp op het
    ontwerpsysteem, toont de operator schermafbeeldingen (licht, donker, telefoonbreedte) en legt het verdict van de
-   operator (`ACCEPTED`, `ACCEPTED WITH NOTES` of `REJECTED`) vast in [`design/REVIEW.md`](../design/REVIEW.md).
+   operator (`ACCEPTED`, `ACCEPTED WITH NOTES` of `REJECTED`) vast in `design/REVIEW.md` (boekhouderv3: ../design/REVIEW.md).
    Stitch is niet meer verplicht; wordt het als hulpmiddel gebruikt, dan geldt
-   [`STITCH_POLICY.md`](../STITCH_POLICY.md). Zonder geaccepteerd ontwerp wordt niets gebouwd.
+   `STITCH_POLICY.md` (boekhouderv3: ../STITCH_POLICY.md). Zonder geaccepteerd ontwerp wordt niets gebouwd.
 3. **Besluit vastleggen waar nodig.** Raakt de variant een productbrede keuze (beweging, glas, kleur, de rol van
-   AI), leg dan een besluit vast in [`BESLUITEN.md`](BESLUITEN.md) met de plaatshouder `## NIEUW.` (§0.7 D4,
+   AI), leg dan een besluit vast in `BESLUITEN.md` (boekhouderv3: BESLUITEN.md) met de plaatshouder `## NIEUW.` (§0.7 D4,
    §0.10). Een variant mag geen bestaand besluit stil omzeilen.
 4. **Het bestaande component uitbreiden, geen kopie.** Voeg een prop of variant toe aan het bronbestand dat
    hieronder per component staat (`packages/ui/src/componenten/…`, `packages/ui/src/tabel/…` of
@@ -94,7 +94,7 @@ Volg deze stappen in deze volgorde. Een stap overslaan maakt de oplevering onvol
      `.anim-druk`, `.anim-focus`, `.anim-skelet`, `.anim-toast`, `.anim-tabs` en `.anim-schakelaar-bol`. Hergebruik
      een bestaande klasse waar zij volstaat.
    - **De bewegingsvoorkeur in het product is de eigen instelling, niet `prefers-reduced-motion`** (besluit operator
-     09-11-2026, [`ANIMATIES-FO.md`](ANIMATIES-FO.md)). Het contract: `<html class="animaties-uit">` zet alles uit
+     09-11-2026, `ANIMATIES-FO.md` (boekhouderv3: ANIMATIES-FO.md)). Het contract: `<html class="animaties-uit">` zet alles uit
      (de basisregel staat in `tokens.css`), `<html data-anim-<categorie>="uit">` zet één categorie uit
      (`micro`, `pagina`, `grafieken`, `tips`, `premium`). In React geeft `useAnimatieVoorkeur(categorie)` uit
      `packages/ui/src/animaties/voorkeur.ts` aan of een categorie mag bewegen; `useMinderBeweging()` dient alleen
@@ -406,11 +406,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx): `Knop`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 540 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/Scannen.tsx`](../apps/mobiel/src/Scannen.tsx) (71 treffers)
-  - [`apps/mobiel/src/Instellingen.tsx`](../apps/mobiel/src/Instellingen.tsx) (59 treffers)
-  - [`apps/mobiel/src/Gemeenschap.tsx`](../apps/mobiel/src/Gemeenschap.tsx) (58 treffers)
-  - [`apps/mobiel/src/Postvak.tsx`](../apps/mobiel/src/Postvak.tsx) (58 treffers)
-  - [`apps/mobiel/src/Codes.tsx`](../apps/mobiel/src/Codes.tsx) (53 treffers)
+  - `apps/mobiel/src/Scannen.tsx` (boekhouderv3: ../apps/mobiel/src/Scannen.tsx) (71 treffers)
+  - `apps/mobiel/src/Instellingen.tsx` (boekhouderv3: ../apps/mobiel/src/Instellingen.tsx) (59 treffers)
+  - `apps/mobiel/src/Gemeenschap.tsx` (boekhouderv3: ../apps/mobiel/src/Gemeenschap.tsx) (58 treffers)
+  - `apps/mobiel/src/Postvak.tsx` (boekhouderv3: ../apps/mobiel/src/Postvak.tsx) (58 treffers)
+  - `apps/mobiel/src/Codes.tsx` (boekhouderv3: ../apps/mobiel/src/Codes.tsx) (53 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`, `tools/componenten/immersief/extra/knop.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Fysieke druk*; accent *Zwevende primaire actie*. Indrukken met een korte contactschaduw is de rustigste terugkoppeling die bij elke knop past (familie aanwijzen). Nog gelijk te trekken: Indrukken in 120 ms zoals de bestaande .anim-druk; de toestand bezig volgt variant 'Bezig en opgeslagen' (familie bezig).
 
@@ -443,11 +443,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Kaart.tsx`](../packages/ui/src/componenten/Kaart.tsx): `Kaart`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 406 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/MeerSchermen.tsx`](../apps/mobiel/src/MeerSchermen.tsx) (50 treffers)
-  - [`apps/mobiel/src/Instellingen.tsx`](../apps/mobiel/src/Instellingen.tsx) (27 treffers)
-  - [`apps/mobiel/src/Overzicht.tsx`](../apps/mobiel/src/Overzicht.tsx) (20 treffers)
-  - [`apps/web/src/paginas/JaarrekeningPagina.tsx`](../apps/web/src/paginas/JaarrekeningPagina.tsx) (15 treffers)
-  - [`apps/web/src/paginas/InkoopScanPagina.tsx`](../apps/web/src/paginas/InkoopScanPagina.tsx) (14 treffers)
+  - `apps/mobiel/src/MeerSchermen.tsx` (boekhouderv3: ../apps/mobiel/src/MeerSchermen.tsx) (50 treffers)
+  - `apps/mobiel/src/Instellingen.tsx` (boekhouderv3: ../apps/mobiel/src/Instellingen.tsx) (27 treffers)
+  - `apps/mobiel/src/Overzicht.tsx` (boekhouderv3: ../apps/mobiel/src/Overzicht.tsx) (20 treffers)
+  - `apps/web/src/paginas/JaarrekeningPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/JaarrekeningPagina.tsx) (15 treffers)
+  - `apps/web/src/paginas/InkoopScanPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/InkoopScanPagina.tsx) (14 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`, `tools/componenten/immersief/extra/kaart.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Hoogteniveaus*; geen accent. Een kaart ligt in rust op niveau 1 en tilt alleen op als zij klikbaar is (familie optillen). Nog gelijk te trekken: Optillen alleen bij een klikbare kaart (zoals 'Klikbare kaart'); de accentrand van die variant vervalt.
 
@@ -480,11 +480,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx): `Invoerveld`, `Tekstvak`, `Datumveld`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 327 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/IbWizardPagina.tsx`](../apps/web/src/paginas/IbWizardPagina.tsx) (76 treffers)
-  - [`apps/web/src/paginas/SalarisPaginas.tsx`](../apps/web/src/paginas/SalarisPaginas.tsx) (28 treffers)
-  - [`apps/web/src/paginas/CrmPagina.tsx`](../apps/web/src/paginas/CrmPagina.tsx) (25 treffers)
-  - [`apps/web/src/paginas/VerkoopkanalenPagina.tsx`](../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (25 treffers)
-  - [`apps/web/src/paginas/VpbVoorbereidingPagina.tsx`](../apps/web/src/paginas/VpbVoorbereidingPagina.tsx) (25 treffers)
+  - `apps/web/src/paginas/IbWizardPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/IbWizardPagina.tsx) (76 treffers)
+  - `apps/web/src/paginas/SalarisPaginas.tsx` (boekhouderv3: ../apps/web/src/paginas/SalarisPaginas.tsx) (28 treffers)
+  - `apps/web/src/paginas/CrmPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/CrmPagina.tsx) (25 treffers)
+  - `apps/web/src/paginas/VerkoopkanalenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (25 treffers)
+  - `apps/web/src/paginas/VpbVoorbereidingPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VpbVoorbereidingPagina.tsx) (25 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`, `tools/componenten/immersief/extra/invoerveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Groeiende onderlijn*; accent *Verloopring bij focus*. De groeiende onderlijn is de rustigste focus die naast de verplichte focusrand past; alle velden erven haar (familie focus). Nog gelijk te trekken: Naast de onderlijn blijft de zichtbare focusrand (.anim-focus) staan.
 
@@ -510,11 +510,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx): `Keuzelijst`, `MeervoudigeKeuzelijst`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 271 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/VerkoopkanalenPagina.tsx`](../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (19 treffers)
-  - [`apps/web/src/paginas/RapportbouwerPagina.tsx`](../apps/web/src/paginas/RapportbouwerPagina.tsx) (14 treffers)
-  - [`apps/web/src/paginas/VerplichtingenPagina.tsx`](../apps/web/src/paginas/VerplichtingenPagina.tsx) (12 treffers)
-  - [`apps/web/src/paginas/PrijslijstenPagina.tsx`](../apps/web/src/paginas/PrijslijstenPagina.tsx) (11 treffers)
-  - [`apps/web/src/paginas/wbso/WbsoUren.tsx`](../apps/web/src/paginas/wbso/WbsoUren.tsx) (11 treffers)
+  - `apps/web/src/paginas/VerkoopkanalenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (19 treffers)
+  - `apps/web/src/paginas/RapportbouwerPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/RapportbouwerPagina.tsx) (14 treffers)
+  - `apps/web/src/paginas/VerplichtingenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VerplichtingenPagina.tsx) (12 treffers)
+  - `apps/web/src/paginas/PrijslijstenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/PrijslijstenPagina.tsx) (11 treffers)
+  - `apps/web/src/paginas/wbso/WbsoUren.tsx` (boekhouderv3: ../apps/web/src/paginas/wbso/WbsoUren.tsx) (11 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`, `tools/componenten/immersief/extra/keuzelijst.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Draaiende pijl*; geen accent. Een native keuzelijst houdt alle toegankelijkheid; alleen de pijl reageert op focus. Nog gelijk te trekken: Focus erft de groeiende onderlijn van Invoerveld; een geopende eigen lijst zweeft zoals 'Zwevende lijst op een eigen laag'.
 
@@ -547,8 +547,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/VeldFout.tsx`](../packages/ui/src/componenten/VeldFout.tsx): `VeldFout`, `VeldFoutBadge`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 2 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/RollenPagina.tsx`](../apps/web/src/paginas/RollenPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/dossier/OntvangerChips.tsx`](../apps/web/src/paginas/dossier/OntvangerChips.tsx) (1 treffer)
+  - `apps/web/src/paginas/RollenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/RollenPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/dossier/OntvangerChips.tsx` (boekhouderv3: ../apps/web/src/paginas/dossier/OntvangerChips.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`, `tools/componenten/immersief/extra/veldfout.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustig controleren*; geen accent. Geen fout tijdens het typen en een zacht invallende melding daarna is de rustigste foutbegeleiding (familie fout). Nog gelijk te trekken: De melding komt bij het verlaten van het veld (zoals 'Badge schuift in'), niet na een pauze van 0,7 s; herstel bevestigt met het vinkje van 'Opgelost'.
 
@@ -574,11 +574,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Bedragveld.tsx`](../packages/ui/src/componenten/Bedragveld.tsx): `Bedragveld`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 6 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/MeerSchermen.tsx`](../apps/mobiel/src/MeerSchermen.tsx) (2 treffers)
-  - [`apps/web/src/paginas/DividendPagina.tsx`](../apps/web/src/paginas/DividendPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/InkoopPagina.tsx`](../apps/web/src/paginas/InkoopPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/InvoerPagina.tsx`](../apps/web/src/paginas/InvoerPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/ParticulierPaginas.tsx`](../apps/web/src/paginas/ParticulierPaginas.tsx) (1 treffer)
+  - `apps/mobiel/src/MeerSchermen.tsx` (boekhouderv3: ../apps/mobiel/src/MeerSchermen.tsx) (2 treffers)
+  - `apps/web/src/paginas/DividendPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/DividendPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/InkoopPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/InkoopPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/InvoerPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/InvoerPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/ParticulierPaginas.tsx` (boekhouderv3: ../apps/web/src/paginas/ParticulierPaginas.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/extra/bedragveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Duizendtallen tijdens typen*; geen accent. Duizendtallen tijdens het typen helpen elke invoer van een bedrag zonder extra handeling (familie invoerhulp). Nog gelijk te trekken: De veeg vervalt in invoer- en boekschermen (budgetregel 7); focus erft Invoerveld.
 
@@ -604,8 +604,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Bedragveld.tsx`](../packages/ui/src/componenten/Bedragveld.tsx): `Getalveld`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 2 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/Werkbonplanning.tsx`](../apps/mobiel/src/Werkbonplanning.tsx) (1 treffer)
-  - [`apps/web/src/paginas/ValutaPagina.tsx`](../apps/web/src/paginas/ValutaPagina.tsx) (1 treffer)
+  - `apps/mobiel/src/Werkbonplanning.tsx` (boekhouderv3: ../apps/mobiel/src/Werkbonplanning.tsx) (1 treffer)
+  - `apps/web/src/paginas/ValutaPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/ValutaPagina.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/extra/getalveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Pijltoetsen met tik*; geen accent. De korte tik in de richting van de wijziging laat zien wat de pijltoetsen deden (familie getal). Nog gelijk te trekken: Verschuiving hoogstens 2 px zonder kleur; een afgeleide waarde licht op zoals Bedrag 'Oplichten bij wijziging'.
 
@@ -631,11 +631,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Bedrag.tsx`](../packages/ui/src/componenten/Bedrag.tsx): `Bedrag`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 63 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/VerkoopkanalenPagina.tsx`](../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (29 treffers)
-  - [`apps/web/src/paginas/VasteActivaPagina.tsx`](../apps/web/src/paginas/VasteActivaPagina.tsx) (20 treffers)
-  - [`apps/web/src/widgets/catalogus.tsx`](../apps/web/src/widgets/catalogus.tsx) (16 treffers)
-  - [`apps/web/src/paginas/InkoopPagina.tsx`](../apps/web/src/paginas/InkoopPagina.tsx) (13 treffers)
-  - [`apps/web/src/paginas/BtwOverzichtPagina.tsx`](../apps/web/src/paginas/BtwOverzichtPagina.tsx) (11 treffers)
+  - `apps/web/src/paginas/VerkoopkanalenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (29 treffers)
+  - `apps/web/src/paginas/VasteActivaPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VasteActivaPagina.tsx) (20 treffers)
+  - `apps/web/src/widgets/catalogus.tsx` (boekhouderv3: ../apps/web/src/widgets/catalogus.tsx) (16 treffers)
+  - `apps/web/src/paginas/InkoopPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/InkoopPagina.tsx) (13 treffers)
+  - `apps/web/src/paginas/BtwOverzichtPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BtwOverzichtPagina.tsx) (11 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/extra/bedrag.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Oplichten bij wijziging*; geen accent. Een bedrag dat verandert licht kort op en rolt niet: de cijfers blijven op hun plaats leesbaar (familie getal). Nog gelijk te trekken: Optellen hoort niet bij het bedrag zelf maar bij Kerncijfer (budgetregel 9).
 
@@ -686,7 +686,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Getal.tsx`](../packages/ui/src/componenten/Getal.tsx): `Percentage`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/CrmPagina.tsx`](../apps/web/src/paginas/CrmPagina.tsx) (2 treffers)
+  - `apps/web/src/paginas/CrmPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/CrmPagina.tsx) (2 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Met minibalk*; geen accent. Een balkje dat eenmaal tot de waarde groeit, past in tabel en tekst zonder lus (familie vulling).
 
@@ -712,11 +712,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Status.tsx`](../packages/ui/src/componenten/Status.tsx): `Statuslabel`, `Domeinstatus`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 273 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/controle/Acc60Jaarwerk.tsx`](../apps/web/src/paginas/controle/Acc60Jaarwerk.tsx) (20 treffers)
-  - [`apps/mobiel/src/MeerSchermen.tsx`](../apps/mobiel/src/MeerSchermen.tsx) (19 treffers)
-  - [`apps/web/src/paginas/controle/Acc60Controlespoor.tsx`](../apps/web/src/paginas/controle/Acc60Controlespoor.tsx) (15 treffers)
-  - [`apps/web/src/paginas/CryptoPagina.tsx`](../apps/web/src/paginas/CryptoPagina.tsx) (12 treffers)
-  - [`apps/web/src/paginas/VerkoopkanalenPagina.tsx`](../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (12 treffers)
+  - `apps/web/src/paginas/controle/Acc60Jaarwerk.tsx` (boekhouderv3: ../apps/web/src/paginas/controle/Acc60Jaarwerk.tsx) (20 treffers)
+  - `apps/mobiel/src/MeerSchermen.tsx` (boekhouderv3: ../apps/mobiel/src/MeerSchermen.tsx) (19 treffers)
+  - `apps/web/src/paginas/controle/Acc60Controlespoor.tsx` (boekhouderv3: ../apps/web/src/paginas/controle/Acc60Controlespoor.tsx) (15 treffers)
+  - `apps/web/src/paginas/CryptoPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/CryptoPagina.tsx) (12 treffers)
+  - `apps/web/src/paginas/VerkoopkanalenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (12 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`, `tools/componenten/immersief/extra/statuslabel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Statuswissel*; geen accent. Een status die verandert, vloeit op dezelfde plek over in kleur, pictogram en tekst (familie toestand).
 
@@ -742,11 +742,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Status.tsx`](../packages/ui/src/componenten/Status.tsx): `Melding`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 490 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/BackupPagina.tsx`](../apps/web/src/paginas/BackupPagina.tsx) (33 treffers)
-  - [`apps/web/src/paginas/ApparatenKaart.tsx`](../apps/web/src/paginas/ApparatenKaart.tsx) (24 treffers)
-  - [`apps/web/src/paginas/SalarisPaginas.tsx`](../apps/web/src/paginas/SalarisPaginas.tsx) (18 treffers)
-  - [`apps/web/src/paginas/FiscaleEenhedenPagina.tsx`](../apps/web/src/paginas/FiscaleEenhedenPagina.tsx) (16 treffers)
-  - [`apps/web/src/paginas/ReservesFondsenPagina.tsx`](../apps/web/src/paginas/ReservesFondsenPagina.tsx) (16 treffers)
+  - `apps/web/src/paginas/BackupPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BackupPagina.tsx) (33 treffers)
+  - `apps/web/src/paginas/ApparatenKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/ApparatenKaart.tsx) (24 treffers)
+  - `apps/web/src/paginas/SalarisPaginas.tsx` (boekhouderv3: ../apps/web/src/paginas/SalarisPaginas.tsx) (18 treffers)
+  - `apps/web/src/paginas/FiscaleEenhedenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/FiscaleEenhedenPagina.tsx) (16 treffers)
+  - `apps/web/src/paginas/ReservesFondsenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/ReservesFondsenPagina.tsx) (16 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`, `tools/componenten/immersief/extra/melding.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Stil bijwerkend*; accent *Succes met vonkjes*. Een melding die van uitkomst verandert, kleurt zacht om op dezelfde plek (familie toestand). Nog gelijk te trekken: De vonkjes van het accent alleen bij een echte afronding (aangifte ingediend, jaar afgesloten), nooit bij een fout.
 
@@ -773,12 +773,12 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
   - [`packages/ui/src/componenten/Toestanden.tsx`](../packages/ui/src/componenten/Toestanden.tsx): `LegeToestand`, `TabelLeeg`, `FoutToestand`, `Skelet`, `Laden`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/LaadSkelet.tsx`](../packages/ui/src/componenten/LaadSkelet.tsx): `LaadSkelet`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 160 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/PrivacyTellingen.tsx`](../apps/web/src/paginas/PrivacyTellingen.tsx) (10 treffers)
-  - [`apps/web/src/paginas/medewerkerportaal/PortaalInhoud.tsx`](../apps/web/src/paginas/medewerkerportaal/PortaalInhoud.tsx) (9 treffers)
-  - [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx) (8 treffers)
-  - [`apps/web/src/paginas/RechtsvormWizard.tsx`](../apps/web/src/paginas/RechtsvormWizard.tsx) (7 treffers)
-  - [`apps/web/src/paginas/medewerkerportaal/WerkgeverPagina.tsx`](../apps/web/src/paginas/medewerkerportaal/WerkgeverPagina.tsx) (7 treffers)
-- **Omhulsel in de app:** [`apps/web/src/paginas/gedeeld.tsx`](../apps/web/src/paginas/gedeeld.tsx) voert een eigen `LaadSkelet` uit rond die van `@boekhouder/ui`; 168 bestanden gebruiken dat omhulsel (niet meegeteld hierboven).
+  - `apps/web/src/paginas/PrivacyTellingen.tsx` (boekhouderv3: ../apps/web/src/paginas/PrivacyTellingen.tsx) (10 treffers)
+  - `apps/web/src/paginas/medewerkerportaal/PortaalInhoud.tsx` (boekhouderv3: ../apps/web/src/paginas/medewerkerportaal/PortaalInhoud.tsx) (9 treffers)
+  - `apps/web/src/app/App.tsx` (boekhouderv3: ../apps/web/src/app/App.tsx) (8 treffers)
+  - `apps/web/src/paginas/RechtsvormWizard.tsx` (boekhouderv3: ../apps/web/src/paginas/RechtsvormWizard.tsx) (7 treffers)
+  - `apps/web/src/paginas/medewerkerportaal/WerkgeverPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/medewerkerportaal/WerkgeverPagina.tsx) (7 treffers)
+- **Omhulsel in de app:** `apps/web/src/paginas/gedeeld.tsx` (boekhouderv3: ../apps/web/src/paginas/gedeeld.tsx) voert een eigen `LaadSkelet` uit rond die van `@boekhouder/ui`; 168 bestanden gebruiken dat omhulsel (niet meegeteld hierboven).
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`, `tools/componenten/immersief/extra/toestanden.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Skelet naar inhoud*; accent *Gelukt*. Een skelet in de maat van de inhoud dat zacht overgaat in de inhoud, voorkomt verspringen (familie bezig). Nog gelijk te trekken: De lege toestand zweeft niet (vorm zoals 'Lege tabel'); de springende stippen van 'Laden met skelet' vervallen naast de glans.
 
@@ -804,7 +804,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Paginakop.tsx`](../packages/ui/src/componenten/Paginakop.tsx): `Paginakop`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 0 bestanden importeren `Paginakop` uit `@boekhouder/ui`.
-- **Omhulsel in de app:** [`apps/web/src/paginas/gedeeld.tsx`](../apps/web/src/paginas/gedeeld.tsx) voert een eigen `Paginakop` uit rond die van `@boekhouder/ui`; 137 bestanden gebruiken dat omhulsel (niet meegeteld hierboven).
+- **Omhulsel in de app:** `apps/web/src/paginas/gedeeld.tsx` (boekhouderv3: ../apps/web/src/paginas/gedeeld.tsx) voert een eigen `Paginakop` uit rond die van `@boekhouder/ui`; 137 bestanden gebruiken dat omhulsel (niet meegeteld hierboven).
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/paginakop.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Kop die bij scrollen loskomt*; geen accent. In rust beweegt de kop niet; pas bij scrollen komt hij los, wat oriëntatie geeft (familie optillen). Nog gelijk te trekken: Hetzelfde gedrag als Bovenbalk 'Balk die bij scrollen loskomt'.
 
@@ -837,11 +837,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Tabel.tsx`](../packages/ui/src/componenten/Tabel.tsx): `Tabel`, `TabelKop`, `TabelRij`, `TabelCel`, `TabelScroller`, `TabelSkelet`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 227 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/VerkoopkanalenPagina.tsx`](../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (110 treffers)
-  - [`apps/web/src/paginas/controle/Acc60Controlespoor.tsx`](../apps/web/src/paginas/controle/Acc60Controlespoor.tsx) (110 treffers)
-  - [`apps/web/src/paginas/ValutaPagina.tsx`](../apps/web/src/paginas/ValutaPagina.tsx) (107 treffers)
-  - [`apps/web/src/paginas/SalarisPaginas.tsx`](../apps/web/src/paginas/SalarisPaginas.tsx) (97 treffers)
-  - [`apps/web/src/paginas/LedenContributiePagina.tsx`](../apps/web/src/paginas/LedenContributiePagina.tsx) (92 treffers)
+  - `apps/web/src/paginas/VerkoopkanalenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (110 treffers)
+  - `apps/web/src/paginas/controle/Acc60Controlespoor.tsx` (boekhouderv3: ../apps/web/src/paginas/controle/Acc60Controlespoor.tsx) (110 treffers)
+  - `apps/web/src/paginas/ValutaPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/ValutaPagina.tsx) (107 treffers)
+  - `apps/web/src/paginas/SalarisPaginas.tsx` (boekhouderv3: ../apps/web/src/paginas/SalarisPaginas.tsx) (97 treffers)
+  - `apps/web/src/paginas/LedenContributiePagina.tsx` (boekhouderv3: ../apps/web/src/paginas/LedenContributiePagina.tsx) (92 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/tabel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rij en kolom lichten op*; geen accent. Een zachte tint op rij en kolom helpt het oog in een dichte tabel zonder te bewegen (familie aanwijzen). Nog gelijk te trekken: Alleen de rij kleurt in compacte weergave; geen cascade bij laden of filteren (budgetregel 5).
 
@@ -867,11 +867,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Regeltabel.tsx`](../packages/ui/src/componenten/Regeltabel.tsx): `Regeltabel`, `regelLabel`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 9 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/FactuurPagina.tsx`](../apps/web/src/paginas/FactuurPagina.tsx) (4 treffers)
-  - [`apps/web/src/paginas/BoekenPagina.tsx`](../apps/web/src/paginas/BoekenPagina.tsx) (0 treffers)
-  - [`apps/web/src/paginas/BriefEnMemoPagina.tsx`](../apps/web/src/paginas/BriefEnMemoPagina.tsx) (0 treffers)
-  - [`apps/web/src/paginas/InkooporderPagina.tsx`](../apps/web/src/paginas/InkooporderPagina.tsx) (0 treffers)
-  - [`apps/web/src/paginas/OpeningsbalansPagina.tsx`](../apps/web/src/paginas/OpeningsbalansPagina.tsx) (0 treffers)
+  - `apps/web/src/paginas/FactuurPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/FactuurPagina.tsx) (4 treffers)
+  - `apps/web/src/paginas/BoekenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BoekenPagina.tsx) (0 treffers)
+  - `apps/web/src/paginas/BriefEnMemoPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BriefEnMemoPagina.tsx) (0 treffers)
+  - `apps/web/src/paginas/InkooporderPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/InkooporderPagina.tsx) (0 treffers)
+  - `apps/web/src/paginas/OpeningsbalansPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/OpeningsbalansPagina.tsx) (0 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/extra/regeltabel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Nieuwe regel schuift in*; geen accent. Toevoegen is de kernhandeling van een regeltabel: de nieuwe regel komt zacht op zijn plek en de focus staat meteen in het eerste veld (familie ordenen). Nog gelijk te trekken: Verwijderen volgt 'Verwijderen met ongedaan maken' (familie ordenen); een gewijzigd totaal licht op zoals Bedrag 'Oplichten bij wijziging'.
 
@@ -897,11 +897,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Tabelhulp.tsx`](../packages/ui/src/componenten/Tabelhulp.tsx): `SorteerKop`, `TabelWerkbalk`, `TabelGeenResultaat`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 14 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/PraktijkKlantPagina.tsx`](../apps/web/src/paginas/PraktijkKlantPagina.tsx) (9 treffers)
-  - [`apps/web/src/paginas/dossier/DossierLijst.tsx`](../apps/web/src/paginas/dossier/DossierLijst.tsx) (7 treffers)
-  - [`apps/web/src/paginas/AiWerkvoorraadPagina.tsx`](../apps/web/src/paginas/AiWerkvoorraadPagina.tsx) (6 treffers)
-  - [`apps/web/src/paginas/McpClientsPagina.tsx`](../apps/web/src/paginas/McpClientsPagina.tsx) (6 treffers)
-  - [`apps/web/src/paginas/TerugkerendeKostenKaart.tsx`](../apps/web/src/paginas/TerugkerendeKostenKaart.tsx) (6 treffers)
+  - `apps/web/src/paginas/PraktijkKlantPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/PraktijkKlantPagina.tsx) (9 treffers)
+  - `apps/web/src/paginas/dossier/DossierLijst.tsx` (boekhouderv3: ../apps/web/src/paginas/dossier/DossierLijst.tsx) (7 treffers)
+  - `apps/web/src/paginas/AiWerkvoorraadPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/AiWerkvoorraadPagina.tsx) (6 treffers)
+  - `apps/web/src/paginas/McpClientsPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/McpClientsPagina.tsx) (6 treffers)
+  - `apps/web/src/paginas/TerugkerendeKostenKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/TerugkerendeKostenKaart.tsx) (6 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/extra/tabelhulp.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Sorteerkop in drie standen*; geen accent. De sorteerrichting moet in één oogopslag zichtbaar zijn; dat doet de kop in drie standen (familie sorteren).
 
@@ -927,9 +927,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Paginering.tsx`](../packages/ui/src/componenten/Paginering.tsx): `Paginering`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 3 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/BankMutatiesPagina.tsx`](../apps/web/src/paginas/BankMutatiesPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BeleggingenPagina.tsx`](../apps/web/src/paginas/BeleggingenPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/VoorraadPagina.tsx`](../apps/web/src/paginas/VoorraadPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/BankMutatiesPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BankMutatiesPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/BeleggingenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BeleggingenPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/VoorraadPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VoorraadPagina.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/paginering.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Verschuivende pil*; geen accent. De markering glijdt naar de gekozen pagina, net als elke andere actieve plek (familie actieve plek).
 
@@ -955,11 +955,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Tabelhulp.tsx`](../packages/ui/src/componenten/Tabelhulp.tsx): `Sorteerbaar`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 90 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/VerkoopkanalenPagina.tsx`](../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (8 treffers)
-  - [`apps/web/src/paginas/AiCentrum.tsx`](../apps/web/src/paginas/AiCentrum.tsx) (4 treffers)
-  - [`apps/web/src/paginas/OverstappenPagina.tsx`](../apps/web/src/paginas/OverstappenPagina.tsx) (4 treffers)
-  - [`apps/web/src/paginas/SalarisPaginas.tsx`](../apps/web/src/paginas/SalarisPaginas.tsx) (4 treffers)
-  - [`apps/web/src/paginas/VasteActivaPagina.tsx`](../apps/web/src/paginas/VasteActivaPagina.tsx) (4 treffers)
+  - `apps/web/src/paginas/VerkoopkanalenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (8 treffers)
+  - `apps/web/src/paginas/AiCentrum.tsx` (boekhouderv3: ../apps/web/src/paginas/AiCentrum.tsx) (4 treffers)
+  - `apps/web/src/paginas/OverstappenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/OverstappenPagina.tsx) (4 treffers)
+  - `apps/web/src/paginas/SalarisPaginas.tsx` (boekhouderv3: ../apps/web/src/paginas/SalarisPaginas.tsx) (4 treffers)
+  - `apps/web/src/paginas/VasteActivaPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VasteActivaPagina.tsx) (4 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/sorteerbaar.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *FLIP-sortering*; geen accent. Rijen die naar hun nieuwe plek glijden laten zien wat verschoof (familie sorteren). Nog gelijk te trekken: Hoogstens 250 ms en alleen bij een sortering die de gebruiker zelf kiest.
 
@@ -985,7 +985,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/tabel/DataTabel.tsx`](../packages/ui/src/tabel/DataTabel.tsx): `DataTabel`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/RapportbouwerPagina.tsx`](../apps/web/src/paginas/RapportbouwerPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/RapportbouwerPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/RapportbouwerPagina.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/datatabel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Selectie met lopende som*; geen accent. Selectie met een lopende som is de kern van bank, betaalrun en journaal: zij vertelt wat geselecteerd is en wat het samen is (familie selecteren). Nog gelijk te trekken: Aanwijzen van een rij erft Tabel 'Rij en kolom lichten op'; de som licht op zoals Bedrag 'Oplichten bij wijziging'.
 
@@ -1019,9 +1019,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
   - [`packages/ui/src/componenten/Takenlijst.tsx`](../packages/ui/src/componenten/Takenlijst.tsx): `Takenlijst`; uitgevoerd via `packages/ui/src/index.ts`.
   - `Taak` is een interne functie in `Takenlijst.tsx` en wordt niet uit `@boekhouder/ui` uitgevoerd; een taak komt binnen als `TaakItem` in de prop `taken`.
 - **Gebruik in het product:** 3 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/AfsluitlijstAi.tsx`](../apps/web/src/paginas/AfsluitlijstAi.tsx) (1 treffer)
-  - [`apps/web/src/paginas/RechtsvormWizard.tsx`](../apps/web/src/paginas/RechtsvormWizard.tsx) (1 treffer)
-  - [`apps/web/src/paginas/TijdvakAfsluitlijstKaart.tsx`](../apps/web/src/paginas/TijdvakAfsluitlijstKaart.tsx) (1 treffer)
+  - `apps/web/src/paginas/AfsluitlijstAi.tsx` (boekhouderv3: ../apps/web/src/paginas/AfsluitlijstAi.tsx) (1 treffer)
+  - `apps/web/src/paginas/RechtsvormWizard.tsx` (boekhouderv3: ../apps/web/src/paginas/RechtsvormWizard.tsx) (1 treffer)
+  - `apps/web/src/paginas/TijdvakAfsluitlijstKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/TijdvakAfsluitlijstKaart.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/takenlijst.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Afvinken met getekend vinkje*; geen accent. Afvinken tekent het vinkje zoals elk selectievakje (familie selecteren). Nog gelijk te trekken: Zelfde vinkje als Selectievakje 'Tekenend vinkje'.
 
@@ -1054,7 +1054,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Revisiehistorie.tsx`](../packages/ui/src/componenten/Revisiehistorie.tsx): `Revisiehistorie`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/GeschiedenisPaneel.tsx`](../apps/web/src/paginas/GeschiedenisPaneel.tsx) (1 treffer)
+  - `apps/web/src/paginas/GeschiedenisPaneel.tsx` (boekhouderv3: ../apps/web/src/paginas/GeschiedenisPaneel.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/revisiehistorie.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Tijdlijn met uitklapbare versies*; geen accent. Een tijdlijn die per versie openklapt houdt het auditspoor rustig en volledig (familie uitklappen). Nog gelijk te trekken: Uitklappen zoals Uitklapper 'Zachte hoogte'.
 
@@ -1080,7 +1080,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Wizard.tsx`](../packages/ui/src/componenten/Wizard.tsx): `Wizard`, `FormulierVoet`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/VasteActivaWizard.tsx`](../apps/web/src/paginas/VasteActivaWizard.tsx) (2 treffers)
+  - `apps/web/src/paginas/VasteActivaWizard.tsx` (boekhouderv3: ../apps/web/src/paginas/VasteActivaWizard.tsx) (2 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/wizard.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Panelen schuiven met de richting*; accent *Voltooien met bevestiging*. Panelen die met de richting meeschuiven, laten zien of de gebruiker vooruit of terug gaat (familie actieve plek).
 
@@ -1113,11 +1113,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Stapper.tsx`](../packages/ui/src/componenten/Stapper.tsx): `Stapper`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 19 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/AdministratieFormulier.tsx`](../apps/web/src/paginas/AdministratieFormulier.tsx) (1 treffer)
-  - [`apps/web/src/paginas/AiCloudWizard.tsx`](../apps/web/src/paginas/AiCloudWizard.tsx) (1 treffer)
-  - [`apps/web/src/paginas/AiLokaalWizard.tsx`](../apps/web/src/paginas/AiLokaalWizard.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BtwWizardStap.tsx`](../apps/web/src/paginas/BtwWizardStap.tsx) (1 treffer)
-  - [`apps/web/src/paginas/CrmPagina.tsx`](../apps/web/src/paginas/CrmPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/AdministratieFormulier.tsx` (boekhouderv3: ../apps/web/src/paginas/AdministratieFormulier.tsx) (1 treffer)
+  - `apps/web/src/paginas/AiCloudWizard.tsx` (boekhouderv3: ../apps/web/src/paginas/AiCloudWizard.tsx) (1 treffer)
+  - `apps/web/src/paginas/AiLokaalWizard.tsx` (boekhouderv3: ../apps/web/src/paginas/AiLokaalWizard.tsx) (1 treffer)
+  - `apps/web/src/paginas/BtwWizardStap.tsx` (boekhouderv3: ../apps/web/src/paginas/BtwWizardStap.tsx) (1 treffer)
+  - `apps/web/src/paginas/CrmPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/CrmPagina.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/stapper.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vloeiende verbindingslijn*; geen accent. De verbindingslijn vult zich met de voortgang, zonder decor (familie actieve plek).
 
@@ -1143,11 +1143,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Voortgangsbalk.tsx`](../packages/ui/src/componenten/Voortgangsbalk.tsx): `Voortgangsbalk`, `Downloadvoortgang`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 26 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/dossier/DossierSamensteller.tsx`](../apps/web/src/paginas/dossier/DossierSamensteller.tsx) (3 treffers)
-  - [`apps/web/src/paginas/ApparatenKaart.tsx`](../apps/web/src/paginas/ApparatenKaart.tsx) (2 treffers)
-  - [`apps/web/src/paginas/PraktijkKlantenPagina.tsx`](../apps/web/src/paginas/PraktijkKlantenPagina.tsx) (2 treffers)
-  - [`apps/web/src/gemeenschap/experthulp/TranscriptiePaneel.tsx`](../apps/web/src/gemeenschap/experthulp/TranscriptiePaneel.tsx) (1 treffer)
-  - [`apps/web/src/gemeenschap/organisatie/AanbodStap.tsx`](../apps/web/src/gemeenschap/organisatie/AanbodStap.tsx) (1 treffer)
+  - `apps/web/src/paginas/dossier/DossierSamensteller.tsx` (boekhouderv3: ../apps/web/src/paginas/dossier/DossierSamensteller.tsx) (3 treffers)
+  - `apps/web/src/paginas/ApparatenKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/ApparatenKaart.tsx) (2 treffers)
+  - `apps/web/src/paginas/PraktijkKlantenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/PraktijkKlantenPagina.tsx) (2 treffers)
+  - `apps/web/src/gemeenschap/experthulp/TranscriptiePaneel.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/TranscriptiePaneel.tsx) (1 treffer)
+  - `apps/web/src/gemeenschap/organisatie/AanbodStap.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/organisatie/AanbodStap.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/voortgangsbalk.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Aandacht bij bijna vol*; geen accent. Een vloeiende vulling zonder glans, met een aandachtstoon boven 90%, vertelt alleen wat nodig is (familie vulling). Nog gelijk te trekken: Een duur die onbekend is, gebruikt 'Onbepaald' (familie bezig).
 
@@ -1173,10 +1173,10 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Kerncijfer.tsx`](../packages/ui/src/componenten/Kerncijfer.tsx): `Kerncijfer`, `Kerncijfers`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 4 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/LiquiditeitVooruitblikPagina.tsx`](../apps/web/src/paginas/LiquiditeitVooruitblikPagina.tsx) (4 treffers)
-  - [`apps/web/src/paginas/MaandrapportPagina.tsx`](../apps/web/src/paginas/MaandrapportPagina.tsx) (3 treffers)
-  - [`apps/web/src/widgets/catalogus.tsx`](../apps/web/src/widgets/catalogus.tsx) (2 treffers)
-  - [`apps/web/src/paginas/DashboardHero.tsx`](../apps/web/src/paginas/DashboardHero.tsx) (1 treffer)
+  - `apps/web/src/paginas/LiquiditeitVooruitblikPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/LiquiditeitVooruitblikPagina.tsx) (4 treffers)
+  - `apps/web/src/paginas/MaandrapportPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/MaandrapportPagina.tsx) (3 treffers)
+  - `apps/web/src/widgets/catalogus.tsx` (boekhouderv3: ../apps/web/src/widgets/catalogus.tsx) (2 treffers)
+  - `apps/web/src/paginas/DashboardHero.tsx` (boekhouderv3: ../apps/web/src/paginas/DashboardHero.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/extra/kerncijfer.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Tegels die optillen*; accent *Uitgelichte tegel*. Elk kerncijfer is klikbaar (UI-spec §5.1) en tilt daarom bij aanwijzen een stap op (familie optillen). Nog gelijk te trekken: Het bedrag telt bij het eerste tonen op zoals Bedrag 'Optellen' (bestaand TelBedrag).
 
@@ -1209,10 +1209,10 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Vingerafdruk.tsx`](../packages/ui/src/componenten/Vingerafdruk.tsx): `VingerafdrukBlok`, `vingerafdrukGroepen`, `vingerafdrukRegels`, `vingerafdrukEenRegel`, `base64urlNaarHex`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 4 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/data/apparaten-poort.ts`](../apps/web/src/data/apparaten-poort.ts) (6 treffers)
-  - [`apps/web/src/paginas/ApparatenKaart.tsx`](../apps/web/src/paginas/ApparatenKaart.tsx) (5 treffers)
-  - [`apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx`](../apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx) (4 treffers)
-  - [`apps/web/src/paginas/medewerkerportaal/WerkgeverBeveiliging.tsx`](../apps/web/src/paginas/medewerkerportaal/WerkgeverBeveiliging.tsx) (3 treffers)
+  - `apps/web/src/data/apparaten-poort.ts` (boekhouderv3: ../apps/web/src/data/apparaten-poort.ts) (6 treffers)
+  - `apps/web/src/paginas/ApparatenKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/ApparatenKaart.tsx) (5 treffers)
+  - `apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx` (boekhouderv3: ../apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx) (4 treffers)
+  - `apps/web/src/paginas/medewerkerportaal/WerkgeverBeveiliging.tsx` (boekhouderv3: ../apps/web/src/paginas/medewerkerportaal/WerkgeverBeveiliging.tsx) (3 treffers)
 - **Modules met eigen script:** geen.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustig met focusrand*; accent *Groep onder de aanwijzer*. Vergelijken vraagt dat niets verschuift; daarom geen beweging als standaard. Het accent helpt het oog de plek vast te houden bij een lange code (familie aanwijzen).
 
@@ -1238,7 +1238,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Herstelsleutel.tsx`](../packages/ui/src/componenten/Herstelsleutel.tsx): `HerstelsleutelBlok`, `herstelsleutelGroepen`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/ApparatenKaart.tsx`](../apps/web/src/paginas/ApparatenKaart.tsx) (1 treffer)
+  - `apps/web/src/paginas/ApparatenKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/ApparatenKaart.tsx) (1 treffer)
 - **Modules met eigen script:** geen.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustig met focusrand*; accent *Groep onder de aanwijzer*. Overtypen vanaf papier vraagt dat niets verschuift; daarom geen beweging als standaard. Het accent helpt het oog de plek vast te houden bij het overschrijven (familie aanwijzen).
 
@@ -1264,7 +1264,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Trendlijn.tsx`](../packages/ui/src/componenten/Trendlijn.tsx): `Trendlijn`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/DashboardHero.tsx`](../apps/web/src/paginas/DashboardHero.tsx) (1 treffer)
+  - `apps/web/src/paginas/DashboardHero.tsx` (boekhouderv3: ../apps/web/src/paginas/DashboardHero.tsx) (1 treffer)
 - **Modules met eigen script:** geen.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustig met focusrand*; accent *Lijn die zichzelf tekent*. Het verloop is de boodschap, niet de beweging; daarom geen beweging als standaard. Als accent tekent de lijn zich eenmaal bij het eerste tonen (familie inhoud verschijnt, hoogstens 1,1 s, zoals de lijn van Grafiek).
 
@@ -1290,7 +1290,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Wizard.tsx`](../packages/ui/src/componenten/Wizard.tsx): `FormulierVoet`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/VasteActivaWizard.tsx`](../apps/web/src/paginas/VasteActivaWizard.tsx) (1 treffer)
+  - `apps/web/src/paginas/VasteActivaWizard.tsx` (boekhouderv3: ../apps/web/src/paginas/VasteActivaWizard.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/formuliervoet.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Opslaan wordt bevestiging*; geen accent. Opslaan wordt op dezelfde plek een bevestiging; geen aparte toast nodig (familie geslaagd). Nog gelijk te trekken: Tijdens opslaan het gedrag van 'Bezig schakelt alles uit'.
 
@@ -1316,11 +1316,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Formulierwerkvlak.tsx`](../packages/ui/src/componenten/Formulierwerkvlak.tsx): `Formulierwerkvlak`, `FormulierSectie`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 9 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/RekeningschemaPagina.tsx`](../apps/web/src/paginas/RekeningschemaPagina.tsx) (6 treffers)
-  - [`apps/web/src/paginas/BoekenPagina.tsx`](../apps/web/src/paginas/BoekenPagina.tsx) (3 treffers)
-  - [`apps/web/src/paginas/ProjectenPagina.tsx`](../apps/web/src/paginas/ProjectenPagina.tsx) (3 treffers)
-  - [`apps/web/src/paginas/VoorraadPagina.tsx`](../apps/web/src/paginas/VoorraadPagina.tsx) (3 treffers)
-  - [`apps/web/src/paginas/BtwCodesPagina.tsx`](../apps/web/src/paginas/BtwCodesPagina.tsx) (2 treffers)
+  - `apps/web/src/paginas/RekeningschemaPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/RekeningschemaPagina.tsx) (6 treffers)
+  - `apps/web/src/paginas/BoekenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BoekenPagina.tsx) (3 treffers)
+  - `apps/web/src/paginas/ProjectenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/ProjectenPagina.tsx) (3 treffers)
+  - `apps/web/src/paginas/VoorraadPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VoorraadPagina.tsx) (3 treffers)
+  - `apps/web/src/paginas/BtwCodesPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BtwCodesPagina.tsx) (2 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/extra/formulierwerkvlak.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Sectie met focus tint zacht*; geen accent. De toestand 'Sectie met focus' is het eigen gedrag van het werkvlak: een rustige tint en accentlijn tonen waar je in een lang formulier bent, zonder het veld zelf te veranderen (familie focus). Nog gelijk te trekken: Opslaan volgt FormulierVoet 'Opslaan wordt bevestiging'; tijdens opslaan 'Bezig schakelt alles uit'.
 
@@ -1346,11 +1346,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Dialoog.tsx`](../packages/ui/src/componenten/Dialoog.tsx): `Dialoog`, `useBevestigDialoog`, `Afschermlaag`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 122 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/InkoopaanvraagPagina.tsx`](../apps/web/src/paginas/InkoopaanvraagPagina.tsx) (9 treffers)
-  - [`apps/web/src/paginas/VasteActivaPagina.tsx`](../apps/web/src/paginas/VasteActivaPagina.tsx) (7 treffers)
-  - [`apps/web/src/paginas/VerhuurPagina.tsx`](../apps/web/src/paginas/VerhuurPagina.tsx) (7 treffers)
-  - [`apps/web/src/paginas/RetourenPagina.tsx`](../apps/web/src/paginas/RetourenPagina.tsx) (6 treffers)
-  - [`apps/web/src/paginas/WerkbonnenPagina.tsx`](../apps/web/src/paginas/WerkbonnenPagina.tsx) (6 treffers)
+  - `apps/web/src/paginas/InkoopaanvraagPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/InkoopaanvraagPagina.tsx) (9 treffers)
+  - `apps/web/src/paginas/VasteActivaPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VasteActivaPagina.tsx) (7 treffers)
+  - `apps/web/src/paginas/VerhuurPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VerhuurPagina.tsx) (7 treffers)
+  - `apps/web/src/paginas/RetourenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/RetourenPagina.tsx) (6 treffers)
+  - `apps/web/src/paginas/WerkbonnenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/WerkbonnenPagina.tsx) (6 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/dialoog.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Schalen vanuit de knop*; accent *Gestapelde vensters*. Een venster groeit uit de knop die het opende, zodat zichtbaar is waar het vandaan komt (familie overlay). Nog gelijk te trekken: Schaduw van het hoogste niveau en de sluier zoals Actiedialoog 'Venster uit zijn knop'.
 
@@ -1383,11 +1383,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Zoekkeuze.tsx`](../packages/ui/src/componenten/Zoekkeuze.tsx): `Zoekkeuze`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 12 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/FactuurEditor.tsx`](../apps/web/src/paginas/FactuurEditor.tsx) (6 treffers)
-  - [`apps/web/src/paginas/BankMutatieVerwerking.tsx`](../apps/web/src/paginas/BankMutatieVerwerking.tsx) (4 treffers)
-  - [`apps/web/src/paginas/InkoopPagina.tsx`](../apps/web/src/paginas/InkoopPagina.tsx) (4 treffers)
-  - [`apps/web/src/paginas/TerugkerendeFacturenKaart.tsx`](../apps/web/src/paginas/TerugkerendeFacturenKaart.tsx) (3 treffers)
-  - [`apps/web/src/paginas/BinnengekomenVerkopenPagina.tsx`](../apps/web/src/paginas/BinnengekomenVerkopenPagina.tsx) (2 treffers)
+  - `apps/web/src/paginas/FactuurEditor.tsx` (boekhouderv3: ../apps/web/src/paginas/FactuurEditor.tsx) (6 treffers)
+  - `apps/web/src/paginas/BankMutatieVerwerking.tsx` (boekhouderv3: ../apps/web/src/paginas/BankMutatieVerwerking.tsx) (4 treffers)
+  - `apps/web/src/paginas/InkoopPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/InkoopPagina.tsx) (4 treffers)
+  - `apps/web/src/paginas/TerugkerendeFacturenKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/TerugkerendeFacturenKaart.tsx) (3 treffers)
+  - `apps/web/src/paginas/BinnengekomenVerkopenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BinnengekomenVerkopenPagina.tsx) (2 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/zoekkeuze.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Zwevende lijst met contactschaduw*; geen accent. De lijst zweeft op een eigen laag boven het formulier, zoals elke uitklaplijst (familie overlay). Nog gelijk te trekken: De markering in de lijst glijdt zoals 'Glijdende selectie in groepen'; focus erft Invoerveld.
 
@@ -1420,11 +1420,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Keuzekaarten.tsx`](../packages/ui/src/componenten/Keuzekaarten.tsx): `Keuzekaarten`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 16 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/SalarisCorrectieKeuzesKaart.tsx`](../apps/web/src/paginas/SalarisCorrectieKeuzesKaart.tsx) (3 treffers)
-  - [`apps/web/src/paginas/SalarisInstellingenPagina.tsx`](../apps/web/src/paginas/SalarisInstellingenPagina.tsx) (3 treffers)
-  - [`apps/web/src/paginas/OverstappenPagina.tsx`](../apps/web/src/paginas/OverstappenPagina.tsx) (2 treffers)
-  - [`apps/web/src/paginas/AiCloudWizard.tsx`](../apps/web/src/paginas/AiCloudWizard.tsx) (1 treffer)
-  - [`apps/web/src/paginas/IbWizardPagina.tsx`](../apps/web/src/paginas/IbWizardPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/SalarisCorrectieKeuzesKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/SalarisCorrectieKeuzesKaart.tsx) (3 treffers)
+  - `apps/web/src/paginas/SalarisInstellingenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/SalarisInstellingenPagina.tsx) (3 treffers)
+  - `apps/web/src/paginas/OverstappenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/OverstappenPagina.tsx) (2 treffers)
+  - `apps/web/src/paginas/AiCloudWizard.tsx` (boekhouderv3: ../apps/web/src/paginas/AiCloudWizard.tsx) (1 treffer)
+  - `apps/web/src/paginas/IbWizardPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/IbWizardPagina.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/keuzekaarten.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vinkje dat zich tekent*; accent *Gekozen kaart naar voren*. Kiezen tekent het vinkje in de kaart zelf, net als in elk selectievakje (familie selecteren).
 
@@ -1458,11 +1458,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
   - [`packages/ui/src/componenten/AiKnop.tsx`](../packages/ui/src/componenten/AiKnop.tsx): `AiKnop`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/AiToverknop.tsx`](../packages/ui/src/componenten/AiToverknop.tsx): `AiToverknop`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 12 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/BriefEnMemoPagina.tsx`](../apps/web/src/paginas/BriefEnMemoPagina.tsx) (2 treffers)
-  - [`apps/web/src/assistent/AssistentAppPagina.tsx`](../apps/web/src/assistent/AssistentAppPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/AangifteVoorbereidingAi.tsx`](../apps/web/src/paginas/AangifteVoorbereidingAi.tsx) (1 treffer)
-  - [`apps/web/src/paginas/AfsluitlijstAi.tsx`](../apps/web/src/paginas/AfsluitlijstAi.tsx) (1 treffer)
-  - [`apps/web/src/paginas/AiTaakKnop.tsx`](../apps/web/src/paginas/AiTaakKnop.tsx) (1 treffer)
+  - `apps/web/src/paginas/BriefEnMemoPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BriefEnMemoPagina.tsx) (2 treffers)
+  - `apps/web/src/assistent/AssistentAppPagina.tsx` (boekhouderv3: ../apps/web/src/assistent/AssistentAppPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/AangifteVoorbereidingAi.tsx` (boekhouderv3: ../apps/web/src/paginas/AangifteVoorbereidingAi.tsx) (1 treffer)
+  - `apps/web/src/paginas/AfsluitlijstAi.tsx` (boekhouderv3: ../apps/web/src/paginas/AfsluitlijstAi.tsx) (1 treffer)
+  - `apps/web/src/paginas/AiTaakKnop.tsx` (boekhouderv3: ../apps/web/src/paginas/AiTaakKnop.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Glinsterend pictogram*; accent *Voorstel klaar met teller*. De AI-knop uit het ontwerp herkent men aan het pictogram; beweging alleen bij aanwijzen (familie AI). Nog gelijk te trekken: Bezig met de stippen van 'Bezig met denken', gelijk aan Laadindicator 'Stippen in een assistentbel'.
 
@@ -1488,7 +1488,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/TipPromptKaart.tsx`](../packages/ui/src/componenten/TipPromptKaart.tsx): `TipPromptKaart`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/DashboardPagina.tsx`](../apps/web/src/paginas/DashboardPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/DashboardPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/DashboardPagina.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/tipprompt.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Waarom zie ik dit, vloeiend*; geen accent. De uitleg 'Waarom zie ik dit?' klapt open zoals elke uitklapper; de tip zelf deint niet (familie uitklappen). Nog gelijk te trekken: De tip verschijnt eenmaal met de bestaande .anim-tip.
 
@@ -1521,7 +1521,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/BannerKaart.tsx`](../packages/ui/src/componenten/BannerKaart.tsx): `BannerKaart`, `BannerCarrousel`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/DashboardPagina.tsx`](../apps/web/src/paginas/DashboardPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/DashboardPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/DashboardPagina.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/bannerkaart.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Uitleg die openvouwt*; geen accent. Gelijk aan de tipkaart: de uitleg klapt open in de kaart (familie uitklappen). Nog gelijk te trekken: Verschijnen met de bestaande .anim-tip.
 
@@ -1555,11 +1555,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
   - [`packages/ui/src/componenten/HulpPaneel.tsx`](../packages/ui/src/componenten/HulpPaneel.tsx): `HulpPaneel`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/Schermhulp.tsx`](../packages/ui/src/componenten/Schermhulp.tsx): `Schermhulp`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 231 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/gemeenschap/experthulp/Prikbord.tsx`](../apps/web/src/gemeenschap/experthulp/Prikbord.tsx) (2 treffers)
-  - [`apps/web/src/paginas/CryptoBoekingPagina.tsx`](../apps/web/src/paginas/CryptoBoekingPagina.tsx) (2 treffers)
-  - [`apps/web/src/paginas/InkoopScanPagina.tsx`](../apps/web/src/paginas/InkoopScanPagina.tsx) (2 treffers)
-  - [`apps/web/src/paginas/OffertesPagina.tsx`](../apps/web/src/paginas/OffertesPagina.tsx) (2 treffers)
-  - [`apps/web/src/paginas/RapportbouwerPagina.tsx`](../apps/web/src/paginas/RapportbouwerPagina.tsx) (2 treffers)
+  - `apps/web/src/gemeenschap/experthulp/Prikbord.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/Prikbord.tsx) (2 treffers)
+  - `apps/web/src/paginas/CryptoBoekingPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/CryptoBoekingPagina.tsx) (2 treffers)
+  - `apps/web/src/paginas/InkoopScanPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/InkoopScanPagina.tsx) (2 treffers)
+  - `apps/web/src/paginas/OffertesPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/OffertesPagina.tsx) (2 treffers)
+  - `apps/web/src/paginas/RapportbouwerPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/RapportbouwerPagina.tsx) (2 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/hulp.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Paneel dat inschuift*; geen accent. Het hulppaneel schuift van rechts in zoals het bestaande .anim-paneel-rechts (familie overlay). Nog gelijk te trekken: Uitklappen in het paneel zoals Uitklapper 'Zachte hoogte'.
 
@@ -1592,8 +1592,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/HulpKnop.tsx`](../packages/ui/src/componenten/HulpKnop.tsx): `HulpKnop`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/ui.tsx`](../apps/mobiel/src/ui.tsx) (1 treffer)
-- **Omhulsel in de app:** [`apps/web/src/hulp/HulpKnop.tsx`](../apps/web/src/hulp/HulpKnop.tsx) voert een eigen `HulpKnop` uit rond die van `@boekhouder/ui`; 1 bestand gebruikt dat omhulsel (niet meegeteld hierboven).
+  - `apps/mobiel/src/ui.tsx` (boekhouderv3: ../apps/mobiel/src/ui.tsx) (1 treffer)
+- **Omhulsel in de app:** `apps/web/src/hulp/HulpKnop.tsx` (boekhouderv3: ../apps/web/src/hulp/HulpKnop.tsx) voert een eigen `HulpKnop` uit rond die van `@boekhouder/ui`; 1 bestand gebruikt dat omhulsel (niet meegeteld hierboven).
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/hulpknop.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vraagteken wordt sluitkruis*; geen accent. Dezelfde knop sluit wat hij opende: het vraagteken wordt een kruis (familie toestand). Nog gelijk te trekken: Aanwijzen zoals 'Vraagteken dat knikt' zonder knik; het paneel opent zoals 'In de paginakop met paneel'.
 
@@ -1619,7 +1619,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/VeldUitleg.tsx`](../packages/ui/src/componenten/VeldUitleg.tsx): `VeldUitlegKnop`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/BtwWizardStap.tsx`](../apps/web/src/paginas/BtwWizardStap.tsx) (1 treffer)
+  - `apps/web/src/paginas/BtwWizardStap.tsx` (boekhouderv3: ../apps/web/src/paginas/BtwWizardStap.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/extra/velduitleg.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustig met focusrand*; accent *Zachte opkomst*. Uitleg vraagt rust: geen beweging als standaard. Het accent laat de popover zacht opkomen (familie uitklappen, eenmaal per opening, kort).
 
@@ -1645,7 +1645,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/RapportContainer.tsx`](../packages/ui/src/componenten/RapportContainer.tsx): `RapportContainer`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/RapportAfdruk.tsx`](../apps/web/src/paginas/RapportAfdruk.tsx) (2 treffers)
+  - `apps/web/src/paginas/RapportAfdruk.tsx` (boekhouderv3: ../apps/web/src/paginas/RapportAfdruk.tsx) (2 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/rapportcontainer.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Leesliniaal*; geen accent. Een leesliniaal onder de regel helpt een bedrag in een rapport te volgen; cijfers zijn heilig (U6). Nog gelijk te trekken: De band heeft dezelfde tint als Tabel 'Rij en kolom lichten op'.
 
@@ -1678,11 +1678,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Watermerk.tsx`](../packages/ui/src/componenten/Watermerk.tsx): `Watermerk`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 5 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/BriefEditor.tsx`](../apps/web/src/paginas/BriefEditor.tsx) (1 treffer)
-  - [`apps/web/src/paginas/FactuurPagina.tsx`](../apps/web/src/paginas/FactuurPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/JaarrekeningPagina.tsx`](../apps/web/src/paginas/JaarrekeningPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/OffertesPagina.tsx`](../apps/web/src/paginas/OffertesPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/RapportAfdruk.tsx`](../apps/web/src/paginas/RapportAfdruk.tsx) (1 treffer)
+  - `apps/web/src/paginas/BriefEditor.tsx` (boekhouderv3: ../apps/web/src/paginas/BriefEditor.tsx) (1 treffer)
+  - `apps/web/src/paginas/FactuurPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/FactuurPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/JaarrekeningPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/JaarrekeningPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/OffertesPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/OffertesPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/RapportAfdruk.tsx` (boekhouderv3: ../apps/web/src/paginas/RapportAfdruk.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/watermerk.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Conceptwatermerk*; accent *Van concept naar vastgesteld*. Het conceptwatermerk staat stil: het vertelt de status, beweging voegt niets toe.
 
@@ -1708,10 +1708,10 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/BriefDocument.tsx`](../packages/ui/src/componenten/BriefDocument.tsx): `BriefDocument`, `Adresblok`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 4 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/BriefEditor.tsx`](../apps/web/src/paginas/BriefEditor.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BriefEnMemoPagina.tsx`](../apps/web/src/paginas/BriefEnMemoPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BriefZoneEditor.tsx`](../apps/web/src/paginas/BriefZoneEditor.tsx) (1 treffer)
-  - [`apps/web/src/paginas/SjabloonRender.tsx`](../apps/web/src/paginas/SjabloonRender.tsx) (1 treffer)
+  - `apps/web/src/paginas/BriefEditor.tsx` (boekhouderv3: ../apps/web/src/paginas/BriefEditor.tsx) (1 treffer)
+  - `apps/web/src/paginas/BriefEnMemoPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BriefEnMemoPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/BriefZoneEditor.tsx` (boekhouderv3: ../apps/web/src/paginas/BriefZoneEditor.tsx) (1 treffer)
+  - `apps/web/src/paginas/SjabloonRender.tsx` (boekhouderv3: ../apps/web/src/paginas/SjabloonRender.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/briefdocument.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Verzenden vraagt bevestiging*; geen accent. Verzenden vraagt altijd een bevestiging van precies wat er gaat (I7); dat is het gedrag dat elke brief nodig heeft (familie zware handeling). Nog gelijk te trekken: Het vel ligt stil op het bureau zoals 'Vel op het bureau'.
 
@@ -1744,10 +1744,10 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/grafiek/Grafiek.tsx`](../packages/ui/src/grafiek/Grafiek.tsx): `Grafiek`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 3 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/Rapportages.tsx`](../apps/mobiel/src/Rapportages.tsx) (1 treffer)
-  - [`apps/web/src/paginas/LiquiditeitVooruitblikPagina.tsx`](../apps/web/src/paginas/LiquiditeitVooruitblikPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/RapportbouwerPagina.tsx`](../apps/web/src/paginas/RapportbouwerPagina.tsx) (1 treffer)
-- **Omhulsel in de app:** [`apps/web/src/widgets/Grafiek.tsx`](../apps/web/src/widgets/Grafiek.tsx) voert een eigen `Grafiek` uit rond die van `@boekhouder/ui`; 2 bestanden gebruiken dat omhulsel (niet meegeteld hierboven).
+  - `apps/mobiel/src/Rapportages.tsx` (boekhouderv3: ../apps/mobiel/src/Rapportages.tsx) (1 treffer)
+  - `apps/web/src/paginas/LiquiditeitVooruitblikPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/LiquiditeitVooruitblikPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/RapportbouwerPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/RapportbouwerPagina.tsx) (1 treffer)
+- **Omhulsel in de app:** `apps/web/src/widgets/Grafiek.tsx` (boekhouderv3: ../apps/web/src/widgets/Grafiek.tsx) voert een eigen `Grafiek` uit rond die van `@boekhouder/ui`; 2 bestanden gebruiken dat omhulsel (niet meegeteld hierboven).
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/grafiek.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Groeiende staven*; geen accent. Staven groeien eenmaal bij het eerste tonen en één staaf licht op bij aanwijzen (familie inhoud verschijnt). Nog gelijk te trekken: Lijn en donut tekenen zich op dezelfde maat (eenmaal, hoogstens 600 ms, categorie grafieken).
 
@@ -1773,7 +1773,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/grafiek/KleurKiezer.tsx`](../packages/ui/src/grafiek/KleurKiezer.tsx): `KleurKiezer`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/RapportbouwerPagina.tsx`](../apps/web/src/paginas/RapportbouwerPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/RapportbouwerPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/RapportbouwerPagina.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/kleurkiezer.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Contrast dat meerekent*; geen accent. Het meerekenende contrast voorkomt een onleesbare huisstijl; dat is de nuttigste terugkoppeling (familie invoerhulp). Nog gelijk te trekken: Het voorbeeld volgt de kleur zoals 'Stalen met live voorbeeld'.
 
@@ -1799,9 +1799,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/SleepZones.tsx`](../packages/ui/src/componenten/SleepZones.tsx): `SleepZones`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 3 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/app/IkWilAanpassen.tsx`](../apps/web/src/app/IkWilAanpassen.tsx) (0 treffers)
-  - [`apps/web/src/app/MenuAanpassen.tsx`](../apps/web/src/app/MenuAanpassen.tsx) (0 treffers)
-  - [`apps/web/src/widgets/WidgetAanpassen.tsx`](../apps/web/src/widgets/WidgetAanpassen.tsx) (0 treffers)
+  - `apps/web/src/app/IkWilAanpassen.tsx` (boekhouderv3: ../apps/web/src/app/IkWilAanpassen.tsx) (0 treffers)
+  - `apps/web/src/app/MenuAanpassen.tsx` (boekhouderv3: ../apps/web/src/app/MenuAanpassen.tsx) (0 treffers)
+  - `apps/web/src/widgets/WidgetAanpassen.tsx` (boekhouderv3: ../apps/web/src/widgets/WidgetAanpassen.tsx) (0 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/sleepzones.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Oppakken en verzinken*; geen accent. Een opgepakte regel komt los en zakt terug op zijn plek; zo is slepen te volgen (familie sorteren). Nog gelijk te trekken: Met het toetsenbord zoals 'Volgorde met het toetsenbord'.
 
@@ -1834,11 +1834,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx): `Knop`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 540 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/Scannen.tsx`](../apps/mobiel/src/Scannen.tsx) (71 treffers)
-  - [`apps/mobiel/src/Instellingen.tsx`](../apps/mobiel/src/Instellingen.tsx) (59 treffers)
-  - [`apps/mobiel/src/Gemeenschap.tsx`](../apps/mobiel/src/Gemeenschap.tsx) (58 treffers)
-  - [`apps/mobiel/src/Postvak.tsx`](../apps/mobiel/src/Postvak.tsx) (58 treffers)
-  - [`apps/mobiel/src/Codes.tsx`](../apps/mobiel/src/Codes.tsx) (53 treffers)
+  - `apps/mobiel/src/Scannen.tsx` (boekhouderv3: ../apps/mobiel/src/Scannen.tsx) (71 treffers)
+  - `apps/mobiel/src/Instellingen.tsx` (boekhouderv3: ../apps/mobiel/src/Instellingen.tsx) (59 treffers)
+  - `apps/mobiel/src/Gemeenschap.tsx` (boekhouderv3: ../apps/mobiel/src/Gemeenschap.tsx) (58 treffers)
+  - `apps/mobiel/src/Postvak.tsx` (boekhouderv3: ../apps/mobiel/src/Postvak.tsx) (58 treffers)
+  - `apps/mobiel/src/Codes.tsx` (boekhouderv3: ../apps/mobiel/src/Codes.tsx) (53 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/extra/knop-varianten.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Fysieke druk*; geen accent. Dezelfde korte indruk als de standaard van Knop; link, alleen-icoon, gedrukt en rij reageren daarmee gelijk aan elke andere knop (familie aanwijzen).
 
@@ -1864,11 +1864,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Uitklapkop.tsx`](../packages/ui/src/componenten/Uitklapkop.tsx): `Uitklapkop`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 9 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/PrivacyTellingen.tsx`](../apps/web/src/paginas/PrivacyTellingen.tsx) (2 treffers)
-  - [`apps/web/src/paginas/StrippenkaartenPagina.tsx`](../apps/web/src/paginas/StrippenkaartenPagina.tsx) (2 treffers)
-  - [`apps/mobiel/src/HubBeheer.tsx`](../apps/mobiel/src/HubBeheer.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BtwAangiftePagina.tsx`](../apps/web/src/paginas/BtwAangiftePagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BtwControleStap.tsx`](../apps/web/src/paginas/BtwControleStap.tsx) (1 treffer)
+  - `apps/web/src/paginas/PrivacyTellingen.tsx` (boekhouderv3: ../apps/web/src/paginas/PrivacyTellingen.tsx) (2 treffers)
+  - `apps/web/src/paginas/StrippenkaartenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/StrippenkaartenPagina.tsx) (2 treffers)
+  - `apps/mobiel/src/HubBeheer.tsx` (boekhouderv3: ../apps/mobiel/src/HubBeheer.tsx) (1 treffer)
+  - `apps/web/src/paginas/BtwAangiftePagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BtwAangiftePagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/BtwControleStap.tsx` (boekhouderv3: ../apps/web/src/paginas/BtwControleStap.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/extra/uitklapkop.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Zachte hoogte*; geen accent. Dezelfde beweging als Uitklapper: het paneel vervaagt in en de chevron draait mee (familie uitklappen).
 
@@ -1896,11 +1896,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
   - [`packages/ui/src/componenten/Keuzevelden.tsx`](../packages/ui/src/componenten/Keuzevelden.tsx): `Keuzerondje`, `Keuzerondjegroep`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/Schakelaar.tsx`](../packages/ui/src/componenten/Schakelaar.tsx): `Schakelaar`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 242 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/ToegangWizard.tsx`](../apps/web/src/paginas/ToegangWizard.tsx) (8 treffers)
-  - [`apps/web/src/paginas/AdministratieFormulier.tsx`](../apps/web/src/paginas/AdministratieFormulier.tsx) (7 treffers)
-  - [`apps/web/src/paginas/RechtsvormWizard.tsx`](../apps/web/src/paginas/RechtsvormWizard.tsx) (7 treffers)
-  - [`apps/web/src/paginas/LedenContributiePagina.tsx`](../apps/web/src/paginas/LedenContributiePagina.tsx) (5 treffers)
-  - [`apps/web/src/widgets/MaakWidget.tsx`](../apps/web/src/widgets/MaakWidget.tsx) (5 treffers)
+  - `apps/web/src/paginas/ToegangWizard.tsx` (boekhouderv3: ../apps/web/src/paginas/ToegangWizard.tsx) (8 treffers)
+  - `apps/web/src/paginas/AdministratieFormulier.tsx` (boekhouderv3: ../apps/web/src/paginas/AdministratieFormulier.tsx) (7 treffers)
+  - `apps/web/src/paginas/RechtsvormWizard.tsx` (boekhouderv3: ../apps/web/src/paginas/RechtsvormWizard.tsx) (7 treffers)
+  - `apps/web/src/paginas/LedenContributiePagina.tsx` (boekhouderv3: ../apps/web/src/paginas/LedenContributiePagina.tsx) (5 treffers)
+  - `apps/web/src/widgets/MaakWidget.tsx` (boekhouderv3: ../apps/web/src/widgets/MaakWidget.tsx) (5 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/extra/keuzevelden.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vinkje, punt en standtekst*; geen accent. Neemt de standaarden van Selectievakje (tekenend vinkje), Keuzerondjes (punt groeit) en Schakelaar (standtekst schuift mee) samen over, zodat de drie velden overal gelijk reageren (familie selecteren).
 
@@ -1926,11 +1926,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Tabs.tsx`](../packages/ui/src/componenten/Tabs.tsx): `Tabs`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 33 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/Gemeenschap.tsx`](../apps/mobiel/src/Gemeenschap.tsx) (1 treffer)
-  - [`apps/mobiel/src/HubBeheer.tsx`](../apps/mobiel/src/HubBeheer.tsx) (1 treffer)
-  - [`apps/mobiel/src/Postvak.tsx`](../apps/mobiel/src/Postvak.tsx) (1 treffer)
-  - [`apps/web/src/gemeenschap/AdminPage.tsx`](../apps/web/src/gemeenschap/AdminPage.tsx) (1 treffer)
-  - [`apps/web/src/gemeenschap/ChatAuth.tsx`](../apps/web/src/gemeenschap/ChatAuth.tsx) (1 treffer)
+  - `apps/mobiel/src/Gemeenschap.tsx` (boekhouderv3: ../apps/mobiel/src/Gemeenschap.tsx) (1 treffer)
+  - `apps/mobiel/src/HubBeheer.tsx` (boekhouderv3: ../apps/mobiel/src/HubBeheer.tsx) (1 treffer)
+  - `apps/mobiel/src/Postvak.tsx` (boekhouderv3: ../apps/mobiel/src/Postvak.tsx) (1 treffer)
+  - `apps/web/src/gemeenschap/AdminPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/AdminPage.tsx) (1 treffer)
+  - `apps/web/src/gemeenschap/ChatAuth.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/ChatAuth.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/extra/tabs.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Glijdende onderstreping*; geen accent. Dezelfde glijdende onderstreping als Tabbladen: de markering van de actieve plek glijdt naar de gekozen tab (familie actieve plek).
 
@@ -1956,10 +1956,10 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Kbd.tsx`](../packages/ui/src/componenten/Kbd.tsx): `Kbd`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 4 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/app/BestandMenu.tsx`](../apps/web/src/app/BestandMenu.tsx) (3 treffers)
-  - [`apps/web/src/app/Commandopalet.tsx`](../apps/web/src/app/Commandopalet.tsx) (2 treffers)
-  - [`apps/web/src/app/frame/Bovenbalk.tsx`](../apps/web/src/app/frame/Bovenbalk.tsx) (1 treffer)
-  - [`apps/web/src/paginas/InkoopPagina.tsx`](../apps/web/src/paginas/InkoopPagina.tsx) (1 treffer)
+  - `apps/web/src/app/BestandMenu.tsx` (boekhouderv3: ../apps/web/src/app/BestandMenu.tsx) (3 treffers)
+  - `apps/web/src/app/Commandopalet.tsx` (boekhouderv3: ../apps/web/src/app/Commandopalet.tsx) (2 treffers)
+  - `apps/web/src/app/frame/Bovenbalk.tsx` (boekhouderv3: ../apps/web/src/app/frame/Bovenbalk.tsx) (1 treffer)
+  - `apps/web/src/paginas/InkoopPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/InkoopPagina.tsx) (1 treffer)
 - **Modules met eigen script:** geen.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustige toets*; geen accent. Een sneltoets is informatie en blijft stil; er is geen accent (familie focus).
 
@@ -1987,11 +1987,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
   - [`packages/ui/src/componenten/Tabel.tsx`](../packages/ui/src/componenten/Tabel.tsx): `Tabel`, `TabelKop`, `TabelScroller`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx): `Invoerveld`, `Tekstvak`, `Keuzelijst`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 532 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/VerkoopkanalenPagina.tsx`](../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (103 treffers)
-  - [`apps/web/src/paginas/IbWizardPagina.tsx`](../apps/web/src/paginas/IbWizardPagina.tsx) (102 treffers)
-  - [`apps/web/src/paginas/SalarisPaginas.tsx`](../apps/web/src/paginas/SalarisPaginas.tsx) (95 treffers)
-  - [`apps/web/src/paginas/LedenContributiePagina.tsx`](../apps/web/src/paginas/LedenContributiePagina.tsx) (70 treffers)
-  - [`apps/web/src/paginas/RetourenPagina.tsx`](../apps/web/src/paginas/RetourenPagina.tsx) (68 treffers)
+  - `apps/web/src/paginas/VerkoopkanalenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (103 treffers)
+  - `apps/web/src/paginas/IbWizardPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/IbWizardPagina.tsx) (102 treffers)
+  - `apps/web/src/paginas/SalarisPaginas.tsx` (boekhouderv3: ../apps/web/src/paginas/SalarisPaginas.tsx) (95 treffers)
+  - `apps/web/src/paginas/LedenContributiePagina.tsx` (boekhouderv3: ../apps/web/src/paginas/LedenContributiePagina.tsx) (70 treffers)
+  - `apps/web/src/paginas/RetourenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/RetourenPagina.tsx) (68 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/extra/uitbreidingen-ronde2.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Wisknop verschijnt bij tekst*; geen accent. De wisknop van het zoekveld is de vaakst geziene uitbreiding; hij verschijnt alleen als er iets te wissen is en verandert mee met de invoer (familie invoerhulp). Nog gelijk te trekken: De compacte melding volgt de familie fout ('Compacte melding valt zacht in'), de scroller de familie optillen ('Vaste kopregel met schaduw').
 
@@ -2017,8 +2017,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Kleurveld.tsx`](../packages/ui/src/componenten/Kleurveld.tsx): `Kleurveld`, `leesKleur`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 2 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/StitchHuisstijlWizard.tsx`](../apps/web/src/paginas/StitchHuisstijlWizard.tsx) (2 treffers)
-  - [`apps/web/src/paginas/SjabloonEditor.tsx`](../apps/web/src/paginas/SjabloonEditor.tsx) (1 treffer)
+  - `apps/web/src/paginas/StitchHuisstijlWizard.tsx` (boekhouderv3: ../apps/web/src/paginas/StitchHuisstijlWizard.tsx) (2 treffers)
+  - `apps/web/src/paginas/SjabloonEditor.tsx` (boekhouderv3: ../apps/web/src/paginas/SjabloonEditor.tsx) (1 treffer)
 - **Modules met eigen script:** geen.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustig kiezer en code*; accent *Met vaste keuzes*. Kleur kiezen is precisiewerk: geen beweging als standaard. Het accent biedt een kort palet van vaste keuzes (familie invoerhulp).
 
@@ -2055,12 +2055,12 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
   - [`packages/ui/src/componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx): `KnopLink`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/Documentviewer.tsx`](../packages/ui/src/componenten/Documentviewer.tsx): `Documentviewer`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 314 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/LedenContributiePagina.tsx`](../apps/web/src/paginas/LedenContributiePagina.tsx) (13 treffers)
-  - [`apps/web/src/paginas/RetourenPagina.tsx`](../apps/web/src/paginas/RetourenPagina.tsx) (11 treffers)
-  - [`apps/web/src/paginas/PraktijkControlePagina.tsx`](../apps/web/src/paginas/PraktijkControlePagina.tsx) (10 treffers)
-  - [`apps/web/src/paginas/WagenparkPagina.tsx`](../apps/web/src/paginas/WagenparkPagina.tsx) (10 treffers)
-  - [`apps/web/src/paginas/GiftenPagina.tsx`](../apps/web/src/paginas/GiftenPagina.tsx) (9 treffers)
-- **Omhulsel in de app:** [`apps/web/src/paginas/gedeeld.tsx`](../apps/web/src/paginas/gedeeld.tsx) voert een eigen `Paginakop` uit rond die van `@boekhouder/ui`; 137 bestanden gebruiken dat omhulsel (niet meegeteld hierboven).
+  - `apps/web/src/paginas/LedenContributiePagina.tsx` (boekhouderv3: ../apps/web/src/paginas/LedenContributiePagina.tsx) (13 treffers)
+  - `apps/web/src/paginas/RetourenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/RetourenPagina.tsx) (11 treffers)
+  - `apps/web/src/paginas/PraktijkControlePagina.tsx` (boekhouderv3: ../apps/web/src/paginas/PraktijkControlePagina.tsx) (10 treffers)
+  - `apps/web/src/paginas/WagenparkPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/WagenparkPagina.tsx) (10 treffers)
+  - `apps/web/src/paginas/GiftenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/GiftenPagina.tsx) (9 treffers)
+- **Omhulsel in de app:** `apps/web/src/paginas/gedeeld.tsx` (boekhouderv3: ../apps/web/src/paginas/gedeeld.tsx) voert een eigen `Paginakop` uit rond die van `@boekhouder/ui`; 137 bestanden gebruiken dat omhulsel (niet meegeteld hierboven).
 - **Modules met eigen script:** `tools/componenten/immersief/extra/uitbreidingen-ronde4.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Keuzerondjes horizontaal*; geen accent. Kleine bouwstenen: rustig en zonder beweging; er is geen accent (familie focus).
 
@@ -2097,11 +2097,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
   - [`packages/ui/src/componenten/Kleurveld.tsx`](../packages/ui/src/componenten/Kleurveld.tsx): `Kleurveld`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/Dialoog.tsx`](../packages/ui/src/componenten/Dialoog.tsx): `Dialoog`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 556 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/Scannen.tsx`](../apps/mobiel/src/Scannen.tsx) (74 treffers)
-  - [`apps/mobiel/src/Instellingen.tsx`](../apps/mobiel/src/Instellingen.tsx) (61 treffers)
-  - [`apps/mobiel/src/Postvak.tsx`](../apps/mobiel/src/Postvak.tsx) (61 treffers)
-  - [`apps/mobiel/src/Gemeenschap.tsx`](../apps/mobiel/src/Gemeenschap.tsx) (60 treffers)
-  - [`apps/mobiel/src/Codes.tsx`](../apps/mobiel/src/Codes.tsx) (54 treffers)
+  - `apps/mobiel/src/Scannen.tsx` (boekhouderv3: ../apps/mobiel/src/Scannen.tsx) (74 treffers)
+  - `apps/mobiel/src/Instellingen.tsx` (boekhouderv3: ../apps/mobiel/src/Instellingen.tsx) (61 treffers)
+  - `apps/mobiel/src/Postvak.tsx` (boekhouderv3: ../apps/mobiel/src/Postvak.tsx) (61 treffers)
+  - `apps/mobiel/src/Gemeenschap.tsx` (boekhouderv3: ../apps/mobiel/src/Gemeenschap.tsx) (60 treffers)
+  - `apps/mobiel/src/Codes.tsx` (boekhouderv3: ../apps/mobiel/src/Codes.tsx) (54 treffers)
 - **Modules met eigen script:** geen.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Keuzerondjes als kaarten*; geen accent. Kleine bouwstenen: rustig en zonder beweging; er is geen accent (familie focus).
 
@@ -2130,9 +2130,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 29 bestanden.
 - **Gebruikscontrole:** niveau *meldt*; nu 2 bestanden met het patroon `role="tablist"`, basislijn 2.
 - **Eerst vervangen:**
-  1. [`apps/mobiel/src/Gemeenschap.tsx`](../apps/mobiel/src/Gemeenschap.tsx)
-  2. [`apps/web/src/gemeenschap/experthulp/ExperthulpPage.tsx`](../apps/web/src/gemeenschap/experthulp/ExperthulpPage.tsx)
-  3. [`apps/web/src/paginas/InkoopgoedkeuringPagina.tsx`](../apps/web/src/paginas/InkoopgoedkeuringPagina.tsx)
+  1. `apps/mobiel/src/Gemeenschap.tsx` (boekhouderv3: ../apps/mobiel/src/Gemeenschap.tsx)
+  2. `apps/web/src/gemeenschap/experthulp/ExperthulpPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/ExperthulpPage.tsx)
+  3. `apps/web/src/paginas/InkoopgoedkeuringPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/InkoopgoedkeuringPagina.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw.mjs`, `tools/componenten/immersief/extra/tabbladen.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Glijdende onderstreping*; geen accent. De glijdende onderstreping is de bestaande .anim-tab-indicator (familie actieve plek).
 
@@ -2158,11 +2158,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Schakelaar.tsx`](../packages/ui/src/componenten/Schakelaar.tsx): `Schakelaar`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 35 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/PrivacyTellingen.tsx`](../apps/web/src/paginas/PrivacyTellingen.tsx) (4 treffers)
-  - [`apps/web/src/paginas/AiGeheugenPagina.tsx`](../apps/web/src/paginas/AiGeheugenPagina.tsx) (3 treffers)
-  - [`apps/web/src/paginas/AnimatiesKaart.tsx`](../apps/web/src/paginas/AnimatiesKaart.tsx) (2 treffers)
-  - [`apps/web/src/paginas/DirecteCloudKaart.tsx`](../apps/web/src/paginas/DirecteCloudKaart.tsx) (2 treffers)
-  - [`apps/web/src/paginas/DrukklaarBlad.tsx`](../apps/web/src/paginas/DrukklaarBlad.tsx) (2 treffers)
+  - `apps/web/src/paginas/PrivacyTellingen.tsx` (boekhouderv3: ../apps/web/src/paginas/PrivacyTellingen.tsx) (4 treffers)
+  - `apps/web/src/paginas/AiGeheugenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/AiGeheugenPagina.tsx) (3 treffers)
+  - `apps/web/src/paginas/AnimatiesKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/AnimatiesKaart.tsx) (2 treffers)
+  - `apps/web/src/paginas/DirecteCloudKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/DirecteCloudKaart.tsx) (2 treffers)
+  - `apps/web/src/paginas/DrukklaarBlad.tsx` (boekhouderv3: ../apps/web/src/paginas/DrukklaarBlad.tsx) (2 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw.mjs`, `tools/componenten/immersief/extra/schakelaar.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Standtekst die meeschuift*; geen accent. De standtekst Aan of Uit schuift mee; de stand hangt dan nooit alleen aan kleur (familie selecteren). Nog gelijk te trekken: Het bolletje schuift met de bestaande .anim-schakelaar-bol.
 
@@ -2188,11 +2188,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Actiedialoog.tsx`](../packages/ui/src/componenten/Actiedialoog.tsx): `Actiedialoog`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 5 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/gemeenschap/componenten.tsx`](../apps/web/src/gemeenschap/componenten.tsx) (1 treffer)
-  - [`apps/web/src/paginas/PrijslijstenPagina.tsx`](../apps/web/src/paginas/PrijslijstenPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/VerplichtingenPagina.tsx`](../apps/web/src/paginas/VerplichtingenPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/controle/Acc60Gedeeld.tsx`](../apps/web/src/paginas/controle/Acc60Gedeeld.tsx) (1 treffer)
-  - [`apps/web/src/paginas/dossier/BevestigDialoog.tsx`](../apps/web/src/paginas/dossier/BevestigDialoog.tsx) (1 treffer)
+  - `apps/web/src/gemeenschap/componenten.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/componenten.tsx) (1 treffer)
+  - `apps/web/src/paginas/PrijslijstenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/PrijslijstenPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/VerplichtingenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VerplichtingenPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/controle/Acc60Gedeeld.tsx` (boekhouderv3: ../apps/web/src/paginas/controle/Acc60Gedeeld.tsx) (1 treffer)
+  - `apps/web/src/paginas/dossier/BevestigDialoog.tsx` (boekhouderv3: ../apps/web/src/paginas/dossier/BevestigDialoog.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/actiedialoog.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Venster uit zijn knop*; geen accent. Het venster groeit uit zijn knop op het hoogste niveau en zet de pagina achter een sluier (familie overlay). Nog gelijk te trekken: Een dialoog die verzendt toont daarnaast 'Precies wat er gaat en waarheen' (I7).
 
@@ -2229,8 +2229,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Gebruikscontrole:** niveau *meldt*; nu 16 bestanden met het patroon `value=\{[\w.]*(?:postcode\|huisnummer\|straat)\w*\}`, basislijn 11.
 - **Eerst vervangen:**
   1. [`packages/ui/src/componenten/Adresveld.tsx`](../packages/ui/src/componenten/Adresveld.tsx)
-  2. [`apps/web/src/paginas/AdministratieFormulier.tsx`](../apps/web/src/paginas/AdministratieFormulier.tsx)
-  3. [`apps/web/src/paginas/BedrijfsgegevensKaart.tsx`](../apps/web/src/paginas/BedrijfsgegevensKaart.tsx)
+  2. `apps/web/src/paginas/AdministratieFormulier.tsx` (boekhouderv3: ../apps/web/src/paginas/AdministratieFormulier.tsx)
+  3. `apps/web/src/paginas/BedrijfsgegevensKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/BedrijfsgegevensKaart.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/adresveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Live envelopvoorbeeld*; geen accent. Het live envelopvoorbeeld laat zonder beweging zien of het adres klopt (familie invoerhulp). Nog gelijk te trekken: Focus erft Invoerveld.
 
@@ -2256,11 +2256,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Afbeelding.tsx`](../packages/ui/src/componenten/Afbeelding.tsx): `Afbeelding`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 8 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/WerkbonnenPagina.tsx`](../apps/web/src/paginas/WerkbonnenPagina.tsx) (2 treffers)
-  - [`apps/mobiel/src/Scannen.tsx`](../apps/mobiel/src/Scannen.tsx) (1 treffer)
-  - [`apps/mobiel/src/Werkbonnen.tsx`](../apps/mobiel/src/Werkbonnen.tsx) (1 treffer)
-  - [`apps/web/src/gemeenschap/experthulp/Gedeeld2.tsx`](../apps/web/src/gemeenschap/experthulp/Gedeeld2.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BeveiligingPagina.tsx`](../apps/web/src/paginas/BeveiligingPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/WerkbonnenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/WerkbonnenPagina.tsx) (2 treffers)
+  - `apps/mobiel/src/Scannen.tsx` (boekhouderv3: ../apps/mobiel/src/Scannen.tsx) (1 treffer)
+  - `apps/mobiel/src/Werkbonnen.tsx` (boekhouderv3: ../apps/mobiel/src/Werkbonnen.tsx) (1 treffer)
+  - `apps/web/src/gemeenschap/experthulp/Gedeeld2.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/Gedeeld2.tsx) (1 treffer)
+  - `apps/web/src/paginas/BeveiligingPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BeveiligingPagina.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/afbeelding.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Terugval met herstel*; geen accent. De terugval met herstel volgt de familieregel Fout en herstel (zacht invallen in 200 ms met tekst en een herstelactie), is functioneel en beweegt hoogstens subtiel.
 
@@ -2310,13 +2310,13 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#ai-geheugenvraag`](componenten.html#ai-geheugenvraag).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
-- **Bestaand bouwsel:** [`apps/web/src/paginas/AiGeheugenPagina.tsx`](../apps/web/src/paginas/AiGeheugenPagina.tsx).
+- **Bestaand bouwsel:** `apps/web/src/paginas/AiGeheugenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/AiGeheugenPagina.tsx).
 - **Losse bouwsels (inventaris):** 2 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 2 bestanden met het patroon `<GeheugenVraag\b\|<GewoonteKaart\b`, basislijn 2.
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/AiGeheugenPagina.tsx`](../apps/web/src/paginas/AiGeheugenPagina.tsx)
-  2. [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx)
-  3. [`apps/web/src/paginas/AiTaakKnop.tsx`](../apps/web/src/paginas/AiTaakKnop.tsx)
+  1. `apps/web/src/paginas/AiGeheugenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/AiGeheugenPagina.tsx)
+  2. `apps/web/src/app/App.tsx` (boekhouderv3: ../apps/web/src/app/App.tsx)
+  3. `apps/web/src/paginas/AiTaakKnop.tsx` (boekhouderv3: ../apps/web/src/paginas/AiTaakKnop.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/ai-geheugenvraag.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustige vraag met herkomst*; geen accent. De vraag is een AI-voorstel en volgt dus de familie ai-voorstel: vast pictogram, herkomstlabel en gestippelde rand, met één rustige binnenkomst van 200 ms en een statusregel, zonder beweging die de aanwijzer volgt of eindeloos loopt.
 
@@ -2346,8 +2346,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
   1. [`packages/ui/src/componenten/AiToverknop.tsx`](../packages/ui/src/componenten/AiToverknop.tsx)
-  2. [`apps/web/src/paginas/AiTaakKnop.tsx`](../apps/web/src/paginas/AiTaakKnop.tsx)
-  3. [`ai/AGENTEN.md`](../ai/AGENTEN.md)
+  2. `apps/web/src/paginas/AiTaakKnop.tsx` (boekhouderv3: ../apps/web/src/paginas/AiTaakKnop.tsx)
+  3. `ai/AGENTEN.md` (boekhouderv3: ../ai/AGENTEN.md)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/ai-label.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Herkomst die uitklapt*; geen accent. De herkomst die uitklapt maakt een AI-voorstel herleidbaar; dat is de kern van het label (familie AI).
 
@@ -2372,12 +2372,12 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#ai-ronde`](componenten.html#ai-ronde).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit HOOG.
-- **Bestaand bouwsel:** [`apps/web/src/paginas/AiRondesKaart.tsx`](../apps/web/src/paginas/AiRondesKaart.tsx).
+- **Bestaand bouwsel:** `apps/web/src/paginas/AiRondesKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/AiRondesKaart.tsx).
 - **Losse bouwsels (inventaris):** 1 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 1 bestanden met het patroon `<AiRondesKaart\b`, basislijn 1.
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/AiRondesKaart.tsx`](../apps/web/src/paginas/AiRondesKaart.tsx)
-  2. [`apps/web/src/paginas/AiWerkvoorraadPagina.tsx`](../apps/web/src/paginas/AiWerkvoorraadPagina.tsx)
+  1. `apps/web/src/paginas/AiRondesKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/AiRondesKaart.tsx)
+  2. `apps/web/src/paginas/AiWerkvoorraadPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/AiWerkvoorraadPagina.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/ai-ronde.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Herkomst en open acties herkenbaar*; accent *Tegenboeking schuift onder de boeking*. De standaard volgt de familieregel AI-voorstel letterlijk (vast pictogram, herkomstlabel en een gestippelde paarse rand, zonder beweging); het accent maakt zichtbaar dat terugdraaien een tegenboeking is en niets verwijdert (I4).
 
@@ -2403,8 +2403,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/AiStatusitem.tsx`](../packages/ui/src/componenten/AiStatusitem.tsx): `AiStatusitem`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 2 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx) (1 treffer)
-  - [`apps/web/src/app/LokaleAi.tsx`](../apps/web/src/app/LokaleAi.tsx) (1 treffer)
+  - `apps/web/src/app/App.tsx` (boekhouderv3: ../apps/web/src/app/App.tsx) (1 treffer)
+  - `apps/web/src/app/LokaleAi.tsx` (boekhouderv3: ../apps/web/src/app/LokaleAi.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/ai-statusitem.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vullende chip*; accent *Klaar-moment*. Vullende chip volgt de familieregel vulling (groeit eenmaal tot de waarde, geen glans, geen eindeloze beweging) en is functioneel; Klaar-moment is een eenmalig vinkje bij het echte afronden en dus alleen geschikt als accent voor dat ene moment.
 
@@ -2429,13 +2429,13 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#ai-taakregel`](componenten.html#ai-taakregel).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit HOOG.
-- **Bestaand bouwsel:** [`apps/web/src/paginas/AiGeschiedenisPagina.tsx`](../apps/web/src/paginas/AiGeschiedenisPagina.tsx).
+- **Bestaand bouwsel:** `apps/web/src/paginas/AiGeschiedenisPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/AiGeschiedenisPagina.tsx).
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/AiGeschiedenisPagina.tsx`](../apps/web/src/paginas/AiGeschiedenisPagina.tsx)
-  2. [`apps/web/src/paginas/AiGeschiedenisData.ts`](../apps/web/src/paginas/AiGeschiedenisData.ts)
-  3. [`apps/web/src/paginas/McpLeeslogboekKaart.tsx`](../apps/web/src/paginas/McpLeeslogboekKaart.tsx)
+  1. `apps/web/src/paginas/AiGeschiedenisPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/AiGeschiedenisPagina.tsx)
+  2. `apps/web/src/paginas/AiGeschiedenisData.ts` (boekhouderv3: ../apps/web/src/paginas/AiGeschiedenisData.ts)
+  3. `apps/web/src/paginas/McpLeeslogboekKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/McpLeeslogboekKaart.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/ai-taakregel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Herkomst in de regel*; accent *Bevestigen wat er wordt vastgelegd*. Herkomst in de regel volgt precies de familieregel AI-voorstel (vast pictogram, herkomstlabel, gestippelde paarse rand, geen beweging), en Bevestigen wat er wordt vastgelegd laat bij Toepassen precies zien wat er wordt geboekt (I7).
 
@@ -2461,8 +2461,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/AiToverknop.tsx`](../packages/ui/src/componenten/AiToverknop.tsx): `AiVoorstel`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 2 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/HuishoudCategorieAi.tsx`](../apps/web/src/paginas/HuishoudCategorieAi.tsx) (3 treffers)
-  - [`apps/web/src/paginas/AiTaakKnop.tsx`](../apps/web/src/paginas/AiTaakKnop.tsx) (2 treffers)
+  - `apps/web/src/paginas/HuishoudCategorieAi.tsx` (boekhouderv3: ../apps/web/src/paginas/HuishoudCategorieAi.tsx) (3 treffers)
+  - `apps/web/src/paginas/AiTaakKnop.tsx` (boekhouderv3: ../apps/web/src/paginas/AiTaakKnop.tsx) (2 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/ai-voorstel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Verschil: nu en voorstel*; geen accent. Oud naast nieuw is het diffpatroon uit de UI-spec (§5.8); het beweegt niet en laat de mens beslissen (familie AI). Nog gelijk te trekken: Overnemen bevestigt zoals 'Overnemen met ongedaan maken'.
 
@@ -2491,9 +2491,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 19 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 19 bestanden met het patroon `<Frame\b\|<PortaalSchil\b\|<ChatShell\b`, basislijn 18.
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx)
-  2. [`apps/web/src/app/StartZonderAdministratie.tsx`](../apps/web/src/app/StartZonderAdministratie.tsx)
-  3. [`apps/web/src/gemeenschap/AdminPage.tsx`](../apps/web/src/gemeenschap/AdminPage.tsx)
+  1. `apps/web/src/app/App.tsx` (boekhouderv3: ../apps/web/src/app/App.tsx)
+  2. `apps/web/src/app/StartZonderAdministratie.tsx` (boekhouderv3: ../apps/web/src/app/StartZonderAdministratie.tsx)
+  3. `apps/web/src/gemeenschap/AdminPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/AdminPage.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/appschil.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Lade en paneel uit hun rand*; geen accent. Detailpaneel en uitschuifmenu komen in 200 tot 240 ms uit hun eigen rand en sluiten weer met de focus terug op de knop, precies volgens de overlayregel, zonder beweging die de aanwijzer volgt, zonder eindeloze beweging en zonder glans, en de schil staat op elk scherm, dus een accent past daar niet.
 
@@ -2518,13 +2518,13 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#avatar`](componenten.html#avatar).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit LAAG.
-- **Bestaand bouwsel:** [`apps/web/src/gemeenschap/componenten.tsx`](../apps/web/src/gemeenschap/componenten.tsx).
+- **Bestaand bouwsel:** `apps/web/src/gemeenschap/componenten.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/componenten.tsx).
 - **Losse bouwsels (inventaris):** 5 bestanden.
 - **Gebruikscontrole:** niveau *meldt*; nu 5 bestanden met het patroon `<Avatar\b`, basislijn 4.
 - **Eerst vervangen:**
-  1. [`apps/web/src/gemeenschap/componenten.tsx`](../apps/web/src/gemeenschap/componenten.tsx)
-  2. [`apps/web/src/gemeenschap/BlockedPage.tsx`](../apps/web/src/gemeenschap/BlockedPage.tsx)
-  3. [`apps/web/src/gemeenschap/ChatShell.tsx`](../apps/web/src/gemeenschap/ChatShell.tsx)
+  1. `apps/web/src/gemeenschap/componenten.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/componenten.tsx)
+  2. `apps/web/src/gemeenschap/BlockedPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/BlockedPage.tsx)
+  3. `apps/web/src/gemeenschap/ChatShell.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/ChatShell.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/avatar.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Groep in ringen*; geen accent. In rust liggen de avatars stil in hun ringen; beweging alleen voor live of bezig (familie optillen).
 
@@ -2556,13 +2556,13 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#beoordeling`](componenten.html#beoordeling).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit LAAG.
-- **Bestaand bouwsel:** [`apps/web/src/gemeenschap/experthulp/Beoordelen.tsx`](../apps/web/src/gemeenschap/experthulp/Beoordelen.tsx).
+- **Bestaand bouwsel:** `apps/web/src/gemeenschap/experthulp/Beoordelen.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/Beoordelen.tsx).
 - **Losse bouwsels (inventaris):** 6 bestanden.
 - **Gebruikscontrole:** niveau *meldt*; nu 4 bestanden met het patroon `role=["']radiogroup["'][^\n]*\n[^\n]*\n[^\n]*\n[^\n]*type="radio"\|beo\.sterren`, basislijn 4.
 - **Eerst vervangen:**
-  1. [`apps/web/src/gemeenschap/experthulp/Beoordelen.tsx`](../apps/web/src/gemeenschap/experthulp/Beoordelen.tsx)
-  2. [`apps/web/src/gemeenschap/experthulp/AdminBeoordelingen.tsx`](../apps/web/src/gemeenschap/experthulp/AdminBeoordelingen.tsx)
-  3. [`apps/web/src/gemeenschap/experthulp/Gedeeld2.tsx`](../apps/web/src/gemeenschap/experthulp/Gedeeld2.tsx)
+  1. `apps/web/src/gemeenschap/experthulp/Beoordelen.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/Beoordelen.tsx)
+  2. `apps/web/src/gemeenschap/experthulp/AdminBeoordelingen.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/AdminBeoordelingen.tsx)
+  3. `apps/web/src/gemeenschap/experthulp/Gedeeld2.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/Gedeeld2.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/beoordeling.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Woord bij de score*; geen accent. Een woord bij de score maakt de keuze begrijpelijk zonder beweging (familie invoerhulp).
 
@@ -2591,9 +2591,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 5 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 5 bestanden met het patroon `<BeoordelingRegel\b`, basislijn 5.
 - **Eerst vervangen:**
-  1. [`apps/web/src/gemeenschap/experthulp/Beoordelen.tsx`](../apps/web/src/gemeenschap/experthulp/Beoordelen.tsx)
-  2. [`apps/web/src/gemeenschap/experthulp/ExperthulpPage.tsx`](../apps/web/src/gemeenschap/experthulp/ExperthulpPage.tsx)
-  3. [`apps/web/src/gemeenschap/experthulp/GidsPage.tsx`](../apps/web/src/gemeenschap/experthulp/GidsPage.tsx)
+  1. `apps/web/src/gemeenschap/experthulp/Beoordelen.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/Beoordelen.tsx)
+  2. `apps/web/src/gemeenschap/experthulp/ExperthulpPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/ExperthulpPage.tsx)
+  3. `apps/web/src/gemeenschap/experthulp/GidsPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/GidsPage.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/beoordelingssamenvatting.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Getal rolt bij wijziging*; geen accent. Familie getal: de gewone regel in rust en het getal rolt 180 ms in de richting van de wijziging, zonder aanwijzer, glans of eindeloze beweging.
 
@@ -2619,11 +2619,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Bestandskiezer.tsx`](../packages/ui/src/componenten/Bestandskiezer.tsx): `Bestandskiezer`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 18 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/PraktijkKoppelenKaart.tsx`](../apps/web/src/paginas/PraktijkKoppelenKaart.tsx) (3 treffers)
-  - [`apps/mobiel/src/Werkbonnen.tsx`](../apps/mobiel/src/Werkbonnen.tsx) (2 treffers)
-  - [`apps/web/src/paginas/IbWizardPagina.tsx`](../apps/web/src/paginas/IbWizardPagina.tsx) (2 treffers)
-  - [`apps/web/src/paginas/cloud/CloudInkoopfacturen.tsx`](../apps/web/src/paginas/cloud/CloudInkoopfacturen.tsx) (2 treffers)
-  - [`apps/mobiel/src/Codes.tsx`](../apps/mobiel/src/Codes.tsx) (1 treffer)
+  - `apps/web/src/paginas/PraktijkKoppelenKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/PraktijkKoppelenKaart.tsx) (3 treffers)
+  - `apps/mobiel/src/Werkbonnen.tsx` (boekhouderv3: ../apps/mobiel/src/Werkbonnen.tsx) (2 treffers)
+  - `apps/web/src/paginas/IbWizardPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/IbWizardPagina.tsx) (2 treffers)
+  - `apps/web/src/paginas/cloud/CloudInkoopfacturen.tsx` (boekhouderv3: ../apps/web/src/paginas/cloud/CloudInkoopfacturen.tsx) (2 treffers)
+  - `apps/mobiel/src/Codes.tsx` (boekhouderv3: ../apps/mobiel/src/Codes.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/bestandskiezer.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Voortgangsring om het bestandsicoon*; geen accent. De voortgangsring om het icoon toont de upload en wordt groen als het klaar is (familie vulling).
 
@@ -2652,9 +2652,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 18 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 21 bestanden met het patroon `[Bb]ijlage`, basislijn 16.
 - **Eerst vervangen:**
-  1. [`apps/mobiel/src/MeerSchermen.tsx`](../apps/mobiel/src/MeerSchermen.tsx)
-  2. [`apps/web/src/paginas/DocumentExternDelen.tsx`](../apps/web/src/paginas/DocumentExternDelen.tsx)
-  3. [`apps/web/src/paginas/ImapAccounts.tsx`](../apps/web/src/paginas/ImapAccounts.tsx)
+  1. `apps/mobiel/src/MeerSchermen.tsx` (boekhouderv3: ../apps/mobiel/src/MeerSchermen.tsx)
+  2. `apps/web/src/paginas/DocumentExternDelen.tsx` (boekhouderv3: ../apps/web/src/paginas/DocumentExternDelen.tsx)
+  3. `apps/web/src/paginas/ImapAccounts.tsx` (boekhouderv3: ../apps/web/src/paginas/ImapAccounts.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/bestandstegel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Voortgangsring om de miniatuur*; geen accent. Dezelfde ring als de bestandskiezer: wat in de kiezer laadt, laadt in de tegel gelijk (familie vulling). Nog gelijk te trekken: Een mislukte upload zoals 'Mislukt, opnieuw proberen, klaar'.
 
@@ -2687,7 +2687,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Bewaarstatus.tsx`](../packages/ui/src/componenten/Bewaarstatus.tsx): `Bewaarstatus`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/app/frame/AutosaveStatus.tsx`](../apps/web/src/app/frame/AutosaveStatus.tsx) (1 treffer)
+  - `apps/web/src/app/frame/AutosaveStatus.tsx` (boekhouderv3: ../apps/web/src/app/frame/AutosaveStatus.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/bewaarstatus.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Stand vloeit over*; accent *Vinkje na opslaan*. Een statusitem volgt de familie toestand: pictogram en tekst vloeien in 180 ms op dezelfde plek over zonder dat de balk verspringt, en alleen het bezig-pictogram beweegt zolang het bewaren duurt.
 
@@ -2716,9 +2716,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 218 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 232 bestanden met het patroon `className="(?=[^"]*\bborder\b)(?=[^"]*\bborder-outline-variant\b)(?=[^"]*\brounded-(?:md\|lg)\b)(?=[^"]*(?:^\|\s)p-[2345](?:\s\|"\|$))(?![^"]*\b(?:overflow-\w+\|fixed\|absolute\|sticky\|bg-status-\w+\|shadow\w*)\b)[^"]*"`, basislijn 201.
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/AccountPagina.tsx`](../apps/web/src/paginas/AccountPagina.tsx)
-  2. [`apps/web/src/paginas/IncassoKaarten.tsx`](../apps/web/src/paginas/IncassoKaarten.tsx)
-  3. [`apps/web/src/paginas/BankFactuurKoppeling.tsx`](../apps/web/src/paginas/BankFactuurKoppeling.tsx)
+  1. `apps/web/src/paginas/AccountPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/AccountPagina.tsx)
+  2. `apps/web/src/paginas/IncassoKaarten.tsx` (boekhouderv3: ../apps/web/src/paginas/IncassoKaarten.tsx)
+  3. `apps/web/src/paginas/BankFactuurKoppeling.tsx` (boekhouderv3: ../apps/web/src/paginas/BankFactuurKoppeling.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/binnenvak.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Titel op de rand*; geen accent. Een vak dat alleen groepeert, beweegt niet; de titel op de rand zegt wat erin staat.
 
@@ -2776,7 +2776,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 0 bestanden.
 - **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `role="tree(?:item)?"`, basislijn 0.
 - **Eerst vervangen:**
-  1. [`data/rgs/rgs-taxonomie-structuur.csv`](../data/rgs/rgs-taxonomie-structuur.csv)
+  1. `data/rgs/rgs-taxonomie-structuur.csv` (boekhouderv3: ../data/rgs/rgs-taxonomie-structuur.csv)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/boomweergave.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Hulplijnen met het pad*; geen accent. Gelijk aan de boomtabel: hulplijnen bij uitklappen (familie uitklappen). Nog gelijk te trekken: Uitklapduur gelijk aan Boomtabel 'Lijnen per niveau'.
 
@@ -2801,12 +2801,12 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#bovenbalk`](componenten.html#bovenbalk).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.2, prioriteit HOOG.
-- **Bestaand bouwsel:** [`apps/web/src/app/frame/Bovenbalk.tsx`](../apps/web/src/app/frame/Bovenbalk.tsx).
+- **Bestaand bouwsel:** `apps/web/src/app/frame/Bovenbalk.tsx` (boekhouderv3: ../apps/web/src/app/frame/Bovenbalk.tsx).
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/frame/Bovenbalk.tsx`](../apps/web/src/app/frame/Bovenbalk.tsx)
-  2. [`apps/mobiel/src/ui.tsx`](../apps/mobiel/src/ui.tsx)
+  1. `apps/web/src/app/frame/Bovenbalk.tsx` (boekhouderv3: ../apps/web/src/app/frame/Bovenbalk.tsx)
+  2. `apps/mobiel/src/ui.tsx` (boekhouderv3: ../apps/mobiel/src/ui.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/bovenbalk.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Glas bij scrollen*; geen accent. Gelijk aan de paginakop: in rust vlak, bij scrollen komt de balk los van de inhoud (familie optillen). Nog gelijk te trekken: Het glas volgt de themavoorkeur Glas uit; zonder glas blijft alleen de schaduw onder de balk.
 
@@ -2867,7 +2867,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 1 bestanden.
 - **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `[Bb]roodkruimel\|[Bb]readcrumb`, basislijn 0.
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/CryptoBoekingPagina.tsx`](../apps/web/src/paginas/CryptoBoekingPagina.tsx)
+  1. `apps/web/src/paginas/CryptoBoekingPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/CryptoBoekingPagina.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/broodkruimels.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Groeiende lijn*; geen accent. Een lijn die bij aanwijzen groeit is de vaste aanwijsvorm van elke tekstlink (familie aanwijzen).
 
@@ -2917,13 +2917,13 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#chatbericht`](componenten.html#chatbericht).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.26, prioriteit MIDDEL.
-- **Bestaand bouwsel:** [`apps/web/src/gemeenschap/componenten.tsx`](../apps/web/src/gemeenschap/componenten.tsx).
+- **Bestaand bouwsel:** `apps/web/src/gemeenschap/componenten.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/componenten.tsx).
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/gemeenschap/componenten.tsx`](../apps/web/src/gemeenschap/componenten.tsx)
-  2. [`apps/web/src/gemeenschap/RoomPage.tsx`](../apps/web/src/gemeenschap/RoomPage.tsx)
-  3. [`apps/mobiel/src/Gemeenschap.tsx`](../apps/mobiel/src/Gemeenschap.tsx)
+  1. `apps/web/src/gemeenschap/componenten.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/componenten.tsx)
+  2. `apps/web/src/gemeenschap/RoomPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/RoomPage.tsx)
+  3. `apps/mobiel/src/Gemeenschap.tsx` (boekhouderv3: ../apps/mobiel/src/Gemeenschap.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/chatbericht.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Verzendspoor*; geen accent. De status van een verzonden bericht wisselt op zijn plek van bezig naar vinkje (familie toestand).
 
@@ -2952,9 +2952,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 31 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 29 bestanden met het patroon `[Cc]hip`, basislijn 27.
 - **Eerst vervangen:**
-  1. [`apps/mobiel/src/Btw.tsx`](../apps/mobiel/src/Btw.tsx)
-  2. [`apps/mobiel/src/Onderdelen.tsx`](../apps/mobiel/src/Onderdelen.tsx)
-  3. [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx)
+  1. `apps/mobiel/src/Btw.tsx` (boekhouderv3: ../apps/mobiel/src/Btw.tsx)
+  2. `apps/mobiel/src/Onderdelen.tsx` (boekhouderv3: ../apps/mobiel/src/Onderdelen.tsx)
+  3. `apps/web/src/app/App.tsx` (boekhouderv3: ../apps/web/src/app/App.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/chip.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vinkje dat inspringt*; geen accent. Kiezen laat een vinkje in de chip inspringen, zoals elke keuze (familie selecteren). Nog gelijk te trekken: Het vinkje tekent zich zoals Selectievakje 'Tekenend vinkje'.
 
@@ -2987,9 +2987,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Codeblok.tsx`](../packages/ui/src/componenten/Codeblok.tsx): `Codeblok`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 3 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/CloudApp.tsx`](../apps/web/src/paginas/CloudApp.tsx) (2 treffers)
-  - [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BeveiligingPagina.tsx`](../apps/web/src/paginas/BeveiligingPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/CloudApp.tsx` (boekhouderv3: ../apps/web/src/paginas/CloudApp.tsx) (2 treffers)
+  - `apps/web/src/app/App.tsx` (boekhouderv3: ../apps/web/src/app/App.tsx) (1 treffer)
+  - `apps/web/src/paginas/BeveiligingPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BeveiligingPagina.tsx) (1 treffer)
 - **Modules met eigen script:** geen.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustig met focusrand*; accent *Groep onder de aanwijzer*. Overtikken vanaf papier of scherm vraagt dat niets verschuift; daarom geen beweging als standaard. Het accent helpt het oog de plek vast te houden bij het overtikken (familie aanwijzen).
 
@@ -3018,9 +3018,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 13 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 13 bestanden met het patroon `<code\b`, basislijn 11.
 - **Eerst vervangen:**
-  1. [`apps/mobiel/src/WatWordtVerstuurd.tsx`](../apps/mobiel/src/WatWordtVerstuurd.tsx)
-  2. [`apps/web/src/gemeenschap/experthulp/TranscriptKaart.tsx`](../apps/web/src/gemeenschap/experthulp/TranscriptKaart.tsx)
-  3. [`apps/web/src/paginas/CloudApp.tsx`](../apps/web/src/paginas/CloudApp.tsx)
+  1. `apps/mobiel/src/WatWordtVerstuurd.tsx` (boekhouderv3: ../apps/mobiel/src/WatWordtVerstuurd.tsx)
+  2. `apps/web/src/gemeenschap/experthulp/TranscriptKaart.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/TranscriptKaart.tsx)
+  3. `apps/web/src/paginas/CloudApp.tsx` (boekhouderv3: ../apps/web/src/paginas/CloudApp.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/codetekst.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Tikbare inline code*; geen accent. De waarde zelf is de kopieerknop; na kopiëren bevestigt een vinkje (familie geslaagd). Nog gelijk te trekken: Bevestiging zoals Kopieerknop 'Vinkje tekenen'.
 
@@ -3046,11 +3046,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Codeveld.tsx`](../packages/ui/src/componenten/Codeveld.tsx): `Codeveld`, `normaliseerCode`, `groepenLengte`, `alleenCijfers`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 23 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/gemeenschap/organisatie/OrganisatiePage.tsx`](../apps/web/src/gemeenschap/organisatie/OrganisatiePage.tsx) (3 treffers)
-  - [`apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx`](../apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx) (3 treffers)
-  - [`apps/web/src/gemeenschap/organisatie/Vestigingen.tsx`](../apps/web/src/gemeenschap/organisatie/Vestigingen.tsx) (2 treffers)
-  - [`apps/web/src/paginas/BeveiligingPagina.tsx`](../apps/web/src/paginas/BeveiligingPagina.tsx) (2 treffers)
-  - [`apps/web/src/paginas/CloudApp.tsx`](../apps/web/src/paginas/CloudApp.tsx) (2 treffers)
+  - `apps/web/src/gemeenschap/organisatie/OrganisatiePage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/organisatie/OrganisatiePage.tsx) (3 treffers)
+  - `apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx` (boekhouderv3: ../apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx) (3 treffers)
+  - `apps/web/src/gemeenschap/organisatie/Vestigingen.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/organisatie/Vestigingen.tsx) (2 treffers)
+  - `apps/web/src/paginas/BeveiligingPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BeveiligingPagina.tsx) (2 treffers)
+  - `apps/web/src/paginas/CloudApp.tsx` (boekhouderv3: ../apps/web/src/paginas/CloudApp.tsx) (2 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/codeveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Controle met status*; geen accent. Na het zesde cijfer meldt het veld zelf dat het controleert en wat de uitkomst is (familie bezig). Nog gelijk te trekken: Focus erft Invoerveld.
 
@@ -3075,11 +3075,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#commandobalk`](componenten.html#commandobalk).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
-- **Bestaand bouwsel:** [`apps/web/src/app/Frame.tsx`](../apps/web/src/app/Frame.tsx).
+- **Bestaand bouwsel:** `apps/web/src/app/Frame.tsx` (boekhouderv3: ../apps/web/src/app/Frame.tsx).
 - **Losse bouwsels (inventaris):** 1 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 2 bestanden met het patroon `<FormulierWerkbalk\b\|<BestandMenu\b`, basislijn 1.
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/Frame.tsx`](../apps/web/src/app/Frame.tsx)
+  1. `apps/web/src/app/Frame.tsx` (boekhouderv3: ../apps/web/src/app/Frame.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/commandobalk.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Overlays uit hun knop*; accent *Bewaren wordt een vinkje*. De commandobalk is vooral een bron van overlays (menu Bestand, Meer acties, geschiedenis), en die variant volgt precies de familieregel overlay: 200-240 ms uit de knop met vervagen en 4% schaal; het accent bevestigt bewaren op de plek van Bestand volgens de familie geslaagd.
 
@@ -3104,12 +3104,12 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#commandopalet`](componenten.html#commandopalet).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.4, prioriteit HOOG.
-- **Bestaand bouwsel:** [`apps/web/src/app/Commandopalet.tsx`](../apps/web/src/app/Commandopalet.tsx).
+- **Bestaand bouwsel:** `apps/web/src/app/Commandopalet.tsx` (boekhouderv3: ../apps/web/src/app/Commandopalet.tsx).
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/Commandopalet.tsx`](../apps/web/src/app/Commandopalet.tsx)
-  2. [`apps/mobiel/src/Commandopalet.tsx`](../apps/mobiel/src/Commandopalet.tsx)
+  1. `apps/web/src/app/Commandopalet.tsx` (boekhouderv3: ../apps/web/src/app/Commandopalet.tsx)
+  2. `apps/mobiel/src/Commandopalet.tsx` (boekhouderv3: ../apps/mobiel/src/Commandopalet.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/commandopalet.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Glijdende markering*; geen accent. Het palet wordt vaak gebruikt; één glijdende markering is genoeg (familie actieve plek, budgetregel 10). Nog gelijk te trekken: Het palet opent als overlay zoals Dialoog 'Schalen vanuit de knop', zonder terugwijkende pagina.
 
@@ -3172,9 +3172,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/BtwIndienen.tsx`](../apps/web/src/paginas/BtwIndienen.tsx)
-  2. [`apps/web/src/paginas/BtwVoorbereidingAi.tsx`](../apps/web/src/paginas/BtwVoorbereidingAi.tsx)
-  3. [`data/belasting/btw-controlepunten.csv`](../data/belasting/btw-controlepunten.csv)
+  1. `apps/web/src/paginas/BtwIndienen.tsx` (boekhouderv3: ../apps/web/src/paginas/BtwIndienen.tsx)
+  2. `apps/web/src/paginas/BtwVoorbereidingAi.tsx` (boekhouderv3: ../apps/web/src/paginas/BtwVoorbereidingAi.tsx)
+  3. `data/belasting/btw-controlepunten.csv` (boekhouderv3: ../data/belasting/btw-controlepunten.csv)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/controleoverzicht.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vingerafdruk en verse code*; accent *Verzendmoment als tijdlijn*. De bevestiging hoort bij precies deze bytes (I7); de vingerafdruk laat dat zien (familie zware handeling). Nog gelijk te trekken: Wijzigen laat de bevestiging vervallen zoals 'Wijzigen laat de bevestiging vervallen'.
 
@@ -3204,8 +3204,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `(?:[Vv]an\|[Bb]egin\|[Vv]anaf\|[Ss]tart)\w*["'][\s\S]{0,300}?type="date"[\s\S]{0,500}?(?:[Tt]ot\|[Ee]ind\|t\/m)\w*["'][\s\S]{0,300}?type="date"`, basislijn 0.
 - **Eerst vervangen:**
   1. [`packages/ui/src/componenten/Datumbereik.tsx`](../packages/ui/src/componenten/Datumbereik.tsx)
-  2. [`apps/web/src/paginas/kantoor/Acc60Termijnkalender.tsx`](../apps/web/src/paginas/kantoor/Acc60Termijnkalender.tsx)
-  3. [`apps/web/src/paginas/AuditlogPagina.tsx`](../apps/web/src/paginas/AuditlogPagina.tsx)
+  2. `apps/web/src/paginas/kantoor/Acc60Termijnkalender.tsx` (boekhouderv3: ../apps/web/src/paginas/kantoor/Acc60Termijnkalender.tsx)
+  3. `apps/web/src/paginas/AuditlogPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/AuditlogPagina.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/datumbereik.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Dagenteller met periode in woorden*; geen accent. De periode in woorden vangt een verkeerd ingetypte datum, net als bij het datumveld (familie invoerhulp).
 
@@ -3231,11 +3231,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx): `Datumveld`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 165 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/WagenparkPagina.tsx`](../apps/web/src/paginas/WagenparkPagina.tsx) (10 treffers)
-  - [`apps/web/src/paginas/LedenContributiePagina.tsx`](../apps/web/src/paginas/LedenContributiePagina.tsx) (9 treffers)
-  - [`apps/web/src/paginas/VerhuurPagina.tsx`](../apps/web/src/paginas/VerhuurPagina.tsx) (8 treffers)
-  - [`apps/web/src/paginas/VerkoopkanalenPagina.tsx`](../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (8 treffers)
-  - [`apps/web/src/paginas/PraktijkControlePagina.tsx`](../apps/web/src/paginas/PraktijkControlePagina.tsx) (7 treffers)
+  - `apps/web/src/paginas/WagenparkPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/WagenparkPagina.tsx) (10 treffers)
+  - `apps/web/src/paginas/LedenContributiePagina.tsx` (boekhouderv3: ../apps/web/src/paginas/LedenContributiePagina.tsx) (9 treffers)
+  - `apps/web/src/paginas/VerhuurPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VerhuurPagina.tsx) (8 treffers)
+  - `apps/web/src/paginas/VerkoopkanalenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (8 treffers)
+  - `apps/web/src/paginas/PraktijkControlePagina.tsx` (boekhouderv3: ../apps/web/src/paginas/PraktijkControlePagina.tsx) (7 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/datumveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Lezing in gewone taal*; geen accent. De datum in gewone taal met weekdag vangt een tikfout zonder beweging (familie invoerhulp). Nog gelijk te trekken: Focus erft Invoerveld; een fout schudt niet (familie fout).
 
@@ -3272,8 +3272,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Gebruikscontrole:** niveau *telt*; nu 182 bestanden met het patroon `\bformatDatum(?:Tijd)?\(`, basislijn 143.
 - **Eerst vervangen:**
   1. [`packages/ui/src/format.ts`](../packages/ui/src/format.ts)
-  2. [`apps/web/src/app/frame/AutosaveStatus.tsx`](../apps/web/src/app/frame/AutosaveStatus.tsx)
-  3. [`apps/web/src/gemeenschap/RoomPage.tsx`](../apps/web/src/gemeenschap/RoomPage.tsx)
+  2. `apps/web/src/app/frame/AutosaveStatus.tsx` (boekhouderv3: ../apps/web/src/app/frame/AutosaveStatus.tsx)
+  3. `apps/web/src/gemeenschap/RoomPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/RoomPage.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/datumweergave.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Details bij aantikken*; geen accent. Een datum beweegt niet uit zichzelf; aantikken toont details als kleine overlay.
 
@@ -3298,12 +3298,12 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#detailpaneel`](componenten.html#detailpaneel).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
-- **Bestaand bouwsel:** [`apps/web/src/app/Frame.tsx`](../apps/web/src/app/Frame.tsx).
+- **Bestaand bouwsel:** `apps/web/src/app/Frame.tsx` (boekhouderv3: ../apps/web/src/app/Frame.tsx).
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/Frame.tsx`](../apps/web/src/app/Frame.tsx)
-  2. [`apps/web/src/app/frame/Bovenbalk.tsx`](../apps/web/src/app/frame/Bovenbalk.tsx)
+  1. `apps/web/src/app/Frame.tsx` (boekhouderv3: ../apps/web/src/app/Frame.tsx)
+  2. `apps/web/src/app/frame/Bovenbalk.tsx` (boekhouderv3: ../apps/web/src/app/frame/Bovenbalk.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/detailpaneel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Schuift van de rand*; accent *Skelet wordt inhoud*. Het paneel komt als overlay uit zijn rand in 240 ms met alleen transform en opacity, en het skelet dat alleen tijdens het laden beweegt is het enige accent dat een echte toestand vertelt.
 
@@ -3329,7 +3329,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Documentviewer.tsx`](../packages/ui/src/componenten/Documentviewer.tsx): `Documentviewer`, `DOCUMENT_ZOOMSTAPPEN`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/InkoopScanPagina.tsx`](../apps/web/src/paginas/InkoopScanPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/InkoopScanPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/InkoopScanPagina.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/documentviewer.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Herkomst van de velden*; geen accent. Tonen waar de scan een veld vond maakt het bedrag herleidbaar tot de bron (U6, letterlijkheidsregel). Nog gelijk te trekken: Zoomen vloeiend zoals 'Vloeiend zoomen'.
 
@@ -3365,8 +3365,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 2 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 2 bestanden met het patroon `<ExpertProfielKop\b\|<Aanbodkaart\b`, basislijn 2.
 - **Eerst vervangen:**
-  1. [`apps/web/src/gemeenschap/experthulp/GidsPage.tsx`](../apps/web/src/gemeenschap/experthulp/GidsPage.tsx)
-  2. [`apps/web/src/gemeenschap/organisatie/AanbodStap.tsx`](../apps/web/src/gemeenschap/organisatie/AanbodStap.tsx)
+  1. `apps/web/src/gemeenschap/experthulp/GidsPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/GidsPage.tsx)
+  2. `apps/web/src/gemeenschap/organisatie/AanbodStap.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/organisatie/AanbodStap.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/expertkaart.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Optillen als geheel klikbaar*; geen accent. Optillen als geheel klikbaar volgt de familieregel optillen (alleen een klikbaar vlak tilt één stap op, in 180 ms, zonder volgen van de aanwijzer) en is functioneel en subtiel.
 
@@ -3391,12 +3391,12 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#expertprofiel`](componenten.html#expertprofiel).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit LAAG.
-- **Bestaand bouwsel:** [`apps/web/src/gemeenschap/experthulp/GidsPage.tsx`](../apps/web/src/gemeenschap/experthulp/GidsPage.tsx).
+- **Bestaand bouwsel:** `apps/web/src/gemeenschap/experthulp/GidsPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/GidsPage.tsx).
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/gemeenschap/experthulp/GidsPage.tsx`](../apps/web/src/gemeenschap/experthulp/GidsPage.tsx)
-  2. [`apps/web/src/gemeenschap/experthulp/Hulpvragerprofiel.tsx`](../apps/web/src/gemeenschap/experthulp/Hulpvragerprofiel.tsx)
+  1. `apps/web/src/gemeenschap/experthulp/GidsPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/GidsPage.tsx)
+  2. `apps/web/src/gemeenschap/experthulp/Hulpvragerprofiel.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/Hulpvragerprofiel.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/expertprofiel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Skelet in de vorm van het profiel*; geen accent. Het skelet volgt precies de familieregel van bezig: het staat op de plek van het profiel, heeft tekst voor schermlezers en beweegt alleen zolang er geladen wordt; een detailpagina is een rustige plek zonder decoratief accent.
 
@@ -3425,9 +3425,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 82 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 44 bestanden met het patroon `focus-visible:(outline\|ring)`, basislijn 33.
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/Frame.tsx`](../apps/web/src/app/Frame.tsx)
-  2. [`apps/web/src/app/IkWil.tsx`](../apps/web/src/app/IkWil.tsx)
-  3. [`apps/web/src/app/IkWilAanpassen.tsx`](../apps/web/src/app/IkWilAanpassen.tsx)
+  1. `apps/web/src/app/Frame.tsx` (boekhouderv3: ../apps/web/src/app/Frame.tsx)
+  2. `apps/web/src/app/IkWil.tsx` (boekhouderv3: ../apps/web/src/app/IkWil.tsx)
+  3. `apps/web/src/app/IkWilAanpassen.tsx` (boekhouderv3: ../apps/web/src/app/IkWilAanpassen.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/focusring.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Ring met onderlijn in velden*; geen accent. De enkele ring met de groeiende onderlijn volgt de familieregel Focus invoer, is functioneel en beweegt hoogstens subtiel (200 ms, geen aanwijzer, geen glans).
 
@@ -3456,7 +3456,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/CloudaccountKaart.tsx`](../apps/web/src/paginas/CloudaccountKaart.tsx)
+  1. `apps/web/src/paginas/CloudaccountKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/CloudaccountKaart.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/gebruikersmenu.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Ontvouwen vanuit de initiaal*; geen accent. Het menu komt uit zijn oorsprong in 200 ms met een kleine schaal en verschuiving, precies de familieregel voor overlays, zonder glans of aanwijzer-effect; geen van de andere varianten is zo bijzonder dat het een accent verdient.
 
@@ -3482,11 +3482,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Gegevenslijst.tsx`](../packages/ui/src/componenten/Gegevenslijst.tsx): `Gegevenslijst`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 82 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/BankMutatieDetails.tsx`](../apps/web/src/paginas/BankMutatieDetails.tsx) (4 treffers)
-  - [`apps/web/src/paginas/InkoopgoedkeuringPagina.tsx`](../apps/web/src/paginas/InkoopgoedkeuringPagina.tsx) (4 treffers)
-  - [`apps/web/src/paginas/LeasesPagina.tsx`](../apps/web/src/paginas/LeasesPagina.tsx) (4 treffers)
-  - [`apps/web/src/paginas/AiCentrum.tsx`](../apps/web/src/paginas/AiCentrum.tsx) (3 treffers)
-  - [`apps/web/src/paginas/DirecteCloudKaart.tsx`](../apps/web/src/paginas/DirecteCloudKaart.tsx) (3 treffers)
+  - `apps/web/src/paginas/BankMutatieDetails.tsx` (boekhouderv3: ../apps/web/src/paginas/BankMutatieDetails.tsx) (4 treffers)
+  - `apps/web/src/paginas/InkoopgoedkeuringPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/InkoopgoedkeuringPagina.tsx) (4 treffers)
+  - `apps/web/src/paginas/LeasesPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/LeasesPagina.tsx) (4 treffers)
+  - `apps/web/src/paginas/AiCentrum.tsx` (boekhouderv3: ../apps/web/src/paginas/AiCentrum.tsx) (3 treffers)
+  - `apps/web/src/paginas/DirecteCloudKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/DirecteCloudKaart.tsx) (3 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/gegevenslijst.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Meer tonen*; geen accent. Eerst de hoofdgegevens, de rest achter een knop: progressief en zonder decor (familie uitklappen).
 
@@ -3515,9 +3515,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 5 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 5 bestanden met het patroon `<PlanKnop\b\|<PlanDialoog\b`, basislijn 4.
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/BtwAangiftePagina.tsx`](../apps/web/src/paginas/BtwAangiftePagina.tsx)
-  2. [`apps/web/src/paginas/DebiteurenPagina.tsx`](../apps/web/src/paginas/DebiteurenPagina.tsx)
-  3. [`apps/web/src/paginas/GeplandeAiTakenPagina.tsx`](../apps/web/src/paginas/GeplandeAiTakenPagina.tsx)
+  1. `apps/web/src/paginas/BtwAangiftePagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BtwAangiftePagina.tsx)
+  2. `apps/web/src/paginas/DebiteurenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/DebiteurenPagina.tsx)
+  3. `apps/web/src/paginas/GeplandeAiTakenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/GeplandeAiTakenPagina.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/geplande-ai-taak.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Voorstel dat zich aandient*; geen accent. Het AI-voorstel volgt de familieregel ai-voorstel: herkenbaar aan pictogram, herkomstlabel en gestippelde rand, met alleen een eenmalige zachte binnenkomst.
 
@@ -3542,11 +3542,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#gidsvermelding`](componenten.html#gidsvermelding).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit LAAG.
-- **Bestaand bouwsel:** [`apps/web/src/gemeenschap/experthulp/GidsPage.tsx`](../apps/web/src/gemeenschap/experthulp/GidsPage.tsx).
+- **Bestaand bouwsel:** `apps/web/src/gemeenschap/experthulp/GidsPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/GidsPage.tsx).
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/gemeenschap/experthulp/GidsPage.tsx`](../apps/web/src/gemeenschap/experthulp/GidsPage.tsx)
+  1. `apps/web/src/gemeenschap/experthulp/GidsPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/GidsPage.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/gidsvermelding.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Optillen bij aanwijzen en focus*; accent *Skelet in de maat van de tegel*. De tegel is klikbaar en tilt daarom één stap op (familie optillen, subtiel, geen aanwijzervolgend effect); het skelet voorkomt verspringen bij laden.
 
@@ -3625,9 +3625,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 122 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 118 bestanden met het patroon `\bsr-only\b\|\btruncate\b\|line-clamp-`, basislijn 89.
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/Commandopalet.tsx`](../apps/web/src/app/Commandopalet.tsx)
-  2. [`apps/web/src/app/Frame.tsx`](../apps/web/src/app/Frame.tsx)
-  3. [`apps/web/src/app/LokaleAi.tsx`](../apps/web/src/app/LokaleAi.tsx)
+  1. `apps/web/src/app/Commandopalet.tsx` (boekhouderv3: ../apps/web/src/app/Commandopalet.tsx)
+  2. `apps/web/src/app/Frame.tsx` (boekhouderv3: ../apps/web/src/app/Frame.tsx)
+  3. `apps/web/src/app/LokaleAi.tsx` (boekhouderv3: ../apps/web/src/app/LokaleAi.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/hulpklassen.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Meer tonen met zachte hoogte*; geen accent. Afkappen op meerdere regels met een knop is de enige hulpklasse met een eigen beweging en volgt de familieregel Uitklappen (hoogte en pijl in één vloeiende beweging, functioneel en subtiel); de overige varianten tonen hoe verborgen, afgekapte en afgebroken tekst en cijfers leesbaar blijven, zonder decoratie.
 
@@ -3653,12 +3653,12 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/IbanVeld.tsx`](../packages/ui/src/componenten/IbanVeld.tsx): `IbanVeld`, `IbanWeergave`, `ibanFout`, `IBAN_FOUTTEKSTEN`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 5 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/MeerSchermen.tsx`](../apps/mobiel/src/MeerSchermen.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BankrekeningenPagina.tsx`](../apps/web/src/paginas/BankrekeningenPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/cloud/CloudBank.tsx`](../apps/web/src/paginas/cloud/CloudBank.tsx) (1 treffer)
-  - [`apps/web/src/paginas/cloud/CloudVerkoopfacturen.tsx`](../apps/web/src/paginas/cloud/CloudVerkoopfacturen.tsx) (1 treffer)
-  - [`apps/web/src/paginas/IbanVeld.tsx`](../apps/web/src/paginas/IbanVeld.tsx) (0 treffers)
-- **Omhulsel in de app:** [`apps/web/src/paginas/IbanVeld.tsx`](../apps/web/src/paginas/IbanVeld.tsx) voert een eigen `ibanFout` uit rond die van `@boekhouder/ui`; 1 bestand gebruikt dat omhulsel (niet meegeteld hierboven).
+  - `apps/mobiel/src/MeerSchermen.tsx` (boekhouderv3: ../apps/mobiel/src/MeerSchermen.tsx) (1 treffer)
+  - `apps/web/src/paginas/BankrekeningenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BankrekeningenPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/cloud/CloudBank.tsx` (boekhouderv3: ../apps/web/src/paginas/cloud/CloudBank.tsx) (1 treffer)
+  - `apps/web/src/paginas/cloud/CloudVerkoopfacturen.tsx` (boekhouderv3: ../apps/web/src/paginas/cloud/CloudVerkoopfacturen.tsx) (1 treffer)
+  - `apps/web/src/paginas/IbanVeld.tsx` (boekhouderv3: ../apps/web/src/paginas/IbanVeld.tsx) (0 treffers)
+- **Omhulsel in de app:** `apps/web/src/paginas/IbanVeld.tsx` (boekhouderv3: ../apps/web/src/paginas/IbanVeld.tsx) voert een eigen `ibanFout` uit rond die van `@boekhouder/ui`; 1 bestand gebruikt dat omhulsel (niet meegeteld hierboven).
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/ibanveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Plakken en opschonen*; accent *Vergelijken met de administratie*. Plakken en opschonen helpt bij elke invoer en beweegt niet (familie invoerhulp). Nog gelijk te trekken: Focus erft Invoerveld.
 
@@ -3687,7 +3687,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/hulp/handleiding.json`](../apps/web/src/hulp/handleiding.json)
+  1. `apps/web/src/hulp/handleiding.json` (boekhouderv3: ../apps/web/src/hulp/handleiding.json)
   2. [`packages/ui/src/componenten/HulpPaneel.tsx`](../packages/ui/src/componenten/HulpPaneel.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/inhoudsopgave.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Glijdende markering*; geen accent. Glijdende markering volgt de familie actieve-plek precies, is functioneel (toont waar u leest) en beweegt één keer subtiel in 220 ms zonder aanwijzervolgend effect; Kop licht op is een eenmalige 0,6 s terugkoppeling maar het niet nodig voor het standaardgedrag, dus geen accent.
@@ -3717,9 +3717,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 8 bestanden.
 - **Gebruikscontrole:** niveau *meldt*; nu 3 bestanden met het patroon `function ([A-Z][A-Za-z]*)?Schakelaars?\b`, basislijn 3.
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/AiGeheugenPagina.tsx`](../apps/web/src/paginas/AiGeheugenPagina.tsx)
-  2. [`apps/web/src/paginas/AnimatiesKaart.tsx`](../apps/web/src/paginas/AnimatiesKaart.tsx)
-  3. [`apps/web/src/paginas/AnoniemeTellingKaart.tsx`](../apps/web/src/paginas/AnoniemeTellingKaart.tsx)
+  1. `apps/web/src/paginas/AiGeheugenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/AiGeheugenPagina.tsx)
+  2. `apps/web/src/paginas/AnimatiesKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/AnimatiesKaart.tsx)
+  3. `apps/web/src/paginas/AnoniemeTellingKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/AnoniemeTellingKaart.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/instellingenrij.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vinkje op de plek van de handeling*; geen accent. Deze variant volgt de familieregel Geslaagd en bevestigd precies: een vinkje met tekst op de plek van de handeling, daarna terug naar rust, en een functionele rol met subtiele beweging.
 
@@ -3748,9 +3748,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 18 bestanden.
 - **Gebruikscontrole:** niveau *meldt*; nu 18 bestanden met het patroon `<(?:td\|TabelCel)\b[^>]*>\s*<(?:input\|Invoerveld\|Bedragveld\|Getalveld\|Keuzelijst\|select)\b`, basislijn 13.
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/FactuurPagina.tsx`](../apps/web/src/paginas/FactuurPagina.tsx)
-  2. [`apps/web/src/paginas/BudgetPagina.tsx`](../apps/web/src/paginas/BudgetPagina.tsx)
-  3. [`apps/web/src/paginas/BetaalrunPagina.tsx`](../apps/web/src/paginas/BetaalrunPagina.tsx)
+  1. `apps/web/src/paginas/FactuurPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/FactuurPagina.tsx)
+  2. `apps/web/src/paginas/BudgetPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BudgetPagina.tsx)
+  3. `apps/web/src/paginas/BetaalrunPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BetaalrunPagina.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/invoerraster.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Focusrij en kolomlicht*; geen accent. In een raster vol regels moet de gebruiker zien in welke regel en kolom hij werkt (familie focus). Nog gelijk te trekken: Een totaal dat de rekenkern opnieuw bepaalt licht op zoals Bedrag 'Oplichten bij wijziging'.
 
@@ -3804,9 +3804,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 53 bestanden.
 - **Gebruikscontrole:** niveau *meldt*; nu 8 bestanden met het patroon `type=[{]?["']radio["']`, basislijn 8.
 - **Eerst vervangen:**
-  1. [`apps/mobiel/src/HubActies.tsx`](../apps/mobiel/src/HubActies.tsx)
-  2. [`apps/web/src/paginas/BtwXbrlKaart.tsx`](../apps/web/src/paginas/BtwXbrlKaart.tsx)
-  3. [`apps/web/src/paginas/InkoopProjectInstellingen.tsx`](../apps/web/src/paginas/InkoopProjectInstellingen.tsx)
+  1. `apps/mobiel/src/HubActies.tsx` (boekhouderv3: ../apps/mobiel/src/HubActies.tsx)
+  2. `apps/web/src/paginas/BtwXbrlKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/BtwXbrlKaart.tsx)
+  3. `apps/web/src/paginas/InkoopProjectInstellingen.tsx` (boekhouderv3: ../apps/web/src/paginas/InkoopProjectInstellingen.tsx)
 - **Modules met eigen script:** geen.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Tegels met vinkpunt*; geen accent. Het punt dat licht in het gekozen vak springt, is de keuze in het element zelf (familie selecteren). Nog gelijk te trekken: In een gewone lijst zonder tegelvorm; alleen het punt groeit.
 
@@ -3832,7 +3832,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Knoppengroep.tsx`](../packages/ui/src/componenten/Knoppengroep.tsx): `Knoppengroep`, `Knoppenrij`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/AdministratieFormulier.tsx`](../apps/web/src/paginas/AdministratieFormulier.tsx) (1 treffer)
+  - `apps/web/src/paginas/AdministratieFormulier.tsx` (boekhouderv3: ../apps/web/src/paginas/AdministratieFormulier.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/knoppengroep.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Glijdende pil*; geen accent. De pil glijdt naar de gekozen optie, zoals elke actieve plek (familie actieve plek).
 
@@ -3861,9 +3861,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 298 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 339 bestanden met het patroon `<h[1-6][\s>]`, basislijn 283.
 - **Eerst vervangen:**
-  1. [`apps/mobiel/src/AdministratieKiezer.tsx`](../apps/mobiel/src/AdministratieKiezer.tsx)
-  2. [`apps/web/src/gemeenschap/organisatie/AdminVestigingen.tsx`](../apps/web/src/gemeenschap/organisatie/AdminVestigingen.tsx)
-  3. [`apps/web/src/paginas/GegevensImportPagina.tsx`](../apps/web/src/paginas/GegevensImportPagina.tsx)
+  1. `apps/mobiel/src/AdministratieKiezer.tsx` (boekhouderv3: ../apps/mobiel/src/AdministratieKiezer.tsx)
+  2. `apps/web/src/gemeenschap/organisatie/AdminVestigingen.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/organisatie/AdminVestigingen.tsx)
+  3. `apps/web/src/paginas/GegevensImportPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/GegevensImportPagina.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/kop.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Ankerlink bij de kop*; accent *Verloop in de tekst*. Een kop beweegt niet; de ankerlink is het enige gedrag met nut.
 
@@ -3889,11 +3889,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx): `Knop`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 540 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/Scannen.tsx`](../apps/mobiel/src/Scannen.tsx) (71 treffers)
-  - [`apps/mobiel/src/Instellingen.tsx`](../apps/mobiel/src/Instellingen.tsx) (59 treffers)
-  - [`apps/mobiel/src/Gemeenschap.tsx`](../apps/mobiel/src/Gemeenschap.tsx) (58 treffers)
-  - [`apps/mobiel/src/Postvak.tsx`](../apps/mobiel/src/Postvak.tsx) (58 treffers)
-  - [`apps/mobiel/src/Codes.tsx`](../apps/mobiel/src/Codes.tsx) (53 treffers)
+  - `apps/mobiel/src/Scannen.tsx` (boekhouderv3: ../apps/mobiel/src/Scannen.tsx) (71 treffers)
+  - `apps/mobiel/src/Instellingen.tsx` (boekhouderv3: ../apps/mobiel/src/Instellingen.tsx) (59 treffers)
+  - `apps/mobiel/src/Gemeenschap.tsx` (boekhouderv3: ../apps/mobiel/src/Gemeenschap.tsx) (58 treffers)
+  - `apps/mobiel/src/Postvak.tsx` (boekhouderv3: ../apps/mobiel/src/Postvak.tsx) (58 treffers)
+  - `apps/mobiel/src/Codes.tsx` (boekhouderv3: ../apps/mobiel/src/Codes.tsx) (53 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/kopieerknop.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vinkje tekenen*; geen accent. Het pictogram wordt een getekend vinkje: de vaste vorm van geslaagd in het hele product (familie geslaagd).
 
@@ -3922,9 +3922,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 130 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 152 bestanden met het patroon `<a\s[^>]*href=`, basislijn 121.
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx)
-  2. [`apps/web/src/paginas/AiCloudWizard.tsx`](../apps/web/src/paginas/AiCloudWizard.tsx)
-  3. [`apps/web/src/paginas/DashboardOpenstaand.tsx`](../apps/web/src/paginas/DashboardOpenstaand.tsx)
+  1. `apps/web/src/app/App.tsx` (boekhouderv3: ../apps/web/src/app/App.tsx)
+  2. `apps/web/src/paginas/AiCloudWizard.tsx` (boekhouderv3: ../apps/web/src/paginas/AiCloudWizard.tsx)
+  3. `apps/web/src/paginas/DashboardOpenstaand.tsx` (boekhouderv3: ../apps/web/src/paginas/DashboardOpenstaand.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/koppeling.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Uitgroeiende streep*; geen accent. Een streep die bij aanwijzen of focus uitgroeit is de vaste aanwijsvorm van een link (familie aanwijzen).
 
@@ -3950,11 +3950,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Laadindicator.tsx`](../packages/ui/src/componenten/Laadindicator.tsx): `Laadindicator`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 20 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/assistent/AssistentAppPagina.tsx`](../apps/web/src/assistent/AssistentAppPagina.tsx) (2 treffers)
-  - [`apps/web/src/gemeenschap/ActieKaart.tsx`](../apps/web/src/gemeenschap/ActieKaart.tsx) (1 treffer)
-  - [`apps/web/src/gemeenschap/AssistentPage.tsx`](../apps/web/src/gemeenschap/AssistentPage.tsx) (1 treffer)
-  - [`apps/web/src/gemeenschap/componenten.tsx`](../apps/web/src/gemeenschap/componenten.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BackupPagina.tsx`](../apps/web/src/paginas/BackupPagina.tsx) (1 treffer)
+  - `apps/web/src/assistent/AssistentAppPagina.tsx` (boekhouderv3: ../apps/web/src/assistent/AssistentAppPagina.tsx) (2 treffers)
+  - `apps/web/src/gemeenschap/ActieKaart.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/ActieKaart.tsx) (1 treffer)
+  - `apps/web/src/gemeenschap/AssistentPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/AssistentPage.tsx) (1 treffer)
+  - `apps/web/src/gemeenschap/componenten.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/componenten.tsx) (1 treffer)
+  - `apps/web/src/paginas/BackupPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BackupPagina.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/laadindicator.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Zachte staart*; geen accent. Een rustige ring is de algemene vorm van bezig waar geen skelet past (familie bezig).
 
@@ -3983,9 +3983,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/InkoopScanPagina.tsx`](../apps/web/src/paginas/InkoopScanPagina.tsx)
-  2. [`apps/web/src/paginas/BankMutatiesPagina.tsx`](../apps/web/src/paginas/BankMutatiesPagina.tsx)
-  3. [`apps/web/src/paginas/BankMutatieDetails.tsx`](../apps/web/src/paginas/BankMutatieDetails.tsx)
+  1. `apps/web/src/paginas/InkoopScanPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/InkoopScanPagina.tsx)
+  2. `apps/web/src/paginas/BankMutatiesPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BankMutatiesPagina.tsx)
+  3. `apps/web/src/paginas/BankMutatieDetails.tsx` (boekhouderv3: ../apps/web/src/paginas/BankMutatieDetails.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/lijst-detail.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Glijdende markering*; geen accent. Bij het doorlopen van mutaties volgt één markering het gekozen item; het detail wisselt zonder show (familie actieve plek). Nog gelijk te trekken: Hoogstens 250 ms in plaats van 450 ms (budgetregel 6 en 10).
 
@@ -4021,9 +4021,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 311 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 350 bestanden met het patroon `<(ul\|ol)\b`, basislijn 300.
 - **Eerst vervangen:**
-  1. [`apps/mobiel/src/AdministratieKiezer.tsx`](../apps/mobiel/src/AdministratieKiezer.tsx)
-  2. [`apps/web/src/paginas/BankDownloadHulp.tsx`](../apps/web/src/paginas/BankDownloadHulp.tsx)
-  3. [`apps/web/src/paginas/InkoopgoedkeuringPagina.tsx`](../apps/web/src/paginas/InkoopgoedkeuringPagina.tsx)
+  1. `apps/mobiel/src/AdministratieKiezer.tsx` (boekhouderv3: ../apps/mobiel/src/AdministratieKiezer.tsx)
+  2. `apps/web/src/paginas/BankDownloadHulp.tsx` (boekhouderv3: ../apps/web/src/paginas/BankDownloadHulp.tsx)
+  3. `apps/web/src/paginas/InkoopgoedkeuringPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/InkoopgoedkeuringPagina.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/lijst.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Gestaffeld inschuiven*; geen accent. Rijen schuiven bij het eerste tonen gestaffeld binnen, zoals de bestaande .anim-lijst-in (familie inhoud verschijnt). Nog gelijk te trekken: Hoogstens acht rijen, alleen bij het eerste tonen, nooit bij filteren (budgetregel 5).
 
@@ -4049,8 +4049,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Maskerveld.tsx`](../packages/ui/src/componenten/Maskerveld.tsx): `Maskerveld`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 2 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/MeerSchermen.tsx`](../apps/mobiel/src/MeerSchermen.tsx) (2 treffers)
-  - [`apps/web/src/paginas/cloud/CloudVerkoopfacturen.tsx`](../apps/web/src/paginas/cloud/CloudVerkoopfacturen.tsx) (2 treffers)
+  - `apps/mobiel/src/MeerSchermen.tsx` (boekhouderv3: ../apps/mobiel/src/MeerSchermen.tsx) (2 treffers)
+  - `apps/web/src/paginas/cloud/CloudVerkoopfacturen.tsx` (boekhouderv3: ../apps/web/src/paginas/cloud/CloudVerkoopfacturen.tsx) (2 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/maskerveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Spookmasker met resterende tekens*; geen accent. Het masker achter de tekens toont wat nog komt, zoals het datumveld (familie invoerhulp). Nog gelijk te trekken: Focus erft Invoerveld.
 
@@ -4076,11 +4076,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/MeerUitleg.tsx`](../packages/ui/src/componenten/MeerUitleg.tsx): `MeerUitleg`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 20 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/CryptoPagina.tsx`](../apps/web/src/paginas/CryptoPagina.tsx) (3 treffers)
-  - [`apps/web/src/paginas/AiGeheugenPagina.tsx`](../apps/web/src/paginas/AiGeheugenPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/AiRolbeleidKaart.tsx`](../apps/web/src/paginas/AiRolbeleidKaart.tsx) (1 treffer)
-  - [`apps/web/src/paginas/AnbiPagina.tsx`](../apps/web/src/paginas/AnbiPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BinnenkomendPagina.tsx`](../apps/web/src/paginas/BinnenkomendPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/CryptoPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/CryptoPagina.tsx) (3 treffers)
+  - `apps/web/src/paginas/AiGeheugenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/AiGeheugenPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/AiRolbeleidKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/AiRolbeleidKaart.tsx) (1 treffer)
+  - `apps/web/src/paginas/AnbiPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/AnbiPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/BinnenkomendPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BinnenkomendPagina.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/meer-uitleg.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Pijltje dat meedraait*; geen accent. Een pijltje dat meedraait en tekst die zacht uitklapt is de vaste vorm van uitklappen (familie uitklappen).
 
@@ -4105,12 +4105,12 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#meldingencentrum`](componenten.html#meldingencentrum).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.13, prioriteit MIDDEL.
-- **Bestaand bouwsel:** [`apps/web/src/paginas/MeldingenPagina.tsx`](../apps/web/src/paginas/MeldingenPagina.tsx).
+- **Bestaand bouwsel:** `apps/web/src/paginas/MeldingenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/MeldingenPagina.tsx).
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/MeldingenPagina.tsx`](../apps/web/src/paginas/MeldingenPagina.tsx)
-  2. [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx)
+  1. `apps/web/src/paginas/MeldingenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/MeldingenPagina.tsx)
+  2. `apps/web/src/app/App.tsx` (boekhouderv3: ../apps/web/src/app/App.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/meldingencentrum.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rollende teller*; geen accent. De teller rolt naar de nieuwe stand, zoals elke teller; een slingerende bel is afleidend (ANIMATIES-FO §7.1 #71). Nog gelijk te trekken: Het centrum zelf is modaal (MC-VENSTER-1) en komt binnen zoals Dialoog 'Schalen vanuit de knop'.
 
@@ -4142,13 +4142,13 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#menu`](componenten.html#menu).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.19, prioriteit MIDDEL.
-- **Bestaand bouwsel:** [`apps/web/src/app/BestandMenu.tsx`](../apps/web/src/app/BestandMenu.tsx).
+- **Bestaand bouwsel:** `apps/web/src/app/BestandMenu.tsx` (boekhouderv3: ../apps/web/src/app/BestandMenu.tsx).
 - **Losse bouwsels (inventaris):** 9 bestanden.
 - **Gebruikscontrole:** niveau *meldt*; nu 8 bestanden met het patroon `role=["']menu["']\|aria-haspopup`, basislijn 7.
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/BestandMenu.tsx`](../apps/web/src/app/BestandMenu.tsx)
-  2. [`apps/web/src/app/Commandopalet.tsx`](../apps/web/src/app/Commandopalet.tsx)
-  3. [`apps/web/src/app/IkWil.tsx`](../apps/web/src/app/IkWil.tsx)
+  1. `apps/web/src/app/BestandMenu.tsx` (boekhouderv3: ../apps/web/src/app/BestandMenu.tsx)
+  2. `apps/web/src/app/Commandopalet.tsx` (boekhouderv3: ../apps/web/src/app/Commandopalet.tsx)
+  3. `apps/web/src/app/IkWil.tsx` (boekhouderv3: ../apps/web/src/app/IkWil.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/menu.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Ontvouwen vanuit de knop*; geen accent. Het menu groeit uit de hoek van zijn knop (familie overlay). Nog gelijk te trekken: Schaduw van niveau 3 zoals 'Zwevend paneel met hoger submenu'; 280 ms wordt 200 ms.
 
@@ -4184,9 +4184,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 58 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 66 bestanden met het patroon `["'>]Onbekend["'<]\|"ONBEKEND"\|\?\?\s*"—"`, basislijn 54.
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/KasPagina.tsx`](../apps/web/src/paginas/KasPagina.tsx)
-  2. [`apps/web/src/paginas/VasteActivaPagina.tsx`](../apps/web/src/paginas/VasteActivaPagina.tsx)
-  3. [`apps/web/src/gemeenschap/ActieKaart.tsx`](../apps/web/src/gemeenschap/ActieKaart.tsx)
+  1. `apps/web/src/paginas/KasPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/KasPagina.tsx)
+  2. `apps/web/src/paginas/VasteActivaPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VasteActivaPagina.tsx)
+  3. `apps/web/src/gemeenschap/ActieKaart.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/ActieKaart.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/onbekend-waarde.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Waarom-uitklap*; geen accent. De reden achter 'Waarom?' maakt een onbekende waarde begrijpelijk zonder beweging (familie uitklappen).
 
@@ -4215,9 +4215,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 12 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 16 bestanden met het patroon `\bshadow-(sm\|md\|lg\|xl\|2xl)\b`, basislijn 9.
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/BestandMenu.tsx`](../apps/web/src/app/BestandMenu.tsx)
-  2. [`apps/web/src/app/LokaleAi.tsx`](../apps/web/src/app/LokaleAi.tsx)
-  3. [`apps/web/src/app/formulierWerkbalk.tsx`](../apps/web/src/app/formulierWerkbalk.tsx)
+  1. `apps/web/src/app/BestandMenu.tsx` (boekhouderv3: ../apps/web/src/app/BestandMenu.tsx)
+  2. `apps/web/src/app/LokaleAi.tsx` (boekhouderv3: ../apps/web/src/app/LokaleAi.tsx)
+  3. `apps/web/src/app/formulierWerkbalk.tsx` (boekhouderv3: ../apps/web/src/app/formulierWerkbalk.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/ontwerpschaal.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Niveaukiezer*; geen accent. De Niveaukiezer volgt de familieregel Optillen en diepte (rustig vlak, alleen de gekozen stap krijgt schaduw in 200 ms, geen aanwijzereffect); Stapel met diepte is een enkel decoratief accent voor een uitlegscherm.
 
@@ -4246,8 +4246,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/hulp/handleiding.json`](../apps/web/src/hulp/handleiding.json)
-  2. [`apps/web/src/gemeenschap/PrivacyPage.tsx`](../apps/web/src/gemeenschap/PrivacyPage.tsx)
+  1. `apps/web/src/hulp/handleiding.json` (boekhouderv3: ../apps/web/src/hulp/handleiding.json)
+  2. `apps/web/src/gemeenschap/PrivacyPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/PrivacyPage.tsx)
   3. [`packages/ui/src/componenten/HulpPaneel.tsx`](../packages/ui/src/componenten/HulpPaneel.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/opgemaakte-tekst.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Kopanker met kopieerlink*; geen accent. Het kopanker volgt de familieregel geslaagd (vinkje met tekst op de plek van de handeling, daarna terug) en is functioneel en subtiel; het citaat is het enige accent omdat de balk eenmalig groeit en daarna stilstaat.
@@ -4278,8 +4278,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Gebruikscontrole:** niveau *meldt*; nu 37 bestanden met het patroon `<(?:select\|Keuzelijst)\b[^<]*?value=\{\w*(?:[Jj]aar\|[Pp]eriode\|[Tt]ijdvak\|[Mm]aand)\w*\}\|opties=\{[^}]*\b(?:jaren\|boekjaren)\.map\(`, basislijn 28.
 - **Eerst vervangen:**
   1. [`packages/ui/src/componenten/Periodekiezer.tsx`](../packages/ui/src/componenten/Periodekiezer.tsx)
-  2. [`apps/mobiel/src/MeerSchermen.tsx`](../apps/mobiel/src/MeerSchermen.tsx)
-  3. [`apps/web/src/paginas/VrijwilligersPagina.tsx`](../apps/web/src/paginas/VrijwilligersPagina.tsx)
+  2. `apps/mobiel/src/MeerSchermen.tsx` (boekhouderv3: ../apps/mobiel/src/MeerSchermen.tsx)
+  3. `apps/web/src/paginas/VrijwilligersPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/VrijwilligersPagina.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/periodekiezer.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Stapper met glijdend jaartal*; geen accent. Het jaartal glijdt in de richting van de stap: men ziet of men vooruit of terug gaat (familie actieve plek). Nog gelijk te trekken: Een afgesloten jaar toont het slot van 'Slot bij afgesloten jaar', zonder klikbeweging.
 
@@ -4308,9 +4308,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 464 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 532 bestanden met het patroon `from "lucide-react"`, basislijn 446.
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/frame/Bovenbalk.tsx`](../apps/web/src/app/frame/Bovenbalk.tsx)
+  1. `apps/web/src/app/frame/Bovenbalk.tsx` (boekhouderv3: ../apps/web/src/app/frame/Bovenbalk.tsx)
   2. [`packages/ui/src/componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx)
-  3. [`server/chat/resources/views/beheer/partials/icoon.blade.php`](../server/chat/resources/views/beheer/partials/icoon.blade.php)
+  3. `server/chat/resources/views/beheer/partials/icoon.blade.php` (boekhouderv3: ../server/chat/resources/views/beheer/partials/icoon.blade.php)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/pictogram.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Pictogramwissel in een tekstregel*; geen accent. Een pictogram beweegt alleen als de toestand van de zin verandert (familie toestand).
 
@@ -4339,9 +4339,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 20 bestanden.
 - **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `<button\b[^>]*>\s*<[A-Z]\w*\s+size=\{\d+\}[^>]*\/>\s*<\/button>`, basislijn 0.
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/Frame.tsx`](../apps/web/src/app/Frame.tsx)
-  2. [`apps/web/src/app/MenuAanpassen.tsx`](../apps/web/src/app/MenuAanpassen.tsx)
-  3. [`apps/web/src/app/frame/Bovenbalk.tsx`](../apps/web/src/app/frame/Bovenbalk.tsx)
+  1. `apps/web/src/app/Frame.tsx` (boekhouderv3: ../apps/web/src/app/Frame.tsx)
+  2. `apps/web/src/app/MenuAanpassen.tsx` (boekhouderv3: ../apps/web/src/app/MenuAanpassen.tsx)
+  3. `apps/web/src/app/frame/Bovenbalk.tsx` (boekhouderv3: ../apps/web/src/app/frame/Bovenbalk.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/pictogramknop.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Tooltip met sneltoets*; geen accent. Een knop met alleen een pictogram heeft een naam nodig; de tooltip met sneltoets geeft die (familie overlay). Nog gelijk te trekken: Indrukken zoals Knop 'Fysieke druk'; tooltip zoals Tooltip 'Uitgroeien uit de trigger'.
 
@@ -4366,13 +4366,13 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#privacylabel`](componenten.html#privacylabel).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
-- **Bestaand bouwsel:** [`apps/web/src/paginas/winkel/Privacylabel.tsx`](../apps/web/src/paginas/winkel/Privacylabel.tsx).
+- **Bestaand bouwsel:** `apps/web/src/paginas/winkel/Privacylabel.tsx` (boekhouderv3: ../apps/web/src/paginas/winkel/Privacylabel.tsx).
 - **Losse bouwsels (inventaris):** 3 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 3 bestanden met het patroon `<Privacylabel\b`, basislijn 3.
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/winkel/Privacylabel.tsx`](../apps/web/src/paginas/winkel/Privacylabel.tsx)
-  2. [`apps/web/src/paginas/winkel/GeinstalleerdLijst.tsx`](../apps/web/src/paginas/winkel/GeinstalleerdLijst.tsx)
-  3. [`apps/web/src/paginas/winkel/Toestemming.tsx`](../apps/web/src/paginas/winkel/Toestemming.tsx)
+  1. `apps/web/src/paginas/winkel/Privacylabel.tsx` (boekhouderv3: ../apps/web/src/paginas/winkel/Privacylabel.tsx)
+  2. `apps/web/src/paginas/winkel/GeinstalleerdLijst.tsx` (boekhouderv3: ../apps/web/src/paginas/winkel/GeinstalleerdLijst.tsx)
+  3. `apps/web/src/paginas/winkel/Toestemming.tsx` (boekhouderv3: ../apps/web/src/paginas/winkel/Toestemming.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/privacylabel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Blokken klappen zacht uit*; accent *Gegevensstroom naar de bestemming*. Zacht uitklappen volgt de familieregel uitklappen en is ondersteunend en subtiel, met alle blokken open in rust; het accent toont eenmalig de richting van de gegevens, met alle informatie ook als tekst.
 
@@ -4398,8 +4398,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/QrCode.tsx`](../packages/ui/src/componenten/QrCode.tsx): `QrCode`, `maakQrModules`, `qrPad`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 2 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/CloudApp.tsx`](../apps/web/src/paginas/CloudApp.tsx) (1 treffer)
-  - [`apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx`](../apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx) (1 treffer)
+  - `apps/web/src/paginas/CloudApp.tsx` (boekhouderv3: ../apps/web/src/paginas/CloudApp.tsx) (1 treffer)
+  - `apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx` (boekhouderv3: ../apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/qr-code.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Koppelverloop met stappen*; geen accent. De fases wachten, gescand en gekoppeld vertellen wat er gebeurt (familie toestand).
 
@@ -4428,9 +4428,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 305 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 321 bestanden met het patroon `grid-cols-`, basislijn 274.
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx)
-  2. [`apps/web/src/paginas/CloudAanbiedersKaart.tsx`](../apps/web/src/paginas/CloudAanbiedersKaart.tsx)
-  3. [`apps/web/src/paginas/LedenContributiePagina.tsx`](../apps/web/src/paginas/LedenContributiePagina.tsx)
+  1. `apps/web/src/app/App.tsx` (boekhouderv3: ../apps/web/src/app/App.tsx)
+  2. `apps/web/src/paginas/CloudAanbiedersKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/CloudAanbiedersKaart.tsx)
+  3. `apps/web/src/paginas/LedenContributiePagina.tsx` (boekhouderv3: ../apps/web/src/paginas/LedenContributiePagina.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/raster.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Plakkende kop die bij scrollen loskomt*; accent *Tegels glijden naar de nieuwe indeling*. Deze variant volgt letterlijk de familieregel van optillen ('een vaste balk komt pas bij scrollen los'): rand en schaduw in 200 ms, alleen opacity, geen aanwijzer-effect, geen eindeloze beweging en geen glans.
 
@@ -4459,9 +4459,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/winkel/WinkelOverzicht.tsx`](../apps/web/src/paginas/winkel/WinkelOverzicht.tsx)
-  2. [`apps/web/src/gemeenschap/experthulp/GidsPage.tsx`](../apps/web/src/gemeenschap/experthulp/GidsPage.tsx)
-  3. [`apps/web/src/app/IkWil.tsx`](../apps/web/src/app/IkWil.tsx)
+  1. `apps/web/src/paginas/winkel/WinkelOverzicht.tsx` (boekhouderv3: ../apps/web/src/paginas/winkel/WinkelOverzicht.tsx)
+  2. `apps/web/src/gemeenschap/experthulp/GidsPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/GidsPage.tsx)
+  3. `apps/web/src/app/IkWil.tsx` (boekhouderv3: ../apps/web/src/app/IkWil.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/rasterweergave.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Tegel tilt op*; accent *Skelet gaat over in tegels*. Tegel tilt op volgt de familieregel optillen van een klikbare tegel: in rust stil, bij aanwijzen één stap omhoog, subtiel en zonder effect dat de aanwijzer volgt. Skelet gaat over in tegels is het enige accent: het is functionele terugkoppeling op de plek waar de tegels wachten.
 
@@ -4515,9 +4515,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 4 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 4 bestanden met het patroon `<BeoordelingLijst\b`, basislijn 4.
 - **Eerst vervangen:**
-  1. [`apps/web/src/gemeenschap/experthulp/Beoordelen.tsx`](../apps/web/src/gemeenschap/experthulp/Beoordelen.tsx)
-  2. [`apps/web/src/gemeenschap/experthulp/GidsPage.tsx`](../apps/web/src/gemeenschap/experthulp/GidsPage.tsx)
-  3. [`apps/web/src/gemeenschap/experthulp/HulpVragenPage.tsx`](../apps/web/src/gemeenschap/experthulp/HulpVragenPage.tsx)
+  1. `apps/web/src/gemeenschap/experthulp/Beoordelen.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/Beoordelen.tsx)
+  2. `apps/web/src/gemeenschap/experthulp/GidsPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/GidsPage.tsx)
+  3. `apps/web/src/gemeenschap/experthulp/HulpVragenPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/experthulp/HulpVragenPage.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/recensie.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Melden klapt open met de vaste redenen*; geen accent. Volgt de familieregel uitklappen (hoogte en doorzichtigheid in één beweging van 260 ms met meedraaiend pijltje), is ondersteunend en subtiel, en heeft geen beweging die de aanwijzer volgt of eindeloos loopt.
 
@@ -4546,8 +4546,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 2 bestanden.
 - **Gebruikscontrole:** niveau *meldt*; nu 2 bestanden met het patroon `<hr\b`, basislijn 2.
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/BeveiligingPagina.tsx`](../apps/web/src/paginas/BeveiligingPagina.tsx)
-  2. [`apps/web/src/paginas/Emailinstellingen.tsx`](../apps/web/src/paginas/Emailinstellingen.tsx)
+  1. `apps/web/src/paginas/BeveiligingPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BeveiligingPagina.tsx)
+  2. `apps/web/src/paginas/Emailinstellingen.tsx` (boekhouderv3: ../apps/web/src/paginas/Emailinstellingen.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/scheidingslijn.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Afsluitlijnen: enkel en dubbel*; geen accent. Een lijn beweegt niet; de enkele en dubbele afsluitlijn hebben boekhoudkundige betekenis.
 
@@ -4576,9 +4576,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 8 bestanden.
 - **Gebruikscontrole:** niveau *meldt*; nu 9 bestanden met het patroon `<main\b[^>]*\b(?:min-h-screen\|h-screen)\b`, basislijn 7.
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx)
-  2. [`apps/web/src/app/Foutgrens.tsx`](../apps/web/src/app/Foutgrens.tsx)
-  3. [`apps/web/src/paginas/KiesWerkwijze.tsx`](../apps/web/src/paginas/KiesWerkwijze.tsx)
+  1. `apps/web/src/app/App.tsx` (boekhouderv3: ../apps/web/src/app/App.tsx)
+  2. `apps/web/src/app/Foutgrens.tsx` (boekhouderv3: ../apps/web/src/app/Foutgrens.tsx)
+  3. `apps/web/src/paginas/KiesWerkwijze.tsx` (boekhouderv3: ../apps/web/src/paginas/KiesWerkwijze.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/schermvullende-kaartpagina.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Kaart boven een getinte achtergrond*; geen accent. De kaart ligt stil als los vel op een getinte achtergrond; aanmelden en ontgrendelen gebeuren te vaak voor decor (budgetregel 10).
 
@@ -4638,11 +4638,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Sectiekop.tsx`](../packages/ui/src/componenten/Sectiekop.tsx): `Sectiekop`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 6 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/controle/Acc60Eliminatielijst.tsx`](../apps/web/src/paginas/controle/Acc60Eliminatielijst.tsx) (1 treffer)
-  - [`apps/web/src/paginas/controle/Acc60Gedeeld.tsx`](../apps/web/src/paginas/controle/Acc60Gedeeld.tsx) (1 treffer)
-  - [`apps/web/src/paginas/kantoor/Acc60Jaarplanning.tsx`](../apps/web/src/paginas/kantoor/Acc60Jaarplanning.tsx) (1 treffer)
-  - [`apps/web/src/paginas/kantoor/Acc60Maandafsluiting.tsx`](../apps/web/src/paginas/kantoor/Acc60Maandafsluiting.tsx) (1 treffer)
-  - [`apps/web/src/paginas/kantoor/Acc60Termijnkalender.tsx`](../apps/web/src/paginas/kantoor/Acc60Termijnkalender.tsx) (1 treffer)
+  - `apps/web/src/paginas/controle/Acc60Eliminatielijst.tsx` (boekhouderv3: ../apps/web/src/paginas/controle/Acc60Eliminatielijst.tsx) (1 treffer)
+  - `apps/web/src/paginas/controle/Acc60Gedeeld.tsx` (boekhouderv3: ../apps/web/src/paginas/controle/Acc60Gedeeld.tsx) (1 treffer)
+  - `apps/web/src/paginas/kantoor/Acc60Jaarplanning.tsx` (boekhouderv3: ../apps/web/src/paginas/kantoor/Acc60Jaarplanning.tsx) (1 treffer)
+  - `apps/web/src/paginas/kantoor/Acc60Maandafsluiting.tsx` (boekhouderv3: ../apps/web/src/paginas/kantoor/Acc60Maandafsluiting.tsx) (1 treffer)
+  - `apps/web/src/paginas/kantoor/Acc60Termijnkalender.tsx` (boekhouderv3: ../apps/web/src/paginas/kantoor/Acc60Termijnkalender.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/sectiekop-met-acties.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Inklapbare sectie*; geen accent. De titel is de knop die de sectie inklapt; verder beweegt de kop niet (familie uitklappen). Nog gelijk te trekken: Uitklappen zoals Uitklapper 'Zachte hoogte'.
 
@@ -4668,11 +4668,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Selectievakje.tsx`](../packages/ui/src/componenten/Selectievakje.tsx): `Selectievakje`, `SelectievakjeGroep`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 191 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/AdministratieFormulier.tsx`](../apps/web/src/paginas/AdministratieFormulier.tsx) (10 treffers)
-  - [`apps/web/src/paginas/RechtsvormWizard.tsx`](../apps/web/src/paginas/RechtsvormWizard.tsx) (5 treffers)
-  - [`apps/mobiel/src/HubBeheer.tsx`](../apps/mobiel/src/HubBeheer.tsx) (4 treffers)
-  - [`apps/web/src/gemeenschap/AssistentInstellingen.tsx`](../apps/web/src/gemeenschap/AssistentInstellingen.tsx) (4 treffers)
-  - [`apps/web/src/gemeenschap/organisatie/OrganisatiePage.tsx`](../apps/web/src/gemeenschap/organisatie/OrganisatiePage.tsx) (4 treffers)
+  - `apps/web/src/paginas/AdministratieFormulier.tsx` (boekhouderv3: ../apps/web/src/paginas/AdministratieFormulier.tsx) (10 treffers)
+  - `apps/web/src/paginas/RechtsvormWizard.tsx` (boekhouderv3: ../apps/web/src/paginas/RechtsvormWizard.tsx) (5 treffers)
+  - `apps/mobiel/src/HubBeheer.tsx` (boekhouderv3: ../apps/mobiel/src/HubBeheer.tsx) (4 treffers)
+  - `apps/web/src/gemeenschap/AssistentInstellingen.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/AssistentInstellingen.tsx) (4 treffers)
+  - `apps/web/src/gemeenschap/organisatie/OrganisatiePage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/organisatie/OrganisatiePage.tsx) (4 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/selectievakje.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Tekenend vinkje*; geen accent. Het vinkje tekent zich in 0,4 s: de vaste vorm van aanvinken in het hele product (familie selecteren). Nog gelijk te trekken: 0,4 s wordt hoogstens 200 ms (budgetregel 6).
 
@@ -4701,9 +4701,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 3 bestanden.
 - **Gebruikscontrole:** niveau *meldt*; nu 3 bestanden met het patroon `#hoofdinhoud\|[Nn]aar de inhoud\|focus:not-sr-only`, basislijn 3.
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/Frame.tsx`](../apps/web/src/app/Frame.tsx)
-  2. [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx)
-  3. [`apps/web/src/gemeenschap/ChatShell.tsx`](../apps/web/src/gemeenschap/ChatShell.tsx)
+  1. `apps/web/src/app/Frame.tsx` (boekhouderv3: ../apps/web/src/app/Frame.tsx)
+  2. `apps/web/src/app/App.tsx` (boekhouderv3: ../apps/web/src/app/App.tsx)
+  3. `apps/web/src/gemeenschap/ChatShell.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/ChatShell.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/sla-over-link.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Dubbele focusring*; geen accent. Een dubbele focusring is op elke achtergrond leesbaar (familie focus). Nog gelijk te trekken: De tekst noemt de paginakop zoals 'Met de paginanaam'.
 
@@ -4728,13 +4728,13 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#statusbalk`](componenten.html#statusbalk).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.3, prioriteit HOOG.
-- **Bestaand bouwsel:** [`apps/web/src/app/frame/Statusbalk.tsx`](../apps/web/src/app/frame/Statusbalk.tsx).
+- **Bestaand bouwsel:** `apps/web/src/app/frame/Statusbalk.tsx` (boekhouderv3: ../apps/web/src/app/frame/Statusbalk.tsx).
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/frame/Statusbalk.tsx`](../apps/web/src/app/frame/Statusbalk.tsx)
-  2. [`apps/web/src/app/frame/Statusitems.tsx`](../apps/web/src/app/frame/Statusitems.tsx)
-  3. [`apps/web/src/app/frame/PortaalSchil.tsx`](../apps/web/src/app/frame/PortaalSchil.tsx)
+  1. `apps/web/src/app/frame/Statusbalk.tsx` (boekhouderv3: ../apps/web/src/app/frame/Statusbalk.tsx)
+  2. `apps/web/src/app/frame/Statusitems.tsx` (boekhouderv3: ../apps/web/src/app/frame/Statusitems.tsx)
+  3. `apps/web/src/app/frame/PortaalSchil.tsx` (boekhouderv3: ../apps/web/src/app/frame/PortaalSchil.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/statusbalk.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Offline-overgang*; geen accent. De overgang naar offline kleurt de balk zacht om en zegt het in tekst (familie toestand). Nog gelijk te trekken: Tijdens het synchroniseren loopt de lijn van 'Synclijn', alleen zolang de sync loopt (budgetregel 4).
 
@@ -4760,10 +4760,10 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Statusitem.tsx`](../packages/ui/src/componenten/Statusitem.tsx): `Statusitem`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 4 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx) (4 treffers)
-  - [`apps/web/src/app/frame/Statusbalk.tsx`](../apps/web/src/app/frame/Statusbalk.tsx) (1 treffer)
-  - [`apps/web/src/paginas/dossier/DossierSchil.tsx`](../apps/web/src/paginas/dossier/DossierSchil.tsx) (1 treffer)
-  - [`apps/web/src/paginas/medewerkerportaal/PortaalInhoud.tsx`](../apps/web/src/paginas/medewerkerportaal/PortaalInhoud.tsx) (1 treffer)
+  - `apps/web/src/app/App.tsx` (boekhouderv3: ../apps/web/src/app/App.tsx) (4 treffers)
+  - `apps/web/src/app/frame/Statusbalk.tsx` (boekhouderv3: ../apps/web/src/app/frame/Statusbalk.tsx) (1 treffer)
+  - `apps/web/src/paginas/dossier/DossierSchil.tsx` (boekhouderv3: ../apps/web/src/paginas/dossier/DossierSchil.tsx) (1 treffer)
+  - `apps/web/src/paginas/medewerkerportaal/PortaalInhoud.tsx` (boekhouderv3: ../apps/web/src/paginas/medewerkerportaal/PortaalInhoud.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/statusitem.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Toestand vloeit over*; geen accent. Het item blijft op zijn plek en vloeit in 200 tot 250 ms over in kleur, pictogram en tekst, precies de familieregel 'toestand', functioneel en subtiel, zonder aanwijzervolgend effect of eindeloze beweging.
 
@@ -4792,9 +4792,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 86 bestanden.
 - **Gebruikscontrole:** niveau *meldt*; nu 31 bestanden met het patroon `<(?:p\|span)\b[^>]*role="(?:status\|alert)"[^>]*text-status-\|<(?:p\|span)\b[^>]*text-status-[\w-]+[^>]*role="(?:status\|alert)"`, basislijn 30.
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/dossier/DossierActies.tsx`](../apps/web/src/paginas/dossier/DossierActies.tsx)
-  2. [`apps/web/src/gemeenschap/ActieKaart.tsx`](../apps/web/src/gemeenschap/ActieKaart.tsx)
-  3. [`apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx`](../apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx)
+  1. `apps/web/src/paginas/dossier/DossierActies.tsx` (boekhouderv3: ../apps/web/src/paginas/dossier/DossierActies.tsx)
+  2. `apps/web/src/gemeenschap/ActieKaart.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/ActieKaart.tsx)
+  3. `apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx` (boekhouderv3: ../apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/statusregel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Bezig wordt klaar*; geen accent. Eén pictogram voor de hele handeling: de ring sluit zich tot een vinkje (familie bezig en geslaagd).
 
@@ -4848,9 +4848,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/Modusbalk.tsx`](../apps/web/src/app/Modusbalk.tsx)
-  2. [`apps/web/src/app/Beveiligingsmeldingbalk.tsx`](../apps/web/src/app/Beveiligingsmeldingbalk.tsx)
-  3. [`apps/web/src/app/NieuweVersie.tsx`](../apps/web/src/app/NieuweVersie.tsx)
+  1. `apps/web/src/app/Modusbalk.tsx` (boekhouderv3: ../apps/web/src/app/Modusbalk.tsx)
+  2. `apps/web/src/app/Beveiligingsmeldingbalk.tsx` (boekhouderv3: ../apps/web/src/app/Beveiligingsmeldingbalk.tsx)
+  3. `apps/web/src/app/NieuweVersie.tsx` (boekhouderv3: ../apps/web/src/app/NieuweVersie.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/systeembalk.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Toonwissel*; geen accent. Eén balk die van toon wisselt in plaats van te verdwijnen en terug te komen (familie toestand).
 
@@ -4875,13 +4875,13 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#tagveld`](componenten.html#tagveld).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
-- **Bestaand bouwsel:** [`apps/web/src/paginas/dossier/OntvangerChips.tsx`](../apps/web/src/paginas/dossier/OntvangerChips.tsx).
+- **Bestaand bouwsel:** `apps/web/src/paginas/dossier/OntvangerChips.tsx` (boekhouderv3: ../apps/web/src/paginas/dossier/OntvangerChips.tsx).
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/dossier/OntvangerChips.tsx`](../apps/web/src/paginas/dossier/OntvangerChips.tsx)
-  2. [`apps/web/src/paginas/dossier/DossierSamensteller.tsx`](../apps/web/src/paginas/dossier/DossierSamensteller.tsx)
-  3. [`apps/web/src/paginas/dossier/DossierDetail.tsx`](../apps/web/src/paginas/dossier/DossierDetail.tsx)
+  1. `apps/web/src/paginas/dossier/OntvangerChips.tsx` (boekhouderv3: ../apps/web/src/paginas/dossier/OntvangerChips.tsx)
+  2. `apps/web/src/paginas/dossier/DossierSamensteller.tsx` (boekhouderv3: ../apps/web/src/paginas/dossier/DossierSamensteller.tsx)
+  3. `apps/web/src/paginas/dossier/DossierDetail.tsx` (boekhouderv3: ../apps/web/src/paginas/dossier/DossierDetail.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/tagveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Chips glijden in en krimpen weg*; geen accent. Chips glijden in en krimpen weg, zoals een verwijderde chip elders (familie sorteren). Nog gelijk te trekken: Verwijderen zoals Chip 'Zacht verwijderen met herstel'; focus erft Invoerveld.
 
@@ -4907,11 +4907,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx): `Tekstvak`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 71 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/BriefEnMemoPagina.tsx`](../apps/web/src/paginas/BriefEnMemoPagina.tsx) (4 treffers)
-  - [`apps/web/src/paginas/InkoopaanvraagPagina.tsx`](../apps/web/src/paginas/InkoopaanvraagPagina.tsx) (4 treffers)
-  - [`apps/mobiel/src/Gemeenschap.tsx`](../apps/mobiel/src/Gemeenschap.tsx) (3 treffers)
-  - [`apps/web/src/paginas/ExterneToegangPagina.tsx`](../apps/web/src/paginas/ExterneToegangPagina.tsx) (3 treffers)
-  - [`apps/web/src/paginas/PontoKaart.tsx`](../apps/web/src/paginas/PontoKaart.tsx) (3 treffers)
+  - `apps/web/src/paginas/BriefEnMemoPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BriefEnMemoPagina.tsx) (4 treffers)
+  - `apps/web/src/paginas/InkoopaanvraagPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/InkoopaanvraagPagina.tsx) (4 treffers)
+  - `apps/mobiel/src/Gemeenschap.tsx` (boekhouderv3: ../apps/mobiel/src/Gemeenschap.tsx) (3 treffers)
+  - `apps/web/src/paginas/ExterneToegangPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/ExterneToegangPagina.tsx) (3 treffers)
+  - `apps/web/src/paginas/PontoKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/PontoKaart.tsx) (3 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/tekstvak.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Groeiende focuslijn*; geen accent. De groeiende focuslijn ligt het dichtst bij de focus van het invoerveld (familie focus). Nog gelijk te trekken: De lijn groeit vanuit links en zonder extra ring, gelijk aan Invoerveld 'Groeiende onderlijn'.
 
@@ -4936,13 +4936,13 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#teller`](componenten.html#teller).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.23, prioriteit MIDDEL.
-- **Bestaand bouwsel:** [`apps/web/src/gemeenschap/componenten.tsx`](../apps/web/src/gemeenschap/componenten.tsx).
+- **Bestaand bouwsel:** `apps/web/src/gemeenschap/componenten.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/componenten.tsx).
 - **Losse bouwsels (inventaris):** 8 bestanden.
 - **Gebruikscontrole:** niveau *meldt*; nu 8 bestanden met het patroon `UnreadPill\|nav-teller\|MeldingenBel`, basislijn 7.
 - **Eerst vervangen:**
-  1. [`apps/web/src/gemeenschap/componenten.tsx`](../apps/web/src/gemeenschap/componenten.tsx)
-  2. [`apps/mobiel/src/App.tsx`](../apps/mobiel/src/App.tsx)
-  3. [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx)
+  1. `apps/web/src/gemeenschap/componenten.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/componenten.tsx)
+  2. `apps/mobiel/src/App.tsx` (boekhouderv3: ../apps/mobiel/src/App.tsx)
+  3. `apps/web/src/app/App.tsx` (boekhouderv3: ../apps/web/src/app/App.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/teller.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rollend getal*; geen accent. Het getal rolt omhoog of omlaag met de richting van de wijziging (familie getal).
 
@@ -4992,12 +4992,12 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#themakiezer`](componenten.html#themakiezer).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit LAAG.
-- **Bestaand bouwsel:** [`apps/web/src/paginas/ThemaKaart.tsx`](../apps/web/src/paginas/ThemaKaart.tsx).
+- **Bestaand bouwsel:** `apps/web/src/paginas/ThemaKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/ThemaKaart.tsx).
 - **Losse bouwsels (inventaris):** 1 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 1 bestanden met het patroon `<ThemaKaart\b`, basislijn 1.
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/ThemaKaart.tsx`](../apps/web/src/paginas/ThemaKaart.tsx)
-  2. [`apps/web/src/paginas/OverPagina.tsx`](../apps/web/src/paginas/OverPagina.tsx)
+  1. `apps/web/src/paginas/ThemaKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/ThemaKaart.tsx)
+  2. `apps/web/src/paginas/OverPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/OverPagina.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/themakiezer.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Stip groeit*; accent *Markering glijdt mee*. Stip groeit volgt de familieregel selecteren (punt groeit in 160 ms, geen effect buiten het element); de glijdende markering is de enige variant die laat zien waar men naartoe ging.
 
@@ -5026,9 +5026,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 4 bestanden.
 - **Gebruikscontrole:** niveau *meldt*; nu 3 bestanden met het patroon `[Tt]ijdlijn`, basislijn 3.
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/ExterneToegangPagina.tsx`](../apps/web/src/paginas/ExterneToegangPagina.tsx)
-  2. [`apps/web/src/paginas/InkoopgoedkeuringPagina.tsx`](../apps/web/src/paginas/InkoopgoedkeuringPagina.tsx)
-  3. [`apps/web/src/paginas/WttaPagina.tsx`](../apps/web/src/paginas/WttaPagina.tsx)
+  1. `apps/web/src/paginas/ExterneToegangPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/ExterneToegangPagina.tsx)
+  2. `apps/web/src/paginas/InkoopgoedkeuringPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/InkoopgoedkeuringPagina.tsx)
+  3. `apps/web/src/paginas/WttaPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/WttaPagina.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/tijdlijn.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Uitklapbare details*; geen accent. Toelichting per gebeurtenis klapt open zoals elke uitklapper (familie uitklappen).
 
@@ -5054,11 +5054,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Tijdveld.tsx`](../packages/ui/src/componenten/Tijdveld.tsx): `Tijdveld`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 7 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/werkbonplanning/WerkbonplanningPagina.tsx`](../apps/web/src/paginas/werkbonplanning/WerkbonplanningPagina.tsx) (5 treffers)
-  - [`apps/mobiel/src/Instellingen.tsx`](../apps/mobiel/src/Instellingen.tsx) (2 treffers)
-  - [`apps/mobiel/src/Werkbonplanning.tsx`](../apps/mobiel/src/Werkbonplanning.tsx) (2 treffers)
-  - [`apps/web/src/paginas/MeldingsinstellingenPagina.tsx`](../apps/web/src/paginas/MeldingsinstellingenPagina.tsx) (2 treffers)
-  - [`apps/mobiel/src/Scannen.tsx`](../apps/mobiel/src/Scannen.tsx) (1 treffer)
+  - `apps/web/src/paginas/werkbonplanning/WerkbonplanningPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/werkbonplanning/WerkbonplanningPagina.tsx) (5 treffers)
+  - `apps/mobiel/src/Instellingen.tsx` (boekhouderv3: ../apps/mobiel/src/Instellingen.tsx) (2 treffers)
+  - `apps/mobiel/src/Werkbonplanning.tsx` (boekhouderv3: ../apps/mobiel/src/Werkbonplanning.tsx) (2 treffers)
+  - `apps/web/src/paginas/MeldingsinstellingenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/MeldingsinstellingenPagina.tsx) (2 treffers)
+  - `apps/mobiel/src/Scannen.tsx` (boekhouderv3: ../apps/mobiel/src/Scannen.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/tijdveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Uitgesproken tijd*; geen accent. De tijd zoals een mens hem zegt, vangt een tikfout, net als de datum in gewone taal (familie invoerhulp). Nog gelijk te trekken: Focus erft Invoerveld.
 
@@ -5087,9 +5087,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 214 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 223 bestanden met het patroon `aria-live\|role=["']status["']`, basislijn 188.
 - **Eerst vervangen:**
-  1. [`apps/mobiel/src/App.tsx`](../apps/mobiel/src/App.tsx)
-  2. [`apps/web/src/gemeenschap/organisatie/Vestigingen.tsx`](../apps/web/src/gemeenschap/organisatie/Vestigingen.tsx)
-  3. [`apps/web/src/paginas/GegevensImportPagina.tsx`](../apps/web/src/paginas/GegevensImportPagina.tsx)
+  1. `apps/mobiel/src/App.tsx` (boekhouderv3: ../apps/mobiel/src/App.tsx)
+  2. `apps/web/src/gemeenschap/organisatie/Vestigingen.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/organisatie/Vestigingen.tsx)
+  3. `apps/web/src/paginas/GegevensImportPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/GegevensImportPagina.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/toast.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Stapel met diepte*; geen accent. Een nieuwe melding ligt vóór de vorige, zodat de volgorde zichtbaar blijft (familie overlay). Nog gelijk te trekken: Binnenkomen met de bestaande .anim-toast; ongedaan maken zoals 'Ongedaan maken met aftelring'.
 
@@ -5125,9 +5125,9 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Losse bouwsels (inventaris):** 10 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 10 bestanden met het patroon `<Toestemming(VanWinkel\|Dialoog)?\b`, basislijn 10.
 - **Eerst vervangen:**
-  1. [`apps/web/src/gemeenschap/AssistentInstellingen.tsx`](../apps/web/src/gemeenschap/AssistentInstellingen.tsx)
-  2. [`apps/web/src/gemeenschap/AssistentPage.tsx`](../apps/web/src/gemeenschap/AssistentPage.tsx)
-  3. [`apps/web/src/paginas/AiCentrum.tsx`](../apps/web/src/paginas/AiCentrum.tsx)
+  1. `apps/web/src/gemeenschap/AssistentInstellingen.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/AssistentInstellingen.tsx)
+  2. `apps/web/src/gemeenschap/AssistentPage.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/AssistentPage.tsx)
+  3. `apps/web/src/paginas/AiCentrum.tsx` (boekhouderv3: ../apps/web/src/paginas/AiCentrum.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/toestemmingsblok.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vinkje dat zich tekent*; accent *Installeren met ring en vinkje*. Het tekenende vinkje volgt precies de familieregel selecteren (≤200 ms, binnen het element, geen glans of eindeloze beweging); het ring-en-vinkje op Installeren is de geslaagd-familie op de plek van de handeling en past als enig accent.
 
@@ -5153,10 +5153,10 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Kbd.tsx`](../packages/ui/src/componenten/Kbd.tsx): `Kbd`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 4 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/app/BestandMenu.tsx`](../apps/web/src/app/BestandMenu.tsx) (3 treffers)
-  - [`apps/web/src/app/Commandopalet.tsx`](../apps/web/src/app/Commandopalet.tsx) (2 treffers)
-  - [`apps/web/src/app/frame/Bovenbalk.tsx`](../apps/web/src/app/frame/Bovenbalk.tsx) (1 treffer)
-  - [`apps/web/src/paginas/InkoopPagina.tsx`](../apps/web/src/paginas/InkoopPagina.tsx) (1 treffer)
+  - `apps/web/src/app/BestandMenu.tsx` (boekhouderv3: ../apps/web/src/app/BestandMenu.tsx) (3 treffers)
+  - `apps/web/src/app/Commandopalet.tsx` (boekhouderv3: ../apps/web/src/app/Commandopalet.tsx) (2 treffers)
+  - `apps/web/src/app/frame/Bovenbalk.tsx` (boekhouderv3: ../apps/web/src/app/frame/Bovenbalk.tsx) (1 treffer)
+  - `apps/web/src/paginas/InkoopPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/InkoopPagina.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/toets.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Windows of Mac*; geen accent. De toetsnamen volgen het systeem; een toetsaanduiding hoeft niet te bewegen.
 
@@ -5181,11 +5181,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#tooltip`](componenten.html#tooltip).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.20, prioriteit MIDDEL.
-- **Bestaand bouwsel:** [`apps/web/src/hulp/Begrip.tsx`](../apps/web/src/hulp/Begrip.tsx).
+- **Bestaand bouwsel:** `apps/web/src/hulp/Begrip.tsx` (boekhouderv3: ../apps/web/src/hulp/Begrip.tsx).
 - **Losse bouwsels (inventaris):** 1 bestanden.
 - **Gebruikscontrole:** niveau *meldt*; nu 1 bestanden met het patroon `role=["']tooltip["']`, basislijn 1.
 - **Eerst vervangen:**
-  1. [`apps/web/src/hulp/Begrip.tsx`](../apps/web/src/hulp/Begrip.tsx)
+  1. `apps/web/src/hulp/Begrip.tsx` (boekhouderv3: ../apps/web/src/hulp/Begrip.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/tooltip.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Uitgroeien uit de trigger*; geen accent. De bel groeit uit de trigger, zoals elke overlay uit zijn oorsprong komt (familie overlay). Nog gelijk te trekken: De knop zelf tilt niet op; aanwijzen van een knop volgt Knop.
 
@@ -5217,11 +5217,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#uitbreidingskop`](componenten.html#uitbreidingskop).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
-- **Bestaand bouwsel:** [`apps/web/src/paginas/winkel/WinkelDetail.tsx`](../apps/web/src/paginas/winkel/WinkelDetail.tsx).
+- **Bestaand bouwsel:** `apps/web/src/paginas/winkel/WinkelDetail.tsx` (boekhouderv3: ../apps/web/src/paginas/winkel/WinkelDetail.tsx).
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/winkel/WinkelDetail.tsx`](../apps/web/src/paginas/winkel/WinkelDetail.tsx)
+  1. `apps/web/src/paginas/winkel/WinkelDetail.tsx` (boekhouderv3: ../apps/web/src/paginas/winkel/WinkelDetail.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/uitbreidingskop.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Kop die bij scrollen loskomt*; accent *Slot dat opengaat*. De standaard volgt de familieregel optillen (balk komt pas bij scrollen los, in rust beweegt niets); het slot dat opengaat toont de toestandswissel als enige duidelijke bevestiging van een opgeloste blokkade.
 
@@ -5246,11 +5246,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#uitbreidingstegel`](componenten.html#uitbreidingstegel).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
-- **Bestaand bouwsel:** [`apps/web/src/paginas/winkel/WinkelOverzicht.tsx`](../apps/web/src/paginas/winkel/WinkelOverzicht.tsx).
+- **Bestaand bouwsel:** `apps/web/src/paginas/winkel/WinkelOverzicht.tsx` (boekhouderv3: ../apps/web/src/paginas/winkel/WinkelOverzicht.tsx).
 - **Losse bouwsels (inventaris):** 1 bestanden.
 - **Gebruikscontrole:** niveau *telt*; nu 1 bestanden met het patroon `<UitbreidingKaart\b`, basislijn 1.
 - **Eerst vervangen:**
-  1. [`apps/web/src/paginas/winkel/WinkelOverzicht.tsx`](../apps/web/src/paginas/winkel/WinkelOverzicht.tsx)
+  1. `apps/web/src/paginas/winkel/WinkelOverzicht.tsx` (boekhouderv3: ../apps/web/src/paginas/winkel/WinkelOverzicht.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/uitbreidingstegel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Optillen bij aanwijzen en focus*; geen accent. De tegel is klikbaar en tilt in rust stil één stap op bij aanwijzen of focus (familie optillen, ondersteunend, subtiel), zonder aanwijzervolgend effect, eindeloze beweging of glans; er is geen accent nodig.
 
@@ -5276,11 +5276,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Uitklapper.tsx`](../packages/ui/src/componenten/Uitklapper.tsx): `Uitklapper`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 44 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/WinstberekeningPagina.tsx`](../apps/web/src/paginas/WinstberekeningPagina.tsx) (3 treffers)
-  - [`apps/mobiel/src/Codes.tsx`](../apps/mobiel/src/Codes.tsx) (2 treffers)
-  - [`apps/mobiel/src/HulpScherm.tsx`](../apps/mobiel/src/HulpScherm.tsx) (2 treffers)
-  - [`apps/web/src/paginas/AdministratieFormulier.tsx`](../apps/web/src/paginas/AdministratieFormulier.tsx) (2 treffers)
-  - [`apps/web/src/paginas/BetaallinkKaart.tsx`](../apps/web/src/paginas/BetaallinkKaart.tsx) (2 treffers)
+  - `apps/web/src/paginas/WinstberekeningPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/WinstberekeningPagina.tsx) (3 treffers)
+  - `apps/mobiel/src/Codes.tsx` (boekhouderv3: ../apps/mobiel/src/Codes.tsx) (2 treffers)
+  - `apps/mobiel/src/HulpScherm.tsx` (boekhouderv3: ../apps/mobiel/src/HulpScherm.tsx) (2 treffers)
+  - `apps/web/src/paginas/AdministratieFormulier.tsx` (boekhouderv3: ../apps/web/src/paginas/AdministratieFormulier.tsx) (2 treffers)
+  - `apps/web/src/paginas/BetaallinkKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/BetaallinkKaart.tsx) (2 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/uitklapper.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Zachte hoogte*; geen accent. Hoogte en doorzichtigheid in één vloeiende beweging: de vaste vorm van uitklappen (familie uitklappen).
 
@@ -5310,8 +5310,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Gebruikscontrole:** niveau *meldt*; nu 27 bestanden met het patroon `<fieldset\b`, basislijn 25.
 - **Eerst vervangen:**
   1. [`packages/ui/src/componenten/Veldgroep.tsx`](../packages/ui/src/componenten/Veldgroep.tsx)
-  2. [`apps/mobiel/src/HubActies.tsx`](../apps/mobiel/src/HubActies.tsx)
-  3. [`apps/web/src/paginas/BtwCodesPagina.tsx`](../apps/web/src/paginas/BtwCodesPagina.tsx)
+  2. `apps/mobiel/src/HubActies.tsx` (boekhouderv3: ../apps/mobiel/src/HubActies.tsx)
+  3. `apps/web/src/paginas/BtwCodesPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BtwCodesPagina.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/veldgroep.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Inklapbare groep*; geen accent. Een inklapbare groep met samenvatting houdt een lang formulier overzichtelijk (familie uitklappen, U4). Nog gelijk te trekken: Uitklappen zoals Uitklapper 'Zachte hoogte'.
 
@@ -5337,8 +5337,8 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Verbindingsstatus.tsx`](../packages/ui/src/componenten/Verbindingsstatus.tsx): `Verbindingsstatus`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/app/frame/Statusitems.tsx`](../apps/web/src/app/frame/Statusitems.tsx) (1 treffer)
-- **Omhulsel in de app:** [`apps/web/src/gemeenschap/componenten.tsx`](../apps/web/src/gemeenschap/componenten.tsx) voert een eigen `Verbindingsstatus` uit rond die van `@boekhouder/ui`; 3 bestanden gebruiken dat omhulsel (niet meegeteld hierboven).
+  - `apps/web/src/app/frame/Statusitems.tsx` (boekhouderv3: ../apps/web/src/app/frame/Statusitems.tsx) (1 treffer)
+- **Omhulsel in de app:** `apps/web/src/gemeenschap/componenten.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/componenten.tsx) voert een eigen `Verbindingsstatus` uit rond die van `@boekhouder/ui`; 3 bestanden gebruiken dat omhulsel (niet meegeteld hierboven).
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/verbindingsstatus.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Toestand vloeit over*; geen accent. Toestand vloeit over volgt de familieregel Toestand wisselt (zelfde plek, kleur, pictogram en tekst in 200 ms) en is functioneel en subtiel; er is geen variant die een accent verdient.
 
@@ -5389,11 +5389,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Wachtwoordveld.tsx`](../packages/ui/src/componenten/Wachtwoordveld.tsx): `Wachtwoordveld`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 37 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/gemeenschap/e2ee/SleutelKaart.tsx`](../apps/web/src/gemeenschap/e2ee/SleutelKaart.tsx) (6 treffers)
-  - [`apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx`](../apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx) (5 treffers)
-  - [`apps/web/src/paginas/KoppelingenPagina.tsx`](../apps/web/src/paginas/KoppelingenPagina.tsx) (4 treffers)
-  - [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx) (3 treffers)
-  - [`apps/web/src/paginas/BackupPagina.tsx`](../apps/web/src/paginas/BackupPagina.tsx) (3 treffers)
+  - `apps/web/src/gemeenschap/e2ee/SleutelKaart.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/e2ee/SleutelKaart.tsx) (6 treffers)
+  - `apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx` (boekhouderv3: ../apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx) (5 treffers)
+  - `apps/web/src/paginas/KoppelingenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/KoppelingenPagina.tsx) (4 treffers)
+  - `apps/web/src/app/App.tsx` (boekhouderv3: ../apps/web/src/app/App.tsx) (3 treffers)
+  - `apps/web/src/paginas/BackupPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BackupPagina.tsx) (3 treffers)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/wachtwoordveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vloeiende sterktebalk*; geen accent. Een sterktebalk die vloeiend vult, met een woord bij elk niveau, vertelt waar het wachtwoord staat (familie vulling). Nog gelijk te trekken: Focus erft Invoerveld.
 
@@ -5418,13 +5418,13 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#zijmenu`](componenten.html#zijmenu).
 - **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.1, prioriteit HOOG.
-- **Bestaand bouwsel:** [`apps/web/src/app/frame/Hoofdnavigatie.tsx`](../apps/web/src/app/frame/Hoofdnavigatie.tsx).
+- **Bestaand bouwsel:** `apps/web/src/app/frame/Hoofdnavigatie.tsx` (boekhouderv3: ../apps/web/src/app/frame/Hoofdnavigatie.tsx).
 - **Losse bouwsels (inventaris):** niet geteld (geen zoekpatroon).
 - **Gebruikscontrole:** geen regel (geen zoekpatroon in de inventaris).
 - **Eerst vervangen:**
-  1. [`apps/web/src/app/frame/Hoofdnavigatie.tsx`](../apps/web/src/app/frame/Hoofdnavigatie.tsx)
-  2. [`apps/web/src/gemeenschap/ChatShell.tsx`](../apps/web/src/gemeenschap/ChatShell.tsx)
-  3. [`apps/mobiel/src/App.tsx`](../apps/mobiel/src/App.tsx)
+  1. `apps/web/src/app/frame/Hoofdnavigatie.tsx` (boekhouderv3: ../apps/web/src/app/frame/Hoofdnavigatie.tsx)
+  2. `apps/web/src/gemeenschap/ChatShell.tsx` (boekhouderv3: ../apps/web/src/gemeenschap/ChatShell.tsx)
+  3. `apps/mobiel/src/App.tsx` (boekhouderv3: ../apps/mobiel/src/App.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/zijmenu.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Glijdende markering*; geen accent. Eén vlak glijdt naar het gekozen scherm, zoals de tabs en de paginering (familie actieve plek). Nog gelijk te trekken: Gelijk aan het bestaande .anim-nav-balkje; één vorm kiezen bij de overname.
 
@@ -5457,11 +5457,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Zoekveld.tsx`](../packages/ui/src/componenten/Zoekveld.tsx): `Zoekveld`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 9 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/AiRolbeleidKaart.tsx`](../apps/web/src/paginas/AiRolbeleidKaart.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BegrippenPagina.tsx`](../apps/web/src/paginas/BegrippenPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/MedewerkersPagina.tsx`](../apps/web/src/paginas/MedewerkersPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/RekeningschemaPagina.tsx`](../apps/web/src/paginas/RekeningschemaPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/RollenPagina.tsx`](../apps/web/src/paginas/RollenPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/AiRolbeleidKaart.tsx` (boekhouderv3: ../apps/web/src/paginas/AiRolbeleidKaart.tsx) (1 treffer)
+  - `apps/web/src/paginas/BegrippenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/BegrippenPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/MedewerkersPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/MedewerkersPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/RekeningschemaPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/RekeningschemaPagina.tsx) (1 treffer)
+  - `apps/web/src/paginas/RollenPagina.tsx` (boekhouderv3: ../apps/web/src/paginas/RollenPagina.tsx) (1 treffer)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/zoekveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Aantal als pil in het veld*; geen accent. Het aantal treffers in het veld zegt meteen of er iets is gevonden (familie invoerhulp). Nog gelijk te trekken: Focus erft Invoerveld in plaats van een gloeiende rand.
 
