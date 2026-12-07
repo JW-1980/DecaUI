@@ -35,7 +35,7 @@ import { DataTabel } from "./tabel/DataTabel";
 import { STANDAARD_TABEL } from "./tabel/tabelLogica";
 import { KleurKiezer } from "./grafiek/KleurKiezer";
 import { bouwOptie } from "./grafiek/optie";
-import type { Revisie } from "@boekhouder/contracts";
+import type { Revisie } from "./contracten";
 import { LaadSkelet } from "./componenten/LaadSkelet";
 
 describe("Knop, Kaart en Paginakop", () => {

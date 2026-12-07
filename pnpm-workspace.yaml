@@ -1,8 +1,0 @@
-packages:
-  - packages/ui
-  - packages/contracts
-  - packages/weergave
-
-# esbuild (via Vite) controleert bij installatie zijn platformbinary.
-allowBuilds:
-  esbuild: true

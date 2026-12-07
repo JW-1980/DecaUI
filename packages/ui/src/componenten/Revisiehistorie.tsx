@@ -1,4 +1,4 @@
-import { alsAppFout, type Revisie } from "@boekhouder/contracts";
+import { alsAppFout, type Revisie } from "../contracten";
 import { Loader2, RotateCcw, Undo2 } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { formatDatumTijd } from "../format";

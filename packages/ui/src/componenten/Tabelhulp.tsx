@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp, ArrowUpDown, Columns3, Download, Filter, Printer, SearchX } from "lucide-react";
 import { useCallback, useEffect, useId, useMemo, useState, type ReactNode, type ThHTMLAttributes } from "react";
 import { filterOpTekst, sorteerRijen, type SorteerRichting, type SorteerType, type SorteerWaarde } from "../sortering";
+import { Keuzelijst } from "./Invoer";
 import { Knop } from "./Knop";
 import { LegeToestand } from "./Toestanden";
 
@@ -76,9 +77,9 @@ export function useTabelSortering<T>(
   begin: SorteerStaat | null = null,
   onWijzig?: (staat: SorteerStaat | null) => void,
 ) {
-  const { staat, kop, sorteer } = useSorteerStaat(kolommen, begin, onWijzig);
+  const { staat, kop, sorteer, zetStaat } = useSorteerStaat(kolommen, begin, onWijzig);
   const gesorteerd = useMemo(() => sorteer(rijen), [rijen, sorteer]);
-  return { rijen: gesorteerd, kop, staat };
+  return { rijen: gesorteerd, kop, staat, zetStaat };
 }
 
 const KOP = "border-b border-outline-variant px-3 py-2 text-label-md text-on-surface";
@@ -255,6 +256,47 @@ export function TabelGeenResultaat({
 export interface SorteerbaarWeergave<T> {
   rijen: T[];
   kop: (kolom: string) => SorteerKopProps;
+  /** De huidige sorteerstand; `null` = oorspronkelijke volgorde. */
+  staat: SorteerStaat | null;
+  /** Zet de sorteerstand, bijvoorbeeld vanuit `SorteerKeuze` op telefoonbreedte. */
+  zetSortering: (staat: SorteerStaat | null) => void;
+}
+
+/**
+ * Zichtbare sorteerbediening voor `Tabel variant="kaarten"` (prop `sorteerKeuze`): op telefoonbreedte is de kopregel
+ * met de sorteerknoppen verborgen, dus kiest de gebruiker hier kolom en richting. Gebruikt de standaard `Keuzelijst`.
+ */
+export function SorteerKeuze({
+  kolommen,
+  staat,
+  onWijzig,
+  label = "Sorteren",
+  standaardLabel = "Standaardvolgorde",
+}: {
+  /** De sorteerbare kolommen met hun zichtbare naam, in de volgorde van de tabel. */
+  kolommen: ReadonlyArray<{ id: string; label: string }>;
+  staat: SorteerStaat | null;
+  onWijzig: (staat: SorteerStaat | null) => void;
+  label?: string;
+  standaardLabel?: string;
+}) {
+  return (
+    <Keuzelijst
+      label={label}
+      value={staat ? `${staat.kolom}:${staat.richting}` : ""}
+      onChange={(e) => {
+        const [kolom, richting] = e.target.value.split(":");
+        onWijzig(e.target.value === "" || !kolom ? null : { kolom, richting: richting === "aflopend" ? "aflopend" : "oplopend" });
+      }}
+      opties={[
+        { waarde: "", label: standaardLabel },
+        ...kolommen.flatMap((k) => [
+          { waarde: `${k.id}:oplopend`, label: `${k.label} oplopend` },
+          { waarde: `${k.id}:aflopend`, label: `${k.label} aflopend` },
+        ]),
+      ]}
+    />
+  );
 }
 
 /** Leest `?<sleutel>=kolom:richting`; ongeldige waarden negeren. */
@@ -378,7 +420,7 @@ export function Sorteerbaar<T>({
         ? leeg
           ? leeg({ term, wis: () => setTerm("") })
           : <TabelGeenResultaat onWis={() => setTerm("")} filters={term.trim() === "" ? undefined : [{ label: "Zoeken", waarde: term }]} />
-        : children({ rijen: s.rijen, kop: s.kop })}
+        : children({ rijen: s.rijen, kop: s.kop, staat: s.staat, zetSortering: s.zetStaat })}
     </>
   );
 }

@@ -1,4 +1,4 @@
-import type { Revisie } from "@boekhouder/contracts";
+import type { Revisie } from "../contracten";
 import { Link2, Lock, Redo2, Undo2 } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 import { formatDatumTijd } from "../format";

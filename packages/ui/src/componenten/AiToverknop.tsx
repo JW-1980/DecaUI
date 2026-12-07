@@ -1,4 +1,4 @@
-import type { AiBestemmingLabel, AiFunctieCode, AiKnopToestand } from "@boekhouder/contracts";
+import type { AiBestemmingLabel, AiFunctieCode, AiKnopToestand } from "../contracten";
 import { AlertTriangle, ArrowRight, Check, Clock, CloudOff, Loader2, Lock, MapPin, ShieldCheck, ShieldOff, Sparkles, UserLock, WandSparkles, X } from "lucide-react";
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Voortgangsbalk } from "./Voortgangsbalk";

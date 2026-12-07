@@ -1,4 +1,6 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import type React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { Knop, ToastHouder, useToast } from "../index";
@@ -130,7 +132,7 @@ describe("ToastHouder: timers, ongedaan en toetsenbord", () => {
       </ToastHouder>,
     );
     fireEvent.click(screen.getByRole("button", { name: "Melding 1" }));
-    expect(screen.getByText(/Ongedaan maken kan maar even\. Druk op F6/)).toBeInTheDocument();
+    expect(screen.getByText(/Ongedaan maken kan maar even\. Druk op Ctrl\+Z om ongedaan te maken/)).toBeInTheDocument();
     expect(document.querySelector("[data-resttijd]")).toHaveTextContent("nog 10 s");
     act(() => vi.advanceTimersByTime(9999));
     expect(screen.getByText("Boeking verwijderd")).toBeInTheDocument();
@@ -158,20 +160,90 @@ describe("ToastHouder: timers, ongedaan en toetsenbord", () => {
     expect(screen.queryByText("Boeking verwijderd")).toBeNull();
   });
 
-  it("brengt de focus met F6 naar de nieuwste melding en met F6 terug", () => {
-    render(
-      <ToastHouder>
-        <Melder2 opties={[{ toon: "succes", titel: "Boeking verwijderd", ongedaan: vi.fn() }]} />
-      </ToastHouder>,
-    );
-    const knop = screen.getByRole("button", { name: "Melding 1" });
-    knop.focus();
-    fireEvent.click(knop);
-    expect(document.activeElement).toBe(knop);
-    fireEvent.keyDown(window, { key: "F6" });
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Ongedaan maken" }));
-    fireEvent.keyDown(window, { key: "F6" });
-    expect(document.activeElement).toBe(knop);
+  describe("Ctrl+Z en Ctrl+Y (UNDO-SNELTOETS-1)", () => {
+    function opzet(extra?: React.ReactNode) {
+      const ongedaan = vi.fn();
+      const opnieuw = vi.fn();
+      render(
+        <ToastHouder>
+          <Melder2 opties={[{ toon: "succes", titel: "Boeking verwijderd", ongedaan, opnieuw }]} />
+          <input aria-label="Omschrijving" />
+          {extra}
+        </ToastHouder>,
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Melding 1" }));
+      return { ongedaan, opnieuw };
+    }
+
+    it("maakt buiten een veld de nieuwste handeling ongedaan, meldt dat en doet haar met Ctrl+Y opnieuw", async () => {
+      const gebruiker = userEvent.setup();
+      const { ongedaan, opnieuw } = opzet();
+      await gebruiker.keyboard("{Control>}z{/Control}");
+      expect(ongedaan).toHaveBeenCalledTimes(1);
+      expect(screen.queryByRole("button", { name: "Ongedaan maken" })).toBeNull();
+      const melding = screen.getByText("Ongedaan gemaakt: Boeking verwijderd").closest("[role='status']");
+      expect(melding).not.toBeNull();
+      expect(screen.getByRole("button", { name: "Opnieuw doen" })).toBeInTheDocument();
+      // Nog eens Ctrl+Z: er is niets meer ongedaan te maken, geen fout en geen tweede aanroep.
+      await gebruiker.keyboard("{Control>}z{/Control}");
+      expect(ongedaan).toHaveBeenCalledTimes(1);
+      await gebruiker.keyboard("{Control>}y{/Control}");
+      expect(opnieuw).toHaveBeenCalledTimes(1);
+      expect(screen.getByText("Opnieuw gedaan: Boeking verwijderd")).toBeInTheDocument();
+      await gebruiker.keyboard("{Control>}y{/Control}");
+      expect(opnieuw).toHaveBeenCalledTimes(1);
+    });
+
+    it("werkt met Cmd+Z en Cmd+Shift+Z, en Ctrl+Shift+Z doet ook opnieuw", async () => {
+      const gebruiker = userEvent.setup();
+      const { ongedaan, opnieuw } = opzet();
+      await gebruiker.keyboard("{Meta>}z{/Meta}");
+      expect(ongedaan).toHaveBeenCalledTimes(1);
+      await gebruiker.keyboard("{Meta>}{Shift>}z{/Shift}{/Meta}");
+      expect(opnieuw).toHaveBeenCalledTimes(1);
+      cleanup();
+      const tweede = opzet();
+      await gebruiker.keyboard("{Control>}z{/Control}");
+      await gebruiker.keyboard("{Control>}{Shift>}z{/Shift}{/Control}");
+      expect(tweede.opnieuw).toHaveBeenCalledTimes(1);
+    });
+
+    it("laat Ctrl+Z in een invoerveld aan het veld", async () => {
+      const gebruiker = userEvent.setup();
+      const { ongedaan } = opzet();
+      await gebruiker.click(screen.getByRole("textbox", { name: "Omschrijving" }));
+      await gebruiker.keyboard("{Control>}z{/Control}");
+      expect(ongedaan).not.toHaveBeenCalled();
+      expect(screen.getByRole("button", { name: "Ongedaan maken" })).toBeInTheDocument();
+    });
+
+    it("doet niets binnen een open dialoog", async () => {
+      const gebruiker = userEvent.setup();
+      const { ongedaan } = opzet(
+        <div role="dialog" aria-modal="true" aria-label="Dialoog">
+          <button type="button">In dialoog</button>
+        </div>,
+      );
+      screen.getByRole("button", { name: "In dialoog" }).focus();
+      await gebruiker.keyboard("{Control>}z{/Control}");
+      expect(ongedaan).not.toHaveBeenCalled();
+    });
+
+    it("geeft voorrang aan een eerdere handler die de toets al afhandelt", () => {
+      const { ongedaan } = opzet();
+      const vang = (e: KeyboardEvent) => e.preventDefault();
+      document.addEventListener("keydown", vang);
+      fireEvent.keyDown(document.body, { key: "z", ctrlKey: true });
+      document.removeEventListener("keydown", vang);
+      expect(ongedaan).not.toHaveBeenCalled();
+    });
+
+    it("geeft zonder iets ongedaan te maken geen fout", async () => {
+      const gebruiker = userEvent.setup();
+      render(<ToastHouder><p>Leeg</p></ToastHouder>);
+      await gebruiker.keyboard("{Control>}z{/Control}{Control>}y{/Control}");
+      expect(screen.queryByRole("status")).toBeNull();
+    });
   });
 
   it("houdt bij uitwaaieren dezelfde kaarten, de focus op de stapelknop en geen dubbele live-regio", () => {

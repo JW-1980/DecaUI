@@ -1,17 +1,23 @@
 {
   "name": "decaui",
+  "version": "0.1.0",
   "private": true,
-  "description": "Gestandaardiseerde componenten en immersieve varianten, overgenomen uit boekhouderv3",
-  "packageManager": "pnpm@12.11.2",
+  "description": "DecaUI — de gestandaardiseerde componentenbibliotheek met immersieve ontwerpvarianten, overgenomen uit boekhouderv3",
+  "type": "module",
+  "workspaces": [
+    "packages/ui",
+    "packages/weergave"
+  ],
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "build": "pnpm -r build",
-    "test": "pnpm -r test",
-    "lint": "pnpm -r lint",
-    "typecheck": "pnpm -r typecheck",
-    "componenten:controleer": "node tools/componenten/genereer-catalogus.mjs --controleer && node --test tools/componenten/catalogus.test.mjs tools/componenten/thema-voorbeeld.test.mjs",
-    "componenten:gebruik": "node tools/componenten/controleer-gebruik.mjs"
+    "catalogus": "node tools/componenten/genereer-catalogus.mjs",
+    "handleiding": "node tools/componenten/genereer-handleiding.mjs",
+    "test:node": "node tools/componenten/thema-voorbeeld.test.mjs && node tools/componenten/controleer-gebruik.test.mjs && node tools/componenten/catalogus.test.mjs && node tools/componenten/handleiding.test.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
   }
 }

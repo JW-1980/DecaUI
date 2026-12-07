@@ -9,25 +9,26 @@ document voordat je iets uit dit repository gebruikt of aanpast.
 
 ## Inhoud
 
-- `packages/ui`: gestandaardiseerde componenten
+- `packages/ui`: gestandaardiseerde componenten, met een lokale kopie van de benodigde contracttypen in `packages/ui/src/contracten`
 - `packages/weergave`: weergavelogica
-- `packages/contracts`: contracten, tijdens uitvoering nodig voor meerdere componenten
 - `tools/componenten`: catalogusgenerator en immersieve varianten
-- `docs/`: componentdocumentatie en beeldtaal
+- `docs/`, `design/`, `data/koppelingen/`: componentdocumentatie, ontwerpsysteem, beeldtaal en testgegevens
 
 ## Installeren
 
-Vereist Node 22 of hoger en pnpm.
+Vereist Node 22 of hoger en npm (workspaces: `packages/ui`, `packages/weergave`).
 
-    pnpm install
+    npm install
 
 ## Scripts (uit package.json)
 
-- `pnpm build`, `pnpm test`, `pnpm lint`, `pnpm typecheck`: draaien het script per workspacepakket (`pnpm -r`)
-- `pnpm componenten:controleer`: controleert de gegenereerde catalogus en draait de bijbehorende tests
-- `pnpm componenten:gebruik`: gebruikscontrole; weigert te draaien (exit 2) zonder `apps/web/src` of `apps/mobiel/src`
+- `npm run catalogus`, `npm run handleiding`: genereren de catalogus en de handleiding
+- `npm run test:node`: de Node-tests van `tools/componenten`
+- `npm run typecheck`, `build`, `test`, `lint`: draaien het script per workspacepakket
 
-Status: geen van deze scripts is in DecaUI uitgevoerd (alleen `pnpm install`). Zie
+De scripts in `tools/componenten` die `apps/web/src` of `apps/mobiel/src` scannen, geven hier geen zinvol resultaat (exit 2 zonder die mappen).
+
+Status: geen van deze scripts is vanuit deze kant in DecaUI uitgevoerd. Zie
 [docs/HERKOMST.md](docs/HERKOMST.md).
 
 ## Licentie

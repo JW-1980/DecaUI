@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import type { ZakelijkeBrief } from "@boekhouder/contracts";
+import type { ZakelijkeBrief } from "../contracten";
 import { BriefDocument } from "./BriefDocument";
 
 const VOORBEELD_BRIEF: ZakelijkeBrief = {
@@ -141,6 +141,76 @@ describe("BriefDocument", () => {
     expect(screen.queryByText("Overzicht vordering")).toBeNull();
     expect(screen.queryByText("Bijlage A.pdf")).toBeNull();
     expect(screen.queryByText("Voettekst zichtbaar?")).toBeNull();
+  });
+
+  it("rendert Franstalige Belgische (fr) en Duitse (de) brieven met regioRegisters en onderdrukt KvK buiten NL", () => {
+    const { rerender } = render(
+      <BriefDocument
+        brief={{
+          ...VOORBEELD_BRIEF,
+          afzender: {
+            ...VOORBEELD_BRIEF.afzender,
+            naam: "Cabinet Van der Meer SRL",
+            land: "BE",
+            btwId: "BE0412.345.678",
+          },
+        }}
+        regio="BE"
+        taal="fr"
+        huisstijl={{
+          toonKvk: false,
+          regioProfiel: "BE",
+          documentTaal: "fr",
+          regioRegisters: {
+            kboNummer: "0412345678",
+            rprRechtbank: "RPM Bruxelles",
+          },
+        }}
+        bijlagen={["Annexe.pdf"]}
+      />,
+    );
+
+    expect(screen.queryByText(/12345678/)).toBeNull();
+    expect(screen.getAllByText(/BCE \/ KBO: 0412\.345\.678/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/RPM Bruxelles/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Objet: Bevestiging prijsafspraak 2027/)).toBeInTheDocument();
+    expect(screen.getByText(/Notre référence:/)).toBeInTheDocument();
+    expect(screen.getByText("Aperçu de la créance")).toBeInTheDocument();
+    expect(screen.getByText("Annexes")).toBeInTheDocument();
+    expect(screen.getByText(/Code de droit économique, Livre III, art\. III\.25/)).toBeInTheDocument();
+
+    rerender(
+      <BriefDocument
+        brief={{
+          ...VOORBEELD_BRIEF,
+          afzender: {
+            ...VOORBEELD_BRIEF.afzender,
+            naam: "Weber & Partner GmbH",
+            land: "DE",
+            btwId: "DE298451203",
+          },
+        }}
+        regio="DE"
+        taal="de"
+        huisstijl={{
+          toonKvk: false,
+          regioProfiel: "DE",
+          documentTaal: "de",
+          regioRegisters: {
+            handelsregister: "HRB 204812 B",
+            registergericht: "Amtsgericht Charlottenburg",
+            geschaeftsfuehrer: "Dr. H. Weber",
+            steuernummer: "27/451/08152",
+          },
+        }}
+      />,
+    );
+
+    expect(screen.queryByText(/12345678/)).toBeNull();
+    expect(screen.getAllByText(/HRB 204812 B/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Amtsgericht Charlottenburg/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Geschäftsführung: Dr\. H\. Weber/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/27\/451\/08152/).length).toBeGreaterThan(0);
   });
 
   it("klemt middentoon-merkkleur voor 12pt Betreft in OKLCH, houdt grote kop intact en zet vorderingkop in donkere inkt (HUI-B3, HUI-B4)", () => {

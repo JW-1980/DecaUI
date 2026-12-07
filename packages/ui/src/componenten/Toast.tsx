@@ -33,6 +33,11 @@ export interface ToastOpties {
    * (Handelingregel, *Administratie → Logs*).
    */
   ongedaan?: () => void;
+  /**
+   * Opnieuw doen na ongedaan maken (UNDO-SNELTOETS-1): na Ctrl+Z verschijnt een melding met *Opnieuw doen*, en Ctrl+Y
+   * (of Ctrl/Cmd+Shift+Z) voert deze functie uit. Zonder deze functie is er na ongedaan maken geen opnieuw doen.
+   */
+  opnieuw?: () => void;
   /** Label van de ongedaan-knop; standaard "Ongedaan maken". */
   ongedaanLabel?: string;
   /** Alleen voor succes en info; standaard 5000 ms, met ongedaan minstens 10 000 ms. Aandacht en kritiek blijven staan. */
@@ -102,6 +107,18 @@ export function toastDuur(opties: Pick<ToastOpties, "toon" | "duur" | "ongedaan"
   return opties.ongedaan ? Math.max(ONGEDAAN_MIN_DUUR, duur) : duur;
 }
 
+/** Een tekstveld, tekstvak, keuzelijst of bewerkbaar element houdt zijn eigen Ctrl+Z/Ctrl+Y. */
+function inBewerkbaarVeld(doel: EventTarget | null): boolean {
+  if (!(doel instanceof HTMLElement)) return false;
+  return doel.isContentEditable || Boolean(doel.closest("input, textarea, select, [contenteditable]:not([contenteditable='false'])"));
+}
+
+/** Binnen of tijdens een open dialoog geen domein-undo. */
+function dialoogOpen(doel: EventTarget | null): boolean {
+  if (doel instanceof HTMLElement && doel.closest("dialog, [role='dialog'], [role='alertdialog']")) return true;
+  return Boolean(document.querySelector("dialog[open], [role='dialog'][aria-modal='true'], [role='alertdialog']"));
+}
+
 interface Timer {
   duur: number;
   rest: number;
@@ -114,8 +131,10 @@ interface Timer {
 /**
  * Eén vaste stapel voor korte, niet-blokkerende terugkoppeling. Succes en info verdwijnen vanzelf
  * en pauzeren bij aanwijzen of focus; aandacht en kritiek blijven staan tot de gebruiker ze sluit.
- * De houder neemt de focus nooit uit zichzelf; met F6 gaat de focus naar de nieuwste melding en met F6 of Escape
- * weer terug. Herhalingen met dezelfde sleutel worden samengevoegd.
+ * De houder neemt de focus nooit uit zichzelf. Ctrl/Cmd+Z buiten een tekstveld en buiten een dialoog maakt de nieuwste
+ * handeling met *Ongedaan maken* ongedaan; Ctrl+Y of Ctrl/Cmd+Shift+Z doet haar opnieuw (UNDO-SNELTOETS-1). Een
+ * eerdere handler (invoer-undo van een formulier) die de toets al afhandelt, gaat voor. Herhalingen met dezelfde
+ * sleutel worden samengevoegd.
  */
 export function ToastHouder({ children, positie = "rechtsonder", max = 3 }: ToastHouderProps) {
   const [actieve, setActieve] = useState<ToastItem[]>([]);
@@ -123,8 +142,6 @@ export function ToastHouder({ children, positie = "rechtsonder", max = 3 }: Toas
   const volgendeId = useRef(1);
   const timers = useRef(new Map<number, Timer>());
   const laatsteSleutel = useRef(new Map<string, number>());
-  const regio = useRef<HTMLDivElement>(null);
-  const vorigeFocus = useRef<HTMLElement | null>(null);
 
   const markeer = useCallback((id: number, stil: boolean) => {
     setGepauzeerd((oud) => {
@@ -254,32 +271,53 @@ export function ToastHouder({ children, positie = "rechtsonder", max = 3 }: Toas
     [],
   );
 
-  const terugNaFocus = useCallback(() => {
-    const terug = vorigeFocus.current;
-    vorigeFocus.current = null;
-    if (terug?.isConnected) terug.focus();
-  }, []);
+  const actieveRef = useRef(actieve);
+  useEffect(() => {
+    actieveRef.current = actieve;
+  }, [actieve]);
+  /** De laatst ongedaan gemaakte handeling die opnieuw kan. */
+  const laatsteOngedaan = useRef<{ titel: string; opnieuw: () => void } | null>(null);
 
-  // F6 (de gangbare toets om tussen vlakken te wisselen): naar de nieuwste melding en terug (WCAG 2.1.1).
+  const doeOpnieuw = useCallback(() => {
+    const r = laatsteOngedaan.current;
+    if (!r) return false;
+    laatsteOngedaan.current = null;
+    r.opnieuw();
+    toon({ toon: "info", titel: `Opnieuw gedaan: ${r.titel}` });
+    return true;
+  }, [toon]);
+
+  // Ctrl/Cmd+Z en Ctrl+Y of Ctrl/Cmd+Shift+Z (UNDO-SNELTOETS-1); in een veld of dialoog niet.
   useEffect(() => {
     const opToets = (e: KeyboardEvent) => {
-      if (e.key !== "F6" || e.altKey || e.ctrlKey || e.metaKey) return;
-      const vak = regio.current;
-      if (!vak) return;
-      if (vak.contains(document.activeElement)) {
-        e.preventDefault();
-        terugNaFocus();
+      if (e.defaultPrevented || e.altKey || !(e.ctrlKey || e.metaKey)) return;
+      const toets = e.key.toLowerCase();
+      const ongedaan = toets === "z" && !e.shiftKey;
+      const opnieuw = (toets === "y" && !e.shiftKey) || (toets === "z" && e.shiftKey);
+      if (!ongedaan && !opnieuw) return;
+      if (inBewerkbaarVeld(e.target) || dialoogOpen(e.target)) return;
+      if (opnieuw) {
+        if (laatsteOngedaan.current) {
+          e.preventDefault();
+          doeOpnieuw();
+        }
         return;
       }
-      const doel = vak.querySelector<HTMLElement>('[data-diepte="0"] [role="status"] button, [data-diepte="0"] [role="alert"] button');
-      if (!doel) return;
+      const doel = [...actieveRef.current].reverse().find((t) => t.ongedaan);
+      if (!doel?.ongedaan) return;
       e.preventDefault();
-      vorigeFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      doel.focus();
+      doel.ongedaan();
+      sluit(doel.id);
+      laatsteOngedaan.current = doel.opnieuw ? { titel: doel.titel, opnieuw: doel.opnieuw } : null;
+      toon({
+        toon: "info",
+        titel: `Ongedaan gemaakt: ${doel.titel}`,
+        ...(doel.opnieuw ? { actie: { label: "Opnieuw doen", onKlik: () => void doeOpnieuw() } } : {}),
+      });
     };
     window.addEventListener("keydown", opToets);
     return () => window.removeEventListener("keydown", opToets);
-  }, [terugNaFocus]);
+  }, [doeOpnieuw, sluit, toon]);
 
   const context = useMemo<ToastHouderContext>(
     () => ({ toon, sluit, bijwerken, pauzeer, resterend, gepauzeerd, actieve }),
@@ -291,12 +329,11 @@ export function ToastHouder({ children, positie = "rechtsonder", max = 3 }: Toas
       {children}
       {/* Geen aria-live hier: elke toast is zelf `status` of `alert`, anders wordt hij dubbel voorgelezen. */}
       <div
-        ref={regio}
         className={`pointer-events-none fixed z-[70] flex max-h-[80vh] w-[calc(100vw-2rem)] flex-col gap-2 left-4 right-4 bottom-4 ${positieklasse[positie]}`}
         role="region"
         aria-label="Meldingen"
       >
-        <Stapel actieve={actieve} sluit={sluit} pauzeer={pauzeer} onEscape={terugNaFocus} />
+        <Stapel actieve={actieve} sluit={sluit} pauzeer={pauzeer} />
       </div>
     </Context.Provider>
   );
@@ -313,12 +350,10 @@ function Stapel({
   actieve,
   sluit,
   pauzeer,
-  onEscape,
 }: {
   actieve: ToastItem[];
   sluit: (id: number) => void;
   pauzeer: (id: number, p: boolean, bron?: string) => void;
-  onEscape: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const meer = actieve.length > 1;
@@ -366,7 +401,7 @@ function Stapel({
                 achter ? "absolute inset-0 overflow-hidden rounded-lg [&>*]:h-full [&_[data-toast-inhoud]]:opacity-0 [&_button]:opacity-0" : "relative"
               }`}
             >
-              <Toastkaart item={item} onSluit={() => sluit(item.id)} onEscape={onEscape} />
+              <Toastkaart item={item} onSluit={() => sluit(item.id)} />
             </div>
           );
         })}
@@ -375,7 +410,7 @@ function Stapel({
   );
 }
 
-function Toastkaart({ item, onSluit, onEscape }: { item: ToastItem; onSluit: () => void; onEscape: () => void }) {
+function Toastkaart({ item, onSluit }: { item: ToastItem; onSluit: () => void }) {
   const { pauzeer, gepauzeerd } = useToast();
   const automatisch = toastDuur(item) > 0;
   const stil = gepauzeerd.has(item.id);
@@ -397,7 +432,6 @@ function Toastkaart({ item, onSluit, onEscape }: { item: ToastItem; onSluit: () 
         if (e.key === "Escape") {
           e.stopPropagation();
           onSluit();
-          onEscape();
         }
       }}
       className={`anim-toast pointer-events-auto flex items-start gap-3 rounded-lg border p-3 shadow-lg ${stijl[item.toon]} ${stil ? "ring-2 ring-secondary/40" : ""}`}
@@ -425,7 +459,7 @@ function Toastkaart({ item, onSluit, onEscape }: { item: ToastItem; onSluit: () 
             </Knop>
             {automatisch ? <Aftelling id={item.id} /> : null}
             <span className="sr-only">
-              {automatisch ? "Ongedaan maken kan maar even. " : ""}Druk op F6 om naar deze melding te gaan. Later terugdraaien kan in Administratie, Logs.
+              {automatisch ? "Ongedaan maken kan maar even. " : ""}Druk op Ctrl+Z om ongedaan te maken. Later terugdraaien kan in Administratie, Logs.
             </span>
           </div>
         ) : null}
