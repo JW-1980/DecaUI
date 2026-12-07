@@ -68,7 +68,7 @@ test("een uitzondering telt alleen met een reden", () => {
 
 test("een element in commentaar telt niet mee, een adres in een tekenreeks blijft heel", () => {
   assert.doesNotMatch(zonderCommentaar("// vroeger een <table>\nconst a = 1; /* <select> */ {/* <textarea> */}"), /<table|<select|<textarea/);
-  assert.match(zonderCommentaar('const u = "https://voorbeeld.nl/pad"; <table />'), /https:\/\/voorbeeld\.nl\/pad/);
+  assert.match(zonderCommentaar('const u = "https://voorbeeld.example/pad"; <table />'), /https:\/\/voorbeeld\.example\/pad/);
   const map = proefmap({ "apps/web/src/C.tsx": "// <table>\n/* <select> */\nexport const C = () => null;" });
   try {
     const telling = tel(regels, map);

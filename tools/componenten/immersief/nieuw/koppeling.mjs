@@ -134,7 +134,7 @@ export const sectie = {
     staat("Bezocht", `<p class="nw-kp-tekst">U las de ${a("handleiding Btw-aangifte", "nw-bezocht")} al; de kleur verschuift naar paars en de pagina vermeldt het ook in tekst: <span class="muted">gelezen op 12 november 2026</span>.</p>`, "Alleen bij `inline`; kleurverschil is niet het enige signaal."),
     staat("Uitgeschakeld (met reden)", `<p class="nw-kp-tekst"><span class="nw-kp-uit" role="link" aria-disabled="true">Peppol-bezorging openen</span><span class="nw-kp-reden">Beschikbaar zodra een toegangspunt is gekoppeld.</span></p>`, "Geen `href`, niet focusbaar; de reden staat zichtbaar, niet alleen in een tooltip."),
     staat("Focus (toetsenbord)", `<p class="nw-kp-tekst">Volgende stap: ${a("bankrekening koppelen", "nw-focus")}.</p>`, "Focusring van 3px in `--secondary`, 2px afstand."),
-    staat("Smal scherm (320px)", `<div class="nw-kp-smal"><p class="nw-kp-tekst">Zie ${a("https://voorbeeld.nl/een/heel/lange/documentatie/adres-dat-afbreekt")} voor de toelichting.</p></div>`, "Lange adressen breken af (`overflow-wrap: anywhere`); geen horizontale scroll."),
+    staat("Smal scherm (320px)", `<div class="nw-kp-smal"><p class="nw-kp-tekst">Zie ${a("https://voorbeeld.example/een/heel/lange/documentatie/adres-dat-afbreekt")} voor de toelichting.</p></div>`, "Lange adressen breken af (`overflow-wrap: anywhere`); geen horizontale scroll."),
   ],
   verbeterpunten: [
     "Eén component vervangt 130 losse `<a>`-bouwsels met uiteenlopende focusring, onderstreping en 44px-raakzone.",

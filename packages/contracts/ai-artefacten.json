@@ -1,0 +1,324 @@
+{
+  "versie": 1,
+  "status": "ontwerp",
+  "opgesteld": "2026-11-23",
+  "toelichting": "Vastgezette artefacten voor lokale AI en spraak (besluiten AI-LLAMA-1/2/3, AI-BUDGET-1, SPRAAK-1/2 en AI-SPIEGEL-1/2, docs/BESLUITEN.md §378). Dit bestand is in fase 0 een contract: de app, de spiegelhulpmiddelen en de documentatie gebruiken dezelfde waarden. De app vertrouwt nooit een controlegetal van de spiegel; elk bestand wordt tegen de hier genoemde SHA-256 en grootte gecontroleerd. De officiële bron blijft de bron voor de nieuwste versie; de spiegel is alleen de eerste downloadbron.",
+  "spiegel": {
+    "basis": "https://cdn.apparat.nl/ai",
+    "rol": "primair",
+    "terugval": [
+      "officieel"
+    ],
+    "toelichting": "Alleen voor artefacten met spiegelToegestaan true: eerst cdn.apparat.nl; bij ontbreken, traagheid, 5xx, TLS-fout of een afwijkend controlegetal volgt de officiële bron. Artefacten met ONBEKEND komen tot de licentiecontrole van de officiële bron. De spiegel bepaalt nooit welke versie de nieuwste is."
+  },
+  "sherpa": {
+    "versie": "2.0.0",
+    "crate": "sherpa-onnx",
+    "crateVersie": "=2.0.0",
+    "wijze": "shared; de archieven staan in de repository als bouwinvoer. De DLL's worden niet met de app meegeleverd: het archief en het spraakmodel worden samen gedownload bij het eerste gebruik (SPRAAK-3); de app controleert grootte en SHA-256 en pakt het archief zelf uit.",
+    "archieven": [
+      {
+        "platform": "windows-x86_64",
+        "bestand": "sherpa-onnx-v2.0.0-win-x64-shared-MT-Release-lib.tar.bz2",
+        "bytes": 7878613,
+        "sha256": "7a83c48e6c07754028d99e8304da42e184b12223b9a4d15d0e0fd4b707d1cff5",
+        "officieleUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.0/sherpa-onnx-v2.0.0-win-x64-shared-MT-Release-lib.tar.bz2",
+        "spiegelPad": "sherpa/2.0.0/windows/x86_64/sherpa-onnx-v2.0.0-win-x64-shared-MT-Release-lib.tar.bz2",
+        "spiegelToegestaan": true,
+        "dlls": [
+          {
+            "naam": "sherpa-onnx-c-api.dll",
+            "bytes": 4249088,
+            "sha256": "9b6dc14bfab0378fc4569d6b9785cd06036d36efd3a90f0842e42b9e12f0b1ce"
+          },
+          {
+            "naam": "sherpa-onnx-cxx-api.dll",
+            "bytes": 264192,
+            "sha256": "3ad5015af519bbb671bb8c235b1e68993dcc6eb41ae67a320df1a4b1e7acb787"
+          },
+          {
+            "naam": "onnxruntime.dll",
+            "bytes": 17799168,
+            "sha256": "7f66f939a881baf4f46a2216496798edf4a1429878b646d12674aa62f27d8a25"
+          },
+          {
+            "naam": "onnxruntime_providers_shared.dll",
+            "bytes": 104960,
+            "sha256": "551d0e1fe4c227d8542314ba718d52f4379e0c7bfe729a37c59833a884e27b4d"
+          }
+        ]
+      },
+      {
+        "platform": "windows-aarch64",
+        "bestand": "sherpa-onnx-v2.0.0-win-arm64-shared-MT-Release-lib.tar.bz2",
+        "bytes": 7554047,
+        "sha256": "47a66f7eae09cd4c06ab270235b87b723bfa2bc6d2ebcbd3c6687273b7371504",
+        "officieleUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.0/sherpa-onnx-v2.0.0-win-arm64-shared-MT-Release-lib.tar.bz2",
+        "spiegelPad": "sherpa/2.0.0/windows/aarch64/sherpa-onnx-v2.0.0-win-arm64-shared-MT-Release-lib.tar.bz2",
+        "spiegelToegestaan": true,
+        "dlls": [
+          {
+            "naam": "sherpa-onnx-c-api.dll",
+            "bytes": 4516864,
+            "sha256": "23c878cede9b2a4b2831d3f99b487c6b44ecc20e3a23191d03918addb0ace7de"
+          },
+          {
+            "naam": "sherpa-onnx-cxx-api.dll",
+            "bytes": 253952,
+            "sha256": "8fa9568eba1cd3ba19de945d10eb9fd98b83a0a1447da9a97849948a4bf5f331"
+          },
+          {
+            "naam": "onnxruntime.dll",
+            "bytes": 17635328,
+            "sha256": "968d081836cad9af537105f59e34d4997bca2ce6d78ff39d3e47660620e8a642"
+          },
+          {
+            "naam": "onnxruntime_providers_shared.dll",
+            "bytes": 104448,
+            "sha256": "05fb0cc694b0671db544e77c55c3736d13be850b8b4045145e982e072e6f938f"
+          }
+        ]
+      },
+      {
+        "platform": "linux-x86_64",
+        "bestand": "sherpa-onnx-v2.0.0-linux-x64-shared-lib.tar.bz2",
+        "bytes": 9690703,
+        "sha256": "e95f0bb7dbf838d45b0c2831be780b5236fa4c2f891e8bc95b1859dd3311d392",
+        "officieleUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.0/sherpa-onnx-v2.0.0-linux-x64-shared-lib.tar.bz2",
+        "spiegelPad": "sherpa/2.0.0/linux/x86_64/sherpa-onnx-v2.0.0-linux-x64-shared-lib.tar.bz2",
+        "spiegelToegestaan": true
+      }
+    ],
+    "toelichting": "De archieven bevatten de twee sherpa-DLL's, onnxruntime en de bijbehorende importbibliotheken. De per-archief `dlls` noemen grootte en SHA-256 van de Windows-DLL's; die waarden worden in de app gecompileerd en nooit uit de spiegel of uit een bestand in de motormap gelezen. De app downloadt het archief bij het eerste gebruik, pakt het zelf uit in de motormap onder de app-gegevensmap en laadt de DLL's alleen daaruit (SPRAAK-3); nooit uit PATH of de werkmap."
+  },
+  "llama": {
+    "crate": "llama-cpp-2",
+    "crateVersie": "=0.1.161",
+    "crateSha256": "7e5249e590eab4a5015ba35cf078a4548b941e841ef8024310c3a10b2edb7179",
+    "sysCrate": "llama-cpp-sys-2",
+    "sysCrateVersie": "=0.1.161",
+    "sysCrateSha256": "e9bea77fde41bbc15a278891cd5edd2ba07c5260d162614b41080ba1f100b39b",
+    "vcsSha1": "e7af607ebd5ec2932709ef918c17cca2f9b0fce4",
+    "upstreamCommit": null,
+    "upstreamCommitBron": "ONBEKEND: de sys-crate bevat de llama.cpp-bron maar noemt de upstream-commit niet in het pakket; de vastgezette crateversie en haar controlegetal zijn de reproduceerbare eenheid.",
+    "licentie": "MIT OR Apache-2.0",
+    "bron": "crates.io; llama-cpp-sys-2 bevat de llama.cpp-bron. Voor een reproduceerbare bouw worden de crates met cargo vendor in de repository vastgelegd; er wordt tijdens de bouw niets van het netwerk gehaald.",
+    "features": [
+      "common"
+    ],
+    "standaardContextTokens": 8192,
+    "contextPerFunctie": true,
+    "standaardMaxUitvoerTokens": 800,
+    "veiligheidsmargeTokens": 256,
+    "budgetToelichting": "De standaardcontext is 8192 tokens. Een functie met een groot uitvoerbudget krijgt een eigen context (bijvoorbeeld 16.384) als het model en het werkgeheugen dat toelaten; het budgetbestand legt per functie de som vast. De oude 20.000-tekengrens blijft alleen als absoluut vangnet.",
+    "toelichting": "De beheerde lokale motor is llama.cpp, in-process via de crate. Een bestaande Ollama wordt alleen hergebruikt als die al draait; de app installeert, updating of modellenbeheer daar niet."
+  },
+  "spraakmodel": {
+    "desktop": {
+      "totaalBytes": 672384306,
+      "spiegelToegestaan": "ONBEKEND",
+      "delen": [
+        {
+          "id": "parakeet",
+          "repo": "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+          "revisie": "ed5d745623472f97cfc2e6c2916ee248798fc5a8",
+          "basis": "https://cdn.apparat.nl/ai/spraakmodel/parakeet-tdt-0.6b-v3-int8/ed5d745623472f97cfc2e6c2916ee248798fc5a8",
+          "officieleBasis": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/ed5d745623472f97cfc2e6c2916ee248798fc5a8",
+          "licentie": "CC-BY-4.0",
+          "bouwWijze": "basis + '/' + bestandsnaam; dezelfde bestandsnaam als in de repository",
+          "spiegelToegestaan": true,
+          "bytes": 670576784,
+          "bestanden": [
+            {
+              "naam": "encoder.int8.onnx",
+              "bytes": 652282294,
+              "sha256": "1afbe69c1ffdabee94755f42e4daf1d93549131a3da11356bda84fcef0f2c479"
+            },
+            {
+              "naam": "decoder.int8.onnx",
+              "bytes": 11845274,
+              "sha256": "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5"
+            },
+            {
+              "naam": "joiner.int8.onnx",
+              "bytes": 6355277,
+              "sha256": "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98"
+            },
+            {
+              "naam": "tokens.txt",
+              "bytes": 93939,
+              "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"
+            }
+          ]
+        },
+        {
+          "id": "vad",
+          "repo": "csukuangfj/vad",
+          "revisie": "fba88cd2e921609e7675c3aaf51e0b9b295da4bc",
+          "basis": "https://cdn.apparat.nl/ai/spraakmodel/vad/fba88cd2e921609e7675c3aaf51e0b9b295da4bc",
+          "officieleBasis": "https://huggingface.co/csukuangfj/vad/resolve/fba88cd2e921609e7675c3aaf51e0b9b295da4bc",
+          "licentie": "ONBEKEND (csukuangfj/vad noemt geen licentie; Silero VAD zelf is MIT)",
+          "bouwWijze": "basis + '/' + bestandsnaam; dezelfde bestandsnaam als in de repository",
+          "spiegelToegestaan": "ONBEKEND",
+          "bytes": 1807522,
+          "bestanden": [
+            {
+              "naam": "silero_vad.onnx",
+              "bytes": 1807522,
+              "sha256": "a35ebf52fd3ce5f1469b2a36158dba761bc47b973ea3382b3186ca15b1f5af28"
+            }
+          ]
+        }
+      ]
+    },
+    "browser": {
+      "repo": "istupakov/parakeet-tdt-0.6b-v3-onnx",
+      "revisie": "8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce",
+      "basis": "https://cdn.apparat.nl/ai/spraakmodel/parakeet-tdt-0.6b-v3-onnx/8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce",
+      "officieleBasis": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce",
+      "licentie": "CC-BY-4.0",
+      "bouwWijze": "basis + '/' + bestandsnaam; dezelfde bestandsnaam als in de repository",
+      "spiegelToegestaan": true,
+      "bestanden": [
+        {
+          "naam": "encoder-model.int8.onnx",
+          "bytes": 652183999,
+          "sha256": "6139d2fa7e1b086097b277c7149725edbab89cc7c7ae64b23c741be4055aff09"
+        },
+        {
+          "naam": "decoder_joint-model.int8.onnx",
+          "bytes": 18202004,
+          "sha256": "eea7483ee3d1a30375daedc8ed83e3960c91b098812127a0d99d1c8977667a70"
+        },
+        {
+          "naam": "vocab.txt",
+          "bytes": 93939,
+          "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"
+        }
+      ],
+      "totaalBytes": 670479942
+    }
+  },
+  "gguf": [
+    {
+      "id": "klein",
+      "naam": "Gemma 3 1B",
+      "profiel": "klein",
+      "standaard": true,
+      "repo": "ggml-org/gemma-3-1b-it-GGUF",
+      "revisie": "f9c28bcd85737ffc5aef028638d3341d49869c27",
+      "bestand": "gemma-3-1b-it-Q4_K_M.gguf",
+      "bytes": 806058240,
+      "sha256": "8ccc5cd1f1b3602548715ae25a66ed73fd5dc68a210412eea643eb20eb75a135",
+      "licentie": "Gemma Terms of Use",
+      "spiegelToegestaan": "ONBEKEND",
+      "bron": "https://huggingface.co/ggml-org/gemma-3-1b-it-GGUF",
+      "spiegelPad": "gguf/klein/gemma-3-1b-it-Q4_K_M.gguf"
+    },
+    {
+      "id": "middel",
+      "naam": "Gemma 3 4B",
+      "profiel": "middel",
+      "standaard": false,
+      "repo": "ggml-org/gemma-3-4b-it-GGUF",
+      "revisie": "d0976223747697cb51e056d85c532013931fe52e",
+      "bestand": "gemma-3-4b-it-Q4_K_M.gguf",
+      "bytes": 2489757856,
+      "sha256": "882e8d2db44dc554fb0ea5077cb7e4bc49e7342a1f0da57901c0802ea21a0863",
+      "licentie": "Gemma Terms of Use",
+      "spiegelToegestaan": "ONBEKEND",
+      "bron": "https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF",
+      "spiegelPad": "gguf/middel/gemma-3-4b-it-Q4_K_M.gguf"
+    },
+    {
+      "id": "groot",
+      "naam": "Gemma 4 12B",
+      "profiel": "groot",
+      "standaard": false,
+      "repo": "unsloth/gemma-4-12b-it-GGUF",
+      "revisie": "fc034cfff751157913579611efad8462ac1be606",
+      "bestand": "gemma-4-12b-it-Q4_K_M.gguf",
+      "bytes": 7121861440,
+      "sha256": "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42",
+      "licentie": "Apache License 2.0",
+      "spiegelToegestaan": true,
+      "bron": "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF",
+      "spiegelPad": "gguf/groot/gemma-4-12b-it-Q4_K_M.gguf"
+    },
+    {
+      "id": "gemma4-e4b",
+      "naam": "Gemma 4 E4B",
+      "profiel": "catalogus",
+      "standaard": false,
+      "repo": "unsloth/gemma-4-E4B-it-GGUF",
+      "revisie": "bfc15c382204943c3a8fff0c750b94ae2364d7a3",
+      "bestand": "gemma-4-E4B-it-Q4_K_M.gguf",
+      "bytes": 4977171584,
+      "sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
+      "licentie": "Apache License 2.0",
+      "spiegelToegestaan": true,
+      "bron": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF",
+      "spiegelPad": "gguf/gemma4-e4b/gemma-4-E4B-it-Q4_K_M.gguf"
+    },
+    {
+      "id": "qwen3.5-9b",
+      "naam": "Qwen 3.5 9B",
+      "profiel": "catalogus",
+      "standaard": false,
+      "repo": "unsloth/Qwen3.5-9B-GGUF",
+      "revisie": "3885219b6810b007914f3a7950a8d1b469d598a5",
+      "bestand": "Qwen3.5-9B-Q4_K_M.gguf",
+      "bytes": 5680522464,
+      "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+      "licentie": "Apache License 2.0",
+      "spiegelToegestaan": true,
+      "bron": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF",
+      "spiegelPad": "gguf/qwen3.5-9b/Qwen3.5-9B-Q4_K_M.gguf"
+    },
+    {
+      "id": "llama3.1-8b",
+      "naam": "Llama 3.1 8B",
+      "profiel": "catalogus",
+      "standaard": false,
+      "repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+      "revisie": "bf5b95e96dac0462e2a09145ec66cae9a3f12067",
+      "bestand": "Meta-Llama-3.1-8B-Instruct-Q6_K.gguf",
+      "bytes": 6596011424,
+      "sha256": "33981adf6bae52c503fb5c24f72539010632f7ed290a56c1315a8cd50adca587",
+      "licentie": "Llama 3.1 Community License",
+      "spiegelToegestaan": "ONBEKEND",
+      "bron": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+      "spiegelPad": "gguf/llama3.1-8b/Meta-Llama-3.1-8B-Instruct-Q6_K.gguf"
+    },
+    {
+      "id": "mistral-nemo-12b",
+      "naam": "Mistral NeMo 12B",
+      "profiel": "catalogus",
+      "standaard": false,
+      "repo": "bartowski/Mistral-Nemo-Instruct-2407-GGUF",
+      "revisie": "a2dd64a0a76ea1bdb2bb6ab6fa5496b003c7c908",
+      "bestand": "Mistral-Nemo-Instruct-2407-Q3_K_L.gguf",
+      "bytes": 6561506432,
+      "sha256": "f9844586fc2809a6018bf6086753f655ce3528b38354d4b019eef5121938fd7c",
+      "licentie": "Apache License 2.0",
+      "spiegelToegestaan": true,
+      "bron": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF",
+      "spiegelPad": "gguf/mistral-nemo-12b/Mistral-Nemo-Instruct-2407-Q3_K_L.gguf"
+    },
+    {
+      "id": "gemma2-9b",
+      "naam": "Gemma 2 9B",
+      "profiel": "catalogus",
+      "standaard": false,
+      "repo": "bartowski/gemma-2-9b-it-GGUF",
+      "revisie": "d731033f3dc4018261fd39896e50984d398b4ac5",
+      "bestand": "gemma-2-9b-it-Q5_K_M.gguf",
+      "bytes": 6647366592,
+      "sha256": "a4b0b55ce809a09baaefb789b0046ac77ecd502aba8aeb2ed63cc237d9f40ce7",
+      "licentie": "Gemma Terms of Use",
+      "spiegelToegestaan": "ONBEKEND",
+      "bron": "https://huggingface.co/bartowski/gemma-2-9b-it-GGUF",
+      "spiegelPad": "gguf/gemma2-9b/gemma-2-9b-it-Q5_K_M.gguf"
+    }
+  ]
+}

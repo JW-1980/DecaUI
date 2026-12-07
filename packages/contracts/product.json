@@ -1,0 +1,13 @@
+{
+  "naam": "Boekhouder 360",
+  "ondertitel": "Boekhouding",
+  "toelichting": "Productnaam (besluit operator 20-11-2026, MERK-1: Boekhouder 360; vervangt de werktitel 'Boekhouder AI'). Dit is de standaardwaarde voor de build: web, desktopvenster en installer lezen hem hier. De naam en het logo worden in het beheerpaneel van de centrale backend beheerd (Beheer → Merk); `node tools/merk-synchroniseren.mjs` haalt ze op en schrijft ze in dit bestand.",
+  "downloadlocatie": "https://github.com/JW-1980/boekhouderv3/releases",
+  "downloadlocatieToelichting": "Waar een nieuwe versie handmatig te downloaden is als automatisch bijwerken niet kan (besluit UPDATE-1, 25-10-2026). Voorlopige waarde, te bevestigen door de operator: een privé-repository is voor gebruikers niet te openen. Dit is de enige plek waar het adres staat; het venster 'Over' en het openen vanuit de app lezen hem hier.",
+  "belastingdienstBtwPagina": "https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/ik-moet-btw-aangifte-doen-hoe-vul-ik-die-in",
+  "belastingdienstBtwPaginaToelichting": "Officiële uitleg van de Belastingdienst over btw-aangifte doen in Mijn Belastingdienst Zakelijk (met link naar het inlogscherm). Adres gecontroleerd op 16-10-2026.",
+  "oswoRelatienummer": "",
+  "oswoRelatienummerToelichting": "Het relatienummer (8 tekens) dat OSWO van de Belastingdienst aan ons als softwareontwikkelaar uitgeeft; verplicht in elk XBRL-bericht (bd-i:SoftwareVendorAccountNumber, BR-BD-00.4.01). Leeg tot het nummer er is (besluit operator 09-11-2026, PART-15). Zolang het leeg is, stelt de app geen XBRL-bericht op; de bouwvariabele BOEKHOUDER_OSWO_RELATIENUMMER kan het tijdelijk zetten.",
+  "logo": null,
+  "logoToelichting": "Het logo als data-URI (png, jpeg of webp, hoogstens 256 KB), geschreven door tools/merk-synchroniseren.mjs uit het beheerpaneel. `null` = het standaardpictogram."
+}

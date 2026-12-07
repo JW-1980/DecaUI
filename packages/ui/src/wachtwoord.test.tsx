@@ -54,7 +54,7 @@ describe("wachtwoordSterkte", () => {
 
   it("trekt delen van het e-mailadres af en geeft een tip", () => {
     const zonder = wachtwoordSterkte("jansen-Kx9#pQ2m");
-    const met = wachtwoordSterkte("jansen-Kx9#pQ2m", ["p.jansen@voorbeeld.nl"]);
+    const met = wachtwoordSterkte("jansen-Kx9#pQ2m", ["p.jansen@voorbeeld.example"]);
     expect(met.bits).toBeLessThan(zonder.bits);
     expect(met.tips).toContain("Gebruik geen delen van uw naam of e-mailadres.");
   });

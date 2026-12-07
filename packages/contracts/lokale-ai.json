@@ -1,0 +1,21 @@
+{
+  "versie": "0.40.13",
+  "releaseDatum": "2026-10-29",
+  "downloadpagina": "https://ollama.com/download/windows",
+  "minimaleWindowsBuild": 19045,
+  "architecturen": [
+    {
+      "architectuur": "x86_64",
+      "bestand": "ollama-windows-amd64.zip",
+      "url": "https://github.com/ollama/ollama/releases/download/v0.40.13/ollama-windows-amd64.zip",
+      "sha256": "7afa38624fa62ee5d8293422d0ab084c1bb4603134c7f4dafce11a033b57cc19"
+    },
+    {
+      "architectuur": "aarch64",
+      "bestand": "ollama-windows-arm64.zip",
+      "url": "https://github.com/ollama/ollama/releases/download/v0.40.13/ollama-windows-arm64.zip",
+      "sha256": "32324e770eef0416abb77e42a31a9d79bd752bd9c28582e422666ba24550d56c"
+    }
+  ],
+  "toelichting": "Enige bron voor de vastgezette lokale AI-runtime. boekhoud-ai leest dit bestand bij het compileren (crates/boekhoud-ai/src/bronnen.rs, include_str!) en installeert precies deze versie met deze SHA-256; apps/desktop/scripts/ai-runtime.mjs en tools/ai-spiegel/spiegel.mjs lezen het ook. Wijzig een versie nooit op één plek. De waarden komen uit sha256sum.txt van de officiële Ollama-release (v0.40.13 opnieuw vergeleken op 05-11-2026)."
+}

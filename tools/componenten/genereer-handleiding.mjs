@@ -512,6 +512,14 @@ export async function bouwHandleiding() {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const ontbreekt = ["apps/web/src", "apps/mobiel/src"].filter((m) => !existsSync(resolve(wortel, m)));
+  if (ontbreekt.length > 0) {
+    console.error(
+      `Handleiding niet gegenereerd of gecontroleerd: ${ontbreekt.join(", ")} bestaat niet in deze kopie (DecaUI bevat alleen de componenten). ` +
+        "De gebruikstellingen zouden leeg en dus onjuist zijn. Draai deze generator in de bronrepository boekhouderv3.",
+    );
+    process.exit(2);
+  }
   const { tekst, componenten, zonderBron, laadfouten, totaalVarianten } = await bouwHandleiding();
   for (const f of laadfouten) console.warn(`Waarschuwing: ${f}`);
   if (zonderBron.length > 0) console.warn(`Geen (volledige) bron in packages/ui gevonden voor: ${zonderBron.join(", ")}`);

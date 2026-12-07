@@ -306,13 +306,13 @@ describe("Reactiedraad: schrijven", () => {
       .mockResolvedValueOnce(undefined);
     render(<Reactiedraad reacties={GESPREK} onPlaatsen={plaats} />);
     await gebruiker.click(screen.getByRole("button", { name: "Nieuw gesprek" }));
-    await gebruiker.type(screen.getByRole("textbox"), "Kijk op www.voorbeeld.nl");
+    await gebruiker.type(screen.getByRole("textbox"), "Kijk op www.voorbeeld.example");
     await gebruiker.click(screen.getByRole("button", { name: "Plaatsen" }));
 
     const fout = await screen.findByRole("alert");
     expect(fout).toHaveTextContent("Plaatsen is niet gelukt. Een bijdrage mag geen links bevatten.");
     expect(fout).toHaveTextContent("Je tekst staat nog in het veld");
-    expect(screen.getByRole("textbox")).toHaveValue("Kijk op www.voorbeeld.nl");
+    expect(screen.getByRole("textbox")).toHaveValue("Kijk op www.voorbeeld.example");
     expect(screen.getByRole("textbox")).toHaveAttribute("aria-invalid", "true");
     expect(screen.getByRole("button", { name: "Plaatsen" })).toBeEnabled();
 

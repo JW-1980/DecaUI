@@ -37,7 +37,7 @@ const VELDEN = [
 const EXTRA = [
   ["adres", "Straat en huisnummer", "Lindenlaan 12"],
   ["kvk", "KvK-nummer (optioneel)", "12345678"],
-  ["email", "E-mailadres (optioneel)", "administratie@korenschoof.nl"],
+  ["email", "E-mailadres (optioneel)", "administratie@korenschoof.example"],
 ];
 
 const waarde = (veld, start, stappen, pos) => {

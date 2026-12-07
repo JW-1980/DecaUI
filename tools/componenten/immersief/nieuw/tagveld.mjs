@@ -24,7 +24,7 @@ const chip = (w, o = {}) => {
 const veld = (o) => {
   const { k, p = N, label, chips = [], max = 5, soort = "email", hulp, fout = "", invoer = "", uit = false, attrs = "", naBox = "", naHulp = "", inBox = "", mono = false, verborgenVanaf = 99, stijl = false, eenheid = soort === "tekst" ? "kenmerken" : "adressen", lijstLabel } = o;
   const id = p + k;
-  const ph = soort === "tekst" ? "bijvoorbeeld: groothandel" : "naam@bedrijf.nl";
+  const ph = soort === "tekst" ? "bijvoorbeeld: groothandel" : "naam@bedrijf.example";
   const ph2 = "";
   const h = hulp ?? (soort === "tekst" ? `Typ een kenmerk en druk op Enter of een komma. Hoogstens ${max} kenmerken.` : HULP_MAIL(max));
   const lijst = lijstLabel ?? (soort === "tekst" ? "Toegevoegde kenmerken" : "Toegevoegde e-mailadressen");
@@ -37,7 +37,7 @@ const veld = (o) => {
     `<p class="${N}sr" role="status" aria-live="polite" data-nw-tv-live></p></div>`;
 };
 
-const ADR3 = ["inkoop@bakkerjansen.nl", "administratie@bakkerjansen.nl", "marloes@dijkadvies.nl"];
+const ADR3 = ["inkoop@bakkerjansen.example", "administratie@bakkerjansen.example", "marloes@dijkadvies.example"];
 
 export const css = String.raw`
 .${N}veld { container: nwtv / inline-size; position: relative; width: 100%; min-width: 0; max-width: 100%; text-align: left; }
@@ -388,17 +388,17 @@ export const sectie = {
     ["controleer", "(waarde: string) => string | null", "Voorstel: controle per waarde die een melding teruggeeft; nu staat de e-mailcontrole vast in `voorcontrole.ts`."],
     ["normaliseer", "(waarde: string) => string", "Voorstel: maakt waarden gelijk voor het samenvoegen van dubbelen; nu naar kleine letters voor adressen."],
     ["scheiders", "RegExp", "Voorstel: tekens die een waarde afsluiten; nu komma, puntkomma en witruimte (Enter altijd)."],
-    ["placeholder", "string", "Voorstel: voorbeeldtekst als er nog geen chips zijn (nu vast `naam@bedrijf.nl`), met een korte tekst als *Nog een adres* zodra er chips staan."],
+    ["placeholder", "string", "Voorstel: voorbeeldtekst als er nog geen chips zijn (nu vast `naam@bedrijf.example`), met een korte tekst als *Nog een adres* zodra er chips staan."],
     ["Toetsenbord", "Enter, komma, puntkomma, Backspace, Tab", "Enter, komma of puntkomma maakt een chip; Backspace in een leeg veld verwijdert de laatste chip; elke verwijderknop is een eigen tabstop."],
   ],
   staten: [
     staat("Leeg", veld({ k: "leeg", label: "E-mailadressen van de klant", chips: [], max: 5 }), "Het veld toont de voorbeeldtekst. Typ een adres en druk op Enter, komma of puntkomma; of kies een andere plek: wat in het veld staat als het de focus verliest, telt ook mee."),
-    staat("Drie chips", veld({ k: "drie", label: "E-mailadressen van de klant", chips: ADR3, max: 5, naHulp: demo("klant@bakkerjansen.nl; INKOOP@bakkerjansen.nl, fout@bakker") }), "Een chip per adres, kleine letters, met een eigen verwijderknop (*… verwijderen*). Probeer het: de voorbeeldknop plakt een lijst; een dubbel adres wordt samengevoegd en een ongeldig adres blijft in het veld staan."),
+    staat("Drie chips", veld({ k: "drie", label: "E-mailadressen van de klant", chips: ADR3, max: 5, naHulp: demo("klant@bakkerjansen.example; INKOOP@bakkerjansen.example, fout@bakker") }), "Een chip per adres, kleine letters, met een eigen verwijderknop (*… verwijderen*). Probeer het: de voorbeeldknop plakt een lijst; een dubbel adres wordt samengevoegd en een ongeldig adres blijft in het veld staan."),
     staat("Ongeldige invoer blijft staan", veld({ k: "fout", label: "E-mailadressen van de klant", chips: ADR3.slice(0, 2), max: 5, invoer: "marloes@kantoor", fout: "marloes@kantoor is geen geldig e-mailadres." }), "Wat niet geldig is, wordt geen chip: het blijft in het veld staan met een rode rand, een melding met een uitroepteken (dus niet alleen kleur) en `aria-invalid`; de melding wordt voorgelezen."),
-    staat("Maximum bereikt", veld({ k: "max", label: "E-mailadressen van de klant", chips: ["inkoop@bakkerjansen.nl", "administratie@bakkerjansen.nl", "marloes@dijkadvies.nl", "info@bakkerjansen.nl"], max: 4, fout: "Een dossier heeft hoogstens 4 ontvangers." }), "Bij het maximum wordt een extra adres niet toegevoegd en zegt de melding hoeveel er mogen. Verwijder een chip en de melding verdwijnt."),
+    staat("Maximum bereikt", veld({ k: "max", label: "E-mailadressen van de klant", chips: ["inkoop@bakkerjansen.example", "administratie@bakkerjansen.example", "marloes@dijkadvies.example", "info@bakkerjansen.example"], max: 4, fout: "Een dossier heeft hoogstens 4 ontvangers." }), "Bij het maximum wordt een extra adres niet toegevoegd en zegt de melding hoeveel er mogen. Verwijder een chip en de melding verdwijnt."),
     staat("Uitgeschakeld", veld({ k: "uit", label: "E-mailadressen van de klant", chips: ADR3.slice(0, 2), max: 5, uit: true, hulp: "Het dossier wordt opgeslagen; wijzigen kan straks weer." }), "Gedempt veld: geen verwijderknoppen en geen invoer; de chips blijven leesbaar (contrast AA) en het veld wordt overgeslagen met Tab."),
     staat("Vrije kenmerken", veld({ k: "tekst", label: "Kenmerken van de relatie", chips: ["groothandel", "vaste klant"], max: 6, soort: "tekst" }), "Voorstel voor andere vrije waarden (er bestaat nog geen kenmerkveld in het product): geen e-mailcontrole, als voorbeeldgrens hoogstens 24 tekens per kenmerk, dubbelen worden samengevoegd zonder hoofdlettergevoeligheid."),
-    staat("Telefoon (320px)", `<div class="${N}tel">${veld({ k: "tel", label: "E-mailadressen van de klant", chips: ["inkoop@bakkerjansen.nl", "marloes@dijkadvies.nl", "info@bakkerjansen.nl"], max: 5 })}</div>`, "Op een smalle plek lopen de chips door op meerdere regels en staat de invoer op een eigen regel eronder (container query op de breedte van het veld). De verwijderknop heeft een raakvlak van 44px."),
+    staat("Telefoon (320px)", `<div class="${N}tel">${veld({ k: "tel", label: "E-mailadressen van de klant", chips: ["inkoop@bakkerjansen.example", "marloes@dijkadvies.example", "info@bakkerjansen.example"], max: 5 })}</div>`, "Op een smalle plek lopen de chips door op meerdere regels en staat de invoer op een eigen regel eronder (container query op de breedte van het veld). De verwijderknop heeft een raakvlak van 44px."),
   ],
   verbeterpunten: [
     "Eén component vervangt het eenmalige `OntvangerChips` en voorkomt dat het volgende scherm met e-mailadressen, kenmerken of kenmerkcodes de toetsen, het plakken en de foutmelding opnieuw bouwt; de controle en het maximum worden props in plaats van vaste regels.",
@@ -415,7 +415,7 @@ export const varianten = [
     `<div class="${X}vol">${veld({
       p: X, k: "ai", label: "E-mailadressen van de klant", chips: ADR3.slice(0, 1), max: 5,
       naBox: `<div class="${X}vs" role="group" aria-label="Voorstellen van de assistent"><p class="${X}vk">${spark}Voorstel op basis van eerder verzonden dossiers</p><ul class="${X}vl" role="list">` +
-        ["administratie@bakkerjansen.nl", "marloes@dijkadvies.nl"].map((w) => `<li class="${X}vr" data-waarde="${w}"><span class="${X}vt">${w.replace("@", "<wbr>@")}</span>${kn("", "Toevoegen", "data-nw-tv-ja", `${w} toevoegen aan de ontvangers`)}${kn("", "Negeren", "data-nw-tv-nee", `Voorstel ${w} negeren`)}</li>`).join("") +
+        ["administratie@bakkerjansen.example", "marloes@dijkadvies.example"].map((w) => `<li class="${X}vr" data-waarde="${w}"><span class="${X}vt">${w.replace("@", "<wbr>@")}</span>${kn("", "Toevoegen", "data-nw-tv-ja", `${w} toevoegen aan de ontvangers`)}${kn("", "Negeren", "data-nw-tv-nee", `Voorstel ${w} negeren`)}</li>`).join("") +
         `</ul><p class="${X}vst" role="status" aria-live="polite" data-nw-tv-st>Alleen een voorstel; u beslist en verzendt het dossier zelf.</p></div>`,
     })}</div>`,
     "De assistent stelt adressen voor in een gestippeld kader met een zachte lichtstreep; pas na *Toevoegen* wordt het een chip. Er wordt niets verzonden of geboekt."),
@@ -430,16 +430,16 @@ export const varianten = [
     "Een dunne lichtrand loopt over de rand van het veld terwijl je de aanwijzer erover beweegt. Met het toetsenbord toont het veld altijd een volle blauwe focusrand van 2px, ook zonder muis."),
   variant("Ingeklapt na verlaten",
     `<div class="${X}vol">${veld({
-      p: X, k: "klap", label: "E-mailadressen van de klant", chips: ["inkoop@bakkerjansen.nl", "administratie@bakkerjansen.nl", "marloes@dijkadvies.nl", "info@bakkerjansen.nl", "kas@dijkadvies.nl"], max: 8, verborgenVanaf: 2, attrs: "data-nw-tv-klap",
+      p: X, k: "klap", label: "E-mailadressen van de klant", chips: ["inkoop@bakkerjansen.example", "administratie@bakkerjansen.example", "marloes@dijkadvies.example", "info@bakkerjansen.example", "kas@dijkadvies.example"], max: 8, verborgenVanaf: 2, attrs: "data-nw-tv-klap",
       lijstLabel: "Toegevoegde e-mailadressen",
       inBox: `<button type="button" class="${X}meer" data-nw-tv-meer aria-expanded="false" aria-controls="${X}klap-lijst">en 3 anderen</button>`,
     })}</div>`,
     "Zodra het veld de focus verliest, blijven de eerste twee chips staan en vat een knop de rest samen (*en 3 anderen*); een klik of focus in het veld klapt alles weer uit. De knop heeft `aria-expanded` en `aria-controls`."),
   variant("Plakken met uitkomst",
     `<div class="${X}vol">${veld({
-      p: X, k: "plak", label: "E-mailadressen van de klant", chips: ADR3, max: 8, attrs: `data-nw-tv-plak data-vorige="inkoop@bakkerjansen.nl"`,
+      p: X, k: "plak", label: "E-mailadressen van de klant", chips: ADR3, max: 8, attrs: `data-nw-tv-plak data-vorige="inkoop@bakkerjansen.example"`,
       naBox: `<p class="${X}plak" data-nw-tv-plakstrook><span data-nw-tv-plaktekst>Geplakt: 2 toegevoegd, 1 dubbel samengevoegd.</span>${kn("", "Ongedaan maken", "data-nw-tv-plakterug")}</p>`,
-      naHulp: demo("administratie@bakkerjansen.nl; verkoop@bakkerjansen.nl, accountant@dijkadvies.nl\nfout@bakker"),
+      naHulp: demo("administratie@bakkerjansen.example; verkoop@bakkerjansen.example, accountant@dijkadvies.example\nfout@bakker"),
     })}</div>`,
     "Na het plakken van een lijst vat een groene strook samen wat er gebeurde (toegevoegd, dubbel samengevoegd, ongeldig) met *Ongedaan maken*; de voorbeeldknop doet hetzelfde zonder klembord, ook op een telefoon."),
   variant("Monogram en domein",

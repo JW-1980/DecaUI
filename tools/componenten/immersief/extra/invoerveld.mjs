@@ -57,7 +57,7 @@ export const js = `
   const mail = (inp) => {
     const ok = /^[^\\s@]+@[^\\s@]+\\.[a-z]{2,}$/i.test(inp.value.trim()), veld = inp.closest(".field");
     veld.classList.toggle("im-x-invoerveld-ok", ok);
-    veld.querySelector(".hint").textContent = ok ? "Het adres heeft een geldige vorm." : "Bijvoorbeeld info@dekorf.nl.";
+    veld.querySelector(".hint").textContent = ok ? "Het adres heeft een geldige vorm." : "Bijvoorbeeld info@dekorf.example.";
   };
   document.addEventListener("input", (e) => {
     const t = e.target; if (!t.matches) return;
@@ -100,6 +100,6 @@ export const varianten = [
     "Het oog wisselt tussen tonen en verbergen; de streep door het oog tekent zich weg of terug. De knop draagt aria-pressed en een passend label."),
   variant("Kopiëren uit veld", `<div class="field im-x-invoerveld-v"><label class="label" for="im-x-invoerveld-4">IBAN administratie</label><div class="im-x-invoerveld-plek im-x-invoerveld-kopie"><input class="input" id="im-x-invoerveld-4" readonly value="NL91 ABNA 0417 1643 00"><button type="button" class="im-x-invoerveld-ikoon" data-im-x-invoerveld-kopie aria-label="IBAN kopiëren">${blad}${vink}</button></div><p class="hint" aria-live="polite">Kopieert zonder spaties.</p></div>`,
     "Een alleen-lezen veld met kopieerknop; het pictogram verandert veerkrachtig in een groen vinkje en de hulptekst bevestigt het. Bij een fout zegt de tekst wat te doen."),
-  variant("Geldig-vinkje", `<div class="field im-x-invoerveld-v"><label class="label" for="im-x-invoerveld-5">E-mailadres voor facturen</label><div class="im-x-invoerveld-plek"><input class="input" id="im-x-invoerveld-5" type="email" value="facturen@dekorf.nl" data-im-x-invoerveld-mail aria-describedby="im-x-invoerveld-5h"><svg class="im-x-invoerveld-goed" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="var(--succes-vlak)" stroke="var(--succes-rand)"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="hint" id="im-x-invoerveld-5h" aria-live="polite"></p></div>`,
+  variant("Geldig-vinkje", `<div class="field im-x-invoerveld-v"><label class="label" for="im-x-invoerveld-5">E-mailadres voor facturen</label><div class="im-x-invoerveld-plek"><input class="input" id="im-x-invoerveld-5" type="email" value="facturen@dekorf.example" data-im-x-invoerveld-mail aria-describedby="im-x-invoerveld-5h"><svg class="im-x-invoerveld-goed" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="var(--succes-vlak)" stroke="var(--succes-rand)"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="hint" id="im-x-invoerveld-5h" aria-live="polite"></p></div>`,
     "Zodra de invoer een geldige vorm heeft, tekent zich een vinkje in het veld en wordt de rand groen; de hulptekst zegt het ook in woorden."),
 ];

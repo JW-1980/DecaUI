@@ -1,0 +1,17 @@
+{
+  "name": "decaui",
+  "private": true,
+  "description": "Gestandaardiseerde componenten en immersieve varianten, overgenomen uit boekhouderv3",
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "componenten:controleer": "node tools/componenten/genereer-catalogus.mjs --controleer && node --test tools/componenten/catalogus.test.mjs tools/componenten/thema-voorbeeld.test.mjs",
+    "componenten:gebruik": "node tools/componenten/controleer-gebruik.mjs"
+  }
+}

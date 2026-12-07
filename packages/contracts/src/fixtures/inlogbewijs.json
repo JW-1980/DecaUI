@@ -1,0 +1,770 @@
+{
+  "bijwerken": "BOEKHOUD_VECTOREN_SCHRIJVEN=1 cargo test -p boekhoud-sync --test relay_vectoren",
+  "bron": "crates/boekhoud-sync/tests/relay_vectoren.rs",
+  "geldigheid": {
+    "gevallen": [
+      {
+        "geldig": true,
+        "inlogbewijs": "wmNJJ-vu6-zS02LaxKUrViSNH0-W3gG2NWW38pIHC3A",
+        "naam": "actief",
+        "sha256_hex": "949701b99faaede4a3cd2354f178ce8a91ff892c647eff969a462bce20e4bc75",
+        "verloopt_op": "2026-10-27 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "geldig": false,
+        "inlogbewijs": "s5u8kGvT6l7I6WxgHYqNcVH4NCKsksFgoaNE35iLkO8",
+        "naam": "verloopt_precies_nu",
+        "sha256_hex": "8a80e566b6c4d5e7d2516b1e52a1ddbd7887843561e91ffc113b212fecc0155d",
+        "verloopt_op": "2026-10-26 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "geldig": true,
+        "inlogbewijs": "m4hBGeBAbw-rLYpgkNrvT0TMM_N_z2gowQ9y-gDigIM",
+        "naam": "verloopt_een_microseconde_na_nu",
+        "sha256_hex": "5d2bfd8197ae24d5c3c7f98aac30941edc338f7ace42fd6fc0046f60800e8402",
+        "verloopt_op": "2026-10-26 10:00:00.000001",
+        "vervangen_op": null
+      },
+      {
+        "geldig": false,
+        "inlogbewijs": "On4EIfOjcYwWHaxNGYQAfgWwwiN5mJIVmLbhwCnOiIA",
+        "naam": "verlopen",
+        "sha256_hex": "42da4e7efaf3763fbd0147f9a35ea374a24d6dd92bd722165425cc4f909b1081",
+        "verloopt_op": "2026-10-26 09:59:59.999999",
+        "vervangen_op": null
+      },
+      {
+        "geldig": true,
+        "inlogbewijs": "d_s_ZpCSassiW5zNOadDJOMS3WE-PCV61NRWoESD9eQ",
+        "naam": "vervangen_net",
+        "sha256_hex": "c7c5b7f2297dee1a1997988622e00717f8041b875d490d015a8e2ad34aac1b50",
+        "verloopt_op": "2026-10-27 10:00:00.000000",
+        "vervangen_op": "2026-10-26 10:00:00.000000"
+      },
+      {
+        "geldig": true,
+        "inlogbewijs": "QBhZnIyDs2RxM-IjWUf2swMYnLwlQUs66bTnFwWvZ8c",
+        "naam": "vervangen_9_59",
+        "sha256_hex": "f88e28f7816fa6dc8096b1d67964b54b835d0bc776251e725e772ad774610333",
+        "verloopt_op": "2026-10-27 10:00:00.000000",
+        "vervangen_op": "2026-10-26 09:50:01.000000"
+      },
+      {
+        "geldig": true,
+        "inlogbewijs": "Qk3Mpm__UINXxSLhB5U7B9xB0KmiPBStDd83Vq99fz8",
+        "naam": "vervangen_een_microseconde_binnen",
+        "sha256_hex": "5364ef91f7d3c19f77d7e2ce8993b313e8d9651c8137db124aa918e1083b82a5",
+        "verloopt_op": "2026-10-27 10:00:00.000000",
+        "vervangen_op": "2026-10-26 09:50:00.000001"
+      },
+      {
+        "geldig": false,
+        "inlogbewijs": "L9vVe7pbtuiqLnW8OZGhlKkboxX1Tz6xPuK5q5OAcB0",
+        "naam": "vervangen_precies_10_minuten",
+        "sha256_hex": "cea57632ce6d6bd53528f5739c152334eb920dae8ae66156528a87ea181717e6",
+        "verloopt_op": "2026-10-27 10:00:00.000000",
+        "vervangen_op": "2026-10-26 09:50:00.000000"
+      },
+      {
+        "geldig": false,
+        "inlogbewijs": "6JvIa1Hkdpgyt3n5gADRitRD3oQiNeK9n5bK6SKDlaA",
+        "naam": "vervangen_langer_dan_10_minuten",
+        "sha256_hex": "a53bbd774238071edc38ebc1b961dff4f0055d24a33518a42a855e65a5a4b95c",
+        "verloopt_op": "2026-10-27 10:00:00.000000",
+        "vervangen_op": "2026-10-26 09:49:59.999999"
+      },
+      {
+        "geldig": false,
+        "inlogbewijs": "XgCdum7ZIN1WWze6M3x2Ji23kaR2P0d-zZhjqluwHBo",
+        "naam": "vervangen_en_verlopen",
+        "sha256_hex": "5caa1444927960202f5c2b4088dfc2e2eb70f97f5e620d70eefa9df1071af338",
+        "verloopt_op": "2026-10-26 09:59:59.999999",
+        "vervangen_op": "2026-10-26 10:00:00.000000"
+      }
+    ],
+    "nu": "2026-10-26 10:00:00.000000",
+    "uitleg": "Elk geval is een rij van het gevraagde account met deze verloopt_op en vervangen_op (DATETIME(6), UTC). Bij POST /v1/auth/passkey/options op het moment nu is het bewijs geldig volgens 'geldig'; ongeldig gedraagt zich als geen bewijs."
+  },
+  "gevallen": [
+    {
+      "bytes_hex": "519ea93158b9357116d01ada979b7815ece06bc8d57328965135fbccb70811a1",
+      "juiste_vorm": true,
+      "naam": "geldig",
+      "sha256_hex": "c58188c1c4466dad64c039a6e6ac925e60c524890b6da36b097d0f26574151b9",
+      "uitleg": "32 vaste bytes, base64url zonder opvulling.",
+      "waarde": "UZ6pMVi5NXEW0Bral5t4Fezga8jVcyiWUTX7zLcIEaE"
+    },
+    {
+      "bytes_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "juiste_vorm": true,
+      "naam": "geldig_alle_ff",
+      "sha256_hex": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+      "uitleg": "32 bytes 0xff: 42 keer '_' en een laatste '8'.",
+      "waarde": "__________________________________________8"
+    },
+    {
+      "bytes_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "juiste_vorm": true,
+      "naam": "geldig_nul",
+      "sha256_hex": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "uitleg": "32 nulbytes: 'A' en een laatste 'A'.",
+      "waarde": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "bytes_hex": null,
+      "juiste_vorm": false,
+      "naam": "leeg",
+      "sha256_hex": null,
+      "uitleg": "Een lege tekst.",
+      "waarde": ""
+    },
+    {
+      "bytes_hex": null,
+      "juiste_vorm": false,
+      "naam": "te_kort",
+      "sha256_hex": null,
+      "uitleg": "42 tekens.",
+      "waarde": "UZ6pMVi5NXEW0Bral5t4Fezga8jVcyiWUTX7zLcIEa"
+    },
+    {
+      "bytes_hex": null,
+      "juiste_vorm": false,
+      "naam": "te_lang",
+      "sha256_hex": null,
+      "uitleg": "44 tekens.",
+      "waarde": "UZ6pMVi5NXEW0Bral5t4Fezga8jVcyiWUTX7zLcIEaEA"
+    },
+    {
+      "bytes_hex": null,
+      "juiste_vorm": false,
+      "naam": "te_lang_48_bytes",
+      "sha256_hex": null,
+      "uitleg": "64 tekens: 48 bytes.",
+      "waarde": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcH"
+    },
+    {
+      "bytes_hex": null,
+      "juiste_vorm": false,
+      "naam": "met_opvulling",
+      "sha256_hex": null,
+      "uitleg": "Met '=' aan het einde (44 tekens).",
+      "waarde": "UZ6pMVi5NXEW0Bral5t4Fezga8jVcyiWUTX7zLcIEaE="
+    },
+    {
+      "bytes_hex": null,
+      "juiste_vorm": false,
+      "naam": "opvulling_in_plaats_van_teken",
+      "sha256_hex": null,
+      "uitleg": "43 tekens met '=' als laatste.",
+      "waarde": "UZ6pMVi5NXEW0Bral5t4Fezga8jVcyiWUTX7zLcIEa="
+    },
+    {
+      "bytes_hex": null,
+      "juiste_vorm": false,
+      "naam": "standaard_base64",
+      "sha256_hex": null,
+      "uitleg": "43 tekens base64 met '+' of '/' (niet het url-alfabet).",
+      "waarde": "+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/s"
+    },
+    {
+      "bytes_hex": null,
+      "juiste_vorm": false,
+      "naam": "niet_canoniek",
+      "sha256_hex": null,
+      "uitleg": "Het laatste teken van 'geldig' met een ongebruikte bit gezet: een tolerante decoder geeft dezelfde 32 bytes, de regel weigert het.",
+      "waarde": "UZ6pMVi5NXEW0Bral5t4Fezga8jVcyiWUTX7zLcIEaF"
+    },
+    {
+      "bytes_hex": null,
+      "juiste_vorm": false,
+      "naam": "witruimte_voor",
+      "sha256_hex": null,
+      "uitleg": "43 tekens, het eerste een spatie.",
+      "waarde": " Z6pMVi5NXEW0Bral5t4Fezga8jVcyiWUTX7zLcIEaE"
+    },
+    {
+      "bytes_hex": null,
+      "juiste_vorm": false,
+      "naam": "witruimte_na",
+      "sha256_hex": null,
+      "uitleg": "43 tekens, het laatste een spatie.",
+      "waarde": "UZ6pMVi5NXEW0Bral5t4Fezga8jVcyiWUTX7zLcIEa "
+    },
+    {
+      "bytes_hex": null,
+      "juiste_vorm": false,
+      "naam": "regeleinde",
+      "sha256_hex": null,
+      "uitleg": "43 tekens, het laatste een regeleinde.",
+      "waarde": "UZ6pMVi5NXEW0Bral5t4Fezga8jVcyiWUTX7zLcIEa\n"
+    },
+    {
+      "bytes_hex": null,
+      "juiste_vorm": false,
+      "naam": "niet_ascii",
+      "sha256_hex": null,
+      "uitleg": "43 bytes UTF-8, eindigend op 'é' (twee bytes).",
+      "waarde": "UZ6pMVi5NXEW0Bral5t4Fezga8jVcyiWUTX7zLcIEé"
+    },
+    {
+      "bytes_hex": "519e8f315239357116d014402f94f814464603c2550982165135fb64b0881001",
+      "juiste_vorm": true,
+      "naam": "hoofdletters_omgezet",
+      "sha256_hex": "cda6950844f9e19290b884a4cb04e18e0b3c7a7c12d27be03ec2f0ef94a89f43",
+      "uitleg": "'geldig' in hoofdletters: de juiste vorm, maar andere bytes (dus een onbekend bewijs).",
+      "waarde": "UZ6PMVI5NXEW0BRAL5T4FEZGA8JVCYIWUTX7ZLCIEAE"
+    }
+  ],
+  "intrekken": [
+    {
+      "content_type": null,
+      "lichaam": null,
+      "naam": "geen_lichaam",
+      "uitkomst": "alles_intrekken"
+    },
+    {
+      "content_type": "application/json",
+      "lichaam": "{}",
+      "naam": "leeg_object",
+      "uitkomst": "alles_intrekken"
+    },
+    {
+      "content_type": "application/json",
+      "lichaam": "{\"behouden\":null}",
+      "naam": "null",
+      "uitkomst": "alles_intrekken"
+    },
+    {
+      "content_type": "application/json",
+      "lichaam": "{\"behouden\":\"UZ6pMVi5NXEW0Bral5t4Fezga8jVcyiWUTX7zLcIEaE\"}",
+      "naam": "string",
+      "uitkomst": "behouden_controleren"
+    },
+    {
+      "content_type": "application/json",
+      "lichaam": "{\"behouden\":\"geen-bewijs\"}",
+      "naam": "string_verkeerde_vorm",
+      "uitkomst": "behouden_controleren"
+    },
+    {
+      "content_type": "application/json",
+      "lichaam": "{\"behouden\":5}",
+      "naam": "getal",
+      "uitkomst": "400 invalid_json"
+    },
+    {
+      "content_type": "application/json",
+      "lichaam": "{\"behouden\":true}",
+      "naam": "boolean",
+      "uitkomst": "400 invalid_json"
+    },
+    {
+      "content_type": "application/json",
+      "lichaam": "{\"behouden\":[\"UZ6pMVi5NXEW0Bral5t4Fezga8jVcyiWUTX7zLcIEaE\"]}",
+      "naam": "lijst",
+      "uitkomst": "400 invalid_json"
+    },
+    {
+      "content_type": "application/json",
+      "lichaam": " ",
+      "naam": "alleen_witruimte",
+      "uitkomst": "400 invalid_json"
+    },
+    {
+      "content_type": null,
+      "lichaam": "\n",
+      "naam": "alleen_witruimte_zonder_content_type",
+      "uitkomst": "400 invalid_json"
+    },
+    {
+      "content_type": "application/json",
+      "lichaam": "{niet json",
+      "naam": "geen_json",
+      "uitkomst": "400 invalid_json"
+    },
+    {
+      "content_type": "application/vnd.boekhouder+json",
+      "lichaam": "{\"behouden\":\"UZ6pMVi5NXEW0Bral5t4Fezga8jVcyiWUTX7zLcIEaE\"}",
+      "naam": "content_type_plus_json",
+      "uitkomst": "behouden_controleren"
+    },
+    {
+      "content_type": "application/json; charset=utf-8",
+      "lichaam": "{}",
+      "naam": "content_type_met_charset",
+      "uitkomst": "alles_intrekken"
+    },
+    {
+      "content_type": "application/jsonx",
+      "lichaam": "{}",
+      "naam": "content_type_jsonx",
+      "uitkomst": "400 invalid_json"
+    },
+    {
+      "content_type": "text/plain",
+      "lichaam": "{}",
+      "naam": "ander_content_type",
+      "uitkomst": "400 invalid_json"
+    }
+  ],
+  "intrekken_uitleg": "DELETE /v1/auth/inlogbewijzen met een geldige accountsessie. lichaam is de ruwe tekst (null = geen lichaam). uitkomst: alles_intrekken = alle inlogbewijzen van het account en hun tellers weg, 204 zonder lichaam; behouden_controleren = de string gaat door de vormregel (gevallen); een bewijs van de juiste vorm dat bij het account van de sessie hoort en niet verlopen is, blijft staan (met zijn tellers), anders alles_intrekken, met precies hetzelfde antwoord (204 zonder lichaam, geen orakel); 400 invalid_json = de foutvorm van de relay en er verandert niets. Een niet-leeg lichaam moet een JSON-content-type hebben volgens de regel van de axum-extractor Json (application/json of application/<iets>+json, parameters toegestaan), zoals op elke route.",
+  "no_store": {
+    "met": [
+      "/v1/auth/passkey/options",
+      "/v1/auth/passkey/verify",
+      "/v1/auth/sessie",
+      "/v1/auth/inlogbewijzen",
+      "/v1/accounts/passkey/start",
+      "/v1/accounts/passkey/finish"
+    ],
+    "regel": "Cache-Control: no-store op elk antwoord (ook een foutantwoord) van een route waarvan het pad begint met /v1/auth/ of /v1/accounts/passkey/ (herziening 3 R4).",
+    "zonder": [
+      "/v1/health",
+      "/v1/praktijken",
+      "/v1/devices/link/complete"
+    ]
+  },
+  "onderwerp": "Het veld inlogbewijs van POST /v1/auth/passkey/options en het antwoord van verify (LOGIN-1)",
+  "regel": "Juiste vorm = precies 43 tekens (bytes) base64url zonder opvulling (alfabet A-Z a-z 0-9 - _) die canoniek 32 bytes coderen: de 2 ongebruikte bits van het laatste teken zijn nul. Geen witruimte, geen '='. De relay bewaart en zoekt de SHA-256 van de 32 bytes (sha256_hex). Een bewijs van een andere vorm, onbekend, van een ander account, verlopen, of langer dan 10 minuten geleden vervangen (vervangen_op <= nu - 10 minuten, zie geldigheid) geeft precies het antwoord zonder bewijs (geen orakel).",
+  "rotatie_aan_het_plafond": {
+    "rijen": [
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "QZA4eNo39yaGrHi54TFoFfO55p8lB1H8KKbMJWF2R_Y",
+        "laatst_gebruikt_op": "2026-10-16 10:00:00.000000",
+        "sha256_hex": "6a63f234f55ff2c84c74009f749ad2074b98ef31f6cddc76d9901dbb52544a4a",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "k5gGZplMATcLsenwvuEgJtKicpXVTVJIat3tHAgSAhI",
+        "laatst_gebruikt_op": "2026-10-16 10:10:00.000000",
+        "sha256_hex": "66f2a713db1efc3078c45929ade97cdf4ca2b3d4415a24f3f1c346b9ede3a933",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "WIQkP3dxkMHX7VI0_7NuENYAZESxcKQyucgVjQB2eaM",
+        "laatst_gebruikt_op": "2026-10-16 10:20:00.000000",
+        "sha256_hex": "6de7e622eabd773e29178460ebf10f9b334e01a86ef0c802694687f529b7d6cd",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "4eKg5EQM7Yf1W_7ys8f1Jk4176b3knmtBdEzec3Iz58",
+        "laatst_gebruikt_op": "2026-10-16 10:30:00.000000",
+        "sha256_hex": "a8d5d6c56dfd39363c3661d2b00cb2bd59a0f2ddb04c19dd495c6899b680746f",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "fzB2bzLMXXD6W5aHwRU0aV4tmmklx6zvWrobbfDZE_U",
+        "laatst_gebruikt_op": "2026-10-16 10:40:00.000000",
+        "sha256_hex": "ad2b2871eadd27208da13dea1401cea2717d5e7c585f57b4475b87fc75345042",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "FM-DHDFGiQ5tT8MLyLiJsoWx2WpBM_bzmd2Id3CR3XY",
+        "laatst_gebruikt_op": "2026-10-16 10:50:00.000000",
+        "sha256_hex": "f2fa971c2b118ae757d3f340edcd996e0e0978caffaefa72072f9b003aca59d5",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "yMkXdC4Q6tIzEZwkS9g2dWpOvYFOE9rJXJWOMTnM-78",
+        "laatst_gebruikt_op": "2026-10-16 11:00:00.000000",
+        "sha256_hex": "3657590943e83ec0572e6b28fec973dfbb922f79144f5a9fb4984eb5f02dd6fb",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "qQ5F59TULAxo8-IQGoxzTLInvrytuX1ZvmDKpWWv1-Q",
+        "laatst_gebruikt_op": "2026-10-16 11:10:00.000000",
+        "sha256_hex": "206be8e424716e5ba37b12662d7bad822f9c77b1f5f179134a9f16e8e90989d1",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "zIVs4kH_iqo5S2hTKKdAaEituoL10KjhfXG9uD3r-s8",
+        "laatst_gebruikt_op": "2026-10-16 11:20:00.000000",
+        "sha256_hex": "50408882c6c8344de86f2a0fb783ececb342d559e64ad6fc944f388239ed4c05",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "kKz-NPeovxyH7nWNCUaXfY_uw5aNBm4ZraOolydsQws",
+        "laatst_gebruikt_op": "2026-10-16 11:30:00.000000",
+        "sha256_hex": "2b385c8d9ae198c78f4d94f9193e0ac2bfc445c98d1e02d51eaee2aab3f8e74e",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "q4amS1J9ukcoc8eWXFHzCeIOLJMqacw2upbha4IwYzU",
+        "laatst_gebruikt_op": "2026-10-16 11:40:00.000000",
+        "sha256_hex": "b6819b1c3a98d9b93cdd55f7e68383b009d539296bd7f03cbd165516df15369f",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "A_gs2-KqAZ6jeO0bwoZUH3R2wuGLhWp5KKp4LZRoWLM",
+        "laatst_gebruikt_op": "2026-10-16 11:50:00.000000",
+        "sha256_hex": "9067b9e5e799a26c0e744dc028a49bd5f17fae6c2a0ce4753d46a2cfbc8100a2",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "89q_LXcurPnLJTQHOnacLAOuxLJtTRlIPjv2nhUhosU",
+        "laatst_gebruikt_op": "2026-10-16 12:00:00.000000",
+        "sha256_hex": "f7d568913a6ab4c10026ef801c9915662c7d9f162316848b5d180b29ad56d492",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "jDGETj9_UMOPZHRxK137hZWBE1IUXDmwy3IQtsVtj9I",
+        "laatst_gebruikt_op": "2026-10-16 12:10:00.000000",
+        "sha256_hex": "ccc2ca82f3d663f4d0d448a5664f96242edf7036b96cc0ece53a892f37759926",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "CiTvotBPxPM3JfxitChcAUb1gJ2v_bhrjGg0okZamSU",
+        "laatst_gebruikt_op": "2026-10-16 12:20:00.000000",
+        "sha256_hex": "64096ad98d614b37e7d97a2ba02326c21f9146cd0882e28726d6126beb3de8ca",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "sMAekJzh2z4ORfMjfGL6zoABfD6BsxIt4QYTbCdenjk",
+        "laatst_gebruikt_op": "2026-10-16 12:30:00.000000",
+        "sha256_hex": "a56cd51f51c144492720a3317192a3af3f3f9cf1b33b6e048ac15f4e07f2b4c6",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "loVLv5k16nqJBAv2VQIKeUAmGKse90RQqay-wMcemqw",
+        "laatst_gebruikt_op": "2026-10-16 12:40:00.000000",
+        "sha256_hex": "5a97b77f7f22ad9147ebe8a9288563418653cd4495677f2ccf4862dfb8dbee2c",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "_4-xUuPImEPSb66DNRrQXInxEsf1lKi7cYtmKdNkZDM",
+        "laatst_gebruikt_op": "2026-10-16 12:50:00.000000",
+        "sha256_hex": "2f5903cd60b7124b44e7386619a109bc2078ec363740776c83e11af482613680",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "X-tPWfVBOxVups5NQYUgBdsEZT7ukz9nEpIOKj7sIBY",
+        "laatst_gebruikt_op": "2026-10-16 13:00:00.000000",
+        "sha256_hex": "2002aa08df813b74d89d1b57609eae79abd912b7ae5bcfc0747017618e6d36bc",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-10-16 10:00:00.000000",
+        "inlogbewijs": "E1uojUaEkCVT3Gz0VaeisgZGxDeLedoSJsRMHaxJn6I",
+        "laatst_gebruikt_op": "2026-10-16 13:10:00.000000",
+        "sha256_hex": "7db8e798d5c50f00ba25472fce6624408963124e18cb6ddcaf71a612fc4ce327",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      }
+    ],
+    "uitleg": "Het account heeft deze 20 rijen; rij 0 (P) is het langst niet gebruikt. Het apparaat van P logt in met P (options met P, dan verify): er komt een nieuw bewijs bij, P krijgt vervangen_op en opvolger_hash, en P vervalt niet (R10). Daarom vervalt rij 1. Daarna zijn er 20 rijen: P (vervangen), rij 2 tot en met 19 en het nieuwe bewijs.",
+    "vervalt_sha256_hex": "66f2a713db1efc3078c45929ade97cdf4ca2b3d4415a24f3f1c346b9ede3a933",
+    "vorige_sha256_hex": "6a63f234f55ff2c84c74009f749ad2074b98ef31f6cddc76d9901dbb52544a4a"
+  },
+  "uitdagingsplafond": {
+    "gevallen": [
+      {
+        "met_bewijs": 600,
+        "per_account": 60,
+        "per_bewijs": 5,
+        "zonder_bewijs": 360
+      },
+      {
+        "met_bewijs": 120,
+        "per_account": 1,
+        "per_bewijs": 1,
+        "zonder_bewijs": 6
+      },
+      {
+        "met_bewijs": 240,
+        "per_account": 3,
+        "per_bewijs": 2,
+        "zonder_bewijs": 18
+      }
+    ],
+    "uitleg": "Herziening 4 R13. Open login-uitdagingen per account, per soort. Zonder bewijs: (5 + 1) x de limiet per account. Met bewijs: (5 + 1) x de limiet per bewijs x 20. Boven het plafond van de eigen soort vervalt de oudste van die soort (verloopt_op, dan challenge_id); de andere soort nooit."
+  },
+  "velden": [
+    {
+      "lichaam": {
+        "gebruikersnaam": "anna"
+      },
+      "naam": "weggelaten",
+      "uitkomst": "zonder_bewijs"
+    },
+    {
+      "lichaam": {
+        "gebruikersnaam": "anna",
+        "inlogbewijs": null
+      },
+      "naam": "null",
+      "uitkomst": "zonder_bewijs"
+    },
+    {
+      "lichaam": {
+        "gebruikersnaam": "anna",
+        "inlogbewijs": "UZ6pMVi5NXEW0Bral5t4Fezga8jVcyiWUTX7zLcIEaE"
+      },
+      "naam": "string_geldig",
+      "uitkomst": "bewijs_controleren"
+    },
+    {
+      "lichaam": {
+        "gebruikersnaam": "anna",
+        "inlogbewijs": "geen-bewijs"
+      },
+      "naam": "string_ongeldig",
+      "uitkomst": "bewijs_controleren"
+    },
+    {
+      "lichaam": {
+        "gebruikersnaam": "anna",
+        "inlogbewijs": 5
+      },
+      "naam": "getal",
+      "uitkomst": "400 invalid_json"
+    },
+    {
+      "lichaam": {
+        "gebruikersnaam": "anna",
+        "inlogbewijs": true
+      },
+      "naam": "boolean",
+      "uitkomst": "400 invalid_json"
+    },
+    {
+      "lichaam": {
+        "gebruikersnaam": "anna",
+        "inlogbewijs": [
+          "UZ6pMVi5NXEW0Bral5t4Fezga8jVcyiWUTX7zLcIEaE"
+        ]
+      },
+      "naam": "lijst",
+      "uitkomst": "400 invalid_json"
+    },
+    {
+      "lichaam": {
+        "gebruikersnaam": "anna",
+        "inlogbewijs": {
+          "bewijs": "UZ6pMVi5NXEW0Bral5t4Fezga8jVcyiWUTX7zLcIEaE"
+        }
+      },
+      "naam": "object",
+      "uitkomst": "400 invalid_json"
+    }
+  ],
+  "velden_uitleg": "uitkomst: zonder_bewijs = precies het gedrag zonder het veld; bewijs_controleren = de string gaat door de vormregel en de opzoeking (geldig: emmer per bewijs, anders zonder_bewijs); 400 invalid_json = de foutvorm van de relay met code invalid_json (serde Option<String>).",
+  "verify_antwoord": {
+    "inlogbewijs": "43 tekens base64url zonder opvulling van 32 bytes uit een CSPRNG; juiste_vorm volgens de regel",
+    "velden": [
+      "account_id",
+      "inlogbewijs",
+      "sessie_token"
+    ]
+  },
+  "versie": 1,
+  "verwijdervolgorde": {
+    "rijen": [
+      {
+        "aangemaakt_op": "2026-09-26 10:00:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 11:40:00.000000",
+        "sha256_hex": "57b51990aacc251f812412f3df51d9158a44eccf1a2bacf9a629569344c33a18",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:01:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 11:47:00.000000",
+        "sha256_hex": "047ec24ecc1305829967d6745a922614209797bc568c1b95e564ce0c0a0094e9",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:02:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 11:54:00.000000",
+        "sha256_hex": "06ceafd806660a283bbc2019c89d5a54e139dc00ed33f248fdf760cb8e44fe24",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:03:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 12:01:00.000000",
+        "sha256_hex": "d5a9392eafbbd3951908cedb667e4f802c5273ad10cf8e77714aec8d4ed94124",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": "2026-09-26 18:20:00.000000"
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:04:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 12:08:00.000000",
+        "sha256_hex": "ef4cb92387b59c7c59d3b21ec02968a9ec97f30ddee7cd53f6de252b24eb1051",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:05:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 12:15:00.000000",
+        "sha256_hex": "d64ca40cf4efd7839c05fe2cf5317abe7b18f5beccf5bb1b28fe0b32c3ff5812",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:06:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 11:42:00.000000",
+        "sha256_hex": "703a5f5c690bf87499edd4bf1dc7b92f9462269f0edf96ec3e0f71e1c0e92345",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:07:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 11:49:00.000000",
+        "sha256_hex": "acc3ca69e3200d7d5774aa26fbfdad204998a4aee1bd7874f2b2d78767b3778e",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": "2026-09-26 16:40:00.000000"
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:08:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 11:56:00.000000",
+        "sha256_hex": "c69515e7bd0890707ec7a6ae19ddc2717ea6e3594036541ecbca3d08f3ad3f9d",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:09:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 12:03:00.000000",
+        "sha256_hex": "ed37d0bb5dbc293bb643b93e4d273ab4090f3666ecb8a4ffb7bd713238410a27",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:10:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 10:50:00.000000",
+        "sha256_hex": "5b8f4076c576dd7e850d06114009668197c627959e57e1bcb707b14301f533c1",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:11:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 10:50:00.000000",
+        "sha256_hex": "50ec9d727b0db2a31ca3303e3920fbeff433cd5029d46c63698f5a6da7b107e1",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:01:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 11:00:00.000000",
+        "sha256_hex": "17ee627eba9954104b10a2b5e6e97932ced110d0af2011c757c5e9ee57ad40ed",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:01:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 11:00:00.000000",
+        "sha256_hex": "1af6c0e1d035b96cf4f8a1c967df0ad0bf9c44c6acda679744cabf3feb2279cd",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:14:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 11:58:00.000000",
+        "sha256_hex": "6c4c818e93100022fe62cb7aa30d531f13791b029105e73b073a9c9624e85d32",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:15:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 12:05:00.000000",
+        "sha256_hex": "b12502b163255679e1242a1c1aeea65386141a65427a18033151fc95786d99c4",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:16:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 12:12:00.000000",
+        "sha256_hex": "82b091842af171c5a08b9696f573b58f78ecbbd90dd3b089e9fbd6fd5027537b",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:17:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 12:19:00.000000",
+        "sha256_hex": "9ebb1c7c617ba8be6ae0fa49726d044ae48f5c3eb960290002772c2f8e38a27c",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:18:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 11:46:00.000000",
+        "sha256_hex": "edaecb94874fa85d2c664728d4e05308e7047297e587a9154f2d2cad13693842",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      },
+      {
+        "aangemaakt_op": "2026-09-26 10:19:00.000000",
+        "laatst_gebruikt_op": "2026-09-26 11:53:00.000000",
+        "sha256_hex": "03b340527424dc2ad8d6402bcd7087f8268cba3596c9c3a65165c8b589950b0b",
+        "verloopt_op": "2027-08-22 10:00:00.000000",
+        "vervangen_op": null
+      }
+    ],
+    "uitleg": "Het account heeft de 20 rijen hieronder (alle niet verlopen; vervangen rijen binnen en buiten de overgang maken voor de volgorde niet uit). Een nieuwe login zonder bewijs maakt een 21e; daarna moet precies de eerste rij uit 'vervalt_in_volgorde' weg zijn. Bij n nieuwe logins vervallen de eerste n.",
+    "vervalt_in_volgorde": [
+      "acc3ca69e3200d7d5774aa26fbfdad204998a4aee1bd7874f2b2d78767b3778e",
+      "d5a9392eafbbd3951908cedb667e4f802c5273ad10cf8e77714aec8d4ed94124",
+      "5b8f4076c576dd7e850d06114009668197c627959e57e1bcb707b14301f533c1",
+      "50ec9d727b0db2a31ca3303e3920fbeff433cd5029d46c63698f5a6da7b107e1",
+      "17ee627eba9954104b10a2b5e6e97932ced110d0af2011c757c5e9ee57ad40ed",
+      "1af6c0e1d035b96cf4f8a1c967df0ad0bf9c44c6acda679744cabf3feb2279cd",
+      "57b51990aacc251f812412f3df51d9158a44eccf1a2bacf9a629569344c33a18",
+      "703a5f5c690bf87499edd4bf1dc7b92f9462269f0edf96ec3e0f71e1c0e92345",
+      "edaecb94874fa85d2c664728d4e05308e7047297e587a9154f2d2cad13693842",
+      "047ec24ecc1305829967d6745a922614209797bc568c1b95e564ce0c0a0094e9",
+      "03b340527424dc2ad8d6402bcd7087f8268cba3596c9c3a65165c8b589950b0b",
+      "06ceafd806660a283bbc2019c89d5a54e139dc00ed33f248fdf760cb8e44fe24",
+      "c69515e7bd0890707ec7a6ae19ddc2717ea6e3594036541ecbca3d08f3ad3f9d",
+      "6c4c818e93100022fe62cb7aa30d531f13791b029105e73b073a9c9624e85d32",
+      "ed37d0bb5dbc293bb643b93e4d273ab4090f3666ecb8a4ffb7bd713238410a27",
+      "b12502b163255679e1242a1c1aeea65386141a65427a18033151fc95786d99c4",
+      "ef4cb92387b59c7c59d3b21ec02968a9ec97f30ddee7cd53f6de252b24eb1051",
+      "82b091842af171c5a08b9696f573b58f78ecbbd90dd3b089e9fbd6fd5027537b",
+      "d64ca40cf4efd7839c05fe2cf5317abe7b18f5beccf5bb1b28fe0b32c3ff5812",
+      "9ebb1c7c617ba8be6ae0fa49726d044ae48f5c3eb960290002772c2f8e38a27c"
+    ]
+  },
+  "weesopvolger": {
+    "uitleg": "Herziening 4 R11. Bewijs A heeft opvolger_hash = S (het antwoord met S ging verloren; S staat als gewone rij). Het apparaat logt opnieuw in met A en krijgt N. In dezelfde vergrendelde transactie: S krijgt vervangen_op = COALESCE(vervangen_op, nu) en vervalt dus na 10 minuten; A krijgt opvolger_hash = N (vervangen_op van A blijft de eerste waarde). Daarna geldt R10 met A als beschermd vorig bewijs: is het account boven de 20, dan vervalt S als eerste (een vervangen rij)."
+  }
+}

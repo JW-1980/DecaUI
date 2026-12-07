@@ -13,7 +13,7 @@ const VOORBEELD_BRIEF: ZakelijkeBrief = {
     kvk: "12345678",
     btwId: "NL123456789B01",
     iban: "NL91ABNA0417164300",
-    email: "info@studionoord.nl",
+    email: "info@studionoord.example",
     telefoon: "020-1234567",
   },
   geadresseerde: {

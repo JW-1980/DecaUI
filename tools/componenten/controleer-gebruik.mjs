@@ -179,7 +179,18 @@ const basislijnPad = resolve(hier, "gebruik-basislijn.json");
 const uitzonderingenPad = resolve(hier, "gebruik-uitzonderingen.json");
 const leesJson = (pad, leeg) => (existsSync(pad) ? JSON.parse(readFileSync(pad, "utf8")) : leeg);
 
+/** De app-mappen waarin de controle zoekt. Ontbreekt er één, dan is een uitkomst waardeloos (nul treffers is dan geen groen). */
+export const ontbrekendeAppMappen = (basis = wortel) => APPS.filter((m) => !existsSync(resolve(basis, m)));
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const ontbreekt = ontbrekendeAppMappen();
+  if (ontbreekt.length > 0) {
+    console.error(
+      `Gebruikscontrole geweigerd: ${ontbreekt.join(", ")} bestaat niet in deze kopie (DecaUI bevat alleen de componenten). ` +
+        "Een lege telling is geen geslaagde controle en --bijwerken zou de basislijn leegmaken. Draai deze controle in de bronrepository boekhouderv3.",
+    );
+    process.exit(2);
+  }
   const regels = laadRegels();
   const telling = tel(regels);
   const basislijn = leesJson(basislijnPad, {});
