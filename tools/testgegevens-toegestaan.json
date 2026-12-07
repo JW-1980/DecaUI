@@ -1,0 +1,104 @@
+{
+  "iban": [
+    {
+      "waarde": "NL91ABNA0417164300",
+      "reden": "Standaard voorbeeld-IBAN uit ECBS/Wikipedia; geldig mod-97"
+    },
+    {
+      "waarde": "NL02ABNA0123456789",
+      "reden": "Testvector IBAN-validatie in packages/ui/src/iban.test.ts (fictief rekeningdeel, geldig mod-97)"
+    },
+    {
+      "waarde": "NL20INGB0001234567",
+      "reden": "Testvector IBAN-validatie in packages/ui/src/iban.test.ts (fictief rekeningdeel, geldig mod-97)"
+    },
+    {
+      "waarde": "NL44RABO0123456789",
+      "reden": "Testvector IBAN-validatie in packages/ui/src/iban.test.ts (fictief rekeningdeel, geldig mod-97)"
+    },
+    {
+      "waarde": "DE89370400440532013000",
+      "reden": "Testvector IBAN-validatie in packages/ui/src/iban.test.ts (fictief rekeningdeel, geldig mod-97)"
+    },
+    {
+      "waarde": "GB82WEST12345698765432",
+      "reden": "Testvector IBAN-validatie in packages/ui/src/iban.test.ts (fictief rekeningdeel, geldig mod-97)"
+    },
+    {
+      "waarde": "BE68539007547034",
+      "reden": "Testvector IBAN-validatie in packages/ui/src/iban.test.ts (fictief rekeningdeel, geldig mod-97)"
+    },
+    {
+      "waarde": "NL58ABNA041716430",
+      "reden": "Negatieve testvector in packages/ui/src/iban.test.ts: bewust te kort of te lang, dus geen geldige IBAN"
+    },
+    {
+      "waarde": "NL06ABNA04171643001",
+      "reden": "Negatieve testvector in packages/ui/src/iban.test.ts: bewust te kort of te lang, dus geen geldige IBAN"
+    },
+    {
+      "waarde": "NL13TEST0123456789",
+      "reden": "Fictieve IBAN met bank-code TEST/nulreeks in componentvoorbeeld (ibanveld.mjs, componenten.html)"
+    },
+    {
+      "waarde": "NL62TEST0123456780",
+      "reden": "Fictieve IBAN met bank-code TEST/nulreeks in componentvoorbeeld (ibanveld.mjs, componenten.html)"
+    },
+    {
+      "waarde": "DE68012345678901234567",
+      "reden": "Fictieve IBAN met bank-code TEST/nulreeks in componentvoorbeeld (ibanveld.mjs, componenten.html)"
+    },
+    {
+      "waarde": "BE69012345678901",
+      "reden": "Fictieve IBAN met bank-code TEST/nulreeks in componentvoorbeeld (ibanveld.mjs, componenten.html)"
+    }
+  ],
+  "btw": [
+    {
+      "waarde": "NL123456789B01",
+      "reden": "Placeholder-btw-id met cijferreeks 123456789 (geen echte onderneming)"
+    },
+    {
+      "waarde": "NL001234567B01",
+      "reden": "Placeholder-btw-id met cijferreeks 001234567"
+    },
+    {
+      "waarde": "NL000000000B00",
+      "reden": "Negatieve testvector: alleen nullen"
+    }
+  ],
+  "bsn": [
+    {
+      "waarde": "111222333",
+      "reden": "Testvector elfproef (notatie.test.ts); synthetisch patroon"
+    },
+    {
+      "waarde": "123456782",
+      "reden": "Testvector elfproef (notatie.test.ts); synthetisch patroon"
+    },
+    {
+      "waarde": "111222334",
+      "reden": "Negatieve testvector: ongeldige elfproef"
+    },
+    {
+      "waarde": "000000000",
+      "reden": "Negatieve testvector: alleen nullen"
+    }
+  ],
+  "kvk": [
+    {
+      "waarde": "12345678",
+      "reden": "Placeholder-KvK-nummer 12345678"
+    },
+    {
+      "waarde": "123456789",
+      "reden": "Negatieve testvector: te lang (9 cijfers)"
+    }
+  ],
+  "telefoon": [
+    {
+      "waarde": "020-1234567",
+      "reden": "Placeholder-nummer met cijferreeks 1234567"
+    }
+  ]
+}

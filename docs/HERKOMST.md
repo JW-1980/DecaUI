@@ -60,7 +60,7 @@ Ongeveer 270 linkdoelen in de gekopieerde documenten wijzen naar bestanden die a
 
 ## Open vragen
 
-1. Licentie: `LICENSE.md` is een niet-commerciële, source-available licentie met oningevulde plaatshouders (contact, toepasselijk recht). Boekhouderv3 heeft geen licentiebestand. Of de gekopieerde code onder deze licentie mag vallen, is een open vraag voor de eigenaar en is hier niet besloten.
+1. Licentie: `LICENSE.md` is een niet-commerciële, source-available licentie met oningevulde plaatshouders (contact, toepasselijk recht). Boekhouderv3 heeft geen licentiebestand. Besluit van de eigenaar: de licentie blijft een concept en kan wijzigen. Het repository is publiek, zodat de eigen andere repositories het kunnen gebruiken; wat dat voor de gekopieerde code betekent, is hier niet juridisch beoordeeld. De Git-geschiedenis van een publiek repository blijft bestaan, ook voor latere correcties.
 2. Moeten de doeldocumenten uit boekhouderv3 alsnog worden gekopieerd? De verwijzingen zijn nu tekst; dit is niet besloten.
 3. Hoe wordt de kopie bijgehouden ten opzichte van de bron? Niet besloten.
 4. E-mailadressen en persoonsgegevens in demo-data zijn alleen geneutraliseerd door vervanging van het domein; dat zij fictief zijn, is niet geverifieerd.

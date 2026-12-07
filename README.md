@@ -34,5 +34,12 @@ Status: geen van deze scripts is vanuit deze kant in DecaUI uitgevoerd. Zie
 
 ## Licentie
 
-Zie `LICENSE.md`. De licentie bevat nog oningevulde plaatshouders en of de gekopieerde
-code onder deze licentie mag vallen, is een open vraag.
+`LICENSE.md` is een **concept** (besluit eigenaar: de licentie kan nog wijzigen) en bevat nog
+oningevulde plaatshouders. Dit repository is publiek zodat de eigen andere repositories het
+eenvoudig kunnen gebruiken. Totdat de licentie definitief is, zijn de voorwaarden niet vastgesteld;
+zie `docs/HERKOMST.md` voor de open vragen.
+
+## Testgegevens
+
+Alle gegevens in dit repository zijn fictief (test of demo); er zijn geen productiegegevens. Hoe
+testgegevens herkenbaar blijven en hoe dat wordt bewaakt, staat in `docs/TESTGEGEVENS.md`.
