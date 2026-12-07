@@ -4,8 +4,8 @@
 
 - Bron: `/home/user/boekhouderv3` (GitHub `JW-1980/boekhouderv3`, privé productrepository), tak `ccr-bda2cf3b-8wxehk`.
 - HEAD van de bron bij het opstellen van dit document: `c364336dc`.
-- DecaUI kreeg op 2026-12-02 een kopie (commit `b9bcb86`). Daarna volgde een vervolgcommit (`9fe8706`) met de herkomst en een buildbare opzet.
-- Bij het kopiëren was alles, behalve de afwijkingen hieronder, byte-identiek aan de bron (gecontroleerd met `diff -rq`).
+- DecaUI kreeg op 2026-12-02 een kopie (commit `b9bcb86`). Daarna maakte een andere sessie (`1b481e2`) de opzet zelfstandig bouwbaar (npm, ingebedde contracten). Commit `9fe8706` en de samenvoeging `c4b4417` voegden de beschermingen, de vervangingen en deze documentatie toe; de pnpm-opzet uit `9fe8706` is bij de samenvoeging vervangen.
+- Alleen bij de eerste kopie (`b9bcb86`) was alles byte-identiek aan de bron (gecontroleerd met `diff -rq`). De huidige inhoud wijkt in ongeveer 22 bestanden van `packages/ui` af van bron-HEAD `c364336dc` (onder meer door `1b481e2`); de afwijkingen zijn niet volledig in kaart gebracht.
 
 ## Wat is gekopieerd
 

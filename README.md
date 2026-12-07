@@ -22,7 +22,7 @@ Vereist Node 22 of hoger en npm (workspaces: `packages/ui`, `packages/weergave`)
 
 ## Scripts (uit package.json)
 
-- `npm run catalogus`, `npm run handleiding`: genereren de catalogus en de handleiding
+- `npm run catalogus`: genereert de catalogus; `npm run handleiding` weigert hier (exit 2, zie hieronder)
 - `npm run test:node`: de Node-tests van `tools/componenten`
 - `npm run typecheck`, `build`, `test`, `lint`: draaien het script per workspacepakket
 
