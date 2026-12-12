@@ -82,7 +82,7 @@ function AiVoortgangschip({ soort, tekst, label, procent, voortgangLabel, onOpen
         type="button"
         aria-label={label}
         onClick={onOpen}
-        className="relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-0.5 tabular-nums focus-visible:outline-2 focus-visible:outline-secondary"
+        className="relative inline-flex min-h-6 min-w-6 items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-0.5 tabular-nums focus-visible:outline-2 focus-visible:outline-secondary"
       >
         {tekst}
         <ChevronUp size={14} aria-hidden="true" />
@@ -92,7 +92,7 @@ function AiVoortgangschip({ soort, tekst, label, procent, voortgangLabel, onOpen
           type="button"
           aria-label={verbergLabel}
           onClick={onVerberg}
-          className="relative inline-flex items-center rounded-md px-1 py-0.5 focus-visible:outline-2 focus-visible:outline-secondary"
+          className="relative inline-flex min-h-6 min-w-6 items-center justify-center rounded-md px-1 py-0.5 focus-visible:outline-2 focus-visible:outline-secondary"
         >
           <X size={14} aria-hidden="true" />
         </button></Tip>

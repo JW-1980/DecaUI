@@ -1,6 +1,12 @@
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
+import { Knop } from "../componenten/Knop";
+import { Schakelaar } from "../componenten/Schakelaar";
+import { Melding } from "../componenten/Status";
+import { Tabel, TabelCel, TabelKop, TabelRij } from "../componenten/Tabel";
 import { bouwOptie, formatWaarde, GRAFIEKSOORT_LABEL, is3d, type GrafiekBand, type GrafiekEenheid, type GrafiekGegevens, type GrafiekSoort, type GrafiekSoort3D } from "./optie";
-import { laadMotor, type GrafiekInstantie, type GrafiekMotor } from "./laden";
+import { geladenBasisMotor, laadMotor, type GrafiekInstantie, type GrafiekMotor } from "./laden";
+import { AFDRUK_GRAFIEK_THEMA, contrastAdvies, STANDAARD_PALET, useGrafiekThema, type GrafiekThema } from "./palet";
 
 export type GrafiekBeweging = "statisch" | "bewegend";
 
@@ -23,13 +29,15 @@ export interface GrafiekProps {
   beweging?: GrafiekBeweging;
   hoogte?: number;
   meterMaximum?: string;
-  /** Klik op een punt: de categorie (drill naar de bron). */
+  /** Klik of toetsenbordactie op een punt: de categorie (drill naar de bron). */
   onKies?: (categorie: string) => void;
+  /** Sleutel van de benadrukte reeks bij scenariovergelijking zonder hermontage. */
+  nadrukReeks?: string;
   /** Een extra vergelijkingsreeks met een eigen legenda-entry. */
   vergelijking?: GrafiekVergelijking;
   /** Zoomt in lange reeksen met een schuifbalk en het muiswiel. */
   zoom?: boolean;
-  /** Toont knoppen om de grafiek als PNG en de cijfers als CSV te bewaren. */
+  /** Toont knoppen om de grafiek als PNG en de cijfers als CSV te bewaren; een mislukte PNG-export geeft een zichtbare melding. */
   exporteren?: boolean;
   /**
    * Een zacht gevuld vlak tussen twee reeksen (onzekerheidsband), alleen bij lijn, vlak en
@@ -38,6 +46,12 @@ export interface GrafiekProps {
   band?: GrafiekBand;
   /** Alleen tests: een eigen motor in plaats van ECharts (geen canvas in jsdom). */
   motor?: GrafiekMotor;
+  /**
+   * Statische afdrukweergave zonder knoppen, schakelaars, zoom of animaties (ADR-0007). Ook zonder deze prop
+   * schakelt de grafiek bij het afdrukken (`beforeprint` of `matchMedia("print")`) een 3D-soort om naar 2D-SVG,
+   * zonder zoom en animatie en met de printtokens; na `afterprint` keert de schermweergave terug.
+   */
+  afdruk?: boolean;
 }
 
 /**
@@ -63,7 +77,57 @@ function abonneerBeweging(melden: () => void): () => void {
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     opruimen.push(() => mo.disconnect());
   }
+  if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    mq.addEventListener?.("change", melden);
+    opruimen.push(() => mq.removeEventListener?.("change", melden));
+  }
   return () => opruimen.forEach((f) => f());
+}
+
+function leesAfdrukMedia(): boolean {
+  return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("print").matches;
+}
+
+// Gezet door beforeprint/afterprint; samen met matchMedia("print") de bron voor useAfdrukModus.
+let afdrukGebeurtenis = false;
+
+function afdrukSnapshot(): boolean {
+  return afdrukGebeurtenis || leesAfdrukMedia();
+}
+
+function abonneerAfdruk(melden: () => void): () => void {
+  if (typeof window === "undefined") return () => undefined;
+  // Synchroon renderen vóór de printdialoog de pagina opmaakt.
+  const voor = () => {
+    afdrukGebeurtenis = true;
+    flushSync(melden);
+  };
+  const na = () => {
+    afdrukGebeurtenis = false;
+    melden();
+  };
+  const bijMedia = () => {
+    if (leesAfdrukMedia()) flushSync(melden);
+    else melden();
+  };
+  window.addEventListener("beforeprint", voor);
+  window.addEventListener("afterprint", na);
+  const mql = typeof window.matchMedia === "function" ? window.matchMedia("print") : null;
+  if (typeof mql?.addEventListener === "function") mql.addEventListener("change", bijMedia);
+  return () => {
+    window.removeEventListener("beforeprint", voor);
+    window.removeEventListener("afterprint", na);
+    if (typeof mql?.removeEventListener === "function") mql.removeEventListener("change", bijMedia);
+  };
+}
+
+/**
+ * Of de pagina wordt afgedrukt. Met `useSyncExternalStore` wordt de stand na het abonneren opnieuw gelezen,
+ * zodat een printstart tussen render en abonnement niet verloren gaat.
+ */
+function useAfdrukModus(): boolean {
+  return useSyncExternalStore(abonneerAfdruk, afdrukSnapshot, () => false);
 }
 
 type Toestand = { soort: "laden" } | { soort: "klaar" } | { soort: "fout"; melding: string } ;
@@ -73,70 +137,131 @@ type Toestand = { soort: "laden" } | { soort: "klaar" } | { soort: "fout"; meldi
  * geladen) en toont altijd een tabel met dezelfde cijfers als tekst, zodat niets alleen via kleur of
  * canvas leesbaar is.
  */
-export function Grafiek({ soort: gevraagd, gegevens, titel, eenheid = "euro", kleuren, beweging = "statisch", hoogte = 320, meterMaximum, onKies, vergelijking, zoom = false, exporteren = false, band, motor }: GrafiekProps) {
+export function Grafiek({ soort: gevraagd, gegevens, titel, eenheid = "euro", kleuren, beweging = "statisch", hoogte = 320, meterMaximum, onKies, nadrukReeks, vergelijking, zoom = false, exporteren = false, band, motor, afdruk = false }: GrafiekProps) {
   const vlak = useRef<HTMLDivElement>(null);
   const instantie = useRef<GrafiekInstantie | null>(null);
+  const actieveRenderer = useRef<"canvas" | "svg" | null>(null);
+  const actieveMotor = useRef<GrafiekMotor | null>(null);
+  const actieveMotorInit = useRef<GrafiekMotor["init"] | undefined>(undefined);
+  const vorigeSoort = useRef<GrafiekSoort | null>(null);
+  const vorigeMetZoom = useRef<boolean | null>(null);
+  const vorigeInAfdruk = useRef<boolean | null>(null);
+  const [exportFout, setExportFout] = useState<string | null>(null);
+  const effectieveOnKies = afdruk ? undefined : onKies;
+  const onKiesRef = useRef(effectieveOnKies);
+  useEffect(() => {
+    onKiesRef.current = effectieveOnKies;
+  }, [effectieveOnKies]);
   const tabelId = useId();
   const [toestand, setToestand] = useState<Toestand>({ soort: "laden" });
   const [tabelOpen, setTabelOpen] = useState(false);
   const [kanExporteren, setKanExporteren] = useState(false);
   // 3D staat standaard aan; de schakelaar naar 2D is altijd zichtbaar bij een 3D-grafiek.
   const [alsTweeD, setAlsTweeD] = useState(false);
-  const soort: GrafiekSoort = is3d(gevraagd) && alsTweeD ? TWEE_D_VOOR[gevraagd] : gevraagd;
+  const inAfdrukModus = useAfdrukModus();
+  const effectieveAfdruk = afdruk || inAfdrukModus;
+  const soort: GrafiekSoort = is3d(gevraagd) && (alsTweeD || effectieveAfdruk) ? TWEE_D_VOOR[gevraagd] : gevraagd;
   const bewegenToegestaan = useSyncExternalStore(abonneerBeweging, magBewegen, () => false);
-  const bewegen = beweging === "bewegend" && bewegenToegestaan;
+  const thema = useGrafiekThema(vlak, effectieveAfdruk);
+  const inAfdruk = effectieveAfdruk || Boolean(thema.afdruk);
+  const bewegen = !inAfdruk && beweging === "bewegend" && bewegenToegestaan;
   const alleGegevens: GrafiekGegevens = vergelijking
     ? { ...gegevens, reeksen: [...gegevens.reeksen, { sleutel: "vergelijking", naam: vergelijking.naam, waarden: vergelijking.waarden }] }
     : gegevens;
-  const optie = bouwOptie({ soort, gegevens: alleGegevens, eenheid, kleuren, bewegen, meterMaximum, zoom, band });
+  const optie = bouwOptie({ soort, gegevens: alleGegevens, eenheid, kleuren, bewegen, meterMaximum, zoom: !inAfdruk && zoom, band, thema, nadrukReeks, afdruk: inAfdruk });
   const ongeschikt = optie === null;
   const optieSleutel = JSON.stringify(optie, (_k, v: unknown) => (typeof v === "function" ? String(v) : v));
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!optie) return;
+    const gewensteRenderer: "canvas" | "svg" = is3d(soort) ? "canvas" : "svg";
     let actief = true;
-    (motor ? Promise.resolve(motor) : laadMotor(soort))
-      .then((m) => {
-        if (!actief || !vlak.current) return;
-        // Wisselen tussen 2D en 3D vraagt een nieuwe instantie.
-        instantie.current?.dispose();
-        // 3D vraagt WebGL/canvas; 2D gaat naar SVG zodat afdruk en PDF geen rasterbeeld krijgen.
-        const inst = m.init(vlak.current, null, { renderer: is3d(soort) ? "canvas" : "svg" });
-        instantie.current = inst;
-        inst.setOption(optie, true);
-        if (onKies) inst.on("click", (p) => p.name && onKies(p.name));
-        setKanExporteren(typeof (inst as GrafiekInstantie & { getDataURL?: unknown }).getDataURL === "function");
-        setToestand({ soort: "klaar" });
-      })
+    const pasToe = (m: GrafiekMotor) => {
+      if (!actief || typeof window === "undefined" || !vlak.current) return;
+      actieveMotor.current = m;
+      try {
+        const moetNieuweInstantie = !instantie.current || actieveRenderer.current !== gewensteRenderer || actieveMotorInit.current !== m.init;
+        if (moetNieuweInstantie) {
+          // Wisselen tussen 2D (SVG) en 3D (WebGL/canvas) of een andere motor vraagt een nieuwe instantie.
+          instantie.current?.dispose();
+          const inst = m.init(vlak.current, null, { renderer: gewensteRenderer });
+          instantie.current = inst;
+          actieveRenderer.current = gewensteRenderer;
+          actieveMotorInit.current = m.init;
+          vorigeSoort.current = soort;
+          vorigeMetZoom.current = "dataZoom" in optie;
+          vorigeInAfdruk.current = inAfdruk;
+          inst.on("click", (p) => {
+            if (p.name && onKiesRef.current) onKiesRef.current(p.name);
+          });
+          inst.setOption(optie, true);
+        } else {
+          // Zelfde renderer: bijwerken zonder hermontage zodat zoompositie en het SVG-element behouden blijven.
+          const soortGewijzigd = vorigeSoort.current !== soort;
+          vorigeSoort.current = soort;
+          // Samenvoegen laat een verdwenen dataZoom of afdrukstijl staan; bij wissel volledig vervangen.
+          const metZoom = "dataZoom" in optie;
+          const zoomGewijzigd = vorigeMetZoom.current !== metZoom;
+          vorigeMetZoom.current = metZoom;
+          const afdrukGewijzigd = vorigeInAfdruk.current !== inAfdruk;
+          vorigeInAfdruk.current = inAfdruk;
+          instantie.current?.setOption(optie, soortGewijzigd || zoomGewijzigd || afdrukGewijzigd);
+        }
+        const heeftExport = typeof (instantie.current as GrafiekInstantie & { getDataURL?: unknown }).getDataURL === "function";
+        setKanExporteren((v) => (v === heeftExport ? v : heeftExport));
+        setToestand((v) => (v.soort === "klaar" ? v : { soort: "klaar" }));
+      } catch (e: unknown) {
+        if (actief && typeof window !== "undefined") setToestand({ soort: "fout", melding: e instanceof Error ? e.message : String(e) });
+      }
+    };
+
+    const directeMotor = motor ?? (!is3d(soort) ? geladenBasisMotor() : null);
+    if (directeMotor) {
+      pasToe(directeMotor);
+      return () => {
+        actief = false;
+      };
+    }
+
+    laadMotor(soort)
+      .then(pasToe)
       .catch((e: unknown) => {
-        if (actief) setToestand({ soort: "fout", melding: e instanceof Error ? e.message : String(e) });
+        if (actief && typeof window !== "undefined") setToestand({ soort: "fout", melding: e instanceof Error ? e.message : String(e) });
       });
     return () => {
       actief = false;
     };
-    // optieSleutel vat soort, gegevens, kleuren en beweging samen.
+    // optieSleutel vat soort, gegevens, kleuren, thema, afdruk, nadrukReeks en beweging samen.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [optieSleutel, motor]);
+  }, [optieSleutel, motor?.init]);
 
   useEffect(() => {
     const el = vlak.current;
-    if (!el || typeof ResizeObserver !== "function") return;
-    const ro = new ResizeObserver(() => instantie.current?.resize());
-    ro.observe(el);
+    const ro = el && typeof ResizeObserver === "function" ? new ResizeObserver(() => instantie.current?.resize()) : null;
+    if (el && ro) ro.observe(el);
     return () => {
-      ro.disconnect();
+      ro?.disconnect();
       instantie.current?.dispose();
       instantie.current = null;
+      actieveRenderer.current = null;
+      actieveMotor.current = null;
+      actieveMotorInit.current = undefined;
+      vorigeSoort.current = null;
+      vorigeMetZoom.current = null;
+      vorigeInAfdruk.current = null;
     };
   }, []);
 
   return (
     <figure className="grafiek m-0 flex flex-col gap-2" data-soort={soort} data-bewegend={bewegen ? "ja" : "nee"}>
-      {is3d(gevraagd) ? (
-        <label className="flex min-h-11 items-center gap-2 self-start text-sm">
-          <input type="checkbox" role="switch" checked={alsTweeD} onChange={(e) => setAlsTweeD(e.target.checked)} />
-          In 2D tonen (sneller op trage apparaten)
-        </label>
+      {is3d(gevraagd) && !afdruk ? (
+        <Schakelaar
+          indeling="inline"
+          label="In 2D tonen (sneller op trage apparaten)"
+          aan={alsTweeD}
+          onWijzig={setAlsTweeD}
+          className="self-start print:hidden"
+        />
       ) : null}
       <figcaption className="sr-only">
         {titel} ({GRAFIEKSOORT_LABEL[soort]})
@@ -147,67 +272,133 @@ export function Grafiek({ soort: gevraagd, gegevens, titel, eenheid = "euro", kl
         </p>
       ) : null}
       {toestand.soort === "fout" ? (
-        <p role="alert" className="text-sm text-[var(--color-error)]">
-          {`De grafiek kon niet worden geladen${is3d(soort) ? " (3D vraagt WebGL)" : ""}. De cijfers staan in de tabel hieronder.`}
-        </p>
+        <Melding
+          toon="kritiek"
+          compact
+          titel={`De grafiek kon niet worden geladen${is3d(soort) ? " (3D vraagt WebGL)" : ""}. De cijfers staan in de tabel hieronder.`}
+        />
       ) : null}
       <div
         ref={vlak}
+        data-vector-grafiek="echarts"
         role="img"
-        aria-label={`${titel}: ${GRAFIEKSOORT_LABEL[soort]}. De cijfers kunt u als tabel openen.`}
+        aria-label={afdruk ? `${titel}: ${GRAFIEKSOORT_LABEL[soort]}.` : `${titel}: ${GRAFIEKSOORT_LABEL[soort]}. De cijfers kunt u als tabel openen.`}
         aria-busy={!ongeschikt && toestand.soort === "laden"}
+        className="print:pointer-events-none"
         style={{ height: ongeschikt ? 0 : hoogte, width: "100%" }}
       />
-      <button type="button" className="self-start text-sm underline min-h-11" aria-expanded={tabelOpen || ongeschikt || toestand.soort === "fout"} aria-controls={tabelId} onClick={() => setTabelOpen((o) => !o)}>
-        {tabelOpen ? "Tabel verbergen" : "Cijfers als tabel"}
-      </button>
-      {exporteren ? (
+      {alleGegevens.markering && alleGegevens.categorieen[alleGegevens.markering.categorieIndex] !== undefined ? (
+        <p className="sr-only" data-grafiek-markering="">
+          {`${alleGegevens.markering.label}: ${alleGegevens.categorieen[alleGegevens.markering.categorieIndex]}`}
+        </p>
+      ) : null}
+      {alleGegevens.onvolledigSlot ? (
+        <div
+          aria-hidden="true"
+          data-trendlijn-onvolledig=""
+          data-trendlijn-lopend=""
+          className="flex justify-end text-xs font-medium text-[var(--color-on-surface-variant)]"
+        >
+          <span>{alleGegevens.onvolledigSlot}</span>
+        </div>
+      ) : null}
+      {!afdruk ? (
+        <Knop
+          variant="link"
+          className="self-start text-sm print:hidden"
+          aria-expanded={tabelOpen || ongeschikt || toestand.soort === "fout"}
+          aria-controls={tabelId}
+          onClick={() => setTabelOpen((o) => !o)}
+        >
+          {tabelOpen ? "Tabel verbergen" : "Cijfers als tabel"}
+        </Knop>
+      ) : null}
+      {exporteren && !afdruk ? (
         <div className="flex flex-wrap gap-2 print:hidden">
-          <button
-            type="button"
-            className="inline-flex min-h-11 items-center rounded-md border border-outline px-3 text-sm text-primary disabled:opacity-50"
+          <Knop
+            variant="secundair"
+            className="px-3 text-body-sm"
             disabled={!kanExporteren}
-            onClick={() => bewaarPng(instantie.current, titel)}
+            onClick={() => {
+              setExportFout(null);
+              bewaarPng({
+                instantie: instantie.current,
+                motor: actieveMotor.current,
+                titel,
+                thema,
+                container: vlak.current,
+                hoogte,
+                soort,
+                gegevens: alleGegevens,
+                eenheid,
+                kleuren,
+                meterMaximum,
+                band,
+                nadrukReeks,
+                meldFout: setExportFout,
+              });
+            }}
           >
             Bewaar als PNG
-          </button>
-          <button
-            type="button"
-            className="inline-flex min-h-11 items-center rounded-md border border-outline px-3 text-sm text-primary"
+          </Knop>
+          <Knop
+            variant="secundair"
+            className="px-3 text-body-sm"
             onClick={() => bewaarCsv(alleGegevens, titel)}
           >
             Bewaar cijfers als CSV
-          </button>
+          </Knop>
+          {exportFout ? <Melding toon="kritiek" compact titel={exportFout} /> : null}
         </div>
       ) : null}
-      <div id={tabelId} hidden={!(tabelOpen || ongeschikt || toestand.soort === "fout")} className="overflow-x-auto">
-        <table className="text-sm w-full">
-          <caption className="sr-only">{titel}</caption>
+      <div id={tabelId} className={tabelOpen || ongeschikt || toestand.soort === "fout" ? "overflow-x-auto" : "sr-only"}>
+        <Tabel caption={titel} className="text-sm">
           <thead>
-            <tr>
-              <th scope="col" className="text-left p-1"></th>
+            <TabelRij>
+              <TabelKop aria-label="Categorie" className="p-1" />
               {alleGegevens.reeksen.map((r) => (
-                <th key={r.sleutel} scope="col" className="text-right p-1">
+                <TabelKop key={r.sleutel} bedrag className="p-1">
                   {r.naam}
-                </th>
+                </TabelKop>
               ))}
-            </tr>
+              {effectieveOnKies ? (
+                <TabelKop bedrag className="p-1 print:hidden">
+                  Actie
+                </TabelKop>
+              ) : null}
+            </TabelRij>
           </thead>
           <tbody>
             {alleGegevens.categorieen.map((c, i) => (
-              <tr key={`${c}-${i}`}>
-                <th scope="row" className="text-left p-1 font-normal">
-                  {c}
-                </th>
+              <TabelRij
+                key={`${c}-${i}`}
+                data-lopend={alleGegevens.onvolledigSlot && i === alleGegevens.categorieen.length - 1 ? "true" : undefined}
+                data-markering={alleGegevens.markering?.categorieIndex === i ? "" : undefined}
+              >
+                <TabelKop rijkop className="p-1 font-normal">
+                  {alleGegevens.onvolledigSlot && i === alleGegevens.categorieen.length - 1 ? `${c} (${alleGegevens.onvolledigSlot})` : c}
+                </TabelKop>
                 {alleGegevens.reeksen.map((r) => (
-                  <td key={r.sleutel} className="text-right p-1 tabular-nums">
+                  <TabelCel key={r.sleutel} variant="bedrag" className="p-1">
                     {formatWaarde(r.waarden[i] ?? null, eenheid)}
-                  </td>
+                  </TabelCel>
                 ))}
-              </tr>
+                {effectieveOnKies ? (
+                  <TabelCel variant="bedrag" className="p-1 print:hidden">
+                    <Knop
+                      variant="secundair"
+                      aria-label={`Bronregels ${c}`}
+                      onClick={() => effectieveOnKies(c)}
+                      className="min-h-11 min-w-11 px-3 text-sm font-medium text-primary"
+                    >
+                      Bronregels
+                    </Knop>
+                  </TabelCel>
+                ) : null}
+              </TabelRij>
             ))}
           </tbody>
-        </table>
+        </Tabel>
       </div>
     </figure>
   );
@@ -228,18 +419,196 @@ function uitlegOngeschikt(soort: GrafiekSoort): string {
   }
 }
 
-function bewaarPng(instantie: GrafiekInstantie | null, titel: string): void {
-  const metPng = instantie as (GrafiekInstantie & { getDataURL?: (opties?: { type?: string; pixelRatio?: number; backgroundColor?: string }) => string }) | null;
-  const data = metPng?.getDataURL?.({ type: "png", pixelRatio: 2, backgroundColor: "#ffffff" });
-  if (!data) return;
-  download(data, `${veiligeBestandsnaam(titel)}.png`);
+const PNG_EXPORT_SCHAAL = 2;
+
+/**
+ * Lichte exportstijl voor een PNG vanuit een donker thema: papiervlak, tekst en assen van het afdrukthema,
+ * maar met de gewone schermvullingen (`STANDAARD_PALET`) in plaats van de tonerbesparende afdrukstijl.
+ */
+const PNG_EXPORT_THEMA: GrafiekThema = { ...AFDRUK_GRAFIEK_THEMA, afdruk: false, vullingen: undefined, palet: STANDAARD_PALET, themaSwatches: STANDAARD_PALET };
+
+const PNG_FOUT = "De afbeelding kon niet worden gemaakt. Probeer het opnieuw of bewaar de cijfers als CSV.";
+
+interface PngExportContext {
+  instantie: GrafiekInstantie | null;
+  motor: GrafiekMotor | null;
+  titel: string;
+  thema: GrafiekThema;
+  container: HTMLElement | null;
+  hoogte: number;
+  soort: GrafiekSoort;
+  gegevens: GrafiekGegevens;
+  eenheid: GrafiekEenheid;
+  kleuren?: Readonly<Record<string, string>>;
+  meterMaximum?: string;
+  band?: GrafiekBand;
+  nadrukReeks?: string;
+  meldFout: (melding: string) => void;
+}
+
+function exportKleuren(kleuren: Readonly<Record<string, string>> | undefined, vlak: string): Readonly<Record<string, string>> | undefined {
+  if (!kleuren) return undefined;
+  const resultaat: Record<string, string> = {};
+  for (const [sleutel, kleur] of Object.entries(kleuren)) {
+    resultaat[sleutel] = contrastAdvies(kleur, vlak) ?? kleur;
+  }
+  return resultaat;
+}
+
+function verwerkExportDataUrl(
+  data: string | undefined,
+  titel: string,
+  achtergrond: string,
+  container: HTMLElement | null,
+  meldFout: (melding: string) => void,
+): void {
+  if (!data) {
+    meldFout(PNG_FOUT);
+    return;
+  }
+  const bestandsnaam = `${veiligeBestandsnaam(titel)}.png`;
+  if (/^data:image\/png\b/i.test(data)) {
+    download(data, bestandsnaam);
+    return;
+  }
+  if (!/^data:image\/svg\+xml\b/i.test(data)) {
+    meldFout(PNG_FOUT);
+    return;
+  }
+  rasteriseerSvgNaarPng(data, bestandsnaam, achtergrond, container, meldFout);
+}
+
+function bewaarPng(ctx: PngExportContext): void {
+  if (!ctx.thema.donker) {
+    let data: string | undefined;
+    try {
+      data = ctx.instantie?.getDataURL?.({
+        type: "png",
+        pixelRatio: PNG_EXPORT_SCHAAL,
+        backgroundColor: ctx.thema.vlak,
+      });
+    } catch {
+      ctx.meldFout(PNG_FOUT);
+      return;
+    }
+    verwerkExportDataUrl(data, ctx.titel, ctx.thema.vlak, ctx.container, ctx.meldFout);
+    return;
+  }
+
+  if (typeof document === "undefined" || !ctx.motor) {
+    ctx.meldFout(PNG_FOUT);
+    return;
+  }
+  const exportSoort: GrafiekSoort = is3d(ctx.soort) ? TWEE_D_VOOR[ctx.soort] : ctx.soort;
+  const exportOptie = bouwOptie({
+    soort: exportSoort,
+    gegevens: ctx.gegevens,
+    eenheid: ctx.eenheid,
+    kleuren: exportKleuren(ctx.kleuren, PNG_EXPORT_THEMA.vlak),
+    bewegen: false,
+    meterMaximum: ctx.meterMaximum,
+    zoom: false,
+    band: ctx.band,
+    thema: PNG_EXPORT_THEMA,
+    nadrukReeks: ctx.nadrukReeks,
+  });
+  if (!exportOptie) {
+    ctx.meldFout(PNG_FOUT);
+    return;
+  }
+
+  const breedte = ctx.container?.clientWidth || 640;
+  const hoogtePx = ctx.container?.clientHeight || ctx.hoogte;
+  const tijdelijk = document.createElement("div");
+  tijdelijk.style.position = "fixed";
+  tijdelijk.style.left = "-10000px";
+  tijdelijk.style.top = "0";
+  tijdelijk.style.width = `${breedte}px`;
+  tijdelijk.style.height = `${hoogtePx}px`;
+  tijdelijk.style.pointerEvents = "none";
+  tijdelijk.style.visibility = "hidden";
+  tijdelijk.setAttribute("aria-hidden", "true");
+  document.body.appendChild(tijdelijk);
+
+  let tijdelijkeInstantie: GrafiekInstantie | null = null;
+  let data: string | undefined;
+  try {
+    tijdelijkeInstantie = ctx.motor.init(tijdelijk, null, { renderer: "svg" });
+    tijdelijkeInstantie.setOption(exportOptie, true);
+    data = tijdelijkeInstantie.getDataURL?.({
+      type: "png",
+      pixelRatio: PNG_EXPORT_SCHAAL,
+      backgroundColor: PNG_EXPORT_THEMA.vlak,
+    });
+  } catch {
+    ctx.meldFout(PNG_FOUT);
+    return;
+  } finally {
+    tijdelijkeInstantie?.dispose();
+    tijdelijk.remove();
+  }
+
+  verwerkExportDataUrl(data, ctx.titel, PNG_EXPORT_THEMA.vlak, ctx.container, ctx.meldFout);
+}
+
+function rasteriseerSvgNaarPng(
+  svgDataUrl: string,
+  bestandsnaam: string,
+  achtergrond: string,
+  container: HTMLElement | null,
+  meldFout: (melding: string) => void,
+): void {
+  if (typeof document === "undefined" || typeof Image === "undefined") {
+    meldFout(PNG_FOUT);
+    return;
+  }
+  const afbeelding = new Image();
+  afbeelding.onload = () => {
+    const breedte = afbeelding.naturalWidth || container?.clientWidth || 0;
+    const hoogte = afbeelding.naturalHeight || container?.clientHeight || 0;
+    const canvas = breedte > 0 && hoogte > 0 ? document.createElement("canvas") : null;
+    if (canvas) {
+      canvas.width = Math.round(breedte * PNG_EXPORT_SCHAAL);
+      canvas.height = Math.round(hoogte * PNG_EXPORT_SCHAAL);
+    }
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) {
+      meldFout(PNG_FOUT);
+      return;
+    }
+    ctx.fillStyle = achtergrond;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(afbeelding, 0, 0, canvas.width, canvas.height);
+    try {
+      const pngDataUrl = canvas.toDataURL("image/png");
+      if (!/^data:image\/png\b/i.test(pngDataUrl)) {
+        meldFout(PNG_FOUT);
+        return;
+      }
+      download(pngDataUrl, bestandsnaam);
+    } catch (e: unknown) {
+      console.error("PNG-export van grafiek mislukt", e);
+      meldFout(PNG_FOUT);
+    }
+  };
+  afbeelding.onerror = () => {
+    // Rasterisatie mislukt: geen onbruikbare SVG onder een .png-naam bewaren, wel zichtbaar melden.
+    meldFout(PNG_FOUT);
+  };
+  afbeelding.src = svgDataUrl;
+}
+
+function csvNlGetal(waarde: string): string {
+  const schoon = waarde.trim();
+  if (schoon === "") return "";
+  return /^-?\d+\.\d+$/.test(schoon) ? schoon.replace(".", ",") : waarde;
 }
 
 function bewaarCsv(gegevens: GrafiekGegevens, titel: string): void {
   const kop = ["Categorie", ...gegevens.reeksen.map((r) => r.naam)];
   const rijen = gegevens.categorieen.map((categorie, i) => [
-    categorie,
-    ...gegevens.reeksen.map((r) => r.waarden[i] ?? ""),
+    gegevens.onvolledigSlot && i === gegevens.categorieen.length - 1 ? `${categorie} (${gegevens.onvolledigSlot})` : categorie,
+    ...gegevens.reeksen.map((r) => csvNlGetal(r.waarden[i] ?? "")),
   ]);
   const csv = [kop, ...rijen].map((rij) => rij.map(csvVeld).join(";")).join("\r\n");
   download(`\uFEFF${csv}`, `${veiligeBestandsnaam(titel)}.csv`, "text/csv;charset=utf-8");

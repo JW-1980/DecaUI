@@ -6,8 +6,9 @@ import { useEffect, useState, useSyncExternalStore } from "react";
  * Sinds besluit operator KEUZE-1-A6/B2 (docs/BESLUITEN.md) is er één schakelaar *Animaties*, standaard aan:
  * - `<html class="animaties-uit">` als de gebruiker animaties uitzet; dat zet alle beweging uit, ook de
  *   immersieve laag (`[data-immersief]`). Er zijn geen categorieën en geen premium-effecten meer;
- * - `useAnimatieVoorkeur()` is `true` als animaties aan staan. `prefers-reduced-motion` wordt bewust NIET
- *   gevolgd (ANIM-1); de instelling toont dan alleen een hint (`useMinderBeweging`);
+ * - `useAnimatieVoorkeur()` is `true` als zowel *Animaties* aan staat als het systeem geen
+ *   `prefers-reduced-motion: reduce` meldt (WCAG 2.1 niveau A); de opgeslagen waarde `boekhouder.animaties`
+ *   blijft een onafhankelijke handmatige keuze;
  * - `isExtraAan(naam)` voor de extra functies (`EXTRA_FUNCTIES`), die geen animatie zijn.
  * De voorkeur geldt per computer (`localStorage`), net als thema en tekstgrootte.
  *
@@ -137,7 +138,7 @@ export function useAnimatieInstellingen(): AnimatieVoorkeur {
   return useSyncExternalStore(abonneer, lees, lees);
 }
 
-/** `true` als het systeem om minder beweging vraagt; alleen voor de hint in de instelling. */
+/** `true` als het systeem om minder beweging vraagt (`prefers-reduced-motion: reduce`). */
 export function systeemWilMinderBeweging(): boolean {
   try {
     return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -158,14 +159,16 @@ export function useMinderBeweging(): boolean {
   return minder;
 }
 
-/** Zuivere beslisregel: mag er bewogen worden? Alleen de eigen voorkeur telt. */
-export function animatieToegestaan(v: AnimatieVoorkeur): boolean {
-  return v.aan;
+/** Zuivere beslisregel: mag er bewogen worden? Zowel de eigen schakelaar als het OS moeten beweging toestaan. */
+export function animatieToegestaan(v: AnimatieVoorkeur, minderBeweging = systeemWilMinderBeweging()): boolean {
+  return v.aan && !minderBeweging;
 }
 
-/** Mag er nu bewogen worden? Alleen de schakelaar *Animaties*; de OS-instelling telt niet mee. */
+/** Mag er nu bewogen worden? Combineert de eigen schakelaar *Animaties* met `prefers-reduced-motion: reduce`. */
 export function useAnimatieVoorkeur(): boolean {
-  return animatieToegestaan(useAnimatieInstellingen());
+  const v = useAnimatieInstellingen();
+  const minder = useMinderBeweging();
+  return animatieToegestaan(v, minder);
 }
 
 /** Zet de voorkeur op `<html>` bij het opstarten en bij wijziging (ook vanuit een ander tabblad). */

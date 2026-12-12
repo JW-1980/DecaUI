@@ -128,7 +128,7 @@ export function Gegevenslijst({
         aria-label="Gegevens worden geladen"
       >
         {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="h-5 animate-pulse rounded-sm bg-surface-container" />
+          <div key={i} className="h-5 animate-pulse motion-reduce:animate-none rounded-sm bg-surface-container" />
         ))}
       </div>
     );
@@ -157,7 +157,7 @@ export function Gegevenslijst({
             className={`${rij} ${opvulling} ${item.className ?? ""} ${lijn} ${totaalrij}`}
           >
             <dt className="m-0 min-w-0 text-body-md text-on-surface-variant">{item.term}</dt>
-            <dd className={`m-0 flex min-w-0 flex-wrap items-center gap-2 ${uitlijning === "naast" ? "justify-end" : "justify-start"}`}>
+            <dd className={`m-0 flex min-w-0 max-w-full flex-wrap items-center gap-2 ${uitlijning === "naast" ? "justify-end" : "justify-start"}`}>
               {leeg ? (
                 item.status ? null : (
                   <span data-leeg="">
@@ -171,7 +171,7 @@ export function Gegevenslijst({
                 )
               ) : (
                 <span
-                  className={`min-w-0 break-words text-title-sm text-on-surface ${item.bedrag ? `whitespace-nowrap font-mono tabular-nums ${uitlijning === "kolommen" ? "" : "text-right"}` : ""} ${
+                  className={`min-w-0 max-w-full break-words [overflow-wrap:anywhere] text-title-sm text-on-surface ${item.bedrag ? `whitespace-nowrap font-mono tabular-nums ${uitlijning === "kolommen" ? "" : "text-right"}` : ""} ${
                     item.mono && !item.bedrag ? "font-mono tabular-nums" : ""
                   } ${item.waardeKlasse ?? ""}`}
                 >

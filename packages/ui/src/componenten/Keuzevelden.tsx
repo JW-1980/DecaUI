@@ -4,6 +4,16 @@ import { VeldUitlegKnop, type VeldUitlegInhoud } from "./VeldUitleg";
 
 interface KeuzeBasis {
   label: ReactNode;
+  /** Verberg de labeltekst visueel (bijv. in een tabelcel met kolomkop); blijft voor schermlezers bestaan. */
+  labelZichtbaar?: boolean;
+  /** Optionele eigen opmaak van de labelrij (bijv. een sterknop of kaartoptie). */
+  labelClassName?: string;
+  /** Optioneel decoratief pictogram of inhoud naast/in plaats van de zichtbare tekst. */
+  kinderen?: ReactNode;
+  /** Verberg het standaard radiovakje visueel (`sr-only`), bijv. als `kinderen` de keuzestand toont. */
+  verbergRondje?: boolean;
+  /** `kaart`: de hele kaart (inclusief `kinderen`, label en `hulptekst`) is één aanklikbaar `<label>` zonder afbreking midden in woorden. */
+  variant?: "standaard" | "kaart";
   hulptekst?: ReactNode;
   /** Nederlandse foutmelding, gekoppeld via `aria-describedby` (UI-spec §8). */
   fout?: string | null;
@@ -39,22 +49,67 @@ function Toelichting({ id, hulptekst, fout }: { id: string; hulptekst?: ReactNod
 type KeuzeInvoer = KeuzeBasis & Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "id" | "role">;
 
 function KeuzeVeld({ props, invoerRef }: { props: KeuzeInvoer; invoerRef: Ref<HTMLInputElement> }) {
-  const { label, hulptekst, fout, id: eigenId, className = "", ...rest } = props;
+  const { label, labelZichtbaar = true, labelClassName, kinderen, verbergRondje = false, variant = "standaard", hulptekst, fout, id: eigenId, className = "", ...rest } = props;
   const gegenereerd = useId();
   const id = eigenId ?? gegenereerd;
+  if (variant === "kaart") {
+    const kaartKlassen =
+      labelClassName ??
+      "flex min-h-11 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-md border border-outline bg-surface-container-lowest p-3 text-center transition-colors hover:bg-surface-container-low has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary has-[:disabled]:cursor-not-allowed has-[:disabled]:text-on-disabled";
+    return (
+      <label htmlFor={id} className={`${kaartKlassen} ${className}`.trim()}>
+        {kinderen}
+        <span className="flex items-center justify-center gap-2">
+          <input
+            ref={invoerRef}
+            id={id}
+            type="radio"
+            {...rest}
+            aria-labelledby={labelZichtbaar ? `${id}-titel` : undefined}
+            aria-invalid={fout ? true : rest["aria-invalid"]}
+            aria-describedby={beschrijving(id, hulptekst, fout, rest["aria-describedby"])}
+            className={verbergRondje ? "sr-only" : "anim-radio size-5 shrink-0 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary disabled:cursor-not-allowed"}
+          />
+          {labelZichtbaar ? (
+            <span id={`${id}-titel`} className="whitespace-nowrap text-body-md text-on-surface">
+              {label}
+            </span>
+          ) : (
+            <span className="sr-only">{label}</span>
+          )}
+        </span>
+        {hulptekst ? (
+          <span id={`${id}-hulp`} className="text-body-sm text-on-surface-variant">
+            {hulptekst}
+          </span>
+        ) : null}
+        {fout ? <VeldFout id={id} fout={fout} /> : null}
+      </label>
+    );
+  }
+  const rijKlassen =
+    labelClassName ??
+    (labelZichtbaar
+      ? rij
+      : "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center has-[:disabled]:cursor-not-allowed has-[:disabled]:text-on-disabled");
   return (
-    <div className={className}>
-      <label htmlFor={id} className={rij}>
+    <div className={className || undefined}>
+      <label htmlFor={id} className={rijKlassen}>
         <input
           ref={invoerRef}
           id={id}
           type="radio"
-          aria-invalid={fout ? true : undefined}
           {...rest}
+          aria-invalid={fout ? true : rest["aria-invalid"]}
           aria-describedby={beschrijving(id, hulptekst, fout, rest["aria-describedby"])}
-          className={`anim-radio ${vakje}`}
+          className={verbergRondje ? "sr-only" : `anim-radio ${vakje}`}
         />
-        <span className="min-w-0 text-body-md text-on-surface [overflow-wrap:anywhere]">{label}</span>
+        {kinderen}
+        {labelZichtbaar ? (
+          <span className="min-w-0 text-body-md text-on-surface [overflow-wrap:anywhere]">{label}</span>
+        ) : (
+          <span className="sr-only">{label}</span>
+        )}
       </label>
       <Toelichting id={id} hulptekst={hulptekst} fout={fout} />
     </div>

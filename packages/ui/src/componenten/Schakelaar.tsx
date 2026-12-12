@@ -53,21 +53,30 @@ export function Schakelaar({
   const uit = disabled || bezig;
   const spoor = (
     <span aria-hidden="true" className="flex shrink-0 items-center gap-2">
-      <span className="relative inline-grid min-w-[2.6em] text-right text-body-sm" data-stand="">
+      {/* Zonder standtekst geen lege kolom: anders springt een inline schakelaar in. */}
+      {standTekst[0] || standTekst[1] ? (
         <span
-          className={`anim-schakelaar-stand [grid-area:1/1] text-on-surface-variant ${aan ? "-translate-y-1.5 opacity-0" : "translate-y-0 opacity-100"}`}
+          className="relative inline-grid min-w-[2.6em] text-right text-body-sm"
+          data-stand=""
         >
-          {standTekst[0]}
+          <span
+            className={`anim-schakelaar-stand [grid-area:1/1] text-on-surface-variant ${aan ? "-translate-y-1.5 opacity-0" : "translate-y-0 opacity-100"}`}
+          >
+            {standTekst[0]}
+          </span>
+          <span
+            className={`anim-schakelaar-stand [grid-area:1/1] font-semibold text-primary ${aan ? "translate-y-0 opacity-100" : "translate-y-1.5 opacity-0"}`}
+          >
+            {standTekst[1]}
+          </span>
         </span>
-        <span
-          className={`anim-schakelaar-stand [grid-area:1/1] font-semibold text-primary ${aan ? "translate-y-0 opacity-100" : "translate-y-1.5 opacity-0"}`}
-        >
-          {standTekst[1]}
-        </span>
-      </span>
+      ) : null}
       <span
-        className={`relative inline-flex h-6 w-11 items-center rounded-full border-2 transition-colors duration-150 ${
-          aan ? "border-primary bg-primary" : "border-outline bg-surface-container-high"
+        // Uitgeschakeld vervaagt alleen het spoor; label en standtekst houden hun volle contrast (≥ 4,5:1, NEW-8).
+        className={`relative inline-flex h-6 w-11 items-center rounded-full border-2 transition-colors duration-150 ${uit ? "opacity-60" : ""} ${
+          aan
+            ? "border-primary bg-primary"
+            : "border-outline bg-surface-container-high"
         }`}
       >
         <span
@@ -77,7 +86,14 @@ export function Schakelaar({
     </span>
   );
   const tekst = (
-    <span id={`${id}-label`} className={labelVerborgen ? "sr-only" : "min-w-0 flex-1 text-left text-body-md [overflow-wrap:anywhere]"}>
+    <span
+      id={`${id}-label`}
+      className={
+        labelVerborgen
+          ? "sr-only"
+          : "min-w-0 flex-1 text-left text-body-md [overflow-wrap:anywhere]"
+      }
+    >
       {label}
     </span>
   );
@@ -90,12 +106,16 @@ export function Schakelaar({
         aria-checked={aan}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabel ? undefined : `${id}-label`}
-        aria-describedby={[uitleg ? `${id}-uitleg` : null, extraBeschrijving ?? null].filter(Boolean).join(" ") || undefined}
+        aria-describedby={
+          [uitleg ? `${id}-uitleg` : null, extraBeschrijving ?? null]
+            .filter(Boolean)
+            .join(" ") || undefined
+        }
         aria-busy={bezig || undefined}
         aria-disabled={uit || undefined}
         disabled={uit}
         onClick={() => onWijzig(!aan)}
-        className="flex min-h-11 w-full items-center gap-3 rounded-md border-0 bg-transparent px-1 py-1.5 text-on-surface focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-secondary disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex min-h-11 w-full items-center gap-3 rounded-md border-0 bg-transparent px-1 py-1.5 text-on-surface focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-secondary disabled:cursor-not-allowed"
       >
         {indeling === "rij" ? (
           <>
@@ -110,7 +130,10 @@ export function Schakelaar({
         )}
       </button>
       {uitleg ? (
-        <p id={`${id}-uitleg`} className="px-1 text-body-sm text-on-surface-variant">
+        <p
+          id={`${id}-uitleg`}
+          className="px-1 text-body-sm text-on-surface-variant"
+        >
           {uitleg}
         </p>
       ) : null}

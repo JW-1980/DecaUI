@@ -35,13 +35,19 @@ export type CodeveldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "id" | "
    * Eén groep per vakje in een raster in plaats van één veld, bijvoorbeeld `{ aantal: 8, grootte: 4, controle: 4 }` voor
    * acht groepen van vier plus een controlegroep. De waarde blijft één tekst zonder scheidingstekens. Een hele code
    * plakken (langer dan het vakje) verdeelt hem over de groepen; het volgende vakje krijgt de focus zodra er één vol is;
-   * Backspace in een leeg vakje gaat naar het vorige. Bij groepen toont het veld geen foutregel: zie `ongeldig`.
+   * Backspace in een leeg vakje gaat naar het vorige. Bij groepen wordt `fout` aan de groep gekoppeld via `aria-describedby`
+   * en `VeldFout`; met `ongeldig` zonder `fout` toont het veld geen foutregel.
    */
   groepen?: CodeGroepen;
   /** Label van groep n bij `groepen` (standaard "Groep n"). */
   groepLabel?: (nummer: number) => string;
   /** Label van de controlegroep (standaard "Controlegroep"). */
   controleLabel?: string;
+  /**
+   * Zet alle vakjes van `groepen` naast elkaar op één rij met gecentreerde hoofdcijfers en
+   * schermlezerlabels (`sr-only`), bijvoorbeeld voor een zescijferige TOTP-verificatiecode op mobiel.
+   */
+  vakjesOpEenRij?: boolean;
   /**
    * Alleen de foutstand: een rode rand en `aria-invalid`, zonder eigen tekst. De melding komt van de aanroeper. Bij
    * `groepen` mag het een lijst van groepnummers zijn (vanaf 0; de controlegroep is de laatste) om alleen die vakjes te
@@ -132,7 +138,7 @@ function useVolledigMelding(value: string, lengte: number, disabled: boolean | u
 }
 
 const VAK_KLASSEN =
-  "min-h-11 rounded-md border border-outline bg-surface-container-lowest px-3 font-mono text-title-lg text-on-surface placeholder:text-on-surface-variant focus-visible:outline-2 focus-visible:outline-secondary aria-invalid:border-2 aria-invalid:border-error aria-invalid:bg-status-kritiek-vlak disabled:cursor-not-allowed";
+  "min-h-11 rounded-md border border-outline bg-surface-container-lowest px-3 font-mono text-title-lg text-on-surface placeholder:text-placeholder transition-shadow duration-150 focus-visible:outline-2 focus-visible:outline-secondary focus-visible:shadow-[0_0_0_3px_var(--immersie-gloed)] aria-invalid:border-2 aria-invalid:border-error aria-invalid:bg-status-kritiek-vlak disabled:cursor-not-allowed [.animaties-uit_&]:transition-none";
 
 /**
  * Invoerveld voor een code (tweede factor, verse code, inlogcode, herstelsleutel). Standaard één veld voor een cijfercode:
@@ -163,6 +169,8 @@ const EnkelCodeveld = forwardRef<HTMLInputElement, CodeveldProps>(function Enkel
     groepLabel: _groepLabel,
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     controleLabel: _controleLabel,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    vakjesOpEenRij: _vakjesOpEenRij,
     ongeldig,
     onVolledig,
     hulptekst,
@@ -171,6 +179,7 @@ const EnkelCodeveld = forwardRef<HTMLInputElement, CodeveldProps>(function Enkel
     name = "code",
     disabled,
     "aria-describedby": doorgegeven,
+    "aria-invalid": doorgegevenOngeldig,
     ...rest
   },
   ref,
@@ -183,7 +192,7 @@ const EnkelCodeveld = forwardRef<HTMLInputElement, CodeveldProps>(function Enkel
   const foutstand = Boolean(fout) || ongeldig === true || (Array.isArray(ongeldig) && ongeldig.length > 0);
 
   return (
-    <div className={className}>
+    <div className={className} data-immersief="invoerhulp">
       <div className="mb-1 flex items-baseline justify-between gap-2">
         <label htmlFor={id} className="block text-label-md text-on-surface">
           {label}
@@ -192,6 +201,7 @@ const EnkelCodeveld = forwardRef<HTMLInputElement, CodeveldProps>(function Enkel
         <VeldFoutBadge fout={fout} />
       </div>
       <input
+        {...rest}
         ref={ref}
         id={id}
         name={name}
@@ -205,7 +215,7 @@ const EnkelCodeveld = forwardRef<HTMLInputElement, CodeveldProps>(function Enkel
         maxLength={lengte}
         disabled={disabled}
         className={`w-full ${VAK_KLASSEN} tracking-[0.4em]`}
-        aria-invalid={foutstand ? true : undefined}
+        aria-invalid={foutstand ? true : doorgegevenOngeldig}
         aria-describedby={beschrijvingen.length ? beschrijvingen.join(" ") : undefined}
         value={value}
         onChange={(gebeurtenis) => onWaarde(normaliseerCode(gebeurtenis.target.value, tekenset, lengte))}
@@ -216,7 +226,6 @@ const EnkelCodeveld = forwardRef<HTMLInputElement, CodeveldProps>(function Enkel
           gebeurtenis.preventDefault();
           onWaarde(normaliseerCode(geplakt, tekenset, lengte));
         }}
-        {...rest}
       />
       {hulptekst ? (
         <p id={`${id}-hulp`} className="mt-1 text-body-sm text-on-surface-variant">
@@ -251,6 +260,7 @@ const GegroepeerdCodeveld = forwardRef<HTMLInputElement, CodeveldProps>(function
     groepen,
     groepLabel = (nummer) => `Groep ${nummer}`,
     controleLabel = "Controlegroep",
+    vakjesOpEenRij = false,
     ongeldig,
     onVolledig,
     hulptekst,
@@ -259,6 +269,9 @@ const GegroepeerdCodeveld = forwardRef<HTMLInputElement, CodeveldProps>(function
     name = "code",
     disabled,
     "aria-describedby": doorgegeven,
+    "aria-invalid": doorgegevenOngeldig,
+    "aria-label": groepsAriaLabel,
+    "aria-labelledby": groepsAriaLabelledBy,
     ...rest
   },
   ref,
@@ -330,29 +343,48 @@ const GegroepeerdCodeveld = forwardRef<HTMLInputElement, CodeveldProps>(function
   };
 
   const gemarkeerd = (index: number) => ongeldig === true || Boolean(fout) || (Array.isArray(ongeldig) && ongeldig.includes(index));
-  const beschrijvingen = [hulptekst ? `${id}-hulp` : null, doorgegeven].filter(Boolean).join(" ") || undefined;
+  const beschrijvingen = [hulptekst ? `${id}-hulp` : null, fout ? `${id}-fout` : null, doorgegeven].filter(Boolean).join(" ") || undefined;
   const laatste = groottes.length - 1;
   const heeftControle = Boolean(definitie.controle);
   // Zonder controlegroep en met een veelvoud van vier groepen (zoals 16 × 4 hex): vier per regel, op elke breedte gelijk.
   const vierPerRegel = !heeftControle && groottes.length % 4 === 0;
+  const rasterKlassen = vakjesOpEenRij
+    ? groottes.length === 6
+      ? "grid grid-cols-6 gap-2 py-1"
+      : "flex gap-2 py-1"
+    : vierPerRegel
+      ? "grid grid-cols-4 gap-x-2 gap-y-2 sm:gap-x-3"
+      : "grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-3";
 
   return (
-    <div className={className}>
-      <div role="group" aria-labelledby={`${id}-label`} aria-describedby={beschrijvingen} data-codeveld-groepen="">
-        <div className="mb-2 flex items-baseline justify-between gap-2">
-          <p id={`${id}-label`} className="block text-label-md text-on-surface">
+    <div className={className} data-immersief="invoerhulp">
+      <div
+        role="group"
+        aria-label={groepsAriaLabel}
+        aria-labelledby={groepsAriaLabel ? undefined : [groepsAriaLabelledBy, `${id}-label`].filter(Boolean).join(" ")}
+        aria-describedby={beschrijvingen}
+        data-codeveld-groepen=""
+      >
+        <div className={vakjesOpEenRij && !labelMeta && !fout ? "sr-only" : "mb-2 flex items-baseline justify-between gap-2"}>
+          <p id={`${id}-label`} className={vakjesOpEenRij ? "sr-only" : "block text-label-md text-on-surface"}>
             {label}
           </p>
-          {labelMeta ? <span className="text-label-sm text-on-surface-variant">{labelMeta}</span> : null}
+          <span className="flex items-center gap-2">
+            {labelMeta ? <span className="text-label-sm text-on-surface-variant">{labelMeta}</span> : null}
+            <VeldFoutBadge fout={fout} />
+          </span>
         </div>
-        <div className={vierPerRegel ? "grid grid-cols-4 gap-x-2 gap-y-2 sm:gap-x-3" : "grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-3"}>
+        <div className={rasterKlassen}>
           {groottes.map((grootte, index) => {
             const isControle = heeftControle && index === laatste;
             const vakLabel = isControle ? controleLabel : groepLabel(index + 1);
             const vakId = `${id}-${index}`;
             return (
-              <div key={index} className="min-w-0">
-                <label htmlFor={vakId} className="mb-1 block text-label-sm text-on-surface-variant">
+              <div key={index} className={vakjesOpEenRij ? "min-w-0 flex-1" : "min-w-0"}>
+                <label
+                  htmlFor={vakId}
+                  className={vakjesOpEenRij ? "sr-only" : "mb-1 block text-label-sm text-on-surface-variant"}
+                >
                   {vakLabel}
                 </label>
                 <input
@@ -372,8 +404,13 @@ const GegroepeerdCodeveld = forwardRef<HTMLInputElement, CodeveldProps>(function
                   maxLength={grootte}
                   size={grootte}
                   disabled={disabled}
-                  className={`w-full ${VAK_KLASSEN} tracking-[0.15em]`}
-                  aria-invalid={gemarkeerd(index) ? true : undefined}
+                  className={`w-full ${VAK_KLASSEN} ${
+                    vakjesOpEenRij
+                      ? "min-h-14 rounded-lg px-0 text-center font-code text-headline-md font-semibold tracking-normal"
+                      : "tracking-[0.15em]"
+                  }`}
+                  aria-invalid={gemarkeerd(index) ? true : doorgegevenOngeldig}
+                  aria-describedby={beschrijvingen}
                   value={delen[index] ?? ""}
                   onChange={(gebeurtenis) => verandering(index, gebeurtenis.target.value)}
                   onPaste={(gebeurtenis) => plakken(index, gebeurtenis)}
@@ -389,6 +426,7 @@ const GegroepeerdCodeveld = forwardRef<HTMLInputElement, CodeveldProps>(function
           {hulptekst}
         </p>
       ) : null}
+      {fout ? <VeldFout id={id} fout={fout} /> : null}
     </div>
   );
 });

@@ -154,9 +154,9 @@ export const Zoekveld = forwardRef<HTMLInputElement, ZoekveldProps>(function Zoe
               onKlaar?.(waarde);
             }
           }}
-          className="min-h-11 min-w-0 flex-1 appearance-none border-0 bg-transparent px-1 text-body-lg text-inherit placeholder:text-on-surface-variant focus:outline-none disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden"
+          className="min-h-11 min-w-0 flex-1 appearance-none border-0 bg-transparent px-1 text-body-lg text-inherit placeholder:text-placeholder focus:outline-none disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden"
         />
-        {bezig ? <span aria-hidden="true" data-bezig="" className="mr-3 size-4 shrink-0 animate-spin rounded-full border-2 border-outline-variant border-t-primary" /> : null}
+        {bezig ? <span aria-hidden="true" data-bezig="" className="mr-3 size-4 shrink-0 animate-spin motion-reduce:animate-none rounded-full border-2 border-outline-variant border-t-primary" /> : null}
         {aantalResultaten !== null && !disabled && !bezig ? (
           <span
             key={aantalResultaten}

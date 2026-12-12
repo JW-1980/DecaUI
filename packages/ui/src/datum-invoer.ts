@@ -68,6 +68,14 @@ export function maskeerDatumInvoer(invoer: string): string {
   const cijfers = invoer.replace(/\D/g, "").slice(0, 8);
   if (cijfers.length <= 2) return cijfers;
   if (cijfers.length <= 4) return `${cijfers.slice(0, 2)}-${cijfers.slice(2)}`;
+  if (cijfers.length === 8) {
+    const isoJaar = Number(cijfers.slice(0, 4));
+    const isoMaand = Number(cijfers.slice(4, 6));
+    const isoDag = Number(cijfers.slice(6, 8));
+    if (geldig(isoJaar, isoMaand, isoDag)) {
+      return `${cijfers.slice(6, 8)}-${cijfers.slice(4, 6)}-${cijfers.slice(0, 4)}`;
+    }
+  }
   return `${cijfers.slice(0, 2)}-${cijfers.slice(2, 4)}-${cijfers.slice(4)}`;
 }
 

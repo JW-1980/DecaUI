@@ -15,11 +15,11 @@ export function UitklapVlak({ id, open, children, className = "" }: { id: string
     <div
       id={id}
       data-open={open ? "" : undefined}
-      className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.2,0,0,1)] ${ZONDER_BEWEGING} ${
-        open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+      className={`grid origin-top transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.2,0,0,1)] ${ZONDER_BEWEGING} ${
+        open ? "grid-rows-[1fr] translate-y-0 opacity-100" : "grid-rows-[0fr] -translate-y-1 opacity-0"
       } ${className}`}
     >
-      <div className={`min-h-0 overflow-hidden transition-[visibility] duration-200 ${ZONDER_BEWEGING} ${open ? "visible" : "invisible"}`}>{children}</div>
+      <div className={`min-h-0 overflow-hidden ${open ? "visible" : "invisible"}`}>{children}</div>
     </div>
   );
 }

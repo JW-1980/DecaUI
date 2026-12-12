@@ -8371,6 +8371,102 @@
           "sterkte": "subtiel"
         }
       }
+    },
+    "lijstregel": {
+      "standaard": "Zijstreep bij aanwijzen",
+      "accent": null,
+      "reden": "Een subtiele aanwijsmarkering verbindt het label links met het getal of statuslabel rechts zonder onrust in kaartlijsten (familie aanwijzen).",
+      "gelijktrekken": "De optionele voortgangsbalk erft Voortgangsbalk met scaleX.",
+      "varianten": {
+        "Zijstreep bij aanwijzen": {
+          "familie": "aanwijzen",
+          "rol": "functioneel",
+          "sterkte": "subtiel"
+        },
+        "Voortgang met scaleX": {
+          "familie": "vulling",
+          "rol": "functioneel",
+          "sterkte": "subtiel"
+        },
+        "Getal tikt bij wijziging": {
+          "familie": "getal",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Statuswissel op de regel": {
+          "familie": "toestand",
+          "rol": "functioneel",
+          "sterkte": "geen"
+        },
+        "Getrapt verschijnen": {
+          "familie": "inhoud-verschijnt",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Doorklikregel met pijl": {
+          "familie": "aanwijzen",
+          "rol": "functioneel",
+          "sterkte": "subtiel"
+        },
+        "Toelichting klapt open": {
+          "familie": "uitklappen",
+          "rol": "ondersteunend",
+          "sterkte": "geen"
+        },
+        "Compacte dichtheid": {
+          "familie": "invoerhulp",
+          "rol": "functioneel",
+          "sterkte": "geen"
+        }
+      }
+    },
+    "onderbalk": {
+      "standaard": "Fysieke druk",
+      "accent": null,
+      "reden": "Navigatie die vaak wordt bediend krijgt alleen de rustige drukterugkoppeling van PodiumNext; geen beweging die blijft lopen.",
+      "gelijktrekken": "Het gevulde vlak van het huidige scherm volgt de stip-en-vlakregel van de zijbalk.",
+      "varianten": {
+        "Groeiend vlak": {
+          "familie": "actieve-plek",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Optillen bij aanwijzen": {
+          "familie": "optillen",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Fysieke druk": {
+          "familie": "optillen",
+          "rol": "functioneel",
+          "sterkte": "subtiel"
+        },
+        "Zacht vlak bij aanwijzen": {
+          "familie": "aanwijzen",
+          "rol": "functioneel",
+          "sterkte": "geen"
+        },
+        "Teller op Scannen": {
+          "familie": "getal",
+          "rol": "functioneel",
+          "sterkte": "geen"
+        },
+        "Gloed op Code": {
+          "familie": "aandacht",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Rustige labels": {
+          "familie": "invoerhulp",
+          "rol": "ondersteunend",
+          "sterkte": "geen"
+        },
+        "Veilige zone": {
+          "familie": "invoerhulp",
+          "rol": "functioneel",
+          "sterkte": "geen"
+        }
+      }
     }
   }
 }

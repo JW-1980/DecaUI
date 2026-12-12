@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { isModaleDialoogOpen } from "./Dialoog";
 import { Knop } from "./Knop";
 import { toonIcoon, type Toon } from "./Status";
 
@@ -76,6 +77,16 @@ export function useToast(): ToastHouderContext {
   return context;
 }
 
+/**
+ * Zorgt dat `children` binnen een {@link ToastHouder} staan: hergebruikt een al aanwezige houder hoger
+ * in de boom en plaatst er alleen één wanneer die ontbreekt (bijv. in losse componenttests).
+ */
+export function MetToastHouder({ children }: { children: ReactNode }) {
+  const bestaand = useContext(Context);
+  if (bestaand) return <>{children}</>;
+  return <ToastHouder>{children}</ToastHouder>;
+}
+
 export interface ToastHouderProps {
   children: ReactNode;
   /** Standaard rechtsonder op desktop; onder een sm-breedte altijd onderaan. */
@@ -116,7 +127,7 @@ function inBewerkbaarVeld(doel: EventTarget | null): boolean {
 /** Binnen of tijdens een open dialoog geen domein-undo. */
 function dialoogOpen(doel: EventTarget | null): boolean {
   if (doel instanceof HTMLElement && doel.closest("dialog, [role='dialog'], [role='alertdialog']")) return true;
-  return Boolean(document.querySelector("dialog[open], [role='dialog'][aria-modal='true'], [role='alertdialog']"));
+  return isModaleDialoogOpen();
 }
 
 interface Timer {

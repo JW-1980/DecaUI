@@ -108,7 +108,7 @@ export function BannerKaart({
       role="note"
       aria-label={`${label}: ${titel}`}
       // 730 px = 728 px beeld + 2 x 1 px rand: het beeld krijgt de volle ontwerpbreedte (UI-spec §5.9b).
-      className={`anim-tip w-full max-w-[730px] overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface shadow-none ${className}`}
+      className={`anim-tip w-full max-w-[730px] overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface shadow-none print:hidden ${className}`}
     >
       <span className="block px-4 pb-2 pt-3 text-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
         {label}

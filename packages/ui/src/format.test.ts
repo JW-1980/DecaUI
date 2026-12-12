@@ -6,14 +6,18 @@ import {
   OngeldigGetal,
   formatBedrag,
   formatBedragInValuta,
+  formatBedragInValutaVoorLocale,
+  formatBedragVoorLocale,
   formatDatum,
   formatDatumTijd,
   formatDatumVanTijdstip,
+  formatDatumVoorLocale,
   formatGetal,
   formatGrootte,
   formatPercentage,
   formatPercentageDecimaal,
   groepeerPerVier,
+  localeVoorRegioEnTaal,
 } from "./format";
 
 describe("formatBedrag", () => {
@@ -148,5 +152,31 @@ describe("groepeerPerVier", () => {
 
   it("negeert bestaande witruimte, zodat een geplakte sleutel niet dubbel gespatieerd raakt", () => {
     expect(groepeerPerVier(" JBSW Y3DP\nEHPK\t3PXP ")).toBe("JBSW Y3DP EHPK 3PXP");
+  });
+});
+
+describe("localeVoorRegioEnTaal en locale-opmaak", () => {
+  it("kiest de juiste locale voor NL, BE, DE en EU", () => {
+    expect(localeVoorRegioEnTaal("NL", "nl")).toBe("nl-NL");
+    expect(localeVoorRegioEnTaal("BE", "nl")).toBe("nl-BE");
+    expect(localeVoorRegioEnTaal("BE", "fr")).toBe("fr-BE");
+    expect(localeVoorRegioEnTaal("DE", "de")).toBe("de-DE");
+    expect(localeVoorRegioEnTaal("EU", "en")).toBe("en-GB");
+  });
+
+  it("formatteert bedragen per locale zonder afronding", () => {
+    expect(formatBedragVoorLocale("1234.5", "nl-NL")).toBe(`€${NBSP}1.234,50`);
+    expect(formatBedragVoorLocale("1234.5", "de-DE")).toBe(`1.234,50${NBSP}€`);
+    expect(formatBedragVoorLocale("1234.5", "en-GB")).toBe(`€${NBSP}1,234.50`);
+    expect(formatBedragVoorLocale("1234.5", "fr-BE")).toMatch(/^1[\u00a0\u202f ]234,50\u00a0€$/);
+    expect(formatBedragVoorLocale("1.2345", "de-DE")).toBe(`1,2345${NBSP}€`);
+    expect(formatBedragInValutaVoorLocale("1234.5", "USD", "en-GB")).toBe(`USD${NBSP}1,234.50`);
+  });
+
+  it("formatteert kalenderdatums per locale", () => {
+    expect(formatDatumVoorLocale("2026-10-16", "nl-NL")).toBe("16-10-2026");
+    expect(formatDatumVoorLocale("2026-10-16", "de-DE")).toBe("16.10.2026");
+    expect(formatDatumVoorLocale("2026-10-16", "fr-BE")).toBe("16/10/2026");
+    expect(formatDatumVoorLocale("2026-10-16", "en-GB")).toBe("16/10/2026");
   });
 });

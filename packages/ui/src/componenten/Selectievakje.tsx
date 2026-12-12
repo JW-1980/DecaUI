@@ -51,7 +51,7 @@ export const Selectievakje = forwardRef<HTMLInputElement, SelectievakjeProps>(fu
         aria-invalid={fout ? true : undefined}
         {...rest}
         aria-describedby={beschrevenDoor || undefined}
-        className="peer absolute left-0 top-2.5 m-0 size-6 cursor-[inherit] opacity-0"
+        className="peer absolute inset-y-0 left-0 m-0 min-h-11 w-11 cursor-[inherit] opacity-0"
       />
       <span
         aria-hidden="true"

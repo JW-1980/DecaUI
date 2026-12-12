@@ -37,9 +37,9 @@ describe("Wizard", () => {
         <p>Inhoud</p>
       </Wizard>,
     );
-    await gebruiker.click(screen.getByRole("button", { name: /1\. Een/ }));
+    await gebruiker.click(screen.getByRole("button", { name: "Een (afgerond)" }));
     expect(kies).toHaveBeenCalledWith(1);
-    expect(screen.getByRole("button", { name: /3\. Drie/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Drie (nog niet afgerond)" })).toBeDisabled();
   });
 
   it("maakt de actieve stap herkenbaar voor een schermlezer", () => {

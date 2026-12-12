@@ -1,4 +1,5 @@
 import { useId, useState, type ReactNode } from "react";
+import { useImmersieVariant, type ImmersiefOptie } from "../animaties/immersie";
 import { Kaart } from "./Kaart";
 import { Uitklapkop } from "./Uitklapkop";
 
@@ -24,6 +25,8 @@ export interface UitklapperProps {
    * paneel blijft dan onzichtbaar voor schermlezers en de tabvolgorde. Standaard staat een dicht paneel niet in de pagina.
    */
   dichtInDom?: boolean;
+  /** Per-scherm of expliciete opt-in voor immersieve uitklappervariant (`uitklapper·1`, `uitklapper·2`). */
+  immersief?: ImmersiefOptie;
   className?: string;
   children: ReactNode;
 }
@@ -43,9 +46,11 @@ export function Uitklapper({
   alsKaart = false,
   paneelId,
   dichtInDom = false,
+  immersief,
   className = "",
   children,
 }: UitklapperProps) {
+  const immersieVariant = useImmersieVariant("uitklapper", immersief);
   const [eigenOpen, setEigenOpen] = useState(standaardOpen);
   const gecontroleerd = gecontroleerdOpen !== undefined;
   const open = gecontroleerd ? gecontroleerdOpen : eigenOpen;
@@ -57,17 +62,24 @@ export function Uitklapper({
     onOpenChange?.(volgend);
   };
   const inhoud = (
-    <>
-      <Uitklapkop open={open} paneelId={id} meta={meta} kopNiveau={kopNiveau} onClick={wissel}>
+    <div data-immersief={immersief === false ? undefined : (immersieVariant ?? "uitklappen")}>
+      <Uitklapkop open={open} paneelId={id} meta={meta} kopNiveau={kopNiveau} immersief={immersief !== false} onClick={wissel}>
         {titel}
       </Uitklapkop>
       {open || dichtInDom ? (
-        <div id={id} hidden={!open} className={alsKaart ? "anim-uitklap mt-2 space-y-3" : "anim-uitklap pt-1"}>
-          {children}
+        <div
+          data-uitklap-inhoud=""
+          className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.2,0,0,1)] [.animaties-uit_&]:transition-none ${
+            open ? "grid-rows-[1fr] opacity-100 starting:grid-rows-[0fr] starting:opacity-0" : "grid-rows-[0fr] opacity-0"
+          }`}
+        >
+          <div id={id} hidden={!open} className={`min-h-0 overflow-hidden ${alsKaart ? "mt-2 space-y-3" : "pt-1"}`}>
+            {children}
+          </div>
         </div>
       ) : null}
-    </>
+    </div>
   );
-  if (alsKaart) return <Kaart className={className}>{inhoud}</Kaart>;
+  if (alsKaart) return <Kaart className={`${open ? "border-[var(--immersie-rand)] " : ""}${className}`.trim()}>{inhoud}</Kaart>;
   return <div className={className}>{inhoud}</div>;
 }

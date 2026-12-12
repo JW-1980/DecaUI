@@ -1,5 +1,5 @@
 import type { AiBestemmingLabel, AiFunctieCode, AiKnopToestand } from "../contracten";
-import { AlertTriangle, ArrowRight, Check, Clock, CloudOff, Loader2, Lock, MapPin, ShieldCheck, ShieldOff, Sparkles, UserLock, WandSparkles, X } from "lucide-react";
+import { AlertTriangle, ArrowRight, Check, Clock, CloudOff, Loader2, Lock, MapPin, MessageCircleQuestion, ShieldCheck, ShieldOff, Sparkles, UserLock, WandSparkles, X } from "lucide-react";
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Voortgangsbalk } from "./Voortgangsbalk";
 
@@ -37,10 +37,10 @@ const TOESTANDEN: readonly AiKnopToestand[] = [
  * (`geen_recht`), of er is geen router omdat de app in de browser draait (`alleen_desktop`). Die
  * twee zijn geen "AI is nog niet ingesteld": dat zou een onware uitleg zijn (gap N3).
  */
-export type AiKnopweergave = AiKnopToestand | "geen_recht" | "alleen_desktop";
+export type AiKnopweergave = AiKnopToestand | "geen_recht" | "alleen_desktop" | "laden";
 
 /** De toestanden die alleen de client kent (zie `AiKnopweergave`). */
-export const AI_CLIENTTOESTANDEN: readonly AiKnopweergave[] = ["geen_recht", "alleen_desktop"];
+export const AI_CLIENTTOESTANDEN: readonly AiKnopweergave[] = ["geen_recht", "alleen_desktop", "laden"];
 
 /** Het adres van het AI-centrum in de app (route `instellingen/ai`). */
 export const AI_CENTRUM_HREF = "#/instellingen/ai";
@@ -64,6 +64,7 @@ export function linkTekst(toestand: AiKnopweergave, magAiInstellen = true): stri
     case "geen_recht":
     case "uit_voor_rol":
     case "alleen_desktop":
+    case "laden":
     case "bezig":
       return null;
     default:
@@ -126,6 +127,8 @@ export interface AiToverknopProps {
   alleenIcoon?: boolean;
   /** Compacte variant voor in een tabelregel; hetzelfde als `alleenIcoon`, met een kleinere knop. */
   compact?: boolean;
+  /** Toegankelijke naam van de voortgangsbalk; standaard "Voortgang van AI". */
+  voortgangLabel?: string;
   /** Een voortgangsregel tijdens een lange taak. */
   voortgang?: { percentage: number | null; tekst?: string };
   /** Welke gegevens de AI-taak gebruikt; verschijnt in het waarom-venster. */
@@ -148,6 +151,11 @@ export interface AiToverknopProps {
    * bij "niet ingesteld" geen knop naar de instelpagina maar zegt zij wie het kan (AI-KNOP-4).
    */
   magAiInstellen?: boolean;
+  /**
+   * Of een klik op een nog niet ingestelde knop het instelvenster op aanvraag opent en daarna de taak
+   * vervolgt (ONBOARD-SNEL-2). Alleen werkzaam als `magAiInstellen` ook geldt.
+   */
+  kanOpVraagInstellen?: boolean;
 }
 
 /** De kop, tekst en het icoon van het blok dat uitlegt waarom de knop niet werkt (AI-KNOP-4). */
@@ -200,15 +208,27 @@ function zin(tekst: string): string {
 export interface AiKnopOmgeving {
   magAiInstellen: boolean;
   terugval?: (functie: AiFunctieCode) => string | undefined;
+  kanOpVraagInstellen?: boolean;
+  onAiInstellen?: () => void;
+  /**
+   * AS-4 (docs/AI-STACK-SAMENHANG-FO.md): opent de assistent met deze functie als startvraag. De
+   * assistent stelt de vraag niet zelf; de gebruiker leest haar en kiest *Vraag stellen* (I6, I7).
+   * Zonder deze functie (geen assistent, geen recht) toont de uitleg het item niet.
+   */
+  onVraagAssistent?: (functie: AiFunctieCode, watAiDoet: string) => void;
+  /** Het adres van de assistent; standaard `#/assistent`. */
+  assistentHref?: string;
 }
 
-export const AiKnopContext = createContext<AiKnopOmgeving>({ magAiInstellen: true });
+export const AiToverknopContext = createContext<AiKnopOmgeving>({ magAiInstellen: true });
 
 /** De standaarduitleg per toestand (FO §12.2); de router mag hem overschrijven. */
 export function standaardUitleg(toestand: AiKnopweergave, watAiDoet: string): string {
   switch (toestand) {
     case "niet_ingesteld":
       return `Wat AI hier kan doen: ${watAiDoet}. AI is nog niet ingesteld.`;
+    case "laden":
+      return `Wat AI hier kan doen: ${watAiDoet}. De AI-instelling wordt gelezen.`;
     case "geen_recht":
       // AI-RBAC-1: het rolbrede recht is *AI — Assistent*; *AI — Modelbeheer* is het beheer van het model.
       return `Wat AI hier kan doen: ${watAiDoet}. Uw rol heeft in deze administratie geen recht om AI te gebruiken. Vraag de eigenaar of beheerder om het recht AI — Assistent.`;
@@ -243,6 +263,7 @@ export function AiToverknop({
   alleenIcoon = false,
   compact = false,
   voortgang,
+  voortgangLabel = "Voortgang van AI",
   gebruikteGegevens,
   onStart,
   onStop,
@@ -250,9 +271,11 @@ export function AiToverknop({
   aiCentrumHref = AI_CENTRUM_HREF,
   terugval: terugvalProp,
   magAiInstellen: magAiInstellenProp,
+  kanOpVraagInstellen: kanOpVraagInstellenProp,
 }: AiToverknopProps) {
-  const omgeving = useContext(AiKnopContext);
+  const omgeving = useContext(AiToverknopContext);
   const magAiInstellen = magAiInstellenProp ?? omgeving.magAiInstellen;
+  const kanOpVraagInstellen = magAiInstellen && (kanOpVraagInstellenProp ?? omgeving.kanOpVraagInstellen ?? false);
   const terugval = terugvalProp ?? omgeving.terugval?.(functie);
   const id = useId();
   const iconOnly = alleenIcoon || compact;
@@ -280,13 +303,99 @@ export function AiToverknop({
     const el = uitlegVak.current;
     if (!(open || toonStappen) || !el) return;
     el.style.left = "0px";
+    el.style.top = "";
+    el.style.bottom = "";
+    el.style.maxHeight = "";
+    el.style.overflowY = "";
+    el.dataset.boven = "";
+    el.dataset.blad = "";
+    el.dataset.scrolt = "";
+    el.dataset.naast = "";
+    el.style.paddingBottom = "";
+    el.style.position = "";
+    el.style.right = "";
+    el.style.width = "";
     const marge = 16;
     const r = el.getBoundingClientRect();
-    const breedte = document.documentElement.clientWidth || window.innerWidth;
+    // PODIUMNEXT-1: de grens is het eerste omhullende element dat afknipt (het podium scrolt zelf), anders het venster.
+    let grens = { left: 0, top: 0, right: document.documentElement.clientWidth || window.innerWidth, bottom: document.documentElement.clientHeight || window.innerHeight };
+    for (let ouder = el.parentElement; ouder; ouder = ouder.parentElement) {
+      const stijl = getComputedStyle(ouder);
+      if (/(auto|scroll|hidden|clip)/.test(`${stijl.overflowX}${stijl.overflowY}`)) {
+        const o = ouder.getBoundingClientRect();
+        grens = { left: Math.max(grens.left, o.left), top: Math.max(grens.top, o.top), right: Math.min(grens.right, o.right), bottom: Math.min(grens.bottom, o.bottom) };
+        break;
+      }
+    }
+    // Vaste balken van de schil (statusbalk onder, kopband boven) liggen niet om de knop heen maar bedekken
+    // wel het venster: hun rand telt ook als grens (grafische review PODIUMNEXT-1, popover onder de statusbalk).
+    const knop = el.parentElement?.getBoundingClientRect();
+    if (knop) {
+      // De plakkende paginakop telt mee: de uitleg bedekt de pagina-acties niet als er onder de knop ruimte is (F-J).
+      for (const balk of Array.from(document.querySelectorAll<HTMLElement>('[data-weergave="statusbalk"], [data-weergave="balk"], [data-paginakop]'))) {
+        const b = balk.getBoundingClientRect();
+        if (b.height === 0 || b.width === 0) continue;
+        if (b.top >= knop.bottom) grens.bottom = Math.min(grens.bottom, b.top);
+        else if (b.bottom <= knop.top) grens.top = Math.max(grens.top, b.bottom);
+      }
+    }
+    // F-J (PODIUMNEXT-1): op een telefoon wordt de uitleg een blad onderaan over de volle breedte, boven de
+    // statusbalk; de hoofdactie (AI instellen) staat vast onderaan het blad en is zonder scrollen te zien.
+    const telefoon = typeof window.matchMedia === "function" && window.matchMedia("(max-width: 639.98px)").matches;
+    if (telefoon) {
+      const venster = document.documentElement.clientHeight || window.innerHeight;
+      let onder = 8;
+      for (const balk of Array.from(document.querySelectorAll<HTMLElement>('[data-weergave="statusbalk"]'))) {
+        const b = balk.getBoundingClientRect();
+        if (b.height > 0 && b.top < venster) onder = Math.max(onder, venster - b.top + 8);
+      }
+      el.dataset.blad = "ja";
+      el.dataset.scrolt = "ja";
+      el.style.position = "fixed";
+      el.style.left = "8px";
+      el.style.right = "8px";
+      el.style.width = "auto";
+      el.style.top = "auto";
+      el.style.bottom = `${onder}px`;
+      el.style.maxHeight = `${Math.floor(Math.min(venster * 0.7, venster - onder - 16))}px`;
+      el.style.overflowY = "auto";
+      return;
+    }
+    // R4-1: de uitleg blijft binnen het inhoudspaneel (de rand van het podium ligt 24 px binnen het scrollgebied).
+    const zijMarge = 24;
     let schuif = 0;
-    if (r.right > breedte - marge) schuif = breedte - marge - r.right;
-    if (r.left + schuif < marge) schuif = marge - r.left;
+    if (r.right > grens.right - zijMarge) schuif = grens.right - zijMarge - r.right;
+    if (r.left + schuif < grens.left + marge) schuif = grens.left + marge - r.left;
     el.style.left = `${schuif}px`;
+    if (!knop) return;
+    // Kies de kant met de meeste echte ruimte; past de uitleg daar niet, dan wordt zij zo hoog als die ruimte en scrolt zij.
+    const ruimteOnder = grens.bottom - marge - knop.bottom - 8;
+    const ruimteBoven = knop.top - 8 - grens.top - marge;
+    // R4-1: past de uitleg boven noch onder de knop, maar wel naast de knop (links ervan) binnen de hoogte van het
+    // venster, dan komt zij daar te staan: alles zichtbaar zonder scrollen en de pagina-acties blijven vrij.
+    const ouderVak = el.offsetParent instanceof HTMLElement ? el.offsetParent.getBoundingClientRect() : knop;
+    if (r.height > ruimteOnder && r.height > ruimteBoven && r.height <= grens.bottom - grens.top - 2 * marge && knop.left - 8 - r.width >= grens.left + marge) {
+      const bovenkant = Math.min(Math.max(knop.top + knop.height / 2 - r.height / 2, grens.top + marge), grens.bottom - marge - r.height);
+      el.style.left = `${knop.left - 8 - r.width - ouderVak.left}px`;
+      el.style.top = `${bovenkant - ouderVak.top}px`;
+      el.dataset.naast = "ja";
+      return;
+    }
+    const boven = r.height > ruimteOnder && ruimteBoven > ruimteOnder;
+    if (boven) {
+      el.style.top = "auto";
+      el.style.bottom = "100%";
+      el.dataset.boven = "ja";
+    }
+    const ruimte = Math.max(boven ? ruimteBoven : ruimteOnder, 120);
+    if (r.height > ruimte) {
+      el.style.maxHeight = `${Math.floor(ruimte)}px`;
+      el.style.overflowY = "auto";
+      // N7 (herstelronde 4): ook op een breed scherm blijven de acties zichtbaar als de uitleg scrolt.
+      el.dataset.scrolt = "ja";
+      // Zonder onderste opvulling plakt het actieblok echt tegen de onderrand; er schuift geen tekst onder door.
+      el.style.paddingBottom = "0px";
+    }
   }, [open, toonStappen]);
 
   useEffect(() => {
@@ -302,7 +411,7 @@ export function AiToverknop({
   }, [toestand]);
 
 
-  const kan = isUitvoerbaar(toestand);
+  const kan = isUitvoerbaar(toestand) || (toestand === "niet_ingesteld" && kanOpVraagInstellen);
   // Tijdens een taak is er geen toelichting; in elke andere toestand wel, ook als de knop werkt:
   // dan noemt hij wat AI doet en waar de gegevens heen gaan (FO §4.2.3, §12.2 rij Ingeschakeld).
   const heeftUitleg = toestand !== "bezig";
@@ -353,7 +462,9 @@ export function AiToverknop({
   // (`--ai-*`), zodat donker, hoog contrast en Windows Hoog contrast blijven werken.
   // AI-KNOP-4: een werkende knop krijgt een diagonaal verloop, een zachte gloed en een glinsterpunt;
   // een uitgeschakelde knop blijft rustig (geen gloed, geen beweging), met slotje en uitleg.
-  const aiAan = kan || toestand === "bezig";
+  // Herstelronde 4 (R4-6): alleen gevuld als AI hier echt werkt. Staat AI nog niet ingesteld, dan blijft de knop
+  // in de uit-stijl (gestippeld, slotje), ook al opent een klik het instelvenster.
+  const aiAan = isUitvoerbaar(toestand) || toestand === "bezig";
   const knopklasse = aiAan
     ? "border-(--ai-vlak) bg-(--ai-vlak) bg-[linear-gradient(135deg,var(--ai-vlak),var(--ai-vlak-verloop))] text-(--ai-tekst) shadow-[0_0_0_1px_var(--ai-gloed),0_4px_14px_0_var(--ai-gloed)] hover:border-(--ai-vlak-hover) hover:bg-(--ai-vlak-hover) hover:bg-none"
     : "border-dashed border-(--ai-uit-rand) bg-(--ai-uit-vlak) text-(--ai-uit-tekst) hover:bg-(--ai-uit-vlak-hover)";
@@ -363,7 +474,7 @@ export function AiToverknop({
   return (
     <span
       ref={wrapper}
-      className="relative inline-flex items-center gap-2 print:hidden"
+      className="relative inline-flex flex-wrap items-center gap-2 print:hidden"
       data-functie={functie}
       onPointerEnter={toonNaVertraging}
       onPointerLeave={verbergNaVertraging}
@@ -372,12 +483,13 @@ export function AiToverknop({
         type="button"
         aria-disabled={!kan}
         data-ai-aan={aiAan ? "" : undefined}
+        data-open={open ? "ja" : undefined}
         aria-expanded={!kan && heeftUitleg ? open : undefined}
         aria-describedby={open ? uitlegId : undefined}
         aria-label={iconOnly ? `${label} (${watAiDoet})` : undefined}
         className={`ai-toverknop relative inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md border px-3 text-title-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ai-focus) ${
           iconOnly ? "min-w-11 px-1.5" : ""
-        } ${kan ? "" : "cursor-default"} ${knopklasse}`}
+        } ${kan ? "" : "cursor-default"} ${knopklasse} data-[open=ja]:ring-2 data-[open=ja]:ring-(--ai-focus) data-[open=ja]:ring-offset-2 data-[open=ja]:ring-offset-surface-container-lowest`}
         onClick={() => {
           if (kan) {
             setOpen(false);
@@ -408,13 +520,15 @@ export function AiToverknop({
         </span>
         {iconOnly ? null : <span>{tekst}</span>}
         {kan ? (
-          // Het glinsterpunt rechtsboven: alleen op een werkende knop (AI-KNOP-4).
+          // Het glinsterpunt rechtsboven, binnen de rand van de knop zodat een ouder met overflow het
+          // niet afknipt (TK-1): alleen op een werkende knop (AI-KNOP-4).
           <span
             aria-hidden="true"
             data-ai-glinster=""
-            className="anim-ai-glinster pointer-events-none absolute -right-1 -top-1 inline-flex h-3.5 w-3.5 items-center justify-center text-(--ai-vlak)"
+            data-im-rol="decoratief"
+            className="anim-ai-glinster pointer-events-none absolute right-0.5 top-0.5 inline-flex h-2.5 w-2.5 items-center justify-center text-(--ai-vlak)"
           >
-            <svg viewBox="0 0 16 16" width="14" height="14" className="drop-shadow-[0_0_2px_var(--ai-gloed)]">
+            <svg viewBox="0 0 16 16" width="10" height="10" className="drop-shadow-[0_0_2px_var(--ai-gloed)]">
               <path fill="currentColor" stroke="var(--ai-glinster)" strokeWidth="1" d="M8 0.8 9.6 6.4 15.2 8 9.6 9.6 8 15.2 6.4 9.6 0.8 8 6.4 6.4Z" />
             </svg>
           </span>
@@ -436,7 +550,9 @@ export function AiToverknop({
           role="status"
           aria-live="polite"
           data-ai-stappen=""
-          className="absolute left-0 top-full z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-lg border border-status-aandacht-rand bg-status-aandacht-vlak p-3 text-body-md text-status-aandacht-tekst shadow-lg"
+          // In de stroom van de pagina (geen zwevend vlak): de voortgang krijgt eigen ruimte in de kaart en
+          // valt niet over de kop of knop van de volgende kaart (NEW-2).
+          className="block w-80 max-w-full basis-full rounded-lg border border-status-aandacht-rand bg-status-aandacht-vlak p-3 text-body-md text-status-aandacht-tekst shadow-lg"
           onKeyDown={(e) => {
             if (e.key === "Escape") {
               e.stopPropagation();
@@ -488,16 +604,16 @@ export function AiToverknop({
           {!mislukt ? (
             <span
               role="progressbar"
-              aria-label="Voortgang van AI"
+              aria-label={voortgangLabel}
               aria-valuemin={0}
               aria-valuemax={stappen?.length ?? 0}
               aria-valuenow={stappen?.filter((st) => st.status === "klaar").length ?? 0}
               className="mt-3 block h-1.5 overflow-hidden rounded-full bg-status-aandacht-rand"
             >
               <span
-                className="voortgang-vulling-aandacht block h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none"
+                className="voortgang-vulling-aandacht block h-full w-full origin-left rounded-full transition-transform duration-300 motion-reduce:transition-none"
                 style={{
-                  width: `${Math.round(((stappen?.filter((st) => st.status === "klaar").length ?? 0) / (stappen?.length || 1)) * 100)}%`,
+                  transform: `scaleX(${(stappen?.filter((st) => st.status === "klaar").length ?? 0) / (stappen?.length || 1)})`,
                 }}
               />
             </span>
@@ -510,7 +626,7 @@ export function AiToverknop({
           role={kan ? undefined : "status"}
           aria-live={kan ? undefined : "polite"}
           data-ai-uitleg=""
-          className="absolute left-0 top-full z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-lg border border-t-[3px] border-outline-variant border-t-(--ai-vlak) bg-surface-container-lowest p-4 text-body-md text-on-surface shadow-lg"
+          className="group absolute left-0 top-full z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-lg border data-[blad=ja]:z-50 data-[blad=ja]:mt-0 data-[blad=ja]:max-w-none data-[blad=ja]:pb-0 data-[blad=ja]:shadow-2xl border-t-[3px] border-outline-variant border-t-(--ai-vlak) bg-surface-container-lowest p-4 text-body-md text-on-surface shadow-lg data-[boven=ja]:mt-0 data-[naast=ja]:mt-0 data-[boven=ja]:mb-2"
           onKeyDown={(e) => {
             if (e.key === "Escape") {
               e.stopPropagation();
@@ -535,7 +651,7 @@ export function AiToverknop({
             {terugval ? (
               <li className="flex gap-2">
                 <Check aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-(--ai-uit-tekst)" />
-                <span>{`Zonder AI: ${terugval}`}</span>
+                <span>{/^zonder ai\b/i.test(terugval) ? terugval : `Zonder AI: ${terugval}`}</span>
               </li>
             ) : null}
           </ul>
@@ -587,6 +703,12 @@ export function AiToverknop({
               </ul>
             </span>
           ) : null}
+          {/* F-J/N7 (PODIUMNEXT-1): de acties (AI instellen, assistent) vormen één blok dat onderaan vast blijft
+              staan zodra de uitleg scrolt, op de telefoon (blad) én op een breed scherm; dezelfde inhoud op elke breedte. */}
+          <span
+            data-ai-acties=""
+            className="block group-data-[scrolt=ja]:sticky group-data-[scrolt=ja]:bottom-0 group-data-[scrolt=ja]:-mx-4 group-data-[scrolt=ja]:bg-surface-container-lowest group-data-[scrolt=ja]:px-4 group-data-[scrolt=ja]:pb-3 group-data-[scrolt=ja]:shadow-[0_-8px_12px_-6px_var(--color-surface-container-lowest)]"
+          >
           {link ? (
             <a
               href={aiCentrumHref}
@@ -597,9 +719,10 @@ export function AiToverknop({
               }
               onClick={(e) => {
                 setOpen(false);
-                if (onNaarAiCentrum) {
+                const actie = onNaarAiCentrum ?? (toestand === "niet_ingesteld" && magAiInstellen ? omgeving.onAiInstellen : undefined);
+                if (actie) {
                   e.preventDefault();
-                  onNaarAiCentrum();
+                  actie();
                 }
               }}
             >
@@ -607,6 +730,22 @@ export function AiToverknop({
               {!kan && reden ? <ArrowRight aria-hidden="true" size={16} /> : null}
             </a>
           ) : null}
+          {omgeving.onVraagAssistent ? (
+            <a
+              href={omgeving.assistentHref ?? "#/assistent"}
+              data-ai-assistent=""
+              className="mt-2 flex min-h-11 items-center gap-2 border-t border-outline-variant pt-2 text-body-md text-(--ai-uit-tekst) underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ai-focus)"
+              onClick={(e) => {
+                e.preventDefault();
+                setOpen(false);
+                omgeving.onVraagAssistent?.(functie, watAiDoet);
+              }}
+            >
+              <MessageCircleQuestion aria-hidden="true" size={16} className="shrink-0" />
+              Vraag de assistent hierover
+            </a>
+          ) : null}
+          </span>
         </span>
       ) : null}
       <span className="sr-only" aria-live="polite">

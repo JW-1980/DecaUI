@@ -46,6 +46,8 @@ const meterKleur: Record<SterkteNiveau, string> = {
  * Wachtwoordveld met *Tonen/Verbergen* en, voor een nieuw wachtwoord, een sterktemeter en de knop
  * *Sterk wachtwoord maken*. Het veld heeft de juiste `autocomplete`-waarde en een `name`, zodat
  * wachtwoordbeheerders (in de browser, 1Password, Bitwarden en dergelijke) het herkennen.
+ * Met `disabled` staan het veld, *Tonen/Verbergen* en *Sterk wachtwoord maken* uit, met dezelfde uitgeschakelde
+ * stand als Invoerveld (PASSKEY-COMP-1, F24 punt 4).
  */
 export const Wachtwoordveld = forwardRef<HTMLInputElement, WachtwoordveldProps>(function Wachtwoordveld(
   { label, value, onWaarde, soort, context = [], hulptekst, fout, onGemaakt, herhaling = false, uitleg, className = "", name, autoComplete, ...rest },
@@ -107,7 +109,7 @@ export const Wachtwoordveld = forwardRef<HTMLInputElement, WachtwoordveldProps>(
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}
-          className="w-full min-h-11 rounded-md border border-outline bg-surface-container-low py-0 pr-28 pl-3 text-body-lg text-on-surface placeholder:text-on-surface-variant focus-visible:outline-2 focus-visible:outline-secondary aria-invalid:border-2 aria-invalid:border-error aria-invalid:bg-status-kritiek-vlak"
+          className="w-full min-h-11 rounded-md border border-outline bg-surface-container-lowest py-0 pr-28 pl-3 text-body-lg text-on-surface placeholder:text-placeholder focus-visible:outline-2 focus-visible:outline-secondary aria-invalid:border-2 aria-invalid:border-error aria-invalid:bg-status-kritiek-vlak disabled:cursor-not-allowed disabled:border-dashed disabled:bg-disabled-vlak disabled:text-on-disabled"
           aria-invalid={fout ? true : undefined}
           aria-describedby={beschrijvingen.length ? beschrijvingen.join(" ") : undefined}
           value={value}
@@ -120,7 +122,8 @@ export const Wachtwoordveld = forwardRef<HTMLInputElement, WachtwoordveldProps>(
         <button
           type="button"
           onClick={() => setToon((huidig) => !huidig)}
-          className="absolute top-0 right-0 inline-flex min-h-11 min-w-11 items-center gap-1 rounded-md px-3 text-label-md text-primary hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-secondary"
+          disabled={rest.disabled}
+          className="absolute top-0 right-0 inline-flex min-h-11 min-w-11 items-center gap-1 rounded-md px-3 text-label-md text-primary enabled:hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-secondary disabled:cursor-not-allowed disabled:text-on-disabled"
           aria-pressed={toon}
           aria-controls={id}
         >
@@ -133,7 +136,8 @@ export const Wachtwoordveld = forwardRef<HTMLInputElement, WachtwoordveldProps>(
           <button
             type="button"
             onClick={maak}
-            className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-label-md text-primary hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-secondary"
+            disabled={rest.disabled}
+            className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-label-md text-primary enabled:hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-secondary disabled:cursor-not-allowed disabled:text-on-disabled"
           >
             <Wand2 size={16} aria-hidden="true" />
             Sterk wachtwoord maken

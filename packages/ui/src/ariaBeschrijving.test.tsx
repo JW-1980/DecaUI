@@ -8,7 +8,18 @@ function ids(el: HTMLElement): string[] {
 }
 
 describe("doorgegeven aria-describedby (C3)", () => {
-  it("Tekstvak voegt een eigen beschrijving samen met hint en foutmelding", () => {
+  it("Tekstvak voegt een eigen beschrijving samen met hint, en bij een fout met de foutmelding (F27: hint dan in de uitlegknop)", () => {
+    const { unmount } = render(
+      <>
+        <p id="extra">Extra uitleg</p>
+        <Tekstvak label="Notitie" hulptekst="Hoogstens 200 tekens" aria-describedby="extra" />
+      </>,
+    );
+    const zonderFout = ids(screen.getByLabelText("Notitie"));
+    expect(zonderFout).toContain("extra");
+    expect(zonderFout.some((id) => document.getElementById(id)?.textContent === "Hoogstens 200 tekens")).toBe(true);
+    unmount();
+
     render(
       <>
         <p id="extra">Extra uitleg</p>
@@ -17,7 +28,7 @@ describe("doorgegeven aria-describedby (C3)", () => {
     );
     const lijst = ids(screen.getByLabelText("Notitie"));
     expect(lijst).toContain("extra");
-    expect(lijst.some((id) => document.getElementById(id)?.textContent === "Hoogstens 200 tekens")).toBe(true);
+    expect(lijst.some((id) => document.getElementById(id)?.textContent === "Hoogstens 200 tekens")).toBe(false);
     expect(lijst.some((id) => document.getElementById(id)?.textContent?.includes("Vul een notitie in"))).toBe(true);
   });
 

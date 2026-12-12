@@ -285,6 +285,26 @@ en rij*, *Uitklapkop*, *Selectievakje, Keuzerondje en Schakelaar*, *Tabs* en *Kl
 | **Invoerveld** `zoek` | Zoekpictogram links, wisknop rechts zodra er tekst staat en `onWissen` is gegeven (`wisLabel`, standaard "Zoekveld wissen"). | `<Invoerveld label="Zoeken" zoek value={q} onChange={…} onWissen={() => setQ("")} />` |
 ## 12d. Immersieve varianten, kandidaten en de gebruikscontrole
 
+**Standaard aan (besluit IMMERSIEF-STANDAARD-1, 12-12-2026).** Een component uit `packages/ui` toont zonder opt-in
+zijn standaardvariant uit `keuze.json`; `immersief={false}` maakt het statisch en een string-code (bijvoorbeeld
+`"kaart·D1"`) of `scherm-keuze.json` kiest een andere variant. Nieuw met de prop `immersief`: **Kaart** (`kaart·D1`
+*Hoogteniveaus*: een klikbare kaart tilt bij aanwijzen of focus 3 px op naar schaduwniveau 3 en zakt bij indrukken),
+**Melding** (`melding·8` *Stil bijwerkend*: kleur, vlak en rand vloeien in 400 ms over, zonder extra markering),
+**Statuslabel** (`statuslabel·4` *Statuswissel*: kleur vloeit over en de nieuwe inhoud rijst 5 px op, niet bij het
+eerste tonen), **LegeToestand**, **Laden** en **LaadSkelet** (`toestanden·4` *Skelet naar inhoud*: eenmalig 400 ms
+invagen), **Tabel** (`tabel·4` *Rij en kolom lichten op*: rij en kolom krijgen `--immersie-gloed`, de cel een tweede laag;
+de rij ook bij focus; compact alleen de rij) en **Dialoog** (`dialoog·1` *Schalen vanuit de knop*: het gecentreerde
+venster groeit in 280 ms uit de knop met schaduw `--pn-schaduw-3`). Elk effect draagt `data-im-rol`. De gebouwde
+varianten staan in [`tools/componenten/immersief/README.md`](../tools/componenten/immersief/README.md); tests in
+`packages/ui/src/immersief-standaard.test.tsx`.
+
+**Op aanvraag (IMMERSIEF-STANDAARD-2).** Met `immersief="<code>"` of `scherm-keuze.json`: Knop `knop·6`
+*Veerkrachtig indrukken*, Kaart `kaart·4` *Klikbare kaart*, Melding `melding·1` *Inschuiven* (zonder tijdbalk) en
+`melding·3` *Kritiek met accentrand*, Tabs `tabs·3` *Paneel vervaagt in*, Paginakop `paginakop·1` *Gestaffeld
+binnenkomen* en Dialoog `dialoog·3` *Waarschuwing*. De standaard van Datumveld (`datumveld·3`, de uitgeschreven datum
+in een infovak) en Keuzelijst (`keuzelijst·2`, de pijl draait en kleurt primair) heeft nu ook zichtbare CSS. Knop, Tabs
+en Paginakop dragen `data-im-rol` uit `keuze.json` (`immersieRolVoor`).
+
 Elk component in [`componenten.html`](componenten.html) heeft onder de vijf toestanden een blok *Immersieve
 varianten*: acht ontwerpen. Zij zijn nog **geen** onderdeel van `packages/ui`, maar gelden sinds 25-11-2026 als
 geaccepteerd ontwerp: ze mogen zonder Stitch-ontwerp worden gebouwd (besluit operator STITCH-CATALOGUS-1). Hoe je een variant in het product krijgt, waar elk

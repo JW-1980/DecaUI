@@ -206,7 +206,7 @@ let veldTeller = 0;
 const veld = (label, inhoud, hulp = "", fout = "") => {
   const id = `veld-${++veldTeller}`;
   const metId = inhoud.replace(/<(input|select) class="(input(?: [^"]*)?)"/, `<$1 class="$2" id="${id}"`);
-  return `<div class="field"><label class="label" for="${id}">${label}</label>${metId}${hulp ? `<p class="hint">${hulp}</p>` : ""}${fout ? `<p class="error" role="alert">${fout}</p>` : ""}</div>`;
+  return `<div class="field"><label class="label" for="${id}">${label}</label>${metId}${hulp && !fout ? `<p class="hint">${hulp}</p>` : ""}${fout ? `<p class="error" role="alert">${fout}</p>` : ""}</div>`;
 };
 
 const invoer = (waarde = "", extra = "") => `<input class="input" value="${waarde}" ${extra}>`;
@@ -296,6 +296,9 @@ secties.push(
       staat("Tekst", knop("text", "Meer uitleg")),
       staat("Gevaar", knop("danger", "Verwijderen")),
       staat("Uitgeschakeld met icoon", `<button class="btn btn-primary" disabled><span aria-hidden="true">+</span> Toevoegen</button>`, "De knop blijft zichtbaar; alleen de actie is uit."),
+      staat("Uitgeschakeld, alle varianten", `<div style="display:flex;flex-wrap:wrap;gap:8px">${knop("primary", "Opslaan", "disabled")}${knop("secondary", "Annuleren", "disabled")}${knop("text", "Meer uitleg", "disabled")}${knop("danger", "Verwijderen", "disabled")}</div>`, "PASSKEY-COMP-1 (F24 punt 2): elke variant krijgt het uitgeschakelde vlak (`disabled-vlak`), de uitgeschakelde tekst (`on-disabled`, 8,41:1 licht en 8,14:1 donker) en geen rand; geen blauw, geen hover, cursor *niet toegestaan*. De knop draagt `disabled` (ook met `bezig`)."),
+      staat("Bezig (standaard Knop)", `<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn btn-primary" disabled aria-busy="true"><span class="spinner" aria-hidden="true" style="border-color:currentColor;border-top-color:transparent"></span> Opslaan</button><button class="btn btn-secondary" disabled aria-busy="true"><span class="spinner" aria-hidden="true" style="border-color:currentColor;border-top-color:transparent"></span> Inloggen met passkey</button></div>`, "Standaard Knop met `bezig` (zoals `Knop.tsx`): de draaier (Loader2) vervangt het icoon, de knop krijgt `aria-busy=\"true\"` en `disabled` en dus de uitgeschakelde stand; de tekst blijft staan. De draaier staat stil bij `prefers-reduced-motion`."),
+      staat("Gevaar naast uitgeschakeld", `<div style="display:flex;flex-wrap:wrap;gap:8px">${knop("danger", "Passkey verwijderen")}${knop("danger", "Passkey verwijderen", "disabled")}</div>`, "PASSKEY-COMP-1 (F24 punt 3, G27): de rand van de gevaarknop is `error` (6,41:1 licht, 10,26:1 donker tegen de kaart; was `status-kritiek-rand`, 1,43 en 2,54)."),
     ],
     verbeterpunten: [
       "Een laadtoestand (`bezig`) die zelf een spinner en `aria-busy` zet, zodat elke pagina dat niet opnieuw hoeft te doen.",
@@ -350,7 +353,8 @@ secties.push(
       ["label", "string", "Zichtbaar en programmatisch label."],
       ["labelMeta", "ReactNode", "Korte meta rechts naast het label, bijvoorbeeld Standaard gevuld."],
       ["grootte", '"normaal" | "compact"', "Compact verkleint de tekst en padding, maar houdt 44 px."],
-      ["hulptekst", "ReactNode", "Korte uitleg onder het veld."],
+      ["hulptekst", "ReactNode", "Korte uitleg onder het veld. Bij een fout staat zij in de uitleg-popover van de foutmelding (Hulp bij dit veld)."],
+      ["hulpBijFout", "boolean", "Houd de hulptekst ook bij een fout onder het veld en in aria-describedby (standaard uit, F27). Alleen voor hulp die iets zegt dat de foutmelding niet zegt."],
       ["fout", "string | null", "Nederlandse foutmelding; zet aria-invalid."],
       ["voorvoegsel", "ReactNode", "Niet-bewerkbaar deel vóór de waarde, bijvoorbeeld €."],
       ["nasuffix", "ReactNode", "Niet-bewerkbaar deel na de waarde, bijvoorbeeld %."],
@@ -402,10 +406,11 @@ secties.push(
   sectie({
     id: "veldfout",
     titel: "VeldFout",
-    doel: "Gedeelde foutweergave voor een invoerveld: de badge, de inline melding met role=alert, het foutpictogram en de uitleg-popover met hover, focus, klik en Escape. Zolang de popover dicht is, staat de tekst niet dubbel in de DOM.",
+    doel: "Gedeelde foutweergave voor een invoerveld: de badge, de inline melding met role=alert, het foutpictogram en de uitleg-popover met hover, focus, klik en Escape. Zolang de popover dicht is, staat de tekst niet dubbel in de DOM. De uitlegknop (gecentreerd 24px-pictogram met de focusring erop; klikdoel 40 x 24px, binnen de eigen rij, 0px overlap met het veld en het volgende veld, WCAG 2.2 2.5.8) staat met het pictogram gecentreerd op de eerste foutregel (PASSKEY-COMP-2, F27, F-C3). Invoerveld, Tekstvak en Keuzelijst verbergen hun hulptekst onder het veld zolang er een fout is (`hulpBijFout`, standaard uit), zodat de hulp de foutmelding niet herhaalt; de hulptekst staat dan in de popover onder *Hulp bij dit veld* (F-C1). `Zoekkeuze` los gebruikt houdt `hulptekst` onder het veld (geen `hulpBijFout`); via `Keuzelijst zoekbaar` gaat de hulp bij een fout als `hulpInFout` naar de popover.",
     props: [
       ["id", "string", "Id van het invoerveld; de melding krijgt `${id}-fout`, zodat aria-describedby blijft werken."],
       ["fout", "string", "De Nederlandse foutmelding; verplicht voor VeldFout."],
+      ["hulp", "ReactNode", "De hulptekst van het veld die bij een fout niet meer onder het veld staat; staat in de popover onder *Hulp bij dit veld* (F-C1)."],
       ["VeldFoutBadge", "{ fout }", "Badge *Ongeldige invoer* in de labelregel."],
 
     ],
@@ -591,15 +596,15 @@ secties.push(
       ["LegeToestand.actie", "ReactNode", "Één duidelijke vervolgactie."],
       ["LegeToestand.niveau", "1 | 2 | 3", "Kopniveau."],
       ["Skelet.className", "string", "Afmeting en vorm van het blok."],
-      ["Laden.label", "string", "Voor schermlezers; het gebied krijgt aria-busy."],
+      ["Laden.label", "string", "Voor schermlezers, in een `role=\"status\"` zonder `aria-busy` (COMPONENT-LADEN-1); `aria-busy` zet de container die laadt, bijvoorbeeld de `Kaart`."],
       ["LaadSkelet.regels / label", "number / string", "Aantal skeletregels en de voorgelezen tekst."],
     ],
     staten: [
       staat("Lege toestand met actie", `<div class="empty"><div class="empty-icon">▤</div><h4>Nog geen facturen</h4><p class="muted">Maak de eerste factuur aan.</p>${knop("primary", "Factuur maken")}</div>`),
       staat("Lege toestand zonder actie", `<div class="empty"><div class="empty-icon">🔒</div><h4>Geen toegang</h4><p class="muted">Uw rol leest deze administratie niet.</p></div>`),
       staat("Skeletregels", `<div class="skeletons"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton short"></div></div>`),
-      staat("LaadSkelet", `<div class="loading" role="status" aria-busy="true"><span class="spinner" aria-hidden="true"></span> Gegevens laden…</div><div class="skeletons" style="margin-top:8px"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton short"></div></div>`),
-      staat("Laden met tekst", `<div class="loading" role="status" aria-busy="true"><span class="spinner" aria-hidden="true"></span> Gegevens laden…</div>`),
+      staat("LaadSkelet", `<div class="loading" role="status"><span class="spinner" aria-hidden="true"></span> Gegevens laden…</div><div class="skeletons" style="margin-top:8px"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton short"></div></div>`),
+      staat("Laden in een kaart die laadt", `<section class="card" aria-busy="true" aria-label="Mobiele back-ups"><div class="loading" role="status"><span class="spinner" aria-hidden="true"></span> Gegevens laden…</div></section>`, "`aria-busy` op de kaart, niet op de status (COMPONENT-LADEN-1)."),
     ],
     verbeterpunten: ["Een `TabelLeeg`-rij die dezelfde tekst in een tabel toont.", "Een `fout`-variant die Melding en LegeToestand combineert.", "Een `minHoogte`-prop zodat een laadtoestand niet verspringt."],
   }),
@@ -640,6 +645,8 @@ secties.push(
       ["TabelKop.bedrag", "boolean", "Rechts uitlijnen."],
       ["TabelKop.sorteer", "SorteerKopProps", "Maakt de kop sorteerbaar."],
       ["TabelRij.gemarkeerd", "boolean", "Balk links in de hoofdkleur."],
+      ["Tabel.variant", '"tabel" | "kaarten" | "gestapeld"', "Op telefoonbreedte (< 768 px) stapelen `kaarten` en `gestapeld` elke rij als blok met de kolomkop als label per cel. `gestapeld` (COMPONENT-TABEL-STAPEL-1) houdt de kopregel visueel verborgen in de tabel, zodat de schermlezer de kolomkop één keer leest; het zichtbare label is `aria-hidden`. Niet met `TabelKop sorteer`."],
+      ["TabelCel.label", "string", "Eigen label per cel in de gestapelde weergave; anders de tekst van de kolomkop."],
       ["TabelCel.variant", '"standaard" | "bedrag" | "mono"', "Uitlijning en typografie."],
       ["TabelScroller.label", "string", "Naam van het scrollgebied."],
       ["TabelSkelet.regels / kolommen", "number / number", "Skeletregels en het aantal kolommen."],
@@ -649,6 +656,7 @@ secties.push(
       staat("Zebra", `<table class="table zebra"><caption class="sr-only">Facturen</caption><thead><tr><th scope="col">Klant</th><th scope="col" class="amount">Bedrag</th></tr></thead><tbody><tr><th scope="row">Zon</th><td class="amount">€ 100,00</td></tr><tr><th scope="row">Appel</th><td class="amount">€ 200,00</td></tr><tr><th scope="row">Bakker</th><td class="amount">€ 300,00</td></tr></tbody></table>`),
       staat("Gemarkeerde rij", `<table class="table"><caption class="sr-only">Gemarkeerde regel</caption><thead><tr><th scope="col">Regel</th><th scope="col" class="amount">Bedrag</th></tr></thead><tbody><tr><th scope="row">Regel 1</th><td class="amount">€ 10,00</td></tr><tr class="marked"><th scope="row">Regel 2</th><td class="amount">€ 20,00</td></tr></tbody></table>`),
       staat("Leeg", `<table class="table"><caption class="sr-only">Facturen</caption><tbody><tr><td colspan="2" class="empty-cell">Nog geen facturen.</td></tr></tbody></table>`),
+      staat("Gestapeld (telefoon)", `<table class="table gestapeld"><caption class="sr-only">Mobiele back-ups</caption><thead><tr><th scope="col">Telefoon</th><th scope="col">Gemaakt</th><th scope="col">Ontvangen</th></tr></thead><tbody><tr><td data-label="Telefoon">Galaxy A54</td><td data-label="Gemaakt">1-12-2026</td><td data-label="Ontvangen">1-12-2026</td></tr><tr><td data-label="Telefoon">Pixel 8</td><td data-label="Gemaakt">3-12-2026</td><td data-label="Ontvangen">3-12-2026</td></tr></tbody></table>`, "Kolomkop visueel verborgen maar in de tabel; het label per cel is alleen visueel (COMPONENT-TABEL-STAPEL-1)."),
       staat("Bedragen rechts en mono", `<table class="table"><caption class="sr-only">Boekingen</caption><thead><tr><th scope="col">Datum</th><th scope="col">Omschrijving</th><th scope="col" class="amount">Bedrag</th></tr></thead><tbody><tr><th scope="row">16-10-2026</th><td>Advies</td><td class="amount mono">€ 1.210,00</td></tr><tr><th scope="row">17-10-2026</th><td>Hosting</td><td class="amount mono">€ 49,00</td></tr></tbody></table>`),
     ],
     verbeterpunten: ["Een `TabelLeeg`-rij met een actie.", "Een mobiele kaartvariant (`variant=\"kaarten\"`).", "Een `TabelScroller` die de scrollpositie en focus na een update behoudt."],
@@ -930,6 +938,18 @@ secties.push(
   }),
 );
 
+// 22a2. Lijstregel met pictogramvlak en Onderbalk (PodiumNext, PODIUMNEXT-WERKLIJST-1 en PODIUMNEXT-ONDERBALK-1, 12-12-2026)
+const pvlak = (toon, teken) => {
+  const stijl = {
+    ai: "border:1px dashed var(--pn-ai-rand,#7c3aed);background:var(--pn-ai-vlak,#f5f3ff);color:var(--pn-ai,#6d28d9)",
+    kritiek: "background:var(--status-kritiek-vlak,#fef2f2);color:var(--status-kritiek-tekst,#991b1b)",
+    aandacht: "background:var(--status-aandacht-vlak,#fffbeb);color:var(--status-aandacht-tekst,#92400e)",
+    gewoon: "background:color-mix(in srgb,var(--primary) 10%,transparent);color:var(--primary)",
+  }[toon];
+  return `<span aria-hidden="true" style="display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:8px;flex-shrink:0;${stijl}">${teken}</span>`;
+};
+const werkregel = (toon, teken, label, sub, badge) =>
+  `<li style="border-bottom:1px solid var(--outline-variant);padding:8px 0;list-style:none"><div style="display:flex;gap:8px;align-items:center">${pvlak(toon, teken)}<div style="flex:1;min-width:0"><div>${label}</div><div style="font-size:.8rem;color:var(--on-surface-variant)">${sub}</div></div>${badge}<span aria-hidden="true" style="color:var(--on-surface-variant)">›</span></div></li>`;
 // 22a. Lijstregel (ONTWERP-CIJFERVELD-B, 02-12-2026)
 const lijstregel = (label, rechts, sub = "", balk = null) =>
   `<li style="border-bottom:1px solid var(--outline-variant);padding:8px 0;list-style:none"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><div><div>${label}</div>${sub ? `<div style="font-size:.8rem;color:var(--on-surface-variant)">${sub}</div>` : ""}</div>${rechts}</div>${balk === null ? "" : `<div style="display:flex;gap:8px;align-items:center;margin-top:4px"><div style="flex:1">${voortgang(balk, `${balk}% gereed`)}</div><span style="font-size:.8rem;color:var(--on-surface-variant)">${balk}% gereed</span></div>`}</li>`;
@@ -947,18 +967,45 @@ secties.push(
       ["badge", "{ toon, tekst }", "Statuslabel rechts (pictogram, tekst en kleur)."],
       ["voortgang / voortgangLabel", "number / string", "Voortgangsbalk onder de regel, met naam en tekst ernaast."],
       ["element", '"li" | "div"', "`li` binnen een lijst."],
+      ["pictogram / pictogramToon", 'ReactNode / "gewoon" | "ai" | "kritiek" | "aandacht"', "Pictogramvlak links (werklijst)."],
     ],
     staten: [
       staat("Met getal", lijst(lijstregel("Ongeboekte bankmutaties", getal(47)) + lijstregel("Scans in de inbox", getal(12)))),
       staat("Met statuslabel", lijst(lijstregel("Btw-controle blokkeert", `<span class="badge badge-kritiek">✕ 2 klanten</span>`) + lijstregel("Ongeboekte bankmutaties &gt; 30 dagen", `<span class="badge badge-aandacht">⚠ 3 klanten</span>`))),
       staat("Met voortgang", lijst(lijstregel("Bakkerij De Zon B.V.", `<span class="badge badge-info">i bij u</span>`, "2025 · Beoordeling", 72))),
-      staat("Met subtekst", lijst(lijstregel("Btw 4e kwartaal", getal("31-01-2027"), "Bakkerij De Zon"))),
+      staat("Met pictogramvlak (werklijst)", lijst(werkregel("ai", "✦", "3 voorstellen wachten op uw akkoord", "Voorstel beoordelen", `<span class="badge badge-info">i Info</span>`) + werkregel("kritiek", "◷", "Btw-aangifte 4e kwartaal", "Termijn", `<span class="badge badge-kritiek">✕ Blokkerend</span>`) + werkregel("gewoon", "⌂", "12 bankregels wachten", "Bankregels koppelen", `<span class="badge badge-aandacht">⚠ Aandacht</span>`)), "PodiumNext-werklijst: AI paars gestippeld, te laat rood, hulp nodig amber, gewoon licht primair. Het vlak is versiering; de tekst draagt de betekenis. Met `pijl` een pijl rechts als teken dat de regel doorklikt; op een smal scherm staat het statuslabel onder de titel."),
       staat("Leeg getal", lijst(lijstregel("Afgewezen deze week", getal(0))), "Een nul is een echte waarde; ontbreekt de bron, dan toont het scherm een melding in plaats van de regel."),
     ],
     verbeterpunten: ["Gebouwd 02-12-2026; ontworpen door Claude, akkoord operator 02-12-2026 (design/REVIEW.md)."],
   }),
 );
 
+const onderbalkDoel = (label, teken, { actief = false, nadruk = false } = {}) =>
+  `<li style="flex:1;display:flex;justify-content:center;list-style:none"><a href="#onderbalk" ${actief ? 'aria-current="page"' : ""} style="display:flex;flex-direction:column;align-items:center;gap:2px;min-width:44px;min-height:44px;padding:4px;text-decoration:none;color:var(--on-surface-variant)"><span aria-hidden="true" style="display:flex;width:56px;height:32px;align-items:center;justify-content:center;border-radius:999px;${actief ? "background:var(--secondary-container);color:var(--on-secondary-container);" : ""}${nadruk ? "box-shadow:0 0 0 2px var(--primary);" : ""}">${teken}</span><span style="font-size:.75rem;${actief ? "font-weight:600;color:var(--on-surface)" : ""}">${label}</span></a></li>`;
+const onderbalk = (actief) =>
+  `<nav aria-label="Snelle navigatie" style="max-width:400px;border-top:1px solid var(--outline-variant);background:var(--surface-container-lowest)"><ul style="display:flex;margin:0;padding:4px 8px">${onderbalkDoel("Overzicht", "▦", { actief: actief === 0 })}${onderbalkDoel("Scannen", "⇩", { actief: actief === 1 })}${onderbalkDoel("Code", "✦", { actief: actief === 2, nadruk: true })}${onderbalkDoel("Hub", "✉", { actief: actief === 3 })}${onderbalkDoel("Meer", "≡")}</ul></nav>`;
+secties.push(
+  sectie({
+    id: "onderbalk",
+    titel: "Onderbalk",
+    doel: "Navigatie onderaan op smalle schermen (tot 1024 px; PodiumNext, PODIUMNEXT-ONDERBALK-1): hoogstens vijf bestemmingen met pictogram en label. Code staat in het midden met een rand en opent de assistentpagina; Meer opent het hoofdmenu. Het huidige scherm heeft een gevuld vlak en `aria-current`; elk doel is minstens 44 px; de balk houdt ruimte vrij voor de veilige zone onderaan.",
+    props: [
+      ["label", "string", "Naam van het navigatiegebied."],
+      ["bestemmingen", "OnderbalkBestemming[]", "Hoogstens vijf; meer geeft een fout."],
+      ["bestemming.href / onKies", "string / () => void", "Link, of een knop (Meer) met `uitgeklapt` en `bestuurt`."],
+      ["bestemming.actief", "boolean", "Huidig scherm (`aria-current=\"page\"`)."],
+      ["bestemming.nadruk", "boolean", "De middelste bestemming (Code), met rand."],
+    ],
+    staten: [
+      staat("Overzicht actief", onderbalk(0)),
+      staat("Code actief", onderbalk(2), "Code heeft altijd een rand; actief krijgt het gevulde vlak erbij."),
+      staat("Scannen actief", onderbalk(1)),
+      staat("Hub actief", onderbalk(3)),
+      staat("Zonder actief scherm", onderbalk(-1), "Bijvoorbeeld op een scherm dat via Meer is geopend."),
+    ],
+    verbeterpunten: ["Een teller per bestemming (bijvoorbeeld wachtende scans), met de teller ook als tekst."],
+  }),
+);
 // 22b. Kerncijfer
 secties.push(
   sectie({
@@ -1037,9 +1084,9 @@ secties.push(
   sectie({
     id: "trendlijn",
     titel: "Trendlijn",
-    doel: "Het verloop van één cijfer over de tijd als zachte lijn met verloop, vlak en lichtend eindpunt, zonder assen. De waarden staan in een tabel voor schermlezers. Het onderdeel rekent niets uit; de getallen bepalen alleen de hoogte van de lijn.",
+    doel: "Het verloop van één cijfer over de tijd als zachte lijn met verloop, vlak en lichtend eindpunt, zonder assen; bij een onvolledige slotmaand (`onvolledig`) gestippeld met een open ring en een Nederlands bijschrift. De waarden staan in een tabel voor schermlezers. Het onderdeel rekent niets uit; de getallen bepalen alleen de hoogte van de lijn.",
     props: [
-      ["punten", "{ label, waarde, tekst }[]", "`waarde` is de exacte decimale tekst, `tekst` de opgemaakte waarde voor de tabel."],
+      ["punten", "{ label, waarde, tekst, onvolledig?, onvolledigLabel? }[]", "`waarde` is de exacte decimale tekst, `tekst` de opgemaakte waarde voor de tabel; `onvolledig` en `onvolledigLabel` markeren een nog lopende slotmaand."],
       ["titel", "string", "Toegankelijke titel en bijschrift van de tabel."],
       ["hoogte", "number", "Hoogte van de tekening in pixels; standaard 140."],
     ],
@@ -1136,6 +1183,30 @@ secties.push(
   }),
 );
 
+// 24b. Deklaag (besluit COMPONENT-BEVEILIGING-1, akkoord operator 07-12-2026)
+const deklaagVb = (sterkte, venster, extra = "") => `<div class="deklaag-vb${extra}"><div class="deklaag-laag deklaag-${sterkte}" data-deklaag="${sterkte}" aria-hidden="true"></div>${venster}</div>`;
+secties.push(
+  sectie({
+    id: "deklaag",
+    titel: "Deklaag",
+    doel: "De laag achter een modaal venster, blad of paneel: overlaykleur uit de tokens, frostglas (GLAS-1) en een korte inloop die bij minder beweging uit staat. Niet focusbaar, zonder tekst; sluiten bij een klik regelt het venster. Onderdeel van `Dialoog` (COMPONENT-DIALOOG-DEKLAAG-1): elk modaal venster krijgt hem vanzelf, vast over het hele scherm; een scherm maakt nooit een eigen deklaagklasse. Zelf alleen binnen een Radix-`Dialog.Portal` (bijv. `HulpPaneel`).",
+    props: [
+      ["sterkte", '"venster" | "blad"', "Venster: `bg-overlay/30`; blad, lade of paneel: `bg-overlay/45`. Standaard venster."],
+      ["className", "string", "Extra klassen, bijvoorbeeld `print:hidden`."],
+      ["deklaagKlassen(sterkte)", "string", "Dezelfde klassen als losse functie, voor een eigen Radix-overlay."],
+      ["…rest", "Dialog.Overlay-props", "Bijvoorbeeld een `data-`attribuut of `ref`."],
+    ],
+    staten: [
+      staat("Venster", deklaagVb("venster", dialoog("Meldingsadres wissen?", "<p>U krijgt dan geen beveiligingsmail meer.</p>", `${knop("secondary", "Annuleren")}${knop("danger", "Wissen")}`))),
+      staat("Blad (telefoon)", deklaagVb("blad", dialoog("Verse code nodig", `<div class="field"><label class="label" for="dk-code">Code</label><input class="input" id="dk-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>`, `${knop("secondary", "Annuleren")}${knop("primary", "Bevestigen")}`), " deklaag-onder")),
+      staat("Minder beweging", deklaagVb("venster", dialoog("Proef", "<p>Bij <code>prefers-reduced-motion</code> verschijnt de laag zonder inloop.</p>", knop("secondary", "Sluiten"))), "Dezelfde laag; alleen de animatie valt weg."),
+      staat("Zonder venster (niet-modaal)", `<div class="empty"><p class="muted">Een niet-modaal zijpaneel of zwevend venster heeft geen deklaag.</p></div>`),
+      staat("Op het podium", `<div data-weergave="pagina" style="background:var(--podium-pagina, var(--surface));border-radius:var(--podium-venster-radius, 12px);padding:0">${deklaagVb("venster", dialoog("Verse code nodig", "<p>Vul de code van zes cijfers in.</p>", knop("primary", "Bevestigen")))}</div>`),
+    ],
+    verbeterpunten: ["Gebouwd 07-12-2026 (COMPONENT-BEVEILIGING-1); was de ingebouwde klasse `glas-deklaag` van Dialoog en HulpPaneel."],
+  }),
+);
+
 // 25. Zoekkeuze
 secties.push(
   sectie({
@@ -1190,7 +1261,7 @@ secties.push(
 secties.push(
   sectie({
     id: "ai-knoppen",
-    titel: "AiKnop en AiToverknop",
+    titel: "AiToverknop",
     doel: "De AI-knop naast een veld of blok. De router bepaalt de toestand en de uitleg; de knop rekent niets en boekt niets. De uitgeschakelde knop blijft focusbaar met aria-disabled.",
     props: [
       ["AiToverknop.functie", "AiFunctieCode", "Welke AI-functie."],
@@ -1198,7 +1269,6 @@ secties.push(
       ["AiToverknop.toestand", "AiKnopweergave", "ingeschakeld, bezig, voorstel_klaar, hulp_nodig, offline enz."],
       ["AiToverknop.bestemming", "AiBestemmingLabel", "Waar de gegevens heen gaan."],
       ["AiToverknop.onStart", "() => void", "Start de taak."],
-      ["AiKnop.label / uitleg / beschikbaar / redenUit", "string / boolean", "Algemene AI-knop met popover."],
     ],
     staten: [
       staat("Beschikbaar", `<button class="ai-btn">✨ Voorstel maken</button>`),
@@ -1270,7 +1340,8 @@ secties.push(
     props: [
       ["HulpPaneel.open / onOpenChange", "boolean / (open) => void", "Besturing."],
       ["HulpPaneel.titel / kort / uitgebreid", "string / string / string[]", "Inhoud als alinea's."],
-      ["HulpPaneel.inhoud", "{kort, velden, regels, letOp?}", "Dezelfde inhoud als Schermhulp (velden, regels, let op); heeft voorrang op kort en uitgebreid."],
+      ["HulpPaneel.inhoud", "Schermhulpinhoud | SchermhulpLader", "Dezelfde inhoud als Schermhulp (velden, regels, let op) of luie lader; heeft voorrang op kort en uitgebreid."],
+      ["HulpPaneel.weergave", '"zwevend" | "ingebed" | "modaal"', "Ingebed vanaf 80rem, zwevend blad (min(24rem, 100vw)) tussen 48rem en 80rem, modaal onder 48rem (useSchaalMedia)."],
       ["HulpPaneel.terugNaar", "RefObject<HTMLElement>", "Focus terug."],
       ["HulpPaneel.meta", "{ tekst, status? }", "Versie, datum en status van de tekst (HULP-8), bijvoorbeeld `Versie 1 · bijgewerkt 30-11-2026` met `Nog niet gecontroleerd`."],
       ["HulpPaneel.gerelateerd / gerelateerdLabel", "{ id, titel, onOpen }[] / string", "Hoogstens drie verwante hulppagina's (HULP-8)."],
@@ -1433,16 +1504,19 @@ secties.push(
       ["hoogte / meterMaximum", "number / string", "Canvas-hoogte en maximum van de meter."],
       ["onKies", "(categorie: string) => void", "Klik op een punt."],
       ["band", "{ van, tot, naam }", "Lijn, vlak of combinatie: een zacht gevuld vlak tussen twee bestaande reeksen (onzekerheidsband). Beide reeksen blijven als lijn en in de tabel."],
+      ["exporteren", "boolean", "Toont ‘Bewaar als PNG’ en ‘Bewaar cijfers als CSV’. De CSV is UTF-8 met BOM, scheidingsteken ‘;’, regeleinde CRLF, decimale komma (1234,56; zonder duizendtalscheiding) en een beveiliging tegen formules."],
+      ["afdruk", "boolean", "Statische 2D-SVG-afdrukweergave zonder knoppen, schakelaars, zoom, export of animaties (3D-soorten worden automatisch omgezet naar 2D)."],
     ],
     staten: [
       staat("Staaf", grafiekBalken([40, 65, 50, 80, 60, 90])),
       staat("Lijn", lijn),
       staat("Lijn met band", `<svg class="chart" viewBox="0 0 300 120" role="img" aria-label="Prognose met bandbreedte tussen Verwacht en Voorzichtig"><polygon points="10,40 70,45 130,38 190,50 250,44 290,48 290,92 250,84 190,80 130,66 70,58 10,40" fill="#2a78d6" fill-opacity="0.18"/><polyline points="10,40 70,45 130,38 190,50 250,44 290,48" fill="none" stroke="#2a78d6" stroke-width="2"/><polyline points="10,40 70,58 130,66 190,80 250,84 290,92" fill="none" stroke="#7a5af5" stroke-width="2" stroke-dasharray="5 3"/></svg>`, "Het vlak tussen Verwacht en Voorzichtig laat de onzekerheid zien; de cijfers van beide lijnen staan in ‘Cijfers als tabel’."),
       staat("Taart", taart),
+      staat("Afdruk (statisch)", grafiekBalken([40, 65, 50, 80, 60, 90]), "Met `afdruk`: statische 2D-SVG zonder 3D/2D-schakelaar, tabelknop, exportknoppen of hover-overlays (geen `<button>`- of `<a>`-elementen in `RapportContainer`)."),
       staat("Leeg", `<div class="chart empty-chart"><p class="muted">Nog geen gegevens voor deze periode.</p></div>`),
       staat("Fout", `<div class="chart empty-chart"><p class="error">De grafiek kon niet worden geladen.</p>${knop("secondary", "Opnieuw")}</div>`),
     ],
-    verbeterpunten: ["Een `zoom`-optie voor lange reeksen.", "Een `vergelijking`-reeks met duidelijke legenda.", "Een `export`-knop naar PNG/CSV."],
+    verbeterpunten: ["Een `zoom`-optie voor lange reeksen.", "Een `vergelijking`-reeks met duidelijke legenda.", "Export naar PNG/CSV staat er (`exporteren`); de CSV gebruikt sinds 08-12-2026 de decimale komma, net als de rapport-CSV's."],
   }),
 );
 
@@ -1528,6 +1602,7 @@ secties.push(
       ["paneelId", "string", "Id van het paneel (`aria-controls`)."],
       ["meta", "ReactNode", "Korte uitleg of telling naast de titel."],
       ["kopNiveau", "2 | 3 | 4", "Zet de knop in een kop; standaard geen kop."],
+      ["immersief", "boolean", "Standaard `true`: zet `data-immersief=\"uitklappen\"`. Met `false` ontbreekt de markering (zoals bij `Uitklapper immersief={false}`)."],
       ["…rest", "ButtonHTMLAttributes", "onClick, disabled enz."],
     ],
     staten: [
@@ -1551,6 +1626,7 @@ secties.push(
       ["label", "ReactNode", "Zichtbaar label; klikken op het label wisselt de waarde."],
       ["hulptekst / fout", "ReactNode / string", "Gekoppeld via `aria-describedby`; een fout zet `aria-invalid`."],
       ["id", "string", "Eigen id; standaard gegenereerd."],
+      ["Keuzerondje: variant", '"standaard" | "kaart"', 'Bij `"kaart"` is de hele tegel (inclusief `kinderen`, niet-afbrekende titel en `hulptekst`) één aanklikbaar `<label>`.'],
       ["Keuzerondjegroep: label, opties, waarde, onWijzig", "…", "Fieldset met legend; pijltjestoetsen werken native."],
       ["…rest", "InputHTMLAttributes", "checked, onChange, disabled, name enz."],
     ],
@@ -1558,10 +1634,36 @@ secties.push(
       staat("Selectievakje", `<label class="keuze"><input type="checkbox" checked> Herinnering sturen</label>`),
       staat("Met fout", `<label class="keuze"><input type="checkbox" aria-invalid="true"> Akkoord met de voorwaarden</label><p class="error" role="alert">Vink dit aan om door te gaan.</p>`),
       staat("Keuzerondjegroep", `<fieldset class="keuzegroep"><legend>Tijdvak</legend><label class="keuze"><input type="radio" name="tv" checked> Maand</label><label class="keuze"><input type="radio" name="tv"> Kwartaal</label></fieldset>`),
+      staat("Keuzerondje variant kaart", `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><label class="keuze-kaart gekozen" style="flex-direction:column;align-items:center;text-align:center"><span aria-hidden="true" style="font-size:16px;font-weight:600">Aa</span><span style="display:inline-flex;align-items:center;gap:8px"><input type="radio" name="tg" checked> <strong style="white-space:nowrap">Standaard</strong></span><span class="muted">100%</span></label><label class="keuze-kaart" style="flex-direction:column;align-items:center;text-align:center"><span aria-hidden="true" style="font-size:22px;font-weight:600">Aa</span><span style="display:inline-flex;align-items:center;gap:8px"><input type="radio" name="tg"> <strong style="white-space:nowrap">Grootst</strong></span><span class="muted">150%</span></label></div>`),
       staat("Schakelaar aan", `<label class="keuze"><input type="checkbox" role="switch" checked> Automatisch indelen</label>`),
       staat("Uitgeschakeld", `<label class="keuze"><input type="checkbox" role="switch" disabled> Niet beschikbaar</label>`),
+      staat("Los op het podium (MK-2)", `<div style="background:var(--podium-kaart, var(--surface-lowest));border:1px solid var(--podium-rand, var(--outline-variant));border-radius:var(--podium-venster-radius, 12px);padding:12px"><label class="keuze"><input type="checkbox"> Deze keuze onthouden op dit apparaat</label></div>`),
     ],
     verbeterpunten: ["Gebouwd in ronde 2 (25-11-2026)."],
+  }),
+);
+
+// 39b. Werkomgevingwisselaar (besluit MK-2, akkoord operator 07-12-2026)
+const woKnop = (inhoud, extra = "") => `<button type="button" class="btn btn-secondary" style="min-height:44px;display:inline-flex;align-items:center;gap:8px${extra}">${inhoud}</button>`;
+secties.push(
+  sectie({
+    id: "werkomgevingwisselaar",
+    titel: "Werkomgevingwisselaar",
+    doel: "Knop in de bovenbalk met de gekozen werkomgeving en de rol van het account (MK-2). Opent het wisselscherm; kiest zelf niets. Onder 640 px blijven alleen pictogram en naam zichtbaar.",
+    props: [
+      ["naam", "string | null", "Naam van de gekozen werkomgeving; `null` toont de laadtoestand (`aria-busy`)."],
+      ["rol / rolToon", "string / \"succes\" | \"info\" | \"neutraal\"", "Rollabel naast de naam (Statuslabel); beschrijving van de knop."],
+      ["kanWisselen / onWissel", "boolean / () => void", "Zonder wisselmogelijkheid alleen tekst, geen knop."],
+      ["uitgeschakeld", "boolean", "Knop zichtbaar maar uit."],
+    ],
+    staten: [
+      staat("Wisselbaar", woKnop(`<span class="muted">Werkomgeving:</span> <strong>Kantoor De Vries</strong> <span class="badge badge-succes">Eigenaar</span> ▾`)),
+      staat("Eén werkomgeving", `<span style="display:inline-flex;align-items:center;gap:8px;min-height:44px"><span class="muted">Werkomgeving:</span> <strong>Kantoor De Vries</strong> <span class="badge badge-succes">Eigenaar</span></span>`),
+      staat("Laden", `<span role="status" aria-busy="true" class="muted">Werkomgeving laden…</span>`),
+      staat("Uitgeschakeld", woKnop(`<span class="muted">Werkomgeving:</span> <strong>Kantoor De Vries</strong> ▾`, ";opacity:.6").replace("<button ", "<button disabled ")),
+      staat("Op het podium", `<div style="background:var(--podium-balk, var(--surface-lowest));box-shadow:var(--podium-balk-schaduw, none);border-radius:var(--podium-venster-radius, 12px);padding:8px 12px">${woKnop(`<span class="muted">Werkomgeving:</span> <strong>Bakkerij Jansen B.V.</strong> <span class="badge badge-info">Accountant</span> ▾`)}</div>`),
+    ],
+    verbeterpunten: ["Gebouwd 07-12-2026 (MK-2)."],
   }),
 );
 
@@ -1677,6 +1779,7 @@ secties.push(
       ["Gegevenslijst uitlijning='kolommen'; item testId / className", "'kolommen' / string", "Twee kolommen, waarde links."],
       ["Wachtwoordveld uitleg", "VeldUitlegInhoud", "i-icoon naast het label."],
       ["Paginakop introMeer", "ReactNode", "Intro met ‘meer…’; nooit een geneste <p>."],
+      ["Paginakop plakkend", "\"altijd\" | \"vanaf-sm\"", "`vanaf-sm`: de kop plakt pas vanaf 640px; op een telefoon schuift hij mee (§4.14)."],
       ["KnopLink href / extern", "string / boolean", "Link in knopstijl."],
       ["Documentviewer bron.soort='html'", "{ srcDoc, sandbox? }", "HTML in een iframe met lege zandbak."],
     ],
@@ -1810,7 +1913,7 @@ code { font-family: var(--mono); font-size: .92em; }
 .btn-secondary:hover:not(:disabled) { background: var(--surface-low); }
 .btn-text { background: transparent; color: var(--primary); padding: 0 8px; }
 .btn-text:hover:not(:disabled) { background: var(--surface-low); }
-.btn-danger { background: var(--surface-lowest); color: var(--error); border-color: var(--kritiek-rand); }
+.btn-danger { background: var(--surface-lowest); color: var(--error); border-color: var(--error); }
 .btn-danger:hover:not(:disabled) { background: var(--kritiek-vlak); }
 .icon-btn { width: 44px; height: 44px; border: 0; background: transparent; font-size: 1.4rem; cursor: pointer; border-radius: 6px; }
 .icon-btn:hover { background: var(--surface-low); }
@@ -1827,7 +1930,7 @@ code { font-family: var(--mono); font-size: .92em; }
 .label { font-size: .8rem; font-weight: 600; }
 .input { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--outline); border-radius: 6px; background: var(--surface-lowest); color: var(--on-surface); font: inherit; }
 .input:focus-visible { outline: 2px solid var(--secondary); outline-offset: 0; box-shadow: 0 0 0 4px color-mix(in srgb, var(--secondary) 20%, transparent); }
-.input:disabled { color: var(--on-disabled); background: var(--disabled); }
+.input:disabled { color: var(--on-disabled); background: var(--disabled); border-style: dashed; cursor: not-allowed; }
 .hint { margin: 0; color: var(--on-surface-variant); font-size: .78rem; }
 .error { margin: 0; color: var(--kritiek-tekst); font-size: .78rem; }
 .group { display: flex; overflow: hidden; border: 1px solid var(--outline); border-radius: 6px; background: var(--surface-lowest); }
@@ -1871,6 +1974,12 @@ code { font-family: var(--mono); font-size: .92em; }
 .table .mono, .mono { font-family: var(--mono); }
 .table.zebra tbody tr:nth-child(even) { background: var(--zebra); }
 .table tr.marked { box-shadow: inset 4px 0 0 var(--primary); }
+.table.gestapeld { max-width: 400px; background: transparent; }
+.table.gestapeld thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.table.gestapeld, .table.gestapeld tbody, .table.gestapeld tr, .table.gestapeld td { display: block; width: 100%; box-sizing: border-box; }
+.table.gestapeld tbody > tr { margin-bottom: 12px; border: 1px solid var(--outline-variant); border-radius: 8px; background: var(--surface-lowest); padding: 6px 12px; }
+.table.gestapeld tbody > tr > td { display: flex; justify-content: space-between; gap: 8px; border-bottom: 0; padding: 6px 0; text-align: right; }
+.table.gestapeld tbody > tr > td::before { content: attr(data-label); content: attr(data-label) / ""; color: var(--on-surface-variant); font-size: .8rem; text-align: left; }
 .empty-cell { text-align: center; color: var(--on-surface-variant); padding: 20px; }
 .table-scroll { overflow-x: auto; }
 .th-sort { cursor: pointer; }
@@ -1956,6 +2065,12 @@ code { font-family: var(--mono); font-size: .92em; }
 .wizard { border: 1px solid var(--outline-variant); border-radius: 10px; padding: 16px; background: var(--surface-lowest); }
 .wizard.phone { max-width: 340px; }
 .wv-pagina { position: relative; padding: 18px; border-radius: 10px; background: repeating-linear-gradient(0deg, var(--surface-low), var(--surface-low) 14px, var(--surface-lowest) 14px, var(--surface-lowest) 28px); overflow: hidden; }
+.deklaag-vb { position: relative; display: grid; place-items: center; min-height: 220px; padding: 16px; border-radius: 10px; overflow: hidden; background: repeating-linear-gradient(45deg, var(--surface-lowest) 0 12px, var(--outline-variant) 12px 13px); }
+.deklaag-vb.deklaag-onder { place-items: end stretch; padding: 0; }
+.deklaag-vb > .dialog { position: relative; width: min(28rem, 100%); }
+.deklaag-laag { position: absolute; inset: 0; backdrop-filter: blur(6px); }
+.deklaag-venster { background: color-mix(in srgb, var(--overlay, #0d1030) 30%, transparent); }
+.deklaag-blad { background: color-mix(in srgb, var(--overlay, #0d1030) 45%, transparent); }
 .wv-deklaag { position: absolute; inset: 0; background: rgba(11, 28, 48, .32); backdrop-filter: blur(6px); }
 .wv-venster { position: relative; display: flex; flex-direction: column; max-height: 90vh; border: 1px solid var(--outline-variant); border-radius: 12px; background: #ffffff; box-shadow: 0 24px 60px rgba(11, 28, 48, .28); overflow: hidden; }
 .wv-telefoon { max-width: 340px; border-radius: 0; }

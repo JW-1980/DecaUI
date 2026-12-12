@@ -4,7 +4,8 @@ import { animatieToegestaan, leesAnimatieVoorkeur, useAnimatieVoorkeur } from ".
 /**
  * Telanimatie voor een kerncijfer (KPI). Alleen weergave: de waarde komt als decimale tekst uit de
  * rekenkern (I1/I5) en wordt met BigInt in hele kleinste eenheden geïnterpoleerd, nooit met float.
- * De laatste stap is altijd exact de doelwaarde. Zonder toestemming (`grafieken`) direct de doelwaarde.
+ * De laatste stap is altijd exact de doelwaarde. Zonder bewegingstoestemming (`html.animaties-uit` of
+ * `prefers-reduced-motion: reduce`) staat op het eerste frame direct de doelwaarde zonder tussenstappen.
  */
 export function interpoleerDecimaal(doel: string, fractie: number): string {
   const m = /^(-?)(\d+)(?:\.(\d+))?$/.exec(doel.trim());
@@ -126,14 +127,22 @@ export function uitRijProps(fase: "in" | "uit", klasse = ""): { className: strin
 }
 
 /** Succesvinkje dat zich tekent (CSS stroke-dashoffset); met tekst, dus nooit alleen kleur. `aankondigen` maakt het een live-status. */
-export function SuccesVinkje({ children, aankondigen = false }: { children: ReactNode; aankondigen?: boolean }) {
+export function SuccesVinkje({
+  children,
+  aankondigen = false,
+  className = "text-status-succes-tekst",
+}: {
+  children?: ReactNode;
+  aankondigen?: boolean;
+  className?: string;
+}) {
   return (
-    <span role={aankondigen ? "status" : undefined} className="inline-flex items-center gap-2 text-status-succes-tekst">
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="anim-vinkje size-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <span role={aankondigen ? "status" : undefined} data-succes-vinkje="" className={`inline-flex items-center gap-2 ${className}`.trim()}>
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="anim-vinkje size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="10" className="anim-vinkje-cirkel" />
         <path d="M7 12.5l3.2 3.2L17 9" className="anim-vinkje-pad" />
       </svg>
-      <span>{children}</span>
+      {children !== undefined && children !== null ? <span>{children}</span> : null}
     </span>
   );
 }
@@ -173,8 +182,10 @@ export function useWisselAnimatie<T extends HTMLElement, S>(
   sleutel: S,
   frames: Keyframe[] | ((vorig: S, nu: S) => Keyframe[]),
   opties: KeyframeAnimationOptions = WISSEL_OPTIES,
+  eigenRef?: RefObject<T | null>,
 ): RefObject<T | null> {
-  const ref = useRef<T | null>(null);
+  const internRef = useRef<T | null>(null);
+  const doelRef = eigenRef ?? internRef;
   const vorige = useRef(sleutel);
   const mag = useAnimatieVoorkeur();
   useEffect(() => {
@@ -182,11 +193,11 @@ export function useWisselAnimatie<T extends HTMLElement, S>(
     if (Object.is(vorig, sleutel)) return;
     vorige.current = sleutel;
     if (!mag) return;
-    speelWisselAnimatie(ref.current, typeof frames === "function" ? frames(vorig, sleutel) : frames, opties);
+    speelWisselAnimatie(doelRef.current, typeof frames === "function" ? frames(vorig, sleutel) : frames, opties);
     // frames en opties zijn vaste waarden van de aanroeper; alleen de sleutel start de animatie.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sleutel, mag]);
-  return ref;
+  return doelRef;
 }
 
 /**

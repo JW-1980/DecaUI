@@ -10,6 +10,9 @@ import {
   Link2,
   MessageSquare,
   MessageSquarePlus,
+  Megaphone,
+  PencilLine,
+  RotateCcw,
   ShieldCheck,
   Trash2,
   type LucideIcon,
@@ -29,8 +32,10 @@ import { FoutToestand, Laden, LegeToestand, Skelet } from "./Toestanden";
  * volgend scherm* met `volgendScherm` (keuze.json).
  */
 
-export type ReactieType = "vraag" | "foutmelding" | "betere-bron" | "opmerking";
-export type ReactieStatus = "open" | "beantwoord" | "verwerkt";
+/** De eerste vier horen bij het openbare forum (FO §5); `notitie` en `feedback` bij het interne gesprek (FO §8a.2). */
+export type ReactieType = "vraag" | "foutmelding" | "betere-bron" | "opmerking" | "notitie" | "feedback";
+/** `opgelost` hoort bij het interne gesprek (FO §8a.2); de andere bij het openbare forum. */
+export type ReactieStatus = "open" | "beantwoord" | "verwerkt" | "opgelost";
 
 export interface ReactieAuteur {
   naam: string;
@@ -56,6 +61,8 @@ export interface Reactie {
   verwijderd?: boolean;
   /** Deze reactie is door de vrager gemarkeerd als antwoord. */
   isAntwoord?: boolean;
+  /** De kijker mag deze reactie wissen (alleen de schrijver); samen met `onWissen` verschijnt *Wissen*. */
+  magWissen?: boolean;
 }
 
 export interface Bijdrage {
@@ -85,8 +92,26 @@ export interface ReactiedraadProps {
    */
   onPlaatsen?: (bijdrage: Bijdrage) => void | Promise<void>;
   onBeantwoorden?: (reactie: Reactie) => void;
-  /** Zet het gesprek op opgelost; alleen zichtbaar op het begin van een gesprek dat nog niet verwerkt is. */
+  /** Zet het gesprek op opgelost; alleen zichtbaar op het begin van een gesprek dat nog niet verwerkt of opgelost is. */
   onOplossen?: (reactie: Reactie) => void;
+  /** Heropent een opgelost gesprek; alleen zichtbaar op het begin van een gesprek met status `opgelost`. */
+  onHeropenen?: (reactie: Reactie) => void;
+  /**
+   * Wist een eigen reactie (grafsteen, FO §8a.4 F5); alleen op een reactie met `magWissen`. Vraagt eerst ter plaatse
+   * om bevestiging. Een belofte die weigert, toont de fout bij de reactie.
+   */
+  onWissen?: (reactie: Reactie) => void | Promise<void>;
+  /** De soorten waaruit het schrijfveld kiest, in deze volgorde; de eerste is de standaard. Standaard de vier van het forum. */
+  typen?: readonly ReactieType[];
+  /**
+   * `false`: een antwoord kiest geen eigen soort en toont geen soortpil (het soort hoort bij het gesprek, zoals in het
+   * interne gesprek). Standaard `true`.
+   */
+  typeBijAntwoord?: boolean;
+  /** Extra invoer in het schrijfveld van een nieuw gesprek, bijvoorbeeld *Wie ziet dit*. */
+  nieuwGesprekExtra?: ReactNode;
+  /** Label van het tekstveld van een nieuw gesprek; standaard *Je vraag of opmerking*. */
+  nieuwGesprekLabel?: string;
   onMelden?: (reactie: Reactie) => void;
   /** Alleen zichtbaar op een antwoord dat nog niet is gemarkeerd; de aanroeper bepaalt wie dit mag. */
   onMarkeerAlsAntwoord?: (reactie: Reactie) => void;
@@ -115,6 +140,8 @@ const TYPEN: Record<ReactieType, { kort: string; lang: string; toon: Toon; icoon
   foutmelding: { kort: "Foutmelding", lang: "Foutmelding over de bron", toon: "kritiek", icoon: AlertTriangle },
   "betere-bron": { kort: "Betere bron", lang: "Betere bron", toon: "aandacht", icoon: Link2 },
   opmerking: { kort: "Opmerking", lang: "Opmerking", toon: "neutraal", icoon: MessageSquare },
+  notitie: { kort: "Notitie", lang: "Notitie", toon: "neutraal", icoon: PencilLine },
+  feedback: { kort: "Feedback", lang: "Feedback", toon: "info", icoon: Megaphone },
 };
 const TYPE_VOLGORDE: readonly ReactieType[] = ["vraag", "foutmelding", "betere-bron", "opmerking"];
 
@@ -122,6 +149,7 @@ const STATUSSEN: Record<ReactieStatus, { tekst: string; toon: Toon; icoon: Lucid
   open: { tekst: "Open", toon: "neutraal", icoon: Clock },
   beantwoord: { tekst: "Beantwoord", toon: "succes", icoon: CheckCircle2 },
   verwerkt: { tekst: "Verwerkt", toon: "succes", icoon: CheckCheck },
+  opgelost: { tekst: "Opgelost", toon: "succes", icoon: CheckCheck },
 };
 
 interface Knoop {
@@ -205,6 +233,9 @@ interface SchrijfveldProps {
   label: string;
   ouderId: string | null;
   beginType: ReactieType;
+  /** De keuzes voor het soort; leeg: geen keuze (het soort hoort bij het gesprek). */
+  typen: readonly ReactieType[];
+  extra?: ReactNode;
   gebruikersnaam?: string;
   hulp?: ReactNode;
   maxLengte: number;
@@ -214,7 +245,7 @@ interface SchrijfveldProps {
 }
 
 /** Het schrijfveld: soort bijdrage als keuzeknoppen, tekst, Plaatsen. Blijft staan met de tekst bij een fout. */
-function Schrijfveld({ id, titel, label, ouderId, beginType, gebruikersnaam, hulp, maxLengte, onPlaatsen, onKlaar, onAnnuleren }: SchrijfveldProps) {
+function Schrijfveld({ id, titel, label, ouderId, beginType, typen, extra, gebruikersnaam, hulp, maxLengte, onPlaatsen, onKlaar, onAnnuleren }: SchrijfveldProps) {
   const [tekst, setTekst] = useState("");
   const [type, setType] = useState<ReactieType>(beginType);
   const [bezig, setBezig] = useState(false);
@@ -283,10 +314,11 @@ function Schrijfveld({ id, titel, label, ouderId, beginType, gebruikersnaam, hul
           ) : null}
         </p>
       ) : null}
+      {typen.length > 0 ? (
       <fieldset className="m-0 min-w-0 border-0 p-0" disabled={bezig}>
         <legend className="mb-1 text-label-md font-semibold text-on-surface-variant">Soort bijdrage</legend>
         <div role="group" aria-label="Soort bijdrage" className="flex flex-wrap gap-2">
-          {TYPE_VOLGORDE.map((t) => {
+          {typen.map((t) => {
             const Icoon = TYPEN[t].icoon;
             return (
               <Knop key={t} variant="secundair" gedrukt={type === t} icoon={<Icoon size={14} aria-hidden="true" />} onClick={() => setType(t)}>
@@ -296,6 +328,8 @@ function Schrijfveld({ id, titel, label, ouderId, beginType, gebruikersnaam, hul
           })}
         </div>
       </fieldset>
+      ) : null}
+      {extra ? <fieldset className="m-0 min-w-0 border-0 p-0" disabled={bezig}>{extra}</fieldset> : null}
       <Tekstvak
         ref={veld}
         label={label}
@@ -332,10 +366,10 @@ function Schrijfveld({ id, titel, label, ouderId, beginType, gebruikersnaam, hul
   );
 }
 
-/** Een blok dat uitklapt met hoogte en doorzichtigheid (250 ms); `html.animaties-uit` en voorkeur voor minder beweging zetten dat stil. */
+/** Een blok dat verschijnt met transform en doorzichtigheid (250 ms); `html.animaties-uit` en voorkeur voor minder beweging zetten dat stil. */
 function Klap({ children }: { children: ReactNode }) {
   return (
-    <div className="grid grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity] duration-250 ease-out starting:grid-rows-[0fr] starting:opacity-0 motion-reduce:transition-none [.animaties-uit_&]:transition-none">
+    <div className="origin-top translate-y-0 opacity-100 transition-[transform,opacity] duration-250 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none [.animaties-uit_&]:transition-none">
       <div className="-m-1 min-h-0 overflow-hidden p-1">{children}</div>
     </div>
   );
@@ -357,6 +391,12 @@ export function Reactiedraad({
   onMelden,
   onMarkeerAlsAntwoord,
   onNieuwGesprek,
+  onHeropenen,
+  onWissen,
+  typen = TYPE_VOLGORDE,
+  typeBijAntwoord = true,
+  nieuwGesprekExtra,
+  nieuwGesprekLabel = "Je vraag of opmerking",
   gebruikersnaam,
   schrijfHulp,
   leegTitel = "Nog geen gesprek over deze bron",
@@ -371,6 +411,9 @@ export function Reactiedraad({
   const [nieuwOpen, setNieuwOpen] = useState(false);
   const [schermen, setSchermen] = useState<string[]>([]);
   const [status, setStatus] = useState("");
+  const [wisVraag, setWisVraag] = useState<string | null>(null);
+  const [wisBezig, setWisBezig] = useState<string | null>(null);
+  const [wisFout, setWisFout] = useState<{ id: string; tekst: string } | null>(null);
   const schermKop = useRef<HTMLHeadingElement>(null);
 
   const boom = useMemo(() => bouwReactieboom(reacties, volgorde), [reacties, volgorde]);
@@ -425,7 +468,8 @@ export function Reactiedraad({
             id={`${basis}-schrijf-${r.id}`}
             label={`Je antwoord op ${naam(r)}`}
             ouderId={r.id}
-            beginType="opmerking"
+            beginType={typeBijAntwoord ? (typen.includes("opmerking") ? "opmerking" : (typen[0] ?? "opmerking")) : (r.type)}
+            typen={typeBijAntwoord ? typen : []}
             gebruikersnaam={gebruikersnaam}
             hulp={schrijfHulp}
             maxLengte={maxLengte}
@@ -484,10 +528,34 @@ export function Reactiedraad({
           </Knop>,
         );
       }
-      if (onOplossen && !heeftOuder && reactie.status !== "verwerkt") {
+      if (onOplossen && !heeftOuder && reactie.status !== "verwerkt" && reactie.status !== "opgelost") {
         acties.push(
           <Knop key="oplossen" variant="tekst" icoon={<CheckCheck size={14} aria-hidden="true" />} onClick={() => onOplossen(reactie)}>
             Als opgelost markeren<span className="sr-only">: gesprek van {reactie.auteur.naam}</span>
+          </Knop>,
+        );
+      }
+      if (onHeropenen && !heeftOuder && reactie.status === "opgelost") {
+        acties.push(
+          <Knop key="heropenen" variant="tekst" icoon={<RotateCcw size={14} aria-hidden="true" />} onClick={() => onHeropenen(reactie)}>
+            Heropenen<span className="sr-only">: gesprek van {reactie.auteur.naam}</span>
+          </Knop>,
+        );
+      }
+      if (onWissen && reactie.magWissen && wisVraag !== reactie.id) {
+        acties.push(
+          <Knop
+            key="wissen"
+            id={`${basis}-wis-${reactie.id}`}
+            variant="tekst"
+            className="text-on-surface-variant"
+            icoon={<Trash2 size={14} aria-hidden="true" />}
+            onClick={() => {
+              setWisFout(null);
+              setWisVraag(reactie.id);
+            }}
+          >
+            Wissen<span className="sr-only">: je reactie</span>
           </Knop>,
         );
       }
@@ -525,9 +593,11 @@ export function Reactiedraad({
           </p>
           {weg ? null : (
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
-              <Statuslabel toon={type.toon} icoon={<TypeIcoon size={12} />}>
-                {type.kort}
-              </Statuslabel>
+              {!heeftOuder || typeBijAntwoord ? (
+                <Statuslabel toon={type.toon} icoon={<TypeIcoon size={12} />}>
+                  {type.kort}
+                </Statuslabel>
+              ) : null}
               {st && StatusIcoon ? (
                 <Statuslabel toon={st.toon} icoon={<StatusIcoon size={12} />}>
                   {st.tekst}
@@ -559,6 +629,46 @@ export function Reactiedraad({
             </p>
           )}
           {acties.length ? <div className="-mb-1 mt-1 flex flex-wrap items-center gap-x-1">{acties}</div> : null}
+          {onWissen && wisVraag === reactie.id ? (
+            <div role="group" aria-label="Wissen bevestigen" className="mt-2 flex flex-wrap items-center gap-2 rounded-md border border-status-kritiek-rand bg-status-kritiek-vlak p-2">
+              <p className="text-body-sm text-status-kritiek-tekst">De tekst wordt definitief gewist; de antwoorden blijven staan.</p>
+              <Knop
+                variant="gevaar"
+                bezig={wisBezig === reactie.id}
+                onClick={async () => {
+                  setWisBezig(reactie.id);
+                  try {
+                    await onWissen(reactie);
+                    setWisVraag(null);
+                    setStatus("Je reactie is gewist.");
+                  } catch (err) {
+                    const reden = err instanceof Error && err.message.trim() ? err.message.trim() : "Wissen is niet gelukt.";
+                    setWisFout({ id: reactie.id, tekst: reden });
+                  } finally {
+                    setWisBezig(null);
+                  }
+                }}
+              >
+                Definitief wissen
+              </Knop>
+              <Knop
+                variant="tekst"
+                disabled={wisBezig === reactie.id}
+                onClick={() => {
+                  setWisVraag(null);
+                  setWisFout(null);
+                  terugNaar(`${basis}-wis-${reactie.id}`);
+                }}
+              >
+                Annuleren
+              </Knop>
+            </div>
+          ) : null}
+          {wisFout?.id === reactie.id ? (
+            <p role="alert" className="mt-1 text-body-sm text-status-kritiek-tekst">
+              {wisFout.tekst}
+            </p>
+          ) : null}
         </div>
       </article>
     );
@@ -631,9 +741,11 @@ export function Reactiedraad({
         <Schrijfveld
           id={nieuwId}
           titel="Nieuw gesprek beginnen"
-          label="Je vraag of opmerking"
+          label={nieuwGesprekLabel}
           ouderId={null}
-          beginType="vraag"
+          beginType={typen[0] ?? "vraag"}
+          typen={typen}
+          extra={nieuwGesprekExtra}
           gebruikersnaam={gebruikersnaam}
           hulp={schrijfHulp}
           maxLengte={maxLengte}

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useImmersieVariant, type ImmersiefOptie } from "../animaties/immersie";
 import { Knop } from "./Knop";
 import { Melding } from "./Status";
 
@@ -11,13 +12,23 @@ export interface LegeToestandProps {
   niveau?: 1 | 2 | 3;
   /** Minimale hoogte, zodat een lege en een gevulde toestand niet verspringen. */
   minHoogte?: number | string;
+  /**
+   * Immersieve variant (IMMERSIEF-STANDAARD-1): standaard `toestanden·4` *Skelet naar inhoud* (de toestand vaagt in
+   * 400 ms in op de plek van de inhoud, zonder te zweven). `false` laat haar statisch.
+   */
+  immersief?: ImmersiefOptie;
 }
 
 /** Lege toestand: waarom het leeg is en één duidelijke vervolgactie (UI-spec §4, §9). */
-export function LegeToestand({ icoon, titel, children, actie, niveau = 3, minHoogte }: LegeToestandProps) {
+export function LegeToestand({ icoon, titel, children, actie, niveau = 3, minHoogte, immersief }: LegeToestandProps) {
   const Kop = `h${niveau}` as const;
+  const immersieVariant = useImmersieVariant("toestanden", immersief);
   return (
-    <div className="flex flex-col items-center px-4 py-8 text-center" style={minHoogte !== undefined ? { minHeight: minHoogte } : undefined}>
+    <div
+      data-lege-toestand=""
+      data-immersief={immersief === false ? undefined : (immersieVariant ?? "lege-toestand")}
+      data-im-rol={immersief === false ? undefined : "functioneel"}
+      className="flex flex-col items-center px-4 py-8 text-center" style={minHoogte !== undefined ? { minHeight: minHoogte } : undefined}>
       <div
         aria-hidden="true"
         className="mb-3 flex size-12 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant"
@@ -91,11 +102,22 @@ export function Skelet({ className = "" }: { className?: string }) {
   return <div aria-hidden="true" className={`anim-skelet rounded-md bg-surface-container-high ${className}`} />;
 }
 
-/** Laadgebied: kondigt het laden aan voor schermlezers. */
-export function Laden({ label, children, minHoogte }: { label: string; children: ReactNode; minHoogte?: number | string }) {
+/**
+ * Laadgebied: kondigt het laden aan voor schermlezers (besluit COMPONENT-LADEN-1, 08-12-2026). Het `role="status"`-element
+ * draagt alleen de aankondiging en **geen** `aria-busy`: een live-regio met `aria-busy` wordt door schermlezers
+ * uitgesteld tot het laden klaar is. `aria-busy` hoort op de container die laadt (bijv. de `Kaart`, N3 van
+ * ONTWERP-MOBBACK-1); `Laden` zet het zelf nergens. De `children` (meestal een skelet) staan naast de aankondiging.
+ */
+export function Laden({ label, children, minHoogte, immersief }: { label: string; children?: ReactNode; minHoogte?: number | string; immersief?: ImmersiefOptie }) {
+  const immersieVariant = useImmersieVariant("toestanden", immersief);
   return (
-    <div role="status" aria-live="polite" aria-busy="true" style={minHoogte !== undefined ? { minHeight: minHoogte } : undefined}>
-      <span className="sr-only">{label}</span>
+    <div
+      data-laden=""
+      data-immersief={immersief === false ? undefined : (immersieVariant ?? "bezig")}
+      data-im-rol={immersief === false ? undefined : "bezig"} style={minHoogte !== undefined ? { minHeight: minHoogte } : undefined}>
+      <p role="status" aria-live="polite" className="sr-only">
+        {label}
+      </p>
       {children}
     </div>
   );

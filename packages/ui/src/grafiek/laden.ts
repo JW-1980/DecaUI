@@ -21,7 +21,13 @@ export interface GrafiekMotor {
 }
 
 let basis: Promise<GrafiekMotor> | null = null;
+let basisMotor: GrafiekMotor | null = null;
 let drie: Promise<void> | null = null;
+
+/** Geeft de al geladen ECharts-basismotor synchroon terug, of `null` zolang die nog niet klaar is. */
+export function geladenBasisMotor(): GrafiekMotor | null {
+  return basisMotor;
+}
 
 async function laadBasis(): Promise<GrafiekMotor> {
   const [core, charts, components, features, renderers] = await Promise.all([
@@ -54,7 +60,8 @@ async function laadBasis(): Promise<GrafiekMotor> {
     // SVG voor 2D: scherp en schaalbaar in PDF en op papier; 3D blijft canvas (WebGL).
     renderers.SVGRenderer,
   ]);
-  return core as unknown as GrafiekMotor;
+  basisMotor = core as unknown as GrafiekMotor;
+  return basisMotor;
 }
 
 /** De motor voor deze soort; voor 3D eerst echarts-gl. Een mislukte lading mag opnieuw worden geprobeerd. */

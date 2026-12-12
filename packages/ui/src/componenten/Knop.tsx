@@ -1,13 +1,15 @@
-import { ArrowLeft, ArrowRight, Check, Copy, ExternalLink, Loader2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Copy, ExternalLink, Loader2, X } from "lucide-react";
 import { forwardRef, useEffect, useRef, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { SuccesVinkje } from "../animaties/hooks";
+import { immersieRolVoor, useImmersieVariant, type ImmersiefOptie } from "../animaties/immersie";
 import { kopieerNaarKlembord } from "../klembord";
 
 /**
  * `link` staat inline in lopende tekst (onderstreept bij hover, mag afbreken); op een telefoon is het
  * aanraakdoel minstens 44 px hoog. `rij` is een volle breedte, links uitgelijnde knop met
- * meerregelige vrije inhoud.
+ * meerregelige vrije inhoud. `kaal` levert het toegankelijke `<button>`-gedrag zonder vaste opmaakklassen.
  */
-export type KnopVariant = "primair" | "secundair" | "tekst" | "gevaar" | "link" | "rij" | "tegel";
+export type KnopVariant = "primair" | "secundair" | "tekst" | "gevaar" | "link" | "rij" | "tegel" | "kaal";
 
 /** Vaste plaats voor een navigatiepictogram in een wizardvoet. */
 export type KnopPijl = "vorige" | "volgende";
@@ -22,6 +24,16 @@ export interface KnopBasisProps extends ButtonHTMLAttributes<HTMLButtonElement> 
    * opnieuw hoeft te doen. De tekst blijft staan, zodat de knop niet van breedte verspringt.
    */
   bezig?: boolean;
+  /**
+   * Inline voltooid-terugkoppeling via `SuccesVinkje`: toont het tekenende succesvinkje in de knop zelf.
+   */
+  voltooid?: boolean;
+  /** Optionele tekst wanneer `voltooid` waar is; standaard blijft `children` staan. */
+  voltooidLabel?: ReactNode;
+  /**
+   * Optioneel immersief accentverloop (`--immersie-accent-1` → `--immersie-accent-2`) voor prominente hoofdacties.
+   */
+  verloop?: boolean;
   /**
    * Vaste plaats voor een pijl: `vorige` vóór de tekst, `volgende` erna. Een wizardvoet hoeft dan
    * geen eigen pictogram te kiezen of te vergeten `aria-hidden` te zetten.
@@ -59,6 +71,8 @@ export interface KnopBasisProps extends ButtonHTMLAttributes<HTMLButtonElement> 
   hulpanker?: string;
   /** Alleen bij `variant="tegel"`: gestippelde rand, bijvoorbeeld voor een uploadtegel. */
   gestippeld?: boolean;
+  /** Per-scherm of expliciete opt-in voor immersieve knopvariant (`knop·D1`, `knop·D2`). */
+  immersief?: ImmersiefOptie;
 }
 
 /** Een knop met alleen een pictogram is vierkant (44 px) en vraagt altijd een toegankelijke naam. */
@@ -66,25 +80,40 @@ export type KnopProps =
   | (KnopBasisProps & { alleenIcoon?: false })
   | (KnopBasisProps & { alleenIcoon: true; icoon: ReactNode; "aria-label": string });
 
+/**
+ * Uitgeschakelde stand (PASSKEY-COMP-1, F24 punt 2): elke hoofdvariant krijgt het uitgeschakelde vlak, de
+ * uitgeschakelde tekstkleur en geen rand, zodat een uitgeschakelde knop in licht en donker duidelijk anders oogt
+ * dan een actieve (geen blauw, geen rand, gevuld grijs vlak) en de cursor `not-allowed` toont. Hover alleen als de
+ * knop aan staat (`enabled:`).
+ */
+const uitgeschakeld = "disabled:border-transparent disabled:bg-disabled-vlak disabled:text-on-disabled";
+
 const stijl: Record<KnopVariant, string> = {
-  primair:
-    "bg-primary text-on-primary hover:bg-primary-container disabled:bg-disabled-vlak disabled:text-on-disabled",
-  secundair:
-    "bg-surface-container-lowest text-on-surface border border-outline-variant enabled:hover:border-outline enabled:hover:bg-surface-container-low disabled:text-on-disabled",
-  tekst: "text-primary hover:bg-surface-container-low disabled:text-on-disabled",
-  gevaar:
-    "bg-surface-container-lowest text-error border border-status-kritiek-rand hover:bg-status-kritiek-vlak disabled:text-on-disabled",
+  primair: `bg-primary text-on-primary enabled:hover:bg-primary-container print:border print:border-on-surface print:bg-transparent print:text-on-surface ${uitgeschakeld}`,
+  secundair: `bg-surface-container-lowest text-on-surface border border-outline enabled:hover:border-primary enabled:hover:bg-surface-container-low ${uitgeschakeld}`,
+  tekst: `text-primary enabled:hover:bg-surface-container-low ${uitgeschakeld}`,
+  /* Rand in `error` (F24 punt 3, G27): ≥ 3:1 tegen de kaart in licht (6,41) en donker (10,26); was `status-kritiek-rand` (1,43 en 2,54). */
+  gevaar: `bg-surface-container-lowest text-error border border-error enabled:hover:bg-status-kritiek-vlak ${uitgeschakeld}`,
   link: "text-primary underline-offset-2 hover:underline disabled:text-on-disabled disabled:no-underline",
   rij: "text-on-surface hover:bg-surface-container-low disabled:text-on-disabled",
   tegel:
-    "border-2 border-outline-variant bg-surface-container-lowest text-on-surface enabled:hover:border-primary enabled:hover:bg-surface-container-low disabled:bg-disabled-vlak disabled:text-on-disabled",
+    "border-2 border-outline bg-surface-container-lowest text-on-surface enabled:hover:border-primary enabled:hover:bg-surface-container-low disabled:bg-disabled-vlak disabled:text-on-disabled",
+  kaal: "",
 };
 
+const verloopStijl =
+  "bg-[linear-gradient(135deg,var(--immersie-accent-1),var(--immersie-accent-2))] text-[var(--immersie-op-accent)] shadow-[0_4px_14px_-4px_var(--immersie-gloed-sterk)] enabled:hover:brightness-105 disabled:bg-none disabled:bg-disabled-vlak disabled:text-on-disabled disabled:shadow-none forced-colors:bg-[ButtonFace] forced-colors:bg-none forced-colors:text-[ButtonText] print:border print:border-on-surface print:bg-none print:bg-transparent print:text-on-surface print:shadow-none";
+
 /** Actief-stijl van een gedrukte knop (zelfde taal als de aan/uit-chips in apps/web). */
-const gedruktStijl = "border border-primary bg-primary text-on-primary hover:bg-primary-container";
+const gedruktStijl =
+  "border border-primary bg-primary text-on-primary hover:bg-primary-container print:border-on-surface print:bg-transparent print:text-on-surface";
 
 /** Basisvorm per soort; de bestaande vier varianten houden exact hun eerdere klassen. */
 function vorm(variant: KnopVariant, alleenIcoon: boolean): string {
+  if (variant === "kaal")
+    return alleenIcoon
+      ? "inline-flex size-11 shrink-0 items-center justify-center disabled:cursor-not-allowed"
+      : "disabled:cursor-not-allowed";
   if (variant === "link")
     return "anim-druk inline rounded-sm text-left [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary disabled:cursor-not-allowed max-sm:min-h-11 max-sm:min-w-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11";
   if (variant === "tegel")
@@ -109,6 +138,9 @@ export const Knop = forwardRef<HTMLButtonElement, KnopProps>(function Knop(
     type = "button",
     children,
     bezig = false,
+    voltooid = false,
+    voltooidLabel,
+    verloop = false,
     pijl,
     kopieerWaarde,
     gekopieerdLabel = "Gekopieerd",
@@ -122,10 +154,12 @@ export const Knop = forwardRef<HTMLButtonElement, KnopProps>(function Knop(
     alleenIcoon = false,
     hulpanker,
     gestippeld = false,
+    immersief,
     ...rest
   },
   ref,
 ) {
+  const immersieVariant = useImmersieVariant("knop", immersief);
   if (alleenIcoon && !rest["aria-label"]?.trim()) {
     throw new Error("Knop met alleenIcoon vraagt een niet-lege aria-label.");
   }
@@ -151,6 +185,8 @@ export const Knop = forwardRef<HTMLButtonElement, KnopProps>(function Knop(
 
   const toonBadge = badge !== undefined && badge !== null && badge !== 0 && badge !== "";
   const badgeTekst = typeof badge === "number" && badge > 99 ? "99+" : String(badge);
+  const toonSucces = !bezig && (voltooid || (kopieerWaarde !== undefined && kopieerStand === "gelukt"));
+  const vinkjeKleur = variant === "primair" || gedrukt || verloop ? "text-current" : "text-status-succes-tekst";
 
   const pijlIcoon =
     pijl === "vorige" ? (
@@ -158,17 +194,21 @@ export const Knop = forwardRef<HTMLButtonElement, KnopProps>(function Knop(
     ) : pijl === "volgende" ? (
       <ArrowRight size={16} aria-hidden="true" />
     ) : null;
-  const toonIcoon = bezig ? <Loader2 size={16} aria-hidden="true" className="animate-spin" /> : pijl === "vorige" ? pijlIcoon : icoon;
+  const toonIcoon = bezig
+    ? <Loader2 size={16} aria-hidden="true" className="animate-spin motion-reduce:animate-none" />
+    : toonSucces
+      ? null
+      : pijl === "vorige"
+        ? pijlIcoon
+        : icoon;
   const naIcoon =
     kopieerWaarde !== undefined ? (
-      kopieerStand === "gelukt" ? (
-        <Check size={16} aria-hidden="true" />
-      ) : kopieerStand === "fout" ? (
+      kopieerStand === "gelukt" ? null : kopieerStand === "fout" ? (
         <X size={16} aria-hidden="true" />
       ) : (
         <Copy size={16} aria-hidden="true" />
       )
-    ) : pijl === "volgende" ? (
+    ) : !toonSucces && pijl === "volgende" ? (
       pijlIcoon
     ) : null;
   const tekst =
@@ -178,7 +218,9 @@ export const Knop = forwardRef<HTMLButtonElement, KnopProps>(function Knop(
         : kopieerStand === "fout"
           ? kopieerFoutLabel
           : children
-      : children;
+      : voltooid
+        ? (voltooidLabel ?? children)
+        : children;
   const naam =
     kopieerWaarde !== undefined && kopieerLabel
       ? kopieerStand === "gelukt"
@@ -188,6 +230,8 @@ export const Knop = forwardRef<HTMLButtonElement, KnopProps>(function Knop(
           : kopieerLabel
       : undefined;
 
+  const gekozenStijl = gedrukt ? gedruktStijl : verloop ? verloopStijl : stijl[variant];
+
   return (
     <button
       ref={ref}
@@ -196,21 +240,38 @@ export const Knop = forwardRef<HTMLButtonElement, KnopProps>(function Knop(
       aria-label={naam}
       aria-pressed={gedrukt === undefined ? undefined : gedrukt}
       data-hulpanker={hulpanker}
+      data-immersief={immersief === false ? undefined : (immersieVariant ?? "aanwijzen")}
+      data-im-rol={immersief === false ? undefined : immersieRolVoor(immersieVariant)}
+      data-verloop={verloop ? "" : undefined}
       disabled={disabled || bezig}
-      className={`${vorm(variant, alleenIcoon)} ${gedrukt ? gedruktStijl : stijl[variant]} ${variant === "tegel" && gestippeld ? "border-dashed" : ""} ${breed ? "w-full" : ""} ${toonBadge ? "relative" : ""} ${className}`}
+      className={
+        variant === "kaal"
+          ? `${vorm("kaal", alleenIcoon)} ${breed ? "w-full" : ""} ${toonBadge ? "relative" : ""} ${className}`.trim()
+          : `${vorm(variant, alleenIcoon)} ${gekozenStijl} ${variant === "tegel" && gestippeld ? "border-dashed" : ""} ${breed ? "w-full" : ""} ${toonBadge ? "relative" : ""} ${className}`
+      }
       {...rest}
       onClick={(event) => void bijKlik(event)}
     >
       {alleenIcoon ? (
-        <span aria-hidden="true" className="inline-flex shrink-0">
-          {toonIcoon}
-        </span>
-      ) : toonIcoon ? (
-        <span aria-hidden="true" data-knop-icoon="" className="inline-flex shrink-0">
-          {toonIcoon}
-        </span>
-      ) : null}
-      {alleenIcoon ? null : tekst}
+        toonSucces ? (
+          <SuccesVinkje className={vinkjeKleur} />
+        ) : (
+          <span aria-hidden="true" className="inline-flex shrink-0">
+            {toonIcoon}
+          </span>
+        )
+      ) : toonSucces ? (
+        <SuccesVinkje className={vinkjeKleur}>{tekst}</SuccesVinkje>
+      ) : (
+        <>
+          {toonIcoon ? (
+            <span aria-hidden="true" data-knop-icoon="" className="inline-flex shrink-0">
+              {toonIcoon}
+            </span>
+          ) : null}
+          {tekst}
+        </>
+      )}
       {!alleenIcoon && naIcoon ? (
         <span aria-hidden="true" className="inline-flex shrink-0">
           {naIcoon}
@@ -231,6 +292,10 @@ export const Knop = forwardRef<HTMLButtonElement, KnopProps>(function Knop(
         <span className="sr-only" aria-live="polite">
           {kopieerStand === "gelukt" ? gekopieerdLabel : kopieerStand === "fout" ? kopieerFoutLabel : ""}
         </span>
+      ) : voltooid ? (
+        <span className="sr-only" aria-live="polite">
+          {typeof (voltooidLabel ?? children) === "string" ? (voltooidLabel ?? children) : "Voltooid"}
+        </span>
       ) : null}
     </button>
   );
@@ -244,11 +309,15 @@ export interface KnopLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorEleme
   /** Pictogram vóór de tekst; decoratief. */
   icoon?: ReactNode;
   breed?: boolean;
+  /** Optioneel immersief accentverloop (`--immersie-accent-1` → `--immersie-accent-2`). */
+  verloop?: boolean;
   /**
    * Opent in een nieuw venster (`target="_blank"`, `rel="noopener noreferrer"`) met een pictogram en de spraaktekst
    * "(opent in een nieuw venster)".
    */
   extern?: boolean;
+  /** Per-scherm of expliciete opt-in voor immersieve knopvariant (`knop·D1`, `knop·D2`). */
+  immersief?: ImmersiefOptie;
 }
 
 /**
@@ -257,9 +326,10 @@ export interface KnopLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorEleme
  * geen `bezig`, `gedrukt` of `kopieerWaarde` (dat zijn knopacties).
  */
 export const KnopLink = forwardRef<HTMLAnchorElement, KnopLinkProps>(function KnopLink(
-  { href, variant = "secundair", icoon, breed, extern = false, className = "", children, target, rel, ...rest },
+  { href, variant = "secundair", icoon, breed, verloop = false, extern = false, immersief, className = "", children, target, rel, ...rest },
   ref,
 ) {
+  const immersieVariant = useImmersieVariant("knop", immersief);
   if (!href.trim()) throw new Error("KnopLink vraagt een niet-lege href.");
   return (
     <a
@@ -267,7 +337,10 @@ export const KnopLink = forwardRef<HTMLAnchorElement, KnopLinkProps>(function Kn
       href={href}
       target={extern ? "_blank" : target}
       rel={extern ? "noopener noreferrer" : rel}
-      className={`${vorm(variant, false)} ${stijl[variant]} no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${breed ? "w-full" : ""} ${className}`}
+      data-immersief={immersief === false ? undefined : (immersieVariant ?? "aanwijzen")}
+      data-im-rol={immersief === false ? undefined : immersieRolVoor(immersieVariant)}
+      data-verloop={verloop ? "" : undefined}
+      className={`${vorm(variant, false)} ${verloop ? verloopStijl : stijl[variant]} no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${breed ? "w-full" : ""} ${className}`}
       {...rest}
     >
       {icoon ? (

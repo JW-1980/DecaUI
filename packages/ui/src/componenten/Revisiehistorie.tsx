@@ -2,9 +2,10 @@ import { alsAppFout, type Revisie } from "../contracten";
 import { Loader2, RotateCcw, Undo2 } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { formatDatumTijd } from "../format";
-import { Invoerveld } from "./Invoer";
+import { Datumveld, Invoerveld, Keuzelijst } from "./Invoer";
 import { Knop } from "./Knop";
 import { Melding } from "./Status";
+import { Tabel, TabelCel, TabelKop, TabelRij } from "./Tabel";
 import { Skelet } from "./Toestanden";
 import { UitklapPijl, UitklapVlak, ZONDER_BEWEGING } from "./UitklapVlak";
 
@@ -180,39 +181,25 @@ export function Revisiehistorie({
 
       {filterbaar && revisies !== null && revisies.length > 0 ? (
         <div className="mt-3 flex flex-wrap items-end gap-3 rounded-md border border-outline-variant bg-surface-container-low p-3">
-          <label className="flex flex-col gap-1 text-label-md text-on-surface">
-            {filterGebruikerLabel}
-            <select
-              value={filterGebruiker}
-              onChange={(e) => setFilterGebruiker(e.target.value)}
-              className="min-h-11 rounded-md border border-outline bg-surface-container-lowest px-2 text-body-md text-on-surface"
-            >
-              <option value="">{alleGebruikersLabel}</option>
-              {gebruikers.map((g) => (
-                <option key={g} value={g}>
-                  {g}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="flex flex-col gap-1 text-label-md text-on-surface">
-            {filterVanLabel}
-            <input
-              type="date"
-              value={filterVan}
-              onChange={(e) => setFilterVan(e.target.value)}
-              className="min-h-11 rounded-md border border-outline bg-surface-container-lowest px-2 text-body-md text-on-surface"
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-label-md text-on-surface">
-            {filterTotLabel}
-            <input
-              type="date"
-              value={filterTot}
-              onChange={(e) => setFilterTot(e.target.value)}
-              className="min-h-11 rounded-md border border-outline bg-surface-container-lowest px-2 text-body-md text-on-surface"
-            />
-          </label>
+          <Keuzelijst
+            label={filterGebruikerLabel}
+            leegLabel={alleGebruikersLabel}
+            value={filterGebruiker}
+            onChange={(e) => setFilterGebruiker(e.target.value)}
+            opties={gebruikers.map((g) => ({ waarde: g, label: g }))}
+          />
+          <Datumveld
+            label={filterVanLabel}
+            hulptekst=""
+            iso={filterVan || null}
+            onIso={(iso) => setFilterVan(iso ?? "")}
+          />
+          <Datumveld
+            label={filterTotLabel}
+            hulptekst=""
+            iso={filterTot || null}
+            onIso={(iso) => setFilterTot(iso ?? "")}
+          />
           {filterGebruiker || filterVan || filterTot ? (
             <Knop
               variant="tekst"
@@ -290,17 +277,17 @@ export function Revisiehistorie({
               {revisie.reden ? <p className="mt-1 text-body-sm text-on-surface-variant">Reden: {revisie.reden}</p> : null}
               {wijzigingen.length ? (
                 <div className="mt-1">
-                  <button
-                    type="button"
+                  <Knop
+                    variant="tekst"
                     aria-expanded={openIds.has(revisie.id)}
                     aria-controls={`${id}-diff-${revisie.id}`}
                     aria-describedby={`${id}-versie-${revisie.id}`}
                     onClick={() => wisselOpen(revisie.id)}
-                    className="inline-flex min-h-11 items-center gap-1 rounded-md px-1 text-body-sm text-primary hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-secondary"
+                    className="px-1 text-body-sm text-primary"
                   >
                     Gewijzigde velden tonen
                     <UitklapPijl open={openIds.has(revisie.id)} />
-                  </button>
+                  </Knop>
                   <UitklapVlak id={`${id}-diff-${revisie.id}`} open={openIds.has(revisie.id)}>
                     <div className="rounded-md bg-on-surface/[0.04] p-2">
                       <Wijzigingen wijzigingen={wijzigingen} veldLabels={veldLabels} modus={vergelijk} />
@@ -379,7 +366,7 @@ export function Revisiehistorie({
                     >
                       Annuleren
                     </Knop>
-                    <Knop type="submit" disabled={bezig || !reden.trim()} icoon={bezig ? <Loader2 size={16} className="animate-spin" /> : undefined}>
+                    <Knop type="submit" disabled={bezig || !reden.trim()} icoon={bezig ? <Loader2 size={16} className="animate-spin motion-reduce:animate-none" /> : undefined}>
                       Herstellen
                     </Knop>
                   </div>
@@ -417,7 +404,7 @@ export function Revisiehistorie({
                     >
                       Annuleren
                     </Knop>
-                    <Knop type="submit" disabled={bezig || !terugReden.trim()} icoon={bezig ? <Loader2 size={16} className="animate-spin" /> : undefined}>
+                    <Knop type="submit" disabled={bezig || !terugReden.trim()} icoon={bezig ? <Loader2 size={16} className="animate-spin motion-reduce:animate-none" /> : undefined}>
                       Terugdraaien
                     </Knop>
                   </div>
@@ -445,25 +432,24 @@ function Wijzigingen({
 }) {
   if (modus === "naast") {
     return (
-      <table className="mt-2 w-full border-collapse text-body-sm">
-        <caption className="sr-only">Gewijzigde velden, oud en nieuw naast elkaar</caption>
+      <Tabel caption="Gewijzigde velden, oud en nieuw naast elkaar" className="mt-2 text-body-sm">
         <thead>
-          <tr>
-            <th scope="col" className="border-b border-outline-variant px-2 py-1 text-left">Veld</th>
-            <th scope="col" className="border-b border-outline-variant px-2 py-1 text-left">Oud</th>
-            <th scope="col" className="border-b border-outline-variant px-2 py-1 text-left">Nieuw</th>
-          </tr>
+          <TabelRij>
+            <TabelKop className="px-2 py-1">Veld</TabelKop>
+            <TabelKop className="px-2 py-1">Oud</TabelKop>
+            <TabelKop className="px-2 py-1">Nieuw</TabelKop>
+          </TabelRij>
         </thead>
         <tbody>
           {wijzigingen.map(({ veld, oud, nieuw }) => (
-            <tr key={veld}>
-              <th scope="row" className="border-b border-outline-variant px-2 py-1 text-left font-semibold">{veldLabels[veld] ?? veld}</th>
-              <td className="border-b border-outline-variant px-2 py-1 text-status-kritiek-tekst">{oud}</td>
-              <td className="border-b border-outline-variant px-2 py-1 text-status-succes-tekst">{nieuw}</td>
-            </tr>
+            <TabelRij key={veld}>
+              <TabelKop rijkop className="px-2 py-1 font-semibold">{veldLabels[veld] ?? veld}</TabelKop>
+              <TabelCel className="px-2 py-1 text-status-kritiek-tekst">{oud}</TabelCel>
+              <TabelCel className="px-2 py-1 text-status-succes-tekst">{nieuw}</TabelCel>
+            </TabelRij>
           ))}
         </tbody>
-      </table>
+      </Tabel>
     );
   }
   return (

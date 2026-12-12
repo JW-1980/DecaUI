@@ -148,6 +148,14 @@ describe("BannerKaart: vormgeving volgens het Stitch-ontwerp (B-12, UI-spec §5.
     expect(knop.className).toContain("text-on-surface-variant");
     expect(knop.className).not.toContain("text-primary");
   });
+
+  it("verbergt de hele bannerkaart en beide bannerbeelden op de afdruk", () => {
+    kaart();
+    expect(screen.getByRole("note")).toHaveClass("print:hidden");
+    const printBlok = css.slice(css.indexOf("@media print"), css.indexOf("/*\n * Afdrukken"));
+    expect(printBlok).toMatch(/\.banner-beeld-licht,\s*\.banner-beeld-donker\s*\{\s*display:\s*none\s*!important;/);
+    expect(printBlok).not.toMatch(/\.banner-beeld-licht\s*\{\s*display:\s*block\s*!important;/);
+  });
 });
 
 describe("BannerKaart: een vertoning pas na zichtbaarheid (DG-B34)", () => {

@@ -100,7 +100,8 @@ const meterStreep = (id, s, w) =>
 // Eén wachtwoordveld zoals de component het opbouwt: labelregel (label, badge), invoer met Tonen/Verbergen, acties, meter, hulp, fout.
 // soort: "huidig" | "nieuw" | "herhaling" | "sleutel" (sleutel = soort huidig met autoComplete="off").
 const wv = (label, o = {}) => {
-  const { pre = N, soort = "huidig", waarde = "", toon = false, hulp = "", fout = "", ctx = "", cls = "", data = "", meter, voor = "", na = "", acties, naam, ph = "" } = o;
+  const { pre = N, soort = "huidig", waarde = "", toon = false, hulp = "", fout = "", ctx = "", cls = "", data = "", meter, voor = "", na = "", acties, naam, ph = "", uit = false } = o;
+  const dis = uit ? " disabled" : "";
   const id = `${pre}${++teller}`;
   const metMeter = soort === "nieuw";
   const maakKnop = acties ?? metMeter;
@@ -111,12 +112,12 @@ const wv = (label, o = {}) => {
   const meterHtml = metMeter ? (meter ? meter(id, s, waarde) : meterStreep(id, s, waarde)) : "";
   const d = [hulp ? `${id}-hulp` : "", meterHtml ? `${id}-sterkte` : "", fout ? `${id}-fout` : ""].filter(Boolean).join(" ");
   const knoppen = maakKnop
-    ? `<div class="${N}acties"><button type="button" class="${N}knop" data-wv-maak>${ICOON.wand}<span>Sterk wachtwoord maken</span></button><button type="button" class="${N}knop" data-wv-kopie${waarde && toon ? "" : " hidden"}><span class="${N}kopie-ic" aria-hidden="true">${ICOON.kopie}${ICOON.vink}</span><span data-wv-kopietekst>Kopiëren</span></button></div>`
+    ? `<div class="${N}acties"><button type="button" class="${N}knop" data-wv-maak${dis}>${ICOON.wand}<span>Sterk wachtwoord maken</span></button><button type="button" class="${N}knop" data-wv-kopie${waarde && toon ? "" : " hidden"}><span class="${N}kopie-ic" aria-hidden="true">${ICOON.kopie}${ICOON.vink}</span><span data-wv-kopietekst>Kopiëren</span></button></div>`
     : "";
   return `<div class="${N}veld ${cls}" data-wv data-wv-soort="${soort}"${toon ? " data-toon" : ""} data-niveau="${s.n}" style="--p:${pAfgeleid(waarde, s)}"${ctx ? ` data-wv-ctx="${ctx}"` : ""}${data ? " " + data : ""}>`
     + `<div class="${N}kop"><label for="${id}" class="${N}label">${label}</label>${fout ? `<span class="${N}badge">Ongeldige invoer</span>` : ""}</div>`
-    + `<div class="${N}rij">${voor}<input id="${id}" name="${name}" type="${toon ? "text" : "password"}" autocomplete="${autoc}" autocapitalize="off" autocorrect="off" spellcheck="false" class="${N}vak" data-wv-input value="${waarde}"${ph ? ` placeholder="${ph}"` : ""}${fout ? ` aria-invalid="true"` : ""}${d ? ` aria-describedby="${d}"` : ""}>`
-    + `<button type="button" class="${N}toon" aria-pressed="${toon}" aria-controls="${id}" data-wv-toon><span class="${N}ico" aria-hidden="true">${ICOON.oog}${ICOON.oogUit}</span><span data-wv-toontekst>${toon ? "Verbergen" : "Tonen"}</span></button></div>`
+    + `<div class="${N}rij">${voor}<input id="${id}" name="${name}" type="${toon ? "text" : "password"}" autocomplete="${autoc}" autocapitalize="off" autocorrect="off" spellcheck="false" class="${N}vak" data-wv-input value="${waarde}"${ph ? ` placeholder="${ph}"` : ""}${fout ? ` aria-invalid="true"` : ""}${dis}${d ? ` aria-describedby="${d}"` : ""}>`
+    + `<button type="button" class="${N}toon" aria-pressed="${toon}" aria-controls="${id}" data-wv-toon${dis}><span class="${N}ico" aria-hidden="true">${ICOON.oog}${ICOON.oogUit}</span><span data-wv-toontekst>${toon ? "Verbergen" : "Tonen"}</span></button></div>`
     + `${knoppen}${meterHtml}${hulp ? `<p class="${N}hulp" id="${id}-hulp">${hulp}</p>` : ""}${fout ? `<p class="${N}fout" id="${id}-fout">${infoIcoon}<span>${fout}</span></p>` : ""}${na}</div>`;
 };
 
@@ -129,19 +130,22 @@ export const css = `
 .${N}label { font-size: .78rem; font-weight: 600; color: var(--on-surface); overflow-wrap: break-word; min-width: 0; }
 .${N}badge { white-space: nowrap; border-radius: 999px; padding: 1px 8px; font-size: .72rem; font-weight: 600; color: var(--kritiek-tekst); background: var(--kritiek-vlak); }
 .${N}rij { position: relative; min-width: 0; }
-.${N}vak { display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-height: 44px; padding: 0 116px 0 12px; border: 1px solid var(--outline); border-radius: 6px; background: var(--surface-low); color: var(--on-surface); font: inherit; font-size: .95rem; transition: background-color .15s, border-color .25s, box-shadow .25s; }
+.${N}vak { display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-height: 44px; padding: 0 116px 0 12px; border: 1px solid var(--outline); border-radius: 6px; background: var(--surface-lowest); color: var(--on-surface); font: inherit; font-size: .95rem; transition: background-color .15s, border-color .25s, box-shadow .25s; }
 .${N}vak::placeholder { color: var(--on-surface-variant); opacity: 1; }
 .${N}vak:focus-visible, .${N}focus { outline: 2px solid var(--secondary); outline-offset: 1px; background: var(--surface-lowest); }
 .${N}vak[aria-invalid="true"] { border: 2px solid var(--error); background: var(--kritiek-vlak); padding-left: 11px; }
 .${N}toon { position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; color: var(--primary); font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; transition: background-color .2s; }
-.${N}toon:hover { background: var(--surface-container); }
+.${N}toon:hover:not(:disabled) { background: var(--surface-container); }
+/* Uitgeschakeld (PASSKEY-COMP-1, F24 punt 4; review F24 punt 1): uitgeschakeld vlak, uitgeschakelde tekst, cursor not-allowed en een gestreepte rand als niet-kleurafhankelijk kenmerk. */
+.${N}vak:disabled { cursor: not-allowed; border-style: dashed; background: var(--disabled); color: var(--on-disabled); }
+.${N}toon:disabled, .${N}knop:disabled { cursor: not-allowed; color: var(--on-disabled); background: transparent; }
 .${N}toon:focus-visible { outline: 2px solid var(--secondary); outline-offset: -2px; }
 .${N}ico { display: inline-flex; }
 .${N}ic { flex: none; width: 16px; height: 16px; }
 .${N}veld:not([data-toon]) [data-ico="uit"], .${N}veld[data-toon] [data-ico="oog"] { display: none; }
 .${N}acties { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 4px; }
 .${N}knop { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--primary); font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; text-align: left; transition: background-color .2s; }
-.${N}knop:hover { background: var(--surface-low); }
+.${N}knop:hover:not(:disabled) { background: var(--surface-low); }
 .${N}knop:focus-visible { outline: 2px solid var(--secondary); outline-offset: 1px; }
 .${N}kopie-ic { display: inline-flex; }
 .${N}knop:not([data-gekopieerd]) [data-ico="vink"], .${N}knop[data-gekopieerd] [data-ico="kopie"] { display: none; }
@@ -440,6 +444,7 @@ export const sectie = {
     staat("Herhaling", `<div class="${N}raster">${wv("Wachtwoord herhalen", { soort: "herhaling", waarde: "Tulpenveld-Fietsbel", hulp: "Typ het nieuwe wachtwoord nog een keer." })}</div>`, "`herhaling`: `new-password`, maar zonder sterktemeter en zonder maakknop, zodat een gemaakt wachtwoord via `onGemaakt` in beide velden kan komen."),
     staat("Fout", `<div class="${N}raster">${wv("Wachtwoord", { soort: "huidig", waarde: "voorbeeld", fout: "Het wachtwoord klopt niet. Probeer het opnieuw." })}</div>`, "Rode rand van 2 px, lichte rode vulling, de badge *Ongeldige invoer* en de melding met icoon; `aria-invalid` en `aria-describedby` naar de melding. In het product opent naast de melding ook de uitlegknop van `VeldFout`."),
     staat("Sleutelveld (geen accountwachtwoord)", `<div class="${N}raster">${wv("Sleutel van Voorbeeldaanbieder", { soort: "sleutel", waarde: "voorbeeldsleutel", hulp: "Dit is geen wachtwoord van uw account; uw wachtwoordbeheerder vult het niet in." })}</div>`, "`soort=\"huidig\"` met `autoComplete=\"off\"` en een eigen `name`: de wachtwoordbeheerder biedt niets aan en er is geen sterktemeter. Zo staat het bij de API-sleutel van een lokale-AI-aanbieder (`apps/web/src/paginas/lokale-ai/Gevonden.tsx`, `name=\"api-sleutel\"`)."),
+    staat("Uitgeschakeld", `<div class="${N}raster">${wv("Wachtwoord", { soort: "huidig", waarde: "voorbeeldwachtwoord", uit: true })}${wv("Nieuw wachtwoord", { soort: "nieuw", waarde: "", uit: true })}</div>`, "Met `disabled` (PASSKEY-COMP-1, F24 punt 4) staan het veld, *Tonen* en *Sterk wachtwoord maken* uit, zoals een uitgeschakeld Invoerveld: uitgeschakeld vlak, uitgeschakelde tekstkleur `on-disabled` (ook voor *Tonen* en *Sterk wachtwoord maken*, die anders `primary` zijn; 8,41:1 licht, 8,14:1 donker), de cursor *niet toegestaan* en een gestreepte rand (een kenmerk dat niet van kleur afhangt; review F24 punt 1). Bijvoorbeeld tijdens het inloggen (`bezig`)."),
     staat("Smal scherm (320 px)", `<div class="${N}smal">${wv("Nieuw wachtwoord voor het medewerkerportaal", { soort: "nieuw", waarde: "boekhouder2026", ctx: "info@vandenberg.example", hulp: "Gebruik minstens 12 tekens." })}</div>`, "Altijd de volle breedte van de ouder. De knop *Tonen* blijft 44 px hoog en staat in het veld; meter, hulp en fout staan eronder en breken af binnen het vak."),
   ],
   verbeterpunten: [

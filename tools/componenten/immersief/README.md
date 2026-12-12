@@ -1,8 +1,58 @@
 # Immersieve varianten in de componentcatalogus
 
 Deze map levert de blokken *Immersieve varianten* in [`docs/componenten.html`](../../../docs/componenten.html).
-Het zijn **ontwerpverkenningen** (status `ONTWERP`): nog geen onderdeel van `packages/ui`. Opname in het product
-vraagt eerst een geaccepteerd Stitch-ontwerp (`CLAUDE.md` §4.12).
+Het zijn **ontwerpverkenningen** (status `ONTWERP`), behalve de varianten die in `packages/ui` zijn gebouwd (zie
+*Gebouwd in `packages/ui`* hieronder). Opname in het product vraagt een geaccepteerd ontwerp (`CLAUDE.md` §4.12).
+
+## Gebouwd in `packages/ui` (IMMERSIEF-STANDAARD-1)
+
+Sinds besluit IMMERSIEF-STANDAARD-1 (12-12-2026) geeft `useImmersieVariant` zonder schermkeuze de **standaardvariant**
+uit `keuze.json`; `immersief={false}` blijft statisch, en een accent of andere variant komt alleen via
+`scherm-keuze.json` of een expliciete code. Elk effect draagt `data-im-rol` (rol uit `keuze.json`); de budgettoets
+`apps/web/e2e/immersief-budget.spec.ts` (configuratie `playwright.immersief.config.ts`) telt de lopende animaties.
+
+| Component | Standaard | Code | Status in `packages/ui` |
+|---|---|---|---|
+| knop | Fysieke druk | `knop·D1` | gebouwd (al eerder), nu standaard aan |
+| invoerveld | Groeiende onderlijn | `invoerveld·3` | gebouwd (al eerder), nu standaard aan |
+| bedragveld | Duizendtallen tijdens typen | `bedragveld·1` | gebouwd (al eerder), nu standaard aan |
+| paginakop | Kop die bij scrollen loskomt | `paginakop·D1` | gebouwd (al eerder), nu standaard aan |
+| tabs | Glijdende onderstreping | `tabs·1` | gebouwd (al eerder), nu standaard aan |
+| datumveld | Lezing in gewone taal | `datumveld·3` | gebouwd: de uitgeschreven datum onder het veld staat in een infovak |
+| keuzelijst | Draaiende pijl | `keuzelijst·2` | gebouwd: de pijl draait in 250 ms en kleurt primair bij aanwijzen en focus |
+| uitklapper | Zachte hoogte | `uitklapper·1` | code staat aan; de zachte hoogte is het basisgedrag van `Uitklapper` |
+| kaart | Hoogteniveaus | `kaart·D1` | gebouwd (partij 2) |
+| melding | Stil bijwerkend | `melding·8` | gebouwd (partij 2) |
+| statuslabel | Statuswissel | `statuslabel·4` | gebouwd (partij 2) |
+| toestanden | Skelet naar inhoud | `toestanden·4` | gebouwd (partij 2), zonder overvloeien in de inhoud (zie VOORTGANG) |
+| tabel | Rij en kolom lichten op | `tabel·4` | gebouwd (partij 2) |
+| dialoog | Schalen vanuit de knop | `dialoog·1` | gebouwd (partij 2), alleen het gecentreerde venster |
+
+### Extra varianten op aanvraag (IMMERSIEF-STANDAARD-2)
+
+Alleen te kiezen met de prop `immersief="<code>"` of via `scherm-keuze.json`, nooit standaard aan. De rol komt uit
+`keuze.json` via `immersieRolVoor(code)`; de beweging is eenmalig, alleen transform en opacity, binnen 600 ms.
+Harnas: `apps/web/e2e/harnas/immersief-extra.html` (ook in de budgettoets).
+
+| Component | Variant | Code | Rol | Wat er gebouwd is |
+|---|---|---|---|---|
+| knop | Veerkrachtig indrukken | `knop·6` | functioneel | indrukken naar 95 % in 120 ms, terugveren in 450 ms |
+| kaart | Klikbare kaart | `kaart·4` | functioneel | alleen klikbaar: 2 px optillen en primaire rand; de accentstreep vervalt (gelijktrekken) |
+| melding | Inschuiven met tijdbalk | `melding·1` | functioneel | eenmalig 8 px inschuiven in 500 ms; **zonder tijdbalk** (een melding sluit niet vanzelf) |
+| melding | Kritiek met accentrand | `melding·3` | functioneel | een rand in de tekstkleur van de toon groeit eenmalig van boven naar beneden |
+| tabs | Paneel vervaagt in | `tabs·3` | ondersteunend | het nieuwe paneel vaagt in 200 ms in |
+| paginakop | Gestaffeld binnenkomen | `paginakop·1` | ondersteunend | delen van de kop komen na elkaar binnen (300 ms, vertraging 80 ms per deel, samen ≤ 540 ms) |
+| dialoog | Waarschuwing | `dialoog·3` | functioneel | kritieke bovenrand van 4 px; groeit uit de knop zoals `dialoog·1` |
+
+Niet gebouwd (REPORTED in `VOORTGANG.md`): varianten die nieuwe props, markup of gedrag vragen (onder meer
+keuzelijst *Fout die oplost*, rekensom, valuta, btw-splitsing, wisknop) hebben eerst een functioneel ontwerp nodig;
+statuslabel *Ademende stip* (eindeloos), tabel-cascade (speelt opnieuw bij filteren) en de vonkjes van melding
+(decoratief, vraagt extra elementen) botsen met het bewegingsbudget; effecten die de aanwijzer volgen vallen onder
+budgetregel 8. Al bestaand gedrag (geen nieuwe CSS): `knop·D2`, `invoerveld·1`, `tabs·2`, `uitklapper·2`,
+`keuzelijst·D1/D2`, `datumveld·D1`; basisgedrag van de component: `knop·4/·5` (props bezig/voltooid), `tabel·3`
+(kleefkop), `dialoog·2/·4/·8` (prop `variant`).
+
+Schermafbeeldingen: `design/podium-next/immersief-standaard-1/`.
 
 ## Bestanden
 

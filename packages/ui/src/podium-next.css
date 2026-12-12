@@ -1,0 +1,247 @@
+/*
+ * PodiumNext — het standaardthema van het product (besluit PODIUMNEXT-1, 12-12-2026; eerst omzetten, daarna de
+ * schermen bijwerken). Bron: design/podium-next/STIJLGIDS.md en gedeeld/podium-next.css (gekozen richting
+ * dashboard 21). Wordt na `podium.css` geladen.
+ *
+ * De kleurtokens (`--color-*`, `--podium-*`) van PodiumNext zijn gelijk aan die van Podium in `tokens.css`
+ * (gemeten 12-12-2026); dit bestand voegt alleen de `--pn-*`-tokens toe en zet de schil (kopband, zijbalk,
+ * podium, kaarten) om naar de lagen met schaduw van PodiumNext.
+ *
+ * Alleen de thema's Licht (ook zonder `data-theme`) en Donker krijgen PodiumNext. Hoog contrast, Kleurenblind,
+ * Navy, Levendig, het eigen thema en de overige thema's houden hun eigen uiterlijk.
+ *
+ * Naamgeving: de AI-tint van de stijlgids (`--ai`, `--ai-vlak`, `--ai-rand`) botst met de bestaande tokens van de
+ * toverstafknop in `tokens.css` (`--ai-vlak` = gevulde knop, AI-KLEUR-1). Daarom heten ze hier `--pn-ai`,
+ * `--pn-ai-vlak` en `--pn-ai-rand`; de toverstafknop blijft ongewijzigd.
+ *
+ * Niet overgenomen (alleen in de verkenning, geen regel in de stijlgids): nachtpodium, aurora, vloeiglas, korrel.
+ */
+:root {
+  --pn-r-s: 6px;
+  --pn-r-m: 10px;
+  --pn-r-l: 12px;
+  --pn-inhoud-max: 100rem;
+  --pn-duur-1: 120ms;
+  --pn-duur-2: 200ms;
+  --pn-duur-3: 320ms;
+  --pn-veer: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Knoppen op de hoek van de stijlgids (§5: knop, veld, chip 6 px); velden staan al op `rounded-md` = 6 px. */
+:root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) {
+  --knop-radius: var(--pn-r-s);
+}
+
+:root:is([data-theme="light"], :not([data-theme])) {
+  --pn-schil-vlak: #f7f7fd;
+  --pn-schil-rand: #dfe0f0;
+  --pn-lijn: rgb(30 30 60 / 0.09);
+  --pn-inkt-3: #5d6076;
+  --pn-schaduw-1: 0 1px 2px rgb(20 22 60 / 0.06);
+  --pn-schaduw-2: 0 1px 2px rgb(20 22 60 / 0.05), 0 6px 14px -6px rgb(20 22 60 / 0.10), 0 18px 36px -20px rgb(20 22 60 / 0.22);
+  --pn-schaduw-3: 0 1px 2px rgb(20 22 60 / 0.06), 0 10px 22px -8px rgb(20 22 60 / 0.12), 0 32px 64px -28px rgb(22 27 82 / 0.34);
+  --pn-debet: #2b3bc4;
+  /* F-I (PODIUMNEXT-1): blauwgroen in plaats van paars, zodat credit in licht duidelijk van debet (blauw) verschilt. */
+  --pn-credit: #0a7366;
+  --pn-ai: #6d28d9;
+  --pn-ai-vlak: #f5f3ff;
+  /* Grens van een bedieningselement (gestippelde AI-knop): minstens 3:1 op kaart en AI-vlak (WCAG 1.4.11). */
+  --pn-ai-rand: #8b6ff0;
+  --pn-goud: #8a6100;
+  --pn-goud-vlak: #fdf6dc;
+  --pn-goud-rand: #e9cf7a;
+  --pn-goud-licht: #d9a514;
+}
+
+:root[data-theme="dark"] {
+  --pn-schil-vlak: #141a45;
+  --pn-schil-rand: #2a3170;
+  --pn-lijn: rgb(255 255 255 / 0.1);
+  --pn-inkt-3: #a3a9cc;
+  --pn-schaduw-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --pn-schaduw-2: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 14px 34px -18px rgb(0 0 0 / 0.8);
+  --pn-schaduw-3: 0 1px 0 rgb(255 255 255 / 0.07) inset, 0 28px 60px -28px rgb(0 0 0 / 0.9);
+  --pn-debet: #9aa8ff;
+  --pn-credit: #5fd3bd; /* blauwgroen ook in donker (tot 12-12-2026 #d3b8f5, lavendel naast lavendelblauw debet; herstelronde 4 F-I) */
+  --pn-ai: #c4b5fd;
+  --pn-ai-vlak: #1e1b4b;
+  --pn-ai-rand: #7e6ce0;
+  --pn-goud: #f3cf6b;
+  --pn-goud-vlak: #3a2f0c;
+  --pn-goud-rand: #7d6519;
+  --pn-goud-licht: #f3cf6b;
+}
+
+@layer components {
+  /* Kopband: schilkleur, schilrand en de rustschaduw (STIJLGIDS §3 en §6). */
+  :root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])):not([data-glas="uit"]) [data-weergave="balk"] {
+    border-color: var(--pn-schil-rand);
+    border-radius: 0.875rem;
+    background-color: color-mix(in srgb, var(--pn-schil-vlak) 92%, transparent);
+    box-shadow: var(--pn-schaduw-1);
+  }
+  /* Zijbalk naast het podium: een eigen schilvlak. */
+  :root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-weergave="pagina"] > * > [data-weergave="zijbalk"],
+  :root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-weergave="pagina"] > [data-weergave="zijbalk"] {
+    border-color: var(--pn-schil-rand);
+    background-color: var(--pn-schil-vlak);
+  }
+  /* Podium: hoek 14 px, geen ruitje meer (rustiger lagen). */
+  :root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-weergave="podium"] {
+    border-radius: 0.875rem;
+  }
+  :root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-weergave="podium"]::before {
+    display: none;
+  }
+  /* Kaart: hoek --pn-r-m en schaduw van niveau 1; geneste kaarten (blokken) houden hun vlak. */
+  :root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-kaart] {
+    border-radius: var(--pn-r-m);
+    box-shadow: var(--pn-schaduw-1);
+  }
+  :root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-kaart][data-als-link] {
+    transition: transform var(--pn-duur-2) var(--pn-veer), box-shadow var(--pn-duur-2) var(--pn-veer);
+  }
+  :root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-kaart][data-als-link]:hover {
+    box-shadow: var(--pn-schaduw-2);
+  }
+  /* Vensters: niveau 3 en hoek --pn-r-l. */
+  @media (min-width: 40rem) {
+    :root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) :is([data-wizard-venster], [data-dialoog-venster]) {
+      border-radius: var(--pn-r-l);
+      box-shadow: var(--pn-schaduw-3);
+    }
+    /* Het vlak van het venster is het oppervlaktetoken, zonder het warme verloop van het oude podium
+       (`--podium-van` naar `--podium-naar`), dat op een licht venster als roze waas zichtbaar werd. */
+    :root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-dialoog-venster] {
+      background-image: none;
+      background-color: var(--color-surface-container-lowest);
+    }
+  }
+}
+
+/*
+ * Opbouw van de stijlgids (PODIUMNEXT-1, schermen herstellen). Bewust buiten `@layer components`: deze regels moeten
+ * de Tailwind-hulpklassen van de gedeelde componenten (laag `utilities`) overschrijven.
+ */
+/* Zijbalk als eigen schilvlak naast het podium (STIJLGIDS §3 en §6); alleen de vaste zijbalk, niet de lade. */
+:root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-weergave="werkrij"] > nav[data-weergave="zijbalk"].static {
+  margin: 0 0.75rem 0.5rem 0.75rem;
+  border: 1px solid var(--pn-schil-rand);
+  border-radius: 0.875rem;
+  background-color: var(--pn-schil-vlak);
+  box-shadow: var(--pn-schaduw-1);
+}
+/* Statusbalk: eigen balk in de schilkleur onderaan (STIJLGIDS §6). */
+:root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-weergave="statusbalk"] {
+  border-top: 1px solid var(--pn-schil-rand);
+  background-color: var(--pn-schil-vlak);
+  color: var(--color-on-surface-variant);
+}
+/* Actieve menuregel: wit vlak met een stip in plaats van de regelbalk (STIJLGIDS §6). */
+:root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-weergave="zijbalk"] [aria-current="page"] {
+  background-color: var(--color-surface-container-lowest);
+  box-shadow: var(--pn-schaduw-1);
+}
+:root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-weergave="zijbalk"] [aria-current="page"] [data-glijdende-markering] {
+  top: 50%;
+  bottom: auto;
+  left: auto;
+  right: 0.75rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  margin-top: -0.21875rem;
+  border-radius: 9999px;
+}
+/* De inschuivende regelbalk van animaties.css vervalt: de stip is de markering. */
+:root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-weergave="zijbalk"] [aria-current="page"]::before {
+  content: none;
+}
+/* Werkplekkop (STIJLGIDS §4): 26–34 px, gewicht 600, spatiëring −0,03 em. */
+:root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) h1[data-werkplekkop] {
+  font-size: clamp(1.625rem, 2.2vw, 2.125rem);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+/* Hoofdvlak (STIJLGIDS §3): het hero-kerncijfer is de werkplek, licht getint, niveau 3, hoek --pn-r-l. */
+:root:is([data-theme="light"], :not([data-theme])) .kerncijfer-hero {
+  background-color: color-mix(in srgb, var(--color-primary) 4%, var(--color-surface-container-lowest));
+}
+:root[data-theme="dark"] .kerncijfer-hero {
+  background-color: var(--color-surface-container-low);
+}
+:root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) .kerncijfer-hero {
+  background-image: none;
+  border-color: var(--pn-schil-rand);
+  border-radius: var(--pn-r-l);
+  box-shadow: var(--pn-schaduw-3);
+}
+/* Kerncijferstrook (STIJLGIDS §7): één strook met haarlijnen in plaats van losse tegels. */
+:root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-kerncijferstrook-raster] {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--pn-r-m);
+  background-color: var(--color-surface-container-lowest);
+  box-shadow: var(--pn-schaduw-1);
+}
+:root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-kerncijferstrook-raster] > [data-kerncijfer] {
+  margin: -1px 0 0 -1px;
+  border: 0;
+  border-top: 1px solid var(--pn-lijn);
+  border-left: 1px solid var(--pn-lijn);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+/* Debet en credit (STIJLGIDS §2): alleen onder de kolomkop Debet of Credit; de kleur is een hulp. */
+:root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-kant="debet"] {
+  color: var(--pn-debet);
+}
+:root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-kant="credit"] {
+  color: var(--pn-credit);
+}
+/* Afsluitlijnen (STIJLGIDS §7): enkel boven en dubbel onder het eindtotaal. */
+.pn-eindtotaal {
+  display: inline-block;
+  border-top: 1px solid currentColor;
+  border-bottom: 3px double currentColor;
+  padding-block: 0.125rem;
+}
+/* Haarlijn tussen tabelregels (STIJLGIDS §2). */
+:root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-weergave="podium"] tbody > tr {
+  border-color: var(--pn-lijn);
+}
+/* Verloop in een kop (STIJLGIDS §1.4): op een paar woorden van één kop per scherm. */
+.pn-verlooptekst {
+  background-image: linear-gradient(90deg, var(--color-primary), var(--color-tertiary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Vaste formuliervoet in de schilkleur (STIJLGIDS §8 recept C). */
+:root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-formuliervoet][data-vast] {
+  border-top-color: var(--pn-schil-rand);
+  background-color: var(--pn-schil-vlak);
+  box-shadow: 0 -6px 14px -10px rgb(20 22 60 / 0.25);
+}
+
+/* Op de telefoon is de voet niet vast: hij zou de helft van het scherm bedekken (STIJLGIDS §10, 400 px). */
+@media (max-width: 40rem) {
+  :root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-formuliervoet][data-vast] {
+    position: static;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-kaart][data-als-link] { transition: none; }
+}
+:root.animaties-uit [data-kaart][data-als-link] { transition: none; }
+@media print {
+  [data-kaart] { box-shadow: none !important; }
+  .pn-verlooptekst { color: inherit; background: none; }
+}
+@media (forced-colors: active) {
+  .pn-verlooptekst { color: CanvasText; background: none; }
+}

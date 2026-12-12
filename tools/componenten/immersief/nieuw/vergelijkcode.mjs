@@ -25,6 +25,9 @@ export const css = `
 .${N}k4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .${N}k2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
 .${N}k3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Korte code (≤ 4 groepen, G55): groepen naast elkaar, vast 28 px (text-headline-lg). */
+.${N}kort { display: grid; grid-template-columns: repeat(2, max-content); gap: 12px 24px; width: max-content; max-width: 100%; margin: 0; padding: 0; list-style: none; }
+.${N}kort .${N}groep, .${N}smal .${N}kort .${N}groep { font-size: 1.75rem; line-height: 2.125rem; }
 .${N}groep { font-size: min(1.5rem, 4.4cqw); line-height: 2rem; font-weight: 700; letter-spacing: .12em; font-variant-numeric: tabular-nums; color: var(--on-surface); user-select: all; white-space: nowrap; }
 .${N}sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .${N}smal { width: 300px; max-width: 100%; }
@@ -95,6 +98,7 @@ export const sectie = {
       `${kaart(B)}<p class="${N}tekst"><b>Voorgelezen als</b>${B.join(" ")}</p>`,
       "De groep heeft de naam van het label en één tekst met spaties tussen de groepen. Het raster is `aria-hidden`, dus groepen worden niet dubbel voorgelezen."
     ),
+    staat("Korte code, twee groepen", `<div style="display:grid;gap:16px"><div class="${N}kaart" role="group" aria-label="Controlecode" translate="no" style="max-width:24rem"><ol class="${N}kort" aria-hidden="true"><li class="${N}groep">6W58</li><li class="${N}groep">LQ43</li></ol><span class="${N}sr">6W58 LQ43</span></div><div class="${N}smal"><div class="${N}kaart" role="group" aria-label="Controlecode" translate="no"><ol class="${N}kort" aria-hidden="true"><li class="${N}groep">6W58</li><li class="${N}groep">LQ43</li></ol><span class="${N}sr">6W58 LQ43</span></div></div></div>`, "PASSKEY-COMP-1 punt 5 (G55): bij hoogstens vier groepen staan de groepen naast elkaar (kolommen = aantal groepen, via container-queries) in een vast groot formaat, `text-headline-lg` (28 px), breed en in een smalle kaart. De controlecode `6W58-LQ43` met `groepGrootte={4}`; het streepje telt niet mee. Lange codes (12 groepen) houden het raster hierboven."),
     staat("Selecteren", kaart(A), "Elke groep is in één keer te selecteren (`select-all`), bijvoorbeeld om één groep te kopiëren."),
     staat("Lege code", kaart([], { label: "Code van het andere apparaat" }), "Zonder tekens blijft alleen het lege blok over; het onderdeel vult niets aan. De aanroeper toont een laadtoestand zolang de code er niet is."),
   ],

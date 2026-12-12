@@ -89,7 +89,7 @@ export function VeldUitlegKnop({ label, uitleg, ariaLabel = `Uitleg over ${label
         aria-controls={open ? id : undefined}
         onClick={() => setOpen((o) => !o)}
         data-open={open ? "" : undefined}
-        className="relative inline-flex size-7 shrink-0 items-center justify-center rounded-full border-0 bg-transparent p-0 text-on-surface-variant after:absolute after:-inset-2 after:content-[''] hover:bg-on-surface/[0.06] hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary data-[open]:bg-primary/10 data-[open]:text-primary"
+        className="relative inline-flex size-7 shrink-0 items-center justify-center rounded-full border-0 bg-transparent p-0 text-on-surface-variant after:absolute after:-inset-2 after:content-[''] hover:bg-on-surface/[0.06] hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary data-[open]:bg-primary-tint data-[open]:text-on-primary-tint"
       >
         <Info aria-hidden="true" className="size-4" />
       </button></Tip>
@@ -112,7 +112,7 @@ export function VeldUitlegKnop({ label, uitleg, ariaLabel = `Uitleg over ${label
                 setOpen(false);
                 uitleg.onMeer?.();
               }}
-              className="-ml-2 mt-1 inline-flex min-h-11 items-center gap-1 rounded-lg border-0 bg-transparent px-2 text-title-sm font-semibold text-primary hover:bg-primary/[0.07] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="-ml-2 mt-1 inline-flex min-h-11 items-center gap-1 rounded-lg border-0 bg-transparent px-2 text-title-sm font-semibold text-on-primary-tint hover:bg-primary-tint focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               {uitleg.meerLabel ?? "Meer uitleg"}
               <ArrowRight size={16} aria-hidden="true" />

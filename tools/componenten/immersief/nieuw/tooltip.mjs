@@ -82,7 +82,7 @@ const staten = [
 
 export const sectie = {
   titel: "Tooltip en uitlegpopover",
-  doel: "Geeft bij een element een korte beschrijving (tooltip, bij hover én focus, `role=tooltip` met `aria-describedby`) of een langere uitleg die je opent met een knop (uitlegpopover, `aria-expanded`, ook op aanraakschermen). Nog geen component in packages/ui; nu los gebouwd in `apps/web/src/hulp/Begrip.tsx` (het enige bestand met `role=\"tooltip\"`) en als eigen popovers in `VeldFout` en `AiKnop` van packages/ui; daarnaast staat `title=` in 52 bestanden van `apps/web/src` (geteld 25-11-2026), wat geen toegankelijke tooltip is.",
+  doel: "Geeft bij een element een korte beschrijving (tooltip, bij hover én focus, `role=tooltip` met `aria-describedby`) of een langere uitleg die je opent met een knop (uitlegpopover, `aria-expanded`, ook op aanraakschermen). Nog geen component in packages/ui; nu los gebouwd in `apps/web/src/hulp/Begrip.tsx` (het enige bestand met `role=\"tooltip\"`) en als eigen popovers in `VeldFout` en `AiToverknop` van packages/ui; daarnaast staat `title=` in 52 bestanden van `apps/web/src` (geteld 25-11-2026), wat geen toegankelijke tooltip is.",
   props: [
     ["inhoud", "ReactNode", "De tekst van de bel of het paneel. Een tooltip bevat alleen tekst; interactieve inhoud hoort in een popover."],
     ["kind", "ReactElement", "De trigger (knop of term). Het component zet `aria-describedby` of `aria-expanded` en `aria-controls`."],
@@ -94,7 +94,7 @@ export const sectie = {
   ],
   staten,
   verbeterpunten: [
-    "Eén component vervangt de losse popovers van `Begrip`, `VeldFout` en `AiKnop`, met één regel voor omklappen en binnen het scherm houden.",
+    "Eén component vervangt de losse popovers van `Begrip`, `VeldFout` en `AiToverknop`, met één regel voor omklappen en binnen het scherm houden.",
     "Het attribuut `title=` (52 bestanden in `apps/web/src`, geteld 25-11-2026) wordt vervangen door een tooltip die ook bij toetsenbordfocus werkt en niet verdwijnt bij tikken.",
     "Het onderscheid tooltip (alleen tekst, hover en focus) en uitleg (klik, interactieve inhoud) staat vast, zodat aanraakschermen nooit afhankelijk zijn van hover.",
   ],

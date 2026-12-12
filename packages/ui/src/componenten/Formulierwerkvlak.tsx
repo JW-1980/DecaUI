@@ -50,11 +50,11 @@ export function Formulierwerkvlak({
   const titelId = useId();
   const Kop = niveau === 2 ? "h2" : "h3";
   const heeftVoet = links !== undefined || rechts !== undefined || uitleg !== undefined;
-  const klassen = `relative overflow-clip rounded-xl border border-outline-variant bg-surface-container-lowest shadow-werkvlak ${className}`.trim();
+  const klassen = `relative overflow-clip rounded-xl border border-outline-variant ${className}`.trim();
   const inhoud = (
     <>
       <span aria-hidden="true" data-werkvlak-accent="" className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-secondary" />
-      <div className="flex flex-wrap items-center gap-3 border-b border-outline-variant bg-surface-container-low py-4 pl-6 pr-5 sm:pl-7 sm:pr-6">
+      <div data-werkvlak-kop="" className="flex flex-wrap items-center gap-3 border-b border-outline-variant py-4 pl-6 pr-5 sm:pl-7 sm:pr-6">
         {icoon ? (
           <span
             aria-hidden="true"

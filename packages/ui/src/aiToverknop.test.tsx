@@ -7,6 +7,7 @@ import {
   AI_CENTRUM_HREF,
   AI_CLIENTTOESTANDEN,
   AI_KNOPTOESTANDEN,
+  AiToverknopContext,
   AiToverknop,
   AiVoorstel,
   AI_STAP_KLAAR_TEKEN,
@@ -75,6 +76,40 @@ describe("AiToverknop", () => {
     const link = screen.getByRole("link", { name: "AI instellen" });
     await userEvent.click(link);
     expect(onNaarAiCentrum).toHaveBeenCalledTimes(1);
+  });
+
+  it("wordt op een telefoon een blad onderaan boven de statusbalk, met AI instellen vast onderaan (F-J)", async () => {
+    const oud = window.matchMedia;
+    window.matchMedia = ((q: string) => ({ matches: q.includes("max-width"), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as typeof window.matchMedia;
+    try {
+      render(<AiToverknop {...basis} toestand="niet_ingesteld" />);
+      await userEvent.tab();
+      const blad = document.querySelector<HTMLElement>("[data-ai-uitleg]");
+      expect(blad).not.toBeNull();
+      expect(blad?.dataset.blad).toBe("ja");
+      expect(blad?.style.position).toBe("fixed");
+      expect(blad?.style.left).toBe("8px");
+      expect(blad?.style.right).toBe("8px");
+      expect(blad?.dataset.scrolt).toBe("ja");
+      const acties = within(blad as HTMLElement).getByRole("link", { name: "AI instellen" }).closest("[data-ai-acties]") as HTMLElement;
+      expect(acties.className).toContain("group-data-[scrolt=ja]:sticky");
+    } finally {
+      window.matchMedia = oud;
+    }
+  });
+
+  it("is geen blad op een breed scherm", async () => {
+    const oud = window.matchMedia;
+    window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as typeof window.matchMedia;
+    try {
+      render(<AiToverknop {...basis} toestand="niet_ingesteld" />);
+      await userEvent.tab();
+      const uitleg = document.querySelector<HTMLElement>("[data-ai-uitleg]");
+      expect(uitleg?.dataset.blad).not.toBe("ja");
+      expect(uitleg?.style.position).toBe("");
+    } finally {
+      window.matchMedia = oud;
+    }
   });
 
   // Gap N1: op geen enkel echt scherm gaf een pagina `onNaarAiCentrum` mee, en dan was er geen link.
@@ -148,6 +183,14 @@ describe("AiToverknop", () => {
     expect(status).not.toHaveTextContent("Modelbeheer");
     expect(status).not.toHaveTextContent("nog niet ingesteld");
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  });
+
+  it("herhaalt 'Zonder AI' niet als de terugvaltekst er al mee begint", async () => {
+    render(<AiToverknop {...basis} toestand="niet_ingesteld" terugval="Zonder AI maakt de gebruiker het concept zelf." />);
+    await userEvent.tab();
+    const uitleg = document.querySelector("[data-ai-uitleg]") as HTMLElement;
+    expect(uitleg).toHaveTextContent("Zonder AI maakt de gebruiker het concept zelf.");
+    expect(uitleg.textContent).not.toMatch(/Zonder AI: Zonder AI/);
   });
 
   it("zegt in de browser dat AI alleen in de Windows-app werkt", async () => {
@@ -257,6 +300,74 @@ describe("AiToverknop", () => {
     await userEvent.tab();
     expect(screen.getByRole("status")).toBeInTheDocument();
     expect(await controleerToegankelijkheid(container)).toEqual([]);
+  });
+
+  it("maakt een geladen 'niet_ingesteld'-knop uitvoerbaar bij kanOpVraagInstellen en laat het adres ongemoeid", async () => {
+    window.location.hash = "#/inkoop/facturen";
+    const onStart = vi.fn();
+    const onAiInstellen = vi.fn();
+    render(
+      <AiToverknopContext.Provider value={{ magAiInstellen: true, kanOpVraagInstellen: true, onAiInstellen }}>
+        <AiToverknop {...basis} toestand="niet_ingesteld" onStart={onStart} />
+      </AiToverknopContext.Provider>,
+    );
+    const knop = screen.getByRole("button", { name: "Met AI invullen" });
+    expect(knop).toHaveAttribute("aria-disabled", "false");
+    await userEvent.click(knop);
+    expect(onStart).toHaveBeenCalledTimes(1);
+    expect(window.location.hash).toBe("#/inkoop/facturen");
+
+    // Ook de link in de toelichting (na focus) opent inline instellen zonder routewissel.
+    act(() => knop.focus());
+    const link = await screen.findByRole("link", { name: "AI instellen" });
+    await userEvent.click(link);
+    expect(onAiInstellen).toHaveBeenCalledTimes(1);
+    expect(window.location.hash).toBe("#/inkoop/facturen");
+  });
+
+  it("AS-4: biedt in de uitleg 'Vraag de assistent hierover' aan met de functie, alleen als de app dat kan", async () => {
+    const onVraagAssistent = vi.fn();
+    const { container, unmount } = render(
+      <AiToverknopContext.Provider value={{ magAiInstellen: true, onVraagAssistent, assistentHref: "#/assistent" }}>
+        <AiToverknop {...basis} toestand="ingeschakeld" onStart={() => {}} />
+      </AiToverknopContext.Provider>,
+    );
+    await userEvent.tab();
+    const item = await screen.findByRole("link", { name: "Vraag de assistent hierover" });
+    expect(item).toHaveAttribute("href", "#/assistent");
+    expect(await controleerToegankelijkheid(container)).toEqual([]);
+    await userEvent.click(item);
+    expect(onVraagAssistent).toHaveBeenCalledWith(basis.functie, basis.watAiDoet);
+    unmount();
+    render(<AiToverknop {...basis} toestand="ingeschakeld" onStart={() => {}} />);
+    await userEvent.tab();
+    expect(screen.queryByRole("link", { name: "Vraag de assistent hierover" })).not.toBeInTheDocument();
+  });
+
+  it("blijft tijdens 'laden' en zonder beheerrecht niet-uitvoerbaar met eerlijke uitleg", async () => {
+    const onStart = vi.fn();
+    const { rerender } = render(
+      <AiToverknopContext.Provider value={{ magAiInstellen: true, kanOpVraagInstellen: true }}>
+        <AiToverknop {...basis} toestand="laden" onStart={onStart} />
+      </AiToverknopContext.Provider>,
+    );
+    const knop = screen.getByRole("button", { name: "Met AI invullen" });
+    expect(knop).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(knop);
+    expect(onStart).not.toHaveBeenCalled();
+    expect(screen.getByRole("status")).toHaveTextContent("De AI-instelling wordt gelezen.");
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+
+    rerender(
+      <AiToverknopContext.Provider value={{ magAiInstellen: false, kanOpVraagInstellen: true }}>
+        <AiToverknop {...basis} toestand="niet_ingesteld" onStart={onStart} />
+      </AiToverknopContext.Provider>,
+    );
+    expect(knop).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(knop);
+    expect(onStart).not.toHaveBeenCalled();
+    expect(screen.getByRole("status")).toHaveTextContent("Vraag de eigenaar of beheerder om AI in te stellen");
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 });
 

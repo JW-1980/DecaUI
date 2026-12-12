@@ -49,3 +49,77 @@ describe("Dialoog: kop op telefoonbreedte", () => {
     expect(kolom?.parentElement).toBe(sluit.closest("div.flex.flex-wrap.items-center.justify-end")?.parentElement);
   });
 });
+
+describe("Dialoog: Podium-vensteropmaak (VENSTER-PODIUM-1)", () => {
+  it("geeft gecentreerde venster-modals data-dialoog-venster, bg-overlay/30 en data-dialoog-voet", () => {
+    render(
+      <Dialoog open onOpenChange={() => {}} titel="Gecentreerd venster" voet={<button type="button">Opslaan</button>}>
+        <p>inhoud</p>
+      </Dialoog>,
+    );
+    const dialoog = screen.getByRole("dialog", { name: "Gecentreerd venster" });
+    expect(dialoog).toHaveAttribute("data-dialoog-venster", "");
+    expect(dialoog.querySelector("[data-dialoog-voet]")).not.toBeNull();
+    expect(document.body.querySelector(".glas-deklaag")).toHaveClass("bg-overlay/30");
+  });
+
+  it("laat zijpaneel, lade en blad zonder data-dialoog-venster", () => {
+    const { rerender } = render(
+      <Dialoog open onOpenChange={() => {}} titel="Zijpaneel" variant="zijpaneel">
+        <p>inhoud</p>
+      </Dialoog>,
+    );
+    expect(screen.getByRole("dialog", { name: "Zijpaneel" })).not.toHaveAttribute("data-dialoog-venster");
+
+    rerender(
+      <Dialoog open onOpenChange={() => {}} titel="Lade" variant="lade">
+        <p>inhoud</p>
+      </Dialoog>,
+    );
+    expect(screen.getByRole("dialog", { name: "Lade" })).not.toHaveAttribute("data-dialoog-venster");
+
+    rerender(
+      <Dialoog open onOpenChange={() => {}} titel="Blad" variant="blad">
+        <p>inhoud</p>
+      </Dialoog>,
+    );
+    expect(screen.getByRole("dialog", { name: "Blad" })).not.toHaveAttribute("data-dialoog-venster");
+  });
+});
+
+// COMPONENT-DIALOOG-DEKLAAG-1 (08-12-2026): de deklaag is onderdeel van Dialoog, geen losse klasse op een scherm.
+describe("Dialoog: ingebouwde deklaag (COMPONENT-DIALOOG-DEKLAAG-1)", () => {
+  it("rendert bij een modaal venster precies één vaste deklaag over het hele scherm, met tokenkleur", () => {
+    render(
+      <Dialoog open onOpenChange={() => {}} titel="Herstellen">
+        <p>inhoud</p>
+      </Dialoog>,
+    );
+    const lagen = document.body.querySelectorAll("[data-deklaag]");
+    expect(lagen).toHaveLength(1);
+    const laag = lagen[0];
+    if (laag === undefined) throw new Error("dialooglaag ontbreekt");
+    expect(laag).toHaveAttribute("data-deklaag", "venster");
+    expect(laag).toHaveClass("fixed", "inset-0", "bg-overlay/30");
+    expect(laag).not.toContainElement(screen.getByRole("dialog", { name: "Herstellen" }));
+  });
+
+  it("gebruikt de sterkere deklaag voor een onderblad", () => {
+    render(
+      <Dialoog open onOpenChange={() => {}} titel="Blad" variant="blad">
+        <p>inhoud</p>
+      </Dialoog>,
+    );
+    expect(document.body.querySelector("[data-deklaag]")).toHaveAttribute("data-deklaag", "blad");
+    expect(document.body.querySelector("[data-deklaag]")).toHaveClass("fixed", "inset-0", "bg-overlay/45");
+  });
+
+  it("zet geen deklaag bij een niet-modaal zwevend venster", () => {
+    render(
+      <Dialoog open onOpenChange={() => {}} titel="Zwevend" variant="zwevend">
+        <p>inhoud</p>
+      </Dialoog>,
+    );
+    expect(document.body.querySelector("[data-deklaag]")).toBeNull();
+  });
+});

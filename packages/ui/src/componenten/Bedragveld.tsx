@@ -1,15 +1,17 @@
 import { Calculator } from "lucide-react";
-import { forwardRef, useId, useState, type ReactNode } from "react";
+import { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { eenheidDelen } from "../eenheden";
 import { leesDecimaal } from "../grafiek/decimaal";
-import { leesGetal, normaliseerGeplaktGetal, normaliseerGetalInvoer, type GelezenBedrag } from "../invoer-bedrag";
+import { formatteerDuizendtallenLive, leesGetal, normaliseerGeplaktGetal, normaliseerGetalInvoer, type GelezenBedrag } from "../invoer-bedrag";
 import { rekenUit, RekenFout } from "../rekenmachine";
 import { Invoerveld, type InvoerveldProps } from "./Invoer";
+import { Knop } from "./Knop";
+import { useImmersieVariant } from "../animaties/immersie";
 import { Tip } from "../animaties/premium";
 
 type Basis = Omit<
   InvoerveldProps,
-  "type" | "inputMode" | "value" | "defaultValue" | "onChange" | "voorvoegsel" | "nasuffix" | "min" | "max" | "step"
+  "type" | "inputMode" | "value" | "defaultValue" | "onChange" | "voorvoegsel" | "nasuffix" | "achtervoegselActie" | "immersiefComponentId" | "min" | "max" | "step"
 >;
 
 export interface BedragveldProps extends Basis {
@@ -27,6 +29,10 @@ export interface BedragveldProps extends Basis {
   rekenmachine?: boolean;
   /** Ontwikkelhulp: toont de gelezen contractvorm naast het veld. */
   toonContractvorm?: boolean;
+  /** Stap voor pijltoetsen omhoog/omlaag; standaard `1`. */
+  stap?: number;
+  min?: number;
+  max?: number;
 }
 
 export interface GetalveldProps extends Basis {
@@ -47,7 +53,7 @@ export interface GetalveldProps extends Basis {
   rekenmachine?: boolean;
   /** Ontwikkelhulp: toont de gelezen contractvorm naast het veld. */
   toonContractvorm?: boolean;
-  /** De stap waarop de waarde moet passen; werkt ook na plakken. */
+  /** De stap waarop de waarde moet passen; werkt ook na plakken en met pijltoetsen. */
   stap?: number;
   /** Ondergrens en bovengrens van de waarde. */
   min?: number;
@@ -73,6 +79,7 @@ export const Bedragveld = forwardRef<HTMLInputElement, BedragveldProps>(function
       onGelezen={onGelezen}
       decimalen={decimalen}
       voorvoegsel={valuta === "EUR" ? "€" : valuta}
+      eenheidSpraak={valuta === "EUR" ? "euro" : valuta}
     />
   );
 });
@@ -83,6 +90,8 @@ export const Getalveld = forwardRef<HTMLInputElement, GetalveldProps>(function G
   ref,
 ) {
   const delen = eenheid ? eenheidDelen(eenheid) : null;
+  const zichtbaarSuffix = nasuffix ?? delen?.nasuffix;
+  const spraak = delen?.spraak ?? (typeof zichtbaarSuffix === "string" ? zichtbaarSuffix.trim() : undefined);
   return (
     <GetalBasis
       ref={ref}
@@ -93,7 +102,8 @@ export const Getalveld = forwardRef<HTMLInputElement, GetalveldProps>(function G
       onGelezen={onGelezen}
       decimalen={decimalen}
       voorvoegsel={voorvoegsel ?? delen?.voorvoegsel}
-      nasuffix={nasuffix ?? delen?.nasuffix}
+      nasuffix={zichtbaarSuffix}
+      eenheidSpraak={spraak}
     />
   );
 });
@@ -106,11 +116,26 @@ interface GetalBasisProps extends Basis {
   decimalen: number;
   voorvoegsel?: ReactNode;
   nasuffix?: ReactNode;
+  eenheidSpraak?: string;
   rekenmachine?: boolean;
   toonContractvorm?: boolean;
   stap?: number;
   min?: number;
   max?: number;
+}
+
+/** Zet een vaste-komma-getal (schaal 10_000n uit `leesDecimaal`) terug naar Nederlandse invoertekst. */
+function decimaalAlsInvoer(eenheden: bigint, soort: "bedrag" | "getal", maxDecimalen: number, vorigeTekst: string, stap?: number): string {
+  const negatief = eenheden < 0n;
+  const abs = negatief ? -eenheden : eenheden;
+  const tekst = abs.toString().padStart(5, "0");
+  const geheel = tekst.slice(0, -4).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  let frac = tekst.slice(-4).replace(/0+$/, "");
+  const stapDec = stap !== undefined ? (String(stap).split(".")[1]?.length ?? 0) : 0;
+  const vorigeDec = vorigeTekst.includes(",") ? (vorigeTekst.split(",")[1]?.length ?? 0) : 0;
+  const minDec = soort === "bedrag" ? Math.min(2, maxDecimalen) : Math.min(maxDecimalen, Math.max(stapDec, vorigeDec));
+  frac = frac.slice(0, maxDecimalen).padEnd(minDec, "0");
+  return `${negatief && abs > 0n ? "-" : ""}${geheel}${frac.length > 0 ? `,${frac}` : ""}`;
 }
 
 const GetalBasis = forwardRef<HTMLInputElement, GetalBasisProps>(function GetalBasis(
@@ -123,6 +148,7 @@ const GetalBasis = forwardRef<HTMLInputElement, GetalBasisProps>(function GetalB
     fout,
     onBlur,
     onPaste,
+    onKeyDown,
     rekenmachine = false,
     toonContractvorm = false,
     stap,
@@ -130,69 +156,183 @@ const GetalBasis = forwardRef<HTMLInputElement, GetalBasisProps>(function GetalB
     max,
     nasuffix,
     voorvoegsel,
+    eenheidSpraak,
+    "aria-describedby": doorgegevenBeschrijving,
     ...rest
   },
   ref,
 ) {
+  const immersieVariant = useImmersieVariant("bedragveld", rest.immersief);
   const [aangeraakt, setAangeraakt] = useState(false);
   const [rekenOpen, setRekenOpen] = useState(false);
   const [rekenInvoer, setRekenInvoer] = useState("");
   const [rekenFout, setRekenFout] = useState<string | null>(null);
+  const [stapTik, setStapTik] = useState<"op" | "neer" | null>(null);
+  const invoerRef = useRef<HTMLInputElement | null>(null);
+  const volgendeCursor = useRef<number | null>(null);
+  const tikWekker = useRef<number | null>(null);
   const rekenId = useId();
+
+  useEffect(
+    () => () => {
+      if (tikWekker.current !== null) window.clearTimeout(tikWekker.current);
+    },
+    [],
+  );
+
+  useLayoutEffect(() => {
+    const pos = volgendeCursor.current;
+    if (pos === null) return;
+    volgendeCursor.current = null;
+    const el = invoerRef.current;
+    if (el && document.activeElement === el) {
+      try {
+        el.setSelectionRange(pos, pos);
+      } catch {
+        // Sommige testomgevingen ondersteunen setSelectionRange beperkt.
+      }
+    }
+  }, [waarde]);
+
   const gelezen = waarde.trim() === "" ? null : leesGetal(waarde, decimalen);
   const validatieFout = gelezen?.ok ? controleerBereik(gelezen.waarde, soort, min, max, stap) : null;
   const eigenFout = aangeraakt && gelezen && !gelezen.ok ? foutTekst(gelezen.reden, decimalen, soort) : aangeraakt ? validatieFout : null;
+
   const rekenvoud = rekenmachine ? (
-    <Tip tekst={"Rekenmachine"} className="inline-flex shrink-0"><button
-      type="button"
-      aria-label="Rekenmachine"
-      aria-expanded={rekenOpen}
-      aria-controls={`${rekenId}-paneel`}
-      onClick={() => {
-        setRekenOpen((open) => !open);
-        setRekenFout(null);
-      }}
-      className="inline-flex size-11 shrink-0 items-center justify-center rounded-r-md border-l border-outline text-on-surface-variant hover:bg-surface-container-high focus-visible:outline-2 focus-visible:outline-secondary"
-    >
-      <Calculator size={16} aria-hidden="true" />
-    </button></Tip>
+    <Tip tekst="Rekenmachine" className="inline-flex shrink-0">
+      <button
+        type="button"
+        aria-label="Rekenmachine"
+        aria-expanded={rekenOpen}
+        aria-controls={`${rekenId}-paneel`}
+        onClick={() => {
+          setRekenOpen((open) => !open);
+          setRekenFout(null);
+        }}
+        className={`inline-flex size-11 shrink-0 items-center justify-center rounded-r-md border-l border-outline transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-secondary ${
+          rekenOpen ? "bg-[var(--immersie-gloed)] text-[var(--immersie-accent-1)]" : "text-on-surface-variant hover:bg-[var(--immersie-gloed)] hover:text-[var(--immersie-accent-1)]"
+        }`}
+      >
+        <Calculator size={16} aria-hidden="true" />
+      </button>
+    </Tip>
   ) : null;
+
+  // Wanneer `rekenmachine` aan staat, wordt `nasuffix` een samengesteld React-element en valt een tekstuele
+  // eenheid (`%`, `uur`) buiten de automatische tekstdetectie van `Invoerveld`. Bewaar de eenheid én meld
+  // de rekenmachine in een eigen schermlezerbeschrijving.
+  const rekenBeschrijvingTekst = rekenmachine
+    ? [
+        soort === "getal" ? (eenheidSpraak ?? (typeof nasuffix === "string" ? nasuffix.trim() : "")) : eenheidSpraak && typeof voorvoegsel !== "string" ? eenheidSpraak : "",
+        "Rekenmachine beschikbaar",
+      ]
+        .filter(Boolean)
+        .join(", ")
+    : eenheidSpraak && soort === "getal" && eenheidSpraak !== nasuffix
+      ? eenheidSpraak
+      : null;
+  const rekenBeschrijvingId = rekenBeschrijvingTekst ? `${rekenId}-reken-eenheid` : null;
+  const samengesteldeBeschrijving = [doorgegevenBeschrijving, rekenBeschrijvingId].filter(Boolean).join(" ") || undefined;
+
+  function bijToets(e: KeyboardEvent<HTMLInputElement>) {
+    onKeyDown?.(e);
+    if (e.defaultPrevented) return;
+    if ((e.key !== "ArrowUp" && e.key !== "ArrowDown") || rest.readOnly || rest.disabled) return;
+    const genormaliseerd = waarde.trim() === "" ? "" : normaliseerGetalInvoer(waarde, decimalen);
+    const gelezenNu = genormaliseerd === "" ? null : leesGetal(genormaliseerd, decimalen);
+    if (gelezenNu && !gelezenNu.ok) return;
+    const basis = gelezenNu?.ok ? leesDecimaal(gelezenNu.waarde) : (leesDecimaal(String(min ?? 0)) ?? 0n);
+    const stapGrootte = leesDecimaal(String(stap ?? 1));
+    if (basis === null || stapGrootte === null || stapGrootte <= 0n) return;
+    e.preventDefault();
+    const richting = e.key === "ArrowUp" ? 1n : -1n;
+    let nieuw = basis + richting * stapGrootte;
+    if (min !== undefined) {
+      const ondergrens = leesDecimaal(String(min));
+      if (ondergrens !== null && nieuw < ondergrens) nieuw = ondergrens;
+    }
+    if (max !== undefined) {
+      const bovengrens = leesDecimaal(String(max));
+      if (bovengrens !== null && nieuw > bovengrens) nieuw = bovengrens;
+    }
+    const nieuweTekst = decimaalAlsInvoer(nieuw, soort, decimalen, waarde, stap);
+    onWijzig(nieuweTekst);
+    onGelezen?.(leesGetal(nieuweTekst, decimalen));
+    setStapTik(e.key === "ArrowUp" ? "op" : "neer");
+    if (tikWekker.current !== null) window.clearTimeout(tikWekker.current);
+    tikWekker.current = window.setTimeout(() => setStapTik(null), 150);
+  }
+
   return (
-    <div data-getalveld={soort}>
-      <Invoerveld
-        ref={ref}
-        {...rest}
-        value={waarde}
-        fout={fout ?? eigenFout}
-        type="text"
-        inputMode="decimal"
-        autoComplete="off"
-        spellCheck={false}
-        voorvoegsel={voorvoegsel}
-        nasuffix={rekenvoud ? (
-          <>
-            {nasuffix}
-            {rekenvoud}
-          </>
-        ) : nasuffix}
-        onChange={(e) => onWijzig(e.target.value)}
-        onPaste={(e) => {
-          const geplakt = e.clipboardData?.getData("text") ?? "";
-          const genormaliseerd = normaliseerGeplaktGetal(geplakt, decimalen);
-          if (genormaliseerd !== geplakt) {
-            e.preventDefault();
-            onWijzig(genormaliseerd);
+    <div
+      data-getalveld={soort}
+      data-immersief={rest.immersief === false ? undefined : (immersieVariant ?? "invoerhulp")}
+      data-stap-tik={stapTik ?? undefined}
+    >
+      <div
+        className={`transition-transform duration-150 [.animaties-uit_&]:transition-none ${
+          stapTik === "op" ? "-translate-y-px" : stapTik === "neer" ? "translate-y-px" : ""
+        }`}
+      >
+        <Invoerveld
+          ref={(el) => {
+            invoerRef.current = el;
+            if (typeof ref === "function") ref(el);
+            else if (ref) ref.current = el;
+          }}
+          {...rest}
+          immersief={false}
+          aria-describedby={samengesteldeBeschrijving}
+          value={waarde}
+          fout={fout ?? eigenFout}
+          type="text"
+          inputMode="decimal"
+          autoComplete="off"
+          spellCheck={false}
+          voorvoegsel={voorvoegsel}
+          nasuffix={
+            rekenvoud ? (
+              <span className="-mx-3 inline-flex items-center">
+                {nasuffix ? (
+                  <span className="px-3" aria-hidden={typeof nasuffix === "string" ? true : undefined}>
+                    {nasuffix}
+                  </span>
+                ) : null}
+                {rekenvoud}
+              </span>
+            ) : (
+              nasuffix
+            )
           }
-          onPaste?.(e);
-        }}
-        onBlur={(e) => {
-          setAangeraakt(true);
-          const genormaliseerd = normaliseerGetalInvoer(e.target.value, decimalen);
-          if (genormaliseerd !== e.target.value) onWijzig(genormaliseerd);
-          onGelezen?.(leesGetal(genormaliseerd, decimalen));
-          onBlur?.(e);
-        }}
-      />
+          onKeyDown={bijToets}
+          onChange={(e) => {
+            const geformatteerd = formatteerDuizendtallenLive(e.target.value, e.target.selectionStart, waarde);
+            volgendeCursor.current = geformatteerd.cursor;
+            onWijzig(geformatteerd.tekst);
+          }}
+          onPaste={(e) => {
+            const geplakt = e.clipboardData?.getData("text") ?? "";
+            const genormaliseerd = normaliseerGeplaktGetal(geplakt, decimalen);
+            if (genormaliseerd !== geplakt) {
+              e.preventDefault();
+              onWijzig(genormaliseerd);
+            }
+            onPaste?.(e);
+          }}
+          onBlur={(e) => {
+            setAangeraakt(true);
+            const genormaliseerd = normaliseerGetalInvoer(e.target.value, decimalen);
+            if (genormaliseerd !== e.target.value) onWijzig(genormaliseerd);
+            onGelezen?.(leesGetal(genormaliseerd, decimalen));
+            onBlur?.(e);
+          }}
+        />
+      </div>
+      {rekenBeschrijvingId ? (
+        <span id={rekenBeschrijvingId} className="sr-only">
+          {rekenBeschrijvingTekst}
+        </span>
+      ) : null}
       {toonContractvorm ? (
         <p className="mt-1 font-mono text-body-sm text-on-surface-variant" data-contractvorm="">
           {gelezen?.ok ? `Contractvorm: ${gelezen.waarde}` : "Contractvorm: ongeldig"}
@@ -204,25 +344,24 @@ const GetalBasis = forwardRef<HTMLInputElement, GetalBasisProps>(function GetalB
           data-rekenmachine=""
           className="mt-2 flex flex-wrap items-end gap-2 rounded-md border border-outline-variant bg-surface-container-low p-3"
         >
-          <label htmlFor={`${rekenId}-invoer`} className="flex min-w-48 flex-1 flex-col gap-1 text-label-md text-on-surface">
-            Reken uit
-            <input
+          <div className="min-w-48 flex-1">
+            <Invoerveld
               id={`${rekenId}-invoer`}
+              label="Reken uit"
+              grootte="compact"
               value={rekenInvoer}
               inputMode="text"
               autoComplete="off"
               placeholder="Bijvoorbeeld 12,50 * 3"
-              aria-describedby={rekenFout ? `${rekenId}-fout` : undefined}
+              fout={rekenFout}
               onChange={(e) => {
                 setRekenInvoer(e.target.value);
                 setRekenFout(null);
               }}
-              className="min-h-11 rounded-md border border-outline bg-surface-container-lowest px-2 text-body-md text-on-surface"
             />
-          </label>
-          <button
-            type="button"
-            className="inline-flex min-h-11 items-center rounded-md bg-primary px-3 text-title-md text-on-primary"
+          </div>
+          <Knop
+            variant="primair"
             onClick={() => {
               try {
                 const uitkomst = rekenUit(rekenInvoer, decimalen);
@@ -237,12 +376,7 @@ const GetalBasis = forwardRef<HTMLInputElement, GetalBasisProps>(function GetalB
             }}
           >
             Gebruik
-          </button>
-          {rekenFout ? (
-            <p id={`${rekenId}-fout`} role="alert" className="w-full text-body-sm text-status-kritiek-tekst">
-              {rekenFout}
-            </p>
-          ) : null}
+          </Knop>
         </div>
       ) : null}
     </div>

@@ -1,5 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import { useId, type HTMLAttributes, type ReactNode } from "react";
+import { immersieRolVoor, useImmersieVariant, type ImmersiefOptie } from "../animaties/immersie";
 
 /** De accentkleur van de bovenrand van een kaart. `geen` laat de kaart rustig. */
 export type KaartAccent = "primair" | "succes" | "aandacht" | "kritiek" | "neutraal" | "geen";
@@ -38,6 +39,11 @@ export interface KaartProps extends Omit<HTMLAttributes<HTMLElement>, "onClick">
   accentLabel?: string;
   /** Zet het icoon in een getint vierkant (standaard) of los. */
   icoonvlak?: boolean;
+  /**
+   * Immersieve variant (IMMERSIEF-STANDAARD-1): standaard `kaart·D1` *Hoogteniveaus* (een klikbare kaart tilt bij
+   * aanwijzen of focus één niveau op en zakt bij indrukken terug). `false` laat de kaart statisch.
+   */
+  immersief?: ImmersiefOptie;
 }
 
 const OPVULLING: Record<NonNullable<KaartProps["padding"]>, string> = {
@@ -71,6 +77,7 @@ export function Kaart({
   accent = "primair",
   accentLabel,
   icoonvlak = true,
+  immersief,
   className = "",
   children,
   ...rest
@@ -78,18 +85,26 @@ export function Kaart({
   const Element = as;
   const Kop = niveau === 2 ? "h2" : "h3";
   const klikbaar = alsLink && (href !== undefined || onClick !== undefined);
+  const eigenRandkleur = /(?:^|\s)border-(?:outline|primary|secondary|tertiary|error|status-|transparent|current|inherit|black|white)/.test(
+    className,
+  );
   const naam = linkLabel ?? (typeof titel === "string" ? titel : "Kaart openen");
   const inhoud = children ?? leeg;
   const statusId = useId();
+  const immersieVariant = useImmersieVariant("kaart", immersief);
   return (
     <Element
       data-kaart=""
       data-accent={accent}
       data-als-link={klikbaar ? "" : undefined}
-      className={`group relative rounded-lg border border-outline-variant bg-surface-container-lowest ${OPVULLING[padding]} ${
+      data-immersief={immersief === false ? undefined : (immersieVariant ?? "optillen")}
+      data-im-rol={immersief === false ? undefined : (immersieRolVoor(immersieVariant) ?? "ondersteunend")}
+      className={`group relative rounded-lg border ${OPVULLING[padding]} ${
         klikbaar
-          ? "transition-[border-color,background-color,transform] duration-150 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-surface-container-low/40 focus-within:border-primary"
-          : ""
+          ? "border-outline transition-[border-color,background-color,transform] duration-150 hover:-translate-y-0.5 hover:border-primary hover:bg-surface-container-low focus-within:border-primary"
+          : eigenRandkleur
+            ? ""
+            : "border-outline-variant"
       } ${className}`}
       onClick={undefined}
       {...rest}

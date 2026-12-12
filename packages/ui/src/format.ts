@@ -15,17 +15,35 @@ const DECIMAAL = /^-?\d+(\.\d+)?$/;
  */
 const FORMATTERS = new Map<string, Intl.NumberFormat>();
 
-function formatter(minimumFractionDigits: number, maximumFractionDigits: number): Intl.NumberFormat {
-  const sleutel = `${minimumFractionDigits}:${maximumFractionDigits}`;
+function formatter(
+  minimumFractionDigits: number,
+  maximumFractionDigits: number,
+  locale = "nl-NL",
+): Intl.NumberFormat {
+  const sleutel = `${locale}:${minimumFractionDigits}:${maximumFractionDigits}`;
   const bestaand = FORMATTERS.get(sleutel);
   if (bestaand) return bestaand;
-  const nieuw = new Intl.NumberFormat("nl-NL", {
+  const nieuw = new Intl.NumberFormat(locale, {
     minimumFractionDigits,
     maximumFractionDigits,
     useGrouping: true,
   });
   FORMATTERS.set(sleutel, nieuw);
   return nieuw;
+}
+
+/** Bepaalt de BCP-47 locale voor een document op basis van regio (`NL`, `BE`, `DE`, `EU`) en taal (`nl`, `fr`, `de`, `en`). */
+export function localeVoorRegioEnTaal(regio?: string | null, taal?: string | null): string {
+  const r = (regio ?? "NL").toUpperCase();
+  const l = (taal ?? "").toLowerCase();
+  if (l === "de") return "de-DE";
+  if (l === "fr") return r === "BE" ? "fr-BE" : "fr-FR";
+  if (l === "en") return "en-GB";
+  if (l === "nl") return r === "BE" ? "nl-BE" : "nl-NL";
+  if (r === "DE") return "de-DE";
+  if (r === "BE") return "nl-BE";
+  if (r === "EU") return "en-GB";
+  return "nl-NL";
 }
 
 function decimalen(waarde: string): number {
@@ -47,13 +65,28 @@ export class OngeldigBedrag extends Error {
  * @param teken `"altijd"` voor vergelijkingen (`+ € 4.120,00`), anders alleen een minteken.
  */
 export function formatBedrag(waarde: string, teken: "negatief" | "altijd" = "negatief"): string {
+  return formatBedragVoorLocale(waarde, "nl-NL", teken);
+}
+
+/**
+ * Formatteert een exact eurobedrag in de opgegeven BCP-47 locale (standaard `nl-NL`).
+ * Er wordt nooit afgerond.
+ */
+export function formatBedragVoorLocale(
+  waarde: string,
+  locale = "nl-NL",
+  teken: "negatief" | "altijd" = "negatief",
+): string {
   const schoon = waarde.trim();
   if (!DECIMAAL.test(schoon)) throw new OngeldigBedrag(waarde);
   const negatief = schoon.startsWith("-");
   const absoluut = negatief ? schoon.slice(1) : schoon;
   const nul = /^0+(\.0+)?$/.test(absoluut);
-  const getal = formatter(2, Math.max(2, decimalen(absoluut))).format(absoluut as Intl.StringNumericLiteral);
-  const bedrag = `€${NBSP}${getal}`;
+  const getal = formatter(2, Math.max(2, decimalen(absoluut)), locale).format(
+    absoluut as Intl.StringNumericLiteral,
+  );
+  const symboolNa = locale.startsWith("de") || locale.startsWith("fr");
+  const bedrag = symboolNa ? `${getal}${NBSP}€` : `€${NBSP}${getal}`;
   if (negatief && !nul) return `${MIN}${NBSP}${bedrag}`;
   if (teken === "altijd" && !nul) return `+${NBSP}${bedrag}`;
   return bedrag;
@@ -99,15 +132,37 @@ export function formatBedragInValuta(
   teken: "negatief" | "altijd" = "negatief",
   positie: "voor" | "na" = "voor",
 ): string {
-  if (valuta === "EUR" && positie === "voor") return formatBedrag(waarde, teken);
+  return formatBedragInValutaVoorLocale(waarde, valuta, "nl-NL", teken, positie);
+}
+
+/**
+ * Formatteert een bedrag met valuta in de opgegeven BCP-47 locale (standaard `nl-NL`).
+ * Voor `EUR` met standaardpositie volgt de symboolpositie de locale (`€ 1.234,56` voor `nl`/`en`, `1.234,56 €` voor `de`/`fr`).
+ */
+export function formatBedragInValutaVoorLocale(
+  waarde: string,
+  valuta = "EUR",
+  locale = "nl-NL",
+  teken: "negatief" | "altijd" = "negatief",
+  positie?: "voor" | "na",
+): string {
+  if (valuta === "EUR" && positie === undefined) {
+    return formatBedragVoorLocale(waarde, locale, teken);
+  }
+  const effectievePositie = positie ?? "voor";
+  if (valuta === "EUR" && effectievePositie === "voor" && locale === "nl-NL") {
+    return formatBedrag(waarde, teken);
+  }
   const schoon = waarde.trim();
   if (!DECIMAAL.test(schoon)) throw new OngeldigBedrag(waarde);
   const negatief = schoon.startsWith("-");
   const absoluut = negatief ? schoon.slice(1) : schoon;
   const nul = /^0+(\.0+)?$/.test(absoluut);
-  const getal = formatGetal(absoluut, { minimumFractionDigits: 2, maximumFractionDigits: Math.max(2, decimalen(absoluut)) });
+  const getal = formatter(2, Math.max(2, decimalen(absoluut)), locale).format(
+    absoluut as Intl.StringNumericLiteral,
+  );
   const code = valuta === "EUR" ? "€" : valuta;
-  const bedrag = positie === "voor" ? `${code}${NBSP}${getal}` : `${getal}${NBSP}${code}`;
+  const bedrag = effectievePositie === "voor" ? `${code}${NBSP}${getal}` : `${getal}${NBSP}${code}`;
   if (negatief && !nul) return `${MIN}${NBSP}${bedrag}`;
   if (teken === "altijd" && !nul) return `+${NBSP}${bedrag}`;
   return bedrag;
@@ -122,9 +177,24 @@ export function formatPercentageDecimaal(waarde: string, maximumFractionDigits =
 
 /** ISO-datum `2026-10-16` → `16-10-2026`. Geen Date-object: geen tijdzone-effecten (ADR-0005). */
 export function formatDatum(iso: string): string {
+  return formatDatumVoorLocale(iso, "nl-NL");
+}
+
+/**
+ * ISO-datum `YYYY-MM-DD` in de opgegeven BCP-47 locale zonder Date-object (ADR-0005):
+ * - `nl-NL`: `DD-MM-YYYY`
+ * - `de-*`: `DD.MM.YYYY`
+ * - `nl-BE`, `fr-*`, `en-*`: `DD/MM/YYYY`
+ */
+export function formatDatumVoorLocale(iso: string, locale = "nl-NL"): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
   if (!m) throw new Error(`Ongeldige datum: '${iso}'`);
-  return `${m[3]}-${m[2]}-${m[1]}`;
+  const [, jaar, maand, dag] = m;
+  if (locale.startsWith("de")) return `${dag}.${maand}.${jaar}`;
+  if (locale === "nl-BE" || locale.startsWith("fr") || locale.startsWith("en")) {
+    return `${dag}/${maand}/${jaar}`;
+  }
+  return `${dag}-${maand}-${jaar}`;
 }
 
 /**

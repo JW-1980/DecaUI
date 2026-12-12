@@ -1,3 +1,11 @@
 {
-  "schermen": {}
+  "schermen": {
+    "boekhouding/journaal": {
+      "paginakop": "paginakop·D1",
+      "knop": "knop·D2",
+      "keuzelijst": "keuzelijst·D2",
+      "datumveld": "datumveld·D1",
+      "invoerveld": "invoerveld·3"
+    }
+  }
 }

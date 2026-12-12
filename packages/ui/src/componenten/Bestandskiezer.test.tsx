@@ -98,7 +98,7 @@ describe("Bestandskiezer", () => {
         <Bestandskiezer alleenIcoon icoon={<svg />} aria-label="Foto toevoegen" onKies={() => {}} />
       </>,
     );
-    expect(screen.getByRole("button", { name: "Galerij" })).toHaveClass("border-outline-variant");
+    expect(screen.getByRole("button", { name: "Galerij" })).toHaveClass("border-outline");
     expect(screen.getByTestId("icoon")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Foto toevoegen" })).toBeInTheDocument();
   });

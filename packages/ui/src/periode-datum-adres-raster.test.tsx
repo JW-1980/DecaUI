@@ -196,7 +196,11 @@ describe("Datumbereik", () => {
     const van = screen.getByLabelText("Vanaf");
     await gebruiker.type(van, "31-12-2025");
     await gebruiker.tab();
-    expect(screen.getByText("Kies een datum tussen 01-01-2026 en 31-12-2026.")).toBeInTheDocument();
+    expect(
+      screen.getByText((_, el) => el?.textContent === "Kies een datum tussen 01-01-2026 en 31-12-2026." && !Array.from(el.children).some((k) => k.textContent === el.textContent)),
+    ).toBeInTheDocument();
+    // R5-2: elke datum in de melding staat in een eigen nowrap-span.
+    expect(screen.getByText("31-12-2026").className).toContain("whitespace-nowrap");
   });
 
   it("toont een fout van buiten, schakelt de groep uit en stapelt op 320 px", () => {
@@ -396,7 +400,7 @@ describe("Invoerraster", () => {
 
   it("toont een laadtoestand en een fouttoestand", () => {
     const { rerender } = render(<Raster laden />);
-    expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true");
+    expect(screen.getByRole("status")).not.toHaveAttribute("aria-busy");
     expect(screen.getByRole("status")).toHaveTextContent("Regels worden geladen");
     expect(screen.queryByRole("textbox")).toBeNull();
 

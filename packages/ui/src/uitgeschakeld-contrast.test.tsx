@@ -89,3 +89,25 @@ describe("uitgeschakelde Knop: leesbaar in elk thema", () => {
     ]);
   });
 });
+
+/*
+ * PASSKEY-COMP-1 (F24 punt 2 en 3): in elk thema, ook licht en donker, draagt elke hoofdvariant uitgeschakeld het
+ * vlak `disabled-vlak`, en de gevaarrand is `error` met ≥ 3:1 tegen `surface-container-lowest`.
+ */
+describe("uitgeschakelde stand en gevaarrand in licht en donker (PASSKEY-COMP-1)", () => {
+  it.each(["primair", "secundair", "tekst", "gevaar"] as KnopVariant[])("%s draagt uitgeschakeld het vlak en geen rand", (variant) => {
+    render(<Knop variant={variant} disabled>Uit</Knop>);
+    const knop = screen.getByRole("button", { name: "Uit" });
+    expect(knop.className).toContain("disabled:bg-disabled-vlak");
+    expect(knop.className).toContain("disabled:border-transparent");
+  });
+
+  it.each([":root", ":root[data-theme=\"dark\"]"])("gevaarrand error haalt 3:1 op de kaart (%s)", (selector) => {
+    const t = new Map([...tokens("@theme static"), ...(selector === ":root" ? [] : tokens(selector))]);
+    const rand = t.get("error");
+    const kaart = t.get("surface-container-lowest");
+    expect(rand && kaart).toBeTruthy();
+    const [a, b] = [helderheid(rand!), helderheid(kaart!)].sort((x, y) => y - x);
+    expect((a! + 0.05) / (b! + 0.05)).toBeGreaterThanOrEqual(3);
+  });
+});

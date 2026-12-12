@@ -17,12 +17,15 @@
   --color-surface-container-highest: #dbd6ea;
   --color-on-surface: #14162b;
   --color-on-surface-variant: #3d4056;
+  /* PLACEHOLDER-1: gedempte placeholdertekst in invoervelden, >= 4,5:1 op surface, surface-container-lowest,
+   * -low en surface-container (WCAG 1.4.3), zodat een placeholder niet als ingevulde tekst oogt. Per thema afgeleid van on-surface-variant. */
+  --color-placeholder: #666878;
   --color-inverse-surface: #1f2340;
   --color-inverse-on-surface: #eceeff;
-  /* D-1: rand van invoervelden, selects en checkboxen (4,07:1 op surface-container-low). */
-  --color-outline: #757684;
   /* Alleen voor decoratieve scheidingslijnen en kaartranden. */
   --color-outline-variant: #ddd9e3;
+  /* D-1: rand van invoervelden, selects en checkboxen (4,07:1 op surface-container-low). */
+  --color-outline: #757684;
   --color-surface-tint: #2b3bc4;
   /* Focusring van invoervelden en zachte schaduw van het formulierwerkvlak (zichtbaarheid-02). */
   --shadow-veld-focus: 0 0 0 4px color-mix(in srgb, var(--color-secondary) 20%, transparent);
@@ -31,6 +34,9 @@
   --color-on-primary: #ffffff;
   --color-primary-container: #4a5cf0;
   --color-on-primary-container: #f2f3ff;
+  --color-primary-tint: #eef0fd;
+  --color-primary-tint-strong: #dfe3fa;
+  --color-on-primary-tint: #1e2ba6;
   --color-inverse-primary: #b9c1ff;
   --color-secondary: #3f51e0;
   --color-on-secondary: #ffffff;
@@ -58,7 +64,7 @@
   --color-status-succes-tekst: #047857;
   --color-status-succes-vlak: #ecfdf5;
   --color-status-succes-rand: #a7f3d0;
-  --color-status-aandacht-tekst: #b45309;
+  --color-status-aandacht-tekst: #aa4e09;
   --color-status-aandacht-vlak: #fffbeb;
   --color-status-aandacht-rand: #fde68a;
   --color-status-kritiek-tekst: #b91c1c;
@@ -152,6 +158,7 @@
   --spacing-zijbalk-inklap: 3.5rem;
   --spacing-detailpaneel: 21.25rem;
   --spacing-statusbalk: 2rem;
+  --spacing-onderbalk: 4.25rem;
 }
 
 @layer base {
@@ -172,8 +179,47 @@
     outline: 2px solid var(--color-secondary);
     outline-offset: 2px;
   }
-  /* Besluit operator 09-11-2026 (docs/ANIMATIES-FO.md): de eigen schakelaar bepaalt de beweging, niet
-     prefers-reduced-motion. "Alle animaties uit" maakt alles direct klaar (gebeurtenissen blijven komen). */
+  /* Keuzerondje van de standaardcomponenten (`Keuzekaarten`, `Keuzevelden`): eigen weergave op tokens in plaats
+     van de browserweergave. Chromium tekent een niet-gekozen rondje met `color-scheme: dark` als gevuld donkergrijs
+     vlak, dat op een donkere kaart als gekozen leest (PR #2791). Niet gekozen = lege ring in `outline` (≥ 3:1 op
+     `surface-container-lowest` in alle thema's, WCAG 1.4.11); gekozen = ring en stip in `primary`. */
+  input[type="radio"].anim-radio {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    margin: 0;
+    border: 2px solid var(--color-outline);
+    border-radius: 9999px;
+    background-color: var(--color-surface-container-lowest);
+  }
+  input[type="radio"].anim-radio::before {
+    content: "";
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 9999px;
+    background-color: var(--color-primary);
+    transform: scale(0);
+  }
+  input[type="radio"].anim-radio:checked {
+    border-color: var(--color-primary);
+  }
+  input[type="radio"].anim-radio:checked::before {
+    transform: scale(1);
+  }
+  input[type="radio"].anim-radio:disabled {
+    border-color: var(--color-on-disabled);
+    background-color: var(--color-disabled-vlak);
+  }
+  input[type="radio"].anim-radio:disabled::before {
+    background-color: var(--color-on-disabled);
+  }
+  @media (forced-colors: active) {
+    input[type="radio"].anim-radio {
+      appearance: auto;
+    }
+  }
+  /* Zowel de eigen schakelaar (`html.animaties-uit`) als de systeemvoorkeur (`prefers-reduced-motion: reduce`)
+     maken animaties en overgangen direct klaar (gebeurtenissen blijven komen; WCAG 2.1 niveau A). */
   html.animaties-uit *,
   html.animaties-uit *::before,
   html.animaties-uit *::after {
@@ -181,6 +227,16 @@
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
@@ -238,9 +294,15 @@
     repeating-linear-gradient(135deg, rgb(255 255 255 / 0.22) 0 0.5rem, transparent 0.5rem 1rem),
     linear-gradient(90deg, var(--color-status-aandacht-tekst), color-mix(in srgb, var(--color-status-aandacht-tekst) 55%, #f59e0b));
 }
-/* ANIM-1: uit via de eigen schakelaar, niet via het OS. */
+/* Uit via de eigen schakelaar (`html.animaties-uit`) en bij `prefers-reduced-motion: reduce`. */
 :root.animaties-uit {
   .voortgang-streepjes {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voortgang-streepjes,
+  .voortgang-vulling.voortgang-streepjes {
     animation: none;
   }
 }
@@ -297,6 +359,15 @@
     animation: none;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .voortgang-verloop::after {
+    animation: none;
+    display: none;
+  }
+  .voortgang-onbepaald {
+    animation: none;
+  }
+}
 
 /*
  * Tekstgrootte (besluit TEKST-1, UI-spec §2.3). `apps/web/src/app/Tekstgrootte.tsx` zet
@@ -318,6 +389,61 @@
 }
 
 /*
+ * Podiumtokens per thema (DESIGN.md D-1, D-6a, D-9; gemeten in `apps/web/src/app/podiumContrast.test.ts`).
+ * Elk van de twaalf thema's (elf vaste thema's en `custom`) heeft eigen afgestemde gloed-, verloop-, rand- en
+ * ruitwaarden zodat tekst op het podium, op kaarten en op de bovenbalk ten minste 4,5:1 haalt (7,0:1 in Hoog
+ * contrast) en interactieve randen (`--color-outline`) ten minste 3,0:1 halen.
+ */
+:root {
+  --podium-gloed-1: color-mix(in srgb, var(--color-primary) 2.5%, transparent);
+  --podium-gloed-2: color-mix(in srgb, var(--color-tertiary) 2%, transparent);
+  --podium-gloed-3: color-mix(in srgb, var(--color-tertiary) 2%, transparent);
+  --podium-gloed-4: color-mix(in srgb, var(--color-secondary) 2%, transparent);
+  --podium-van: color-mix(in srgb, var(--color-primary) 1%, var(--color-surface-container-lowest));
+  --podium-naar: color-mix(in srgb, var(--color-tertiary) 1%, var(--color-surface-container-lowest));
+  --podium-rand: color-mix(in srgb, var(--color-outline-variant) 85%, transparent);
+  --podium-ruit: color-mix(in srgb, var(--color-primary) 2%, transparent);
+  --podium-schaduw: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 30px 54px -38px color-mix(in srgb, var(--color-primary) 40%, transparent), 0 2px 6px rgb(20 22 60 / 0.04);
+  --podium-kaart: color-mix(in srgb, var(--color-surface-container-lowest) 92%, transparent);
+  --podium-balk: color-mix(in srgb, var(--color-surface-container-lowest) 88%, transparent);
+  --podium-balk-schaduw: 0 1px 2px rgb(20 22 60 / 0.06), 0 6px 20px -12px color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+
+:root:is([data-theme="light"], :not([data-theme])) {
+  --podium-gloed-1: rgb(148 158 255 / 0.16);
+  --podium-gloed-2: rgb(206 186 252 / 0.16);
+  --podium-gloed-3: rgb(228 190 240 / 0.16);
+  --podium-gloed-4: rgb(186 182 255 / 0.14);
+  --podium-van: #fcfbff;
+  --podium-naar: #fdf7f9;
+  --podium-rand: rgb(221 217 227 / 0.85);
+  --podium-ruit: rgb(43 59 196 / 0.035);
+  --podium-schaduw: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 30px 54px -38px rgb(43 59 196 / 0.36), 0 2px 6px rgb(20 22 60 / 0.04);
+}
+
+:root[data-theme="custom"] {
+  /* PLACEHOLDER-1: Thema.tsx meet de placeholderkleur van het eigen palet (≥ 4,5:1) en zet --eigen-placeholder;
+     zonder die meting blijft de menging tussen tekst en veldvlak. */
+  --color-placeholder: var(--eigen-placeholder, color-mix(in srgb, var(--color-on-surface-variant) 68%, var(--color-surface-container-lowest)));
+  --podium-gloed-1: color-mix(in srgb, var(--color-primary) 2.5%, transparent);
+  --podium-gloed-2: color-mix(in srgb, var(--color-tertiary) 2%, transparent);
+  --podium-gloed-3: color-mix(in srgb, var(--color-tertiary) 2%, transparent);
+  --podium-gloed-4: color-mix(in srgb, var(--color-secondary) 2%, transparent);
+  --podium-van: color-mix(in srgb, var(--color-primary) 1%, var(--color-surface-container-lowest));
+  --podium-naar: color-mix(in srgb, var(--color-tertiary) 1%, var(--color-surface-container-lowest));
+  --podium-rand: color-mix(in srgb, var(--color-outline-variant) 85%, transparent);
+  --podium-ruit: color-mix(in srgb, var(--color-primary) 2%, transparent);
+}
+
+@media screen {
+  :root[data-theme="custom"][data-kleurschema="dark"] {
+    --podium-rand: color-mix(in srgb, var(--color-on-surface) 12%, transparent);
+    --podium-schaduw: 0 30px 54px -38px rgb(0 0 0 / 0.75);
+    --podium-balk-schaduw: 0 6px 20px -12px rgb(0 0 0 / 0.7);
+  }
+}
+
+/*
  * Donker thema (UI-spec §2.2, V102). Afgeleid van de lichte tokens uit DESIGN.md; alle kleurtokens
  * worden hier overschreven, zodat geen enkel vlak per ongeluk licht blijft. De combinaties zijn met
  * de WCAG-contrastformule gemeten in `apps/web/src/app/tokensContrast.test.ts`.
@@ -335,6 +461,7 @@
   --color-surface-container-highest: #343d78;
   --color-on-surface: #eef0fb;
   --color-on-surface-variant: #c4c9e4;
+  --color-placeholder: #8c91ad;
   --color-inverse-surface: #eef0fb;
   --color-inverse-on-surface: #0a0d1c;
   --color-outline: #8a91b8;
@@ -344,6 +471,9 @@
   --color-on-primary: #0b1038;
   --color-primary-container: #7f8fff;
   --color-on-primary-container: #0b1038;
+  --color-primary-tint: #1c2454;
+  --color-primary-tint-strong: #26316e;
+  --color-on-primary-tint: #b8c3ff;
   --color-inverse-primary: #2b3bc4;
   --color-secondary: #8d9dff;
   --color-on-secondary: #0b1038;
@@ -377,6 +507,17 @@
   --color-status-info-tekst: #a9b6ff;
   --color-status-info-vlak: #141b4d;
   --color-status-info-rand: #3a46a0;
+
+  --podium-gloed-1: rgb(72 86 224 / 0.18);
+  --podium-gloed-2: rgb(128 88 204 / 0.14);
+  --podium-gloed-3: rgb(148 96 188 / 0.13);
+  --podium-gloed-4: rgb(82 76 212 / 0.14);
+  --podium-van: #12183d;
+  --podium-naar: #101230;
+  --podium-rand: rgb(255 255 255 / 0.1);
+  --podium-ruit: rgb(190 196 255 / 0.045);
+  --podium-schaduw: 0 30px 54px -38px rgb(0 0 0 / 0.8);
+  --podium-balk-schaduw: 0 6px 20px -12px rgb(0 0 0 / 0.7);
 }
 
 /*
@@ -396,6 +537,7 @@
   --color-surface-container-highest: #1a1a1a;
   --color-on-surface: #ffffff;
   --color-on-surface-variant: #ffffff;
+  --color-placeholder: #b3b3b3;
   --color-inverse-surface: #ffffff;
   --color-inverse-on-surface: #000000;
   --color-outline: #ffffff;
@@ -405,6 +547,9 @@
   --color-on-primary: #000000;
   --color-primary-container: #ffff00;
   --color-on-primary-container: #000000;
+  --color-primary-tint: #1a1a00;
+  --color-primary-tint-strong: #2b2b00;
+  --color-on-primary-tint: #ffff00;
   --color-inverse-primary: #ffff00;
   --color-secondary: #00ffff;
   --color-on-secondary: #000000;
@@ -438,6 +583,19 @@
   --color-status-info-tekst: #00ffff;
   --color-status-info-vlak: #000000;
   --color-status-info-rand: #00ffff;
+
+  --podium-gloed-1: transparent;
+  --podium-gloed-2: transparent;
+  --podium-gloed-3: transparent;
+  --podium-gloed-4: transparent;
+  --podium-van: #000000;
+  --podium-naar: #000000;
+  --podium-rand: #ffffff;
+  --podium-ruit: transparent;
+  --podium-schaduw: none;
+  --podium-kaart: #000000;
+  --podium-balk: #000000;
+  --podium-balk-schaduw: none;
 }
 
 /*
@@ -476,6 +634,7 @@
   --color-surface-container-highest: #d5dae3;
   --color-on-surface: #111827;
   --color-on-surface-variant: #414a58;
+  --color-placeholder: #636a76;
   --color-inverse-surface: #1f2937;
   --color-inverse-on-surface: #f1f3f6;
   --color-outline: #6b7280;
@@ -485,6 +644,9 @@
   --color-on-primary: #ffffff;
   --color-primary-container: #2c4ba8;
   --color-on-primary-container: #ffffff;
+  --color-primary-tint: #eaeff8;
+  --color-primary-tint-strong: #d8e2f3;
+  --color-on-primary-tint: #193073;
   --color-inverse-primary: #b8c8ff;
   --color-secondary: #1d4ed8;
   --color-on-secondary: #ffffff;
@@ -518,6 +680,16 @@
   --color-status-info-tekst: #111827;
   --color-status-info-vlak: #eef0f4;
   --color-status-info-rand: #c3c9d3;
+
+  --podium-gloed-1: rgb(184 208 248 / 0.16);
+  --podium-gloed-2: rgb(208 216 228 / 0.14);
+  --podium-gloed-3: rgb(176 208 242 / 0.15);
+  --podium-gloed-4: rgb(196 210 255 / 0.14);
+  --podium-van: #fdfeff;
+  --podium-naar: #fafcfe;
+  --podium-rand: rgb(199 203 211 / 0.85);
+  --podium-ruit: rgb(31 58 138 / 0.03);
+  --podium-schaduw: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 30px 54px -38px rgb(31 58 138 / 0.28), 0 2px 6px rgb(17 24 39 / 0.04);
 }
 
 /*
@@ -537,6 +709,7 @@
   --color-surface-container-highest: #2a3c63;
   --color-on-surface: #eef2fa;
   --color-on-surface-variant: #b4bfd6;
+  --color-placeholder: #8792aa;
   --color-inverse-surface: #eef2fa;
   --color-inverse-on-surface: #0a1428;
   --color-outline: #8392b3;
@@ -546,6 +719,9 @@
   --color-on-primary: #1a1206;
   --color-primary-container: #d99a2b;
   --color-on-primary-container: #1a1206;
+  --color-primary-tint: #21283b;
+  --color-primary-tint-strong: #2c3346;
+  --color-on-primary-tint: #f8ca6b;
   --color-inverse-primary: #7a4f00;
   --color-secondary: #e6c27a;
   --color-on-secondary: #1a1206;
@@ -579,6 +755,17 @@
   --color-status-info-tekst: #93c5fd;
   --color-status-info-vlak: #0f2547;
   --color-status-info-rand: #2f5f9e;
+
+  --podium-gloed-1: rgb(180 128 36 / 0.12);
+  --podium-gloed-2: rgb(96 124 176 / 0.14);
+  --podium-gloed-3: rgb(42 60 99 / 0.26);
+  --podium-gloed-4: rgb(168 132 64 / 0.10);
+  --podium-van: #0f1b34;
+  --podium-naar: #0d172e;
+  --podium-rand: rgb(238 242 250 / 0.1);
+  --podium-ruit: rgb(159 180 224 / 0.045);
+  --podium-schaduw: 0 30px 54px -38px rgb(0 0 0 / 0.82);
+  --podium-balk-schaduw: 0 6px 20px -12px rgb(0 0 0 / 0.7);
 }
 
 /*
@@ -599,6 +786,7 @@
   --color-surface-container-highest: #d9d0fc;
   --color-on-surface: #1b1435;
   --color-on-surface-variant: #4a4466;
+  --color-placeholder: #6a6581;
   --color-inverse-surface: #2b2350;
   --color-inverse-on-surface: #f3f0ff;
   --color-outline: #77708f;
@@ -608,6 +796,9 @@
   --color-on-primary: #ffffff;
   --color-primary-container: #5f3fd0;
   --color-on-primary-container: #ffffff;
+  --color-primary-tint: #f0ecfb;
+  --color-primary-tint-strong: #e2daf8;
+  --color-on-primary-tint: #3f229c;
   --color-inverse-primary: #c9b8ff;
   --color-secondary: #0f6e78;
   --color-on-secondary: #ffffff;
@@ -632,7 +823,7 @@
   --color-status-succes-tekst: #047857;
   --color-status-succes-vlak: #ecfdf5;
   --color-status-succes-rand: #a7f3d0;
-  --color-status-aandacht-tekst: #b45309;
+  --color-status-aandacht-tekst: #a94e08;
   --color-status-aandacht-vlak: #fffbeb;
   --color-status-aandacht-rand: #fde68a;
   --color-status-kritiek-tekst: #b91c1c;
@@ -650,6 +841,16 @@
   --weergave-pagina: linear-gradient(135deg, #f7f6fe 0%, #eef1f9 100%);
   --weergave-knop: linear-gradient(90deg, #4b2bb3 0%, #0f6e78 50%, #4b2bb3 100%);
   --weergave-band: linear-gradient(90deg, #4b2bb3 0%, #0f6e78 100%);
+
+  --podium-gloed-1: rgb(196 180 255 / 0.20);
+  --podium-gloed-2: rgb(236 186 218 / 0.18);
+  --podium-gloed-3: rgb(168 226 230 / 0.18);
+  --podium-gloed-4: rgb(206 192 255 / 0.16);
+  --podium-van: #fdfcff;
+  --podium-naar: #fbf8fe;
+  --podium-rand: rgb(217 214 238 / 0.85);
+  --podium-ruit: rgb(75 43 179 / 0.035);
+  --podium-schaduw: 0 1px 0 rgb(255 255 255 / 0.65) inset, 0 30px 54px -38px rgb(75 43 179 / 0.34), 0 2px 6px rgb(27 20 53 / 0.04);
 }
 
 /*
@@ -672,6 +873,7 @@
   --color-surface-container-highest: #dde1ff;
   --color-on-surface: #0b1230;
   --color-on-surface-variant: #454a63;
+  --color-placeholder: #666b7f;
   --color-inverse-surface: #2a2f47;
   --color-inverse-on-surface: #efefff;
   --color-outline: #757684;
@@ -681,6 +883,9 @@
   --color-on-primary: #ffffff;
   --color-primary-container: #0051d5;
   --color-on-primary-container: #ffffff;
+  --color-primary-tint: #ebf0ff;
+  --color-primary-tint-strong: #dbe4ff;
+  --color-on-primary-tint: #00288e;
   --color-inverse-primary: #b8c4ff;
   --color-secondary: #0051d5;
   --color-on-secondary: #ffffff;
@@ -706,7 +911,7 @@
   --color-status-succes-tekst: #0b6b6e;
   --color-status-succes-vlak: #e2edee;
   --color-status-succes-rand: #aacbcc;
-  --color-status-aandacht-tekst: #b45309;
+  --color-status-aandacht-tekst: #ae5009;
   --color-status-aandacht-vlak: #fffbeb;
   --color-status-aandacht-rand: #fde68a;
   --color-status-kritiek-tekst: #ba1a1a;
@@ -745,6 +950,16 @@
   --weergave-merk-tekst: #ffffff;
   --weergave-band: linear-gradient(90deg, #00288e 0%, #0051d5 55%, #0b6b6e 100%);
   --weergave-menu-actief: linear-gradient(90deg, rgb(0 81 213 / 0.16) 0%, rgb(11 107 110 / 0.08) 100%);
+
+  --podium-gloed-1: rgb(172 198 255 / 0.20);
+  --podium-gloed-2: rgb(162 232 235 / 0.18);
+  --podium-gloed-3: rgb(184 196 255 / 0.18);
+  --podium-gloed-4: rgb(190 212 255 / 0.16);
+  --podium-van: #fcfdff;
+  --podium-naar: #f8faff;
+  --podium-rand: rgb(197 197 212 / 0.85);
+  --podium-ruit: rgb(0 40 142 / 0.035);
+  --podium-schaduw: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 30px 54px -38px rgb(0 40 142 / 0.28), 0 2px 6px rgb(11 18 48 / 0.04);
 }
 
 /*
@@ -766,6 +981,7 @@
   --color-surface-container-highest: #2c344b;
   --color-on-surface: #e6ebff;
   --color-on-surface-variant: #b3bcdc;
+  --color-placeholder: #818aa5;
   --color-inverse-surface: #dae1ff;
   --color-inverse-on-surface: #283047;
   --color-outline: #8d97b8;
@@ -775,6 +991,9 @@
   --color-on-primary: #001a44;
   --color-primary-container: #8fd6e8;
   --color-on-primary-container: #001a44;
+  --color-primary-tint: #1a2542;
+  --color-primary-tint-strong: #243358;
+  --color-on-primary-tint: #c2d8ff;
   --color-inverse-primary: #415f90;
   --color-secondary: #8fd6e8;
   --color-on-secondary: #003640;
@@ -842,6 +1061,17 @@
   --weergave-merk-tekst: #001a44;
   --weergave-band: linear-gradient(90deg, #aac7ff 0%, #8fd6e8 100%);
   --weergave-menu-actief: linear-gradient(90deg, rgb(27 58 138 / 0.6) 0%, rgb(15 95 102 / 0.35) 100%);
+
+  --podium-gloed-1: rgb(52 78 126 / 0.22);
+  --podium-gloed-2: rgb(68 54 102 / 0.18);
+  --podium-gloed-3: rgb(14 78 90 / 0.20);
+  --podium-gloed-4: rgb(92 146 168 / 0.10);
+  --podium-van: #10182d;
+  --podium-naar: #0e1528;
+  --podium-rand: rgb(230 235 255 / 0.1);
+  --podium-ruit: rgb(170 199 255 / 0.04);
+  --podium-schaduw: 0 30px 54px -38px rgb(2 4 10 / 0.85);
+  --podium-balk-schaduw: 0 6px 20px -12px rgb(2 4 10 / 0.75);
 }
 
 /*
@@ -863,6 +1093,7 @@
   --color-surface-container-highest: #e9e1d6;
   --color-on-surface: #1f1a16;
   --color-on-surface-variant: #6b5a4c;
+  --color-placeholder: #786a5e;
   --color-inverse-surface: #352c25;
   --color-inverse-on-surface: #faf4ee;
   --color-outline: #84776c;
@@ -872,6 +1103,9 @@
   --color-on-primary: #ffffff;
   --color-primary-container: #9a3412;
   --color-on-primary-container: #ffffff;
+  --color-primary-tint: #fbf1eb;
+  --color-primary-tint-strong: #f5e3d7;
+  --color-on-primary-tint: #8f2f08;
   --color-inverse-primary: #fdba74;
   --color-secondary: #b45309;
   --color-on-secondary: #ffffff;
@@ -896,7 +1130,7 @@
   --color-status-succes-tekst: #047857;
   --color-status-succes-vlak: #ecfdf3;
   --color-status-succes-rand: #a7f3d0;
-  --color-status-aandacht-tekst: #b45309;
+  --color-status-aandacht-tekst: #b05109;
   --color-status-aandacht-vlak: #fff7ed;
   --color-status-aandacht-rand: #fed7aa;
   --color-status-kritiek-tekst: #b91c1c;
@@ -910,6 +1144,16 @@
   --font-sans: "Manrope Variable", "Manrope", system-ui, "Segoe UI", sans-serif;
   --font-kop: "Manrope Variable", "Manrope", system-ui, "Segoe UI", sans-serif;
   --font-mono: "Manrope Variable", "Manrope", system-ui, "Segoe UI", sans-serif;
+
+  --podium-gloed-1: rgb(255 228 196 / 0.22);
+  --podium-gloed-2: rgb(254 235 208 / 0.20);
+  --podium-gloed-3: rgb(255 232 204 / 0.18);
+  --podium-gloed-4: rgb(255 241 222 / 0.22);
+  --podium-van: #ffffff;
+  --podium-naar: #fffcf8;
+  --podium-rand: rgb(228 219 209 / 0.85);
+  --podium-ruit: rgb(194 65 12 / 0.025);
+  --podium-schaduw: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 30px 54px -38px rgb(194 65 12 / 0.26), 0 2px 6px rgb(31 26 22 / 0.04);
 }
 
 /*
@@ -941,6 +1185,7 @@
   --color-surface-container-highest: #dcd3c2;
   --color-on-surface: #1c1b19;
   --color-on-surface-variant: #3b372f;
+  --color-placeholder: #67635d;
   --color-inverse-surface: #2b2925;
   --color-inverse-on-surface: #f4f0e8;
   --color-outline: #7a7367;
@@ -950,6 +1195,9 @@
   --color-on-primary: #ffffff;
   --color-primary-container: #1e40af;
   --color-on-primary-container: #dbe4ff;
+  --color-primary-tint: #eaedf6;
+  --color-primary-tint-strong: #dae0f2;
+  --color-on-primary-tint: #00288e;
   --color-inverse-primary: #a8b8ff;
   --color-secondary: #0051d5;
   --color-on-secondary: #ffffff;
@@ -1007,6 +1255,18 @@
   --zachtglas-kaart: 62%;
   --zachtglas-balk: 40%;
   --zachtglas-vervaging: 18px;
+
+  --podium-gloed-1: rgb(168 190 255 / 0.18);
+  --podium-gloed-2: rgb(152 178 248 / 0.15);
+  --podium-gloed-3: rgb(190 204 255 / 0.18);
+  --podium-gloed-4: rgb(236 228 214 / 0.24);
+  --podium-van: #fbf9f4;
+  --podium-naar: #f6f1e7;
+  --podium-rand: rgb(255 255 255 / 0.7);
+  --podium-ruit: rgb(0 40 142 / 0.03);
+  --podium-schaduw: 0 1px 0 rgb(255 255 255 / 0.65) inset, 0 24px 48px -32px rgb(60 44 20 / 0.22);
+  --podium-kaart: color-mix(in srgb, var(--color-surface-container-lowest) var(--zachtglas-kaart), transparent);
+  --podium-balk: color-mix(in srgb, var(--color-surface-container-lowest) var(--zachtglas-balk), transparent);
 }
 
 /*
@@ -1042,6 +1302,7 @@
   --color-surface-container-highest: #ceccc7;
   --color-on-surface: #0b0b0d;
   --color-on-surface-variant: #3b3b40;
+  --color-placeholder: #5c5c60;
   --color-inverse-surface: #17171a;
   --color-inverse-on-surface: #f2f0ec;
   --color-outline: #6f6d68;
@@ -1051,6 +1312,9 @@
   --color-on-primary: #ffffff;
   --color-primary-container: #3a20c9;
   --color-on-primary-container: #ffffff;
+  --color-primary-tint: #eeebfe;
+  --color-primary-tint-strong: #dfd9fc;
+  --color-on-primary-tint: #4026c9;
   --color-inverse-primary: #b9acff;
   --color-secondary: #7656fa;
   --color-on-secondary: #ffffff;
@@ -1079,7 +1343,7 @@
   --color-status-aandacht-tekst: #755000;
   --color-status-aandacht-vlak: #fbebcb;
   --color-status-aandacht-rand: #e6c982;
-  --color-status-kritiek-tekst: #b42b3d;
+  --color-status-kritiek-tekst: #ad293b;
   --color-status-kritiek-vlak: #f9dde0;
   --color-status-kritiek-rand: #ebabb3;
   --color-status-info-tekst: #2a4fa8;
@@ -1098,6 +1362,17 @@
   --loop-balk: 72%;
   /* Pilknoppen zoals op de site (besluit operator 30-11-2026, LOOP-PIL-1); andere thema's houden 0.5rem via de terugval in Knop. */
   --knop-radius: 9999px;
+
+  --podium-gloed-1: rgb(206 196 255 / 0.20);
+  --podium-gloed-2: rgb(178 238 236 / 0.18);
+  --podium-gloed-3: rgb(255 210 194 / 0.18);
+  --podium-gloed-4: rgb(216 208 255 / 0.16);
+  --podium-van: #fcfbf9;
+  --podium-naar: #f7f5f1;
+  --podium-rand: rgb(201 199 194 / 0.85);
+  --podium-ruit: rgb(83 56 240 / 0.03);
+  --podium-schaduw: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 18px 40px -34px rgb(11 11 13 / 0.35);
+  --podium-balk: color-mix(in srgb, var(--color-surface-container-lowest) var(--loop-balk), transparent);
 }
 
 /*
@@ -1124,6 +1399,7 @@
     --color-surface-container-highest: #dbd6ea;
     --color-on-surface: #14162b;
     --color-on-surface-variant: #3d4056;
+    --color-placeholder: #666878;
     --color-inverse-surface: #1f2340;
     --color-inverse-on-surface: #eceeff;
     --color-outline: #757684;
@@ -1133,6 +1409,9 @@
     --color-on-primary: #ffffff;
     --color-primary-container: #4a5cf0;
     --color-on-primary-container: #f2f3ff;
+    --color-primary-tint: #eef0fd;
+    --color-primary-tint-strong: #dfe3fa;
+    --color-on-primary-tint: #1e2ba6;
     --color-inverse-primary: #b9c1ff;
     --color-secondary: #3f51e0;
     --color-on-secondary: #ffffff;
@@ -1156,7 +1435,7 @@
     --color-status-succes-tekst: #047857;
     --color-status-succes-vlak: #ecfdf5;
     --color-status-succes-rand: #a7f3d0;
-    --color-status-aandacht-tekst: #b45309;
+    --color-status-aandacht-tekst: #aa4e09;
     --color-status-aandacht-vlak: #fffbeb;
     --color-status-aandacht-rand: #fde68a;
     --color-status-kritiek-tekst: #b91c1c;
@@ -1181,6 +1460,7 @@
     --color-surface-container-highest: #343d78;
     --color-on-surface: #eef0fb;
     --color-on-surface-variant: #c4c9e4;
+    --color-placeholder: #8c91ad;
     --color-inverse-surface: #eef0fb;
     --color-inverse-on-surface: #0a0d1c;
     --color-outline: #8a91b8;
@@ -1190,6 +1470,9 @@
     --color-on-primary: #0b1038;
     --color-primary-container: #7f8fff;
     --color-on-primary-container: #0b1038;
+    --color-primary-tint: #1c2454;
+    --color-primary-tint-strong: #26316e;
+    --color-on-primary-tint: #b8c3ff;
     --color-inverse-primary: #2b3bc4;
     --color-secondary: #8d9dff;
     --color-on-secondary: #0b1038;
@@ -1239,7 +1522,9 @@
   tbody > tr:nth-child(even) {
     background-color: var(--tabel-rij-afwisselend, var(--color-tabel-zebra));
   }
-  :root[data-zebra="uit"] tbody > tr:nth-child(even) {
+  :root[data-zebra="uit"] tbody > tr:nth-child(even),
+  table[data-geen-zebra] tbody > tr:nth-child(even),
+  [data-geen-zebra] > tbody > tr:nth-child(even) {
     background-color: var(--tabel-rij, transparent);
   }
   /*
@@ -1263,34 +1548,164 @@
 }
 
 /*
- * De kaartvariant van een tabel (componentcatalogus 23-11-2026): op een telefoon wordt elke rij een
- * kaart en staat de kolomnaam uit `TabelCel.label` vóór de waarde. De kopregel verdwijnt dan volledig:
- * anders staat de kolomnaam dubbel in de accessibility tree en blijven verborgen sorteerknoppen
- * focusbaar. `DataTabel` toont op die breedte een zichtbare sorteerkeuze. Op een breder scherm blijft
- * het een gewone tabel en zijn de cel-labels verborgen. De zebra wordt hier uitgezet: kaarten hebben
- * al een eigen rand en vlak.
+ * Vaste glazen tabelkop en horizontale randschaduwen voor `TabelScroller` (keuze.json: "Glazen vaste kop").
+ * Zolang kolommen passen is `TabelScroller` `overflow-visible` en plakt `thead th` aan `<main id="hoofdinhoud">`;
+ * bij brede tabellen begrenst `TabelScroller` de hoogte en toont randschaduwen langs de horizontale snijrand.
  */
-@media (max-width: 640px) {
-  table[data-variant="kaarten"],
-  table[data-variant="kaarten"] tbody,
-  table[data-variant="kaarten"] tr,
-  table[data-variant="kaarten"] td,
-  table[data-variant="kaarten"] th {
+[data-tabel-scroller] table > thead > tr > th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--immersie-glas, color-mix(in srgb, var(--color-surface-container-lowest) 88%, transparent));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+[data-tabel-scroller] table > thead > tr > th[data-gesorteerd] {
+  background-color: color-mix(in srgb, var(--color-surface-container-low) 92%, transparent);
+}
+[data-tabel-scroller] table > thead > tr > th[class*="left-0"] {
+  z-index: 20;
+}
+:root:is([data-glas="uit"], [data-theme="high-contrast"]) [data-tabel-scroller] table > thead > tr > th {
+  background-color: var(--color-surface-container-lowest);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root:is([data-glas="uit"], [data-theme="high-contrast"]) [data-tabel-scroller] table > thead > tr > th[data-gesorteerd] {
+  background-color: var(--color-surface-container-low);
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-tabel-scroller] table > thead > tr > th {
+    background-color: var(--color-surface-container-lowest);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  [data-tabel-scroller] table > thead > tr > th[data-gesorteerd] {
+    background-color: var(--color-surface-container-low);
+  }
+}
+@media (forced-colors: active) {
+  [data-tabel-scroller] table > thead > tr > th {
+    background-color: Canvas;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  [data-tabel-scroller] table > thead > tr > th {
+    background-color: var(--color-surface-container-lowest);
+  }
+}
+/* Randschaduwen van TabelScroller: links/rechts bij horizontale overflow, boven/onder als er verticaal meer is
+   (scrollhint, rechtentabel met maxHoogte). Elke rand is een eigen variabele, zodat ze vrij combineren. */
+[data-tabel-scroller] {
+  --tabel-schaduw-l: 0 0 transparent;
+  --tabel-schaduw-r: 0 0 transparent;
+  --tabel-schaduw-b: 0 0 transparent;
+  --tabel-schaduw-o: 0 0 transparent;
+  --tabel-schaduw-sterkte-v: 28%;
+}
+:root[data-theme="dark"] [data-tabel-scroller],
+:root[data-theme="custom"][data-kleurschema="dark"] [data-tabel-scroller] {
+  --tabel-schaduw-sterkte-v: 40%;
+}
+[data-tabel-scroller][data-schaduw-links] { --tabel-schaduw-l: inset 12px 0 10px -10px color-mix(in srgb, var(--color-on-surface) 18%, transparent); }
+[data-tabel-scroller][data-schaduw-rechts] { --tabel-schaduw-r: inset -12px 0 10px -10px color-mix(in srgb, var(--color-on-surface) 18%, transparent); }
+/* Boven: zonder vaste kopregel een inset op het kader; met een vaste kopregel (thead) valt die inset ín de kop,
+   dus dan hangt de schaduw onder de kopcellen, over de weggeschoven rijen. */
+[data-tabel-scroller][data-schaduw-boven]:not(:has(thead)) { --tabel-schaduw-b: inset 0 12px 10px -10px color-mix(in srgb, var(--color-on-surface) 18%, transparent); }
+[data-tabel-scroller][data-schaduw-boven] thead tr:last-child > th::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: 12px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-on-surface) var(--tabel-schaduw-sterkte-v), transparent), transparent);
+}
+/* Onder: hoger en sterker dan de zijranden, zodat half afgesneden rijen ook in donker als 'meer' lezen. */
+[data-tabel-scroller][data-schaduw-onder] { --tabel-schaduw-o: inset 0 -18px 14px -10px color-mix(in srgb, var(--color-on-surface) var(--tabel-schaduw-sterkte-v), transparent); }
+[data-tabel-scroller]:is([data-schaduw-links], [data-schaduw-rechts], [data-schaduw-boven], [data-schaduw-onder]) {
+  box-shadow: var(--tabel-schaduw-l), var(--tabel-schaduw-r), var(--tabel-schaduw-b), var(--tabel-schaduw-o);
+}
+@media (forced-colors: active) {
+  [data-tabel-scroller] {
+    box-shadow: none;
+  }
+  [data-tabel-scroller] thead th::after {
+    display: none;
+  }
+}
+@media print {
+  [data-tabel-scroller] {
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+  [data-tabel-scroller] thead th::after {
+    display: none;
+  }
+  [data-tabel-scroller] table > thead > tr > th {
+    position: static;
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/*
+ * De kaartvariant van een tabel (UI-UX-ONTWERPSPECIFICATIE.md §1340): onder 768 px wordt elke rij een
+ * kaart en staat de kolomnaam uit `TabelCel.label` of `data-label` vóór de waarde. De kopregel verdwijnt
+ * dan volledig: anders staat de kolomnaam dubbel in de accessibility tree en blijven verborgen
+ * sorteerknoppen focusbaar. Op een breder scherm (`>= 768px`) en op papier blijft het een gewone tabel.
+ * De variant `gestapeld` (COMPONENT-TABEL-STAPEL-1, 08-12-2026) stapelt op dezelfde manier, maar houdt de kopregel
+ * visueel verborgen in de tabel: de schermlezer leest de kolomkop, het zichtbare label per cel is `aria-hidden`.
+ */
+@media screen and (max-width: 767px) {
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) {
     display: block;
     width: 100%;
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tbody,
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tfoot,
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tr,
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) td,
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) th {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   table[data-variant="kaarten"] thead {
     display: none;
   }
-  table[data-variant="kaarten"] tbody > tr {
+  /* Gestapeld (COMPONENT-TABEL-STAPEL-1): de kopregel blijft voor schermlezers in de tabel, alleen visueel verborgen. */
+  table[data-variant="gestapeld"] thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tbody > tr,
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tfoot > tr {
     margin-bottom: 0.75rem;
     border: 1px solid var(--color-outline-variant);
     border-radius: 0.5rem;
     background-color: var(--color-surface-container-lowest);
-    padding: 0.25rem 0.75rem;
+    padding: 0.375rem 0.75rem;
   }
-  table[data-variant="kaarten"] tbody > tr > td,
-  table[data-variant="kaarten"] tbody > tr > th {
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tbody > tr > td,
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tbody > tr > th,
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tfoot > tr > td,
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tfoot > tr > th {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -1299,20 +1714,43 @@
     border-bottom: 0;
     padding: 0.375rem 0;
     text-align: right;
+    overflow-wrap: anywhere;
   }
-  table[data-variant="kaarten"] tbody > tr > td [data-cel-label] {
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tbody > tr > td > *,
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tbody > tr > th > * {
+    max-width: 100%;
+    min-width: 0;
+  }
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tbody > tr > th[scope="row"],
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tbody > tr > th[scope="rowgroup"],
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tfoot > tr > th[scope="row"] {
+    text-align: left;
+    font-weight: 600;
+  }
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tbody > tr > td [data-cel-label],
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tbody > tr > td[data-label]:not(:has([data-cel-label]))::before {
     display: inline-block;
     flex: 0 0 auto;
-    min-width: 7rem;
+    max-width: 100%;
     color: var(--color-on-surface-variant);
     font-size: var(--text-label-md, 0.8125rem);
+    font-weight: 400;
     text-align: left;
   }
-  table[data-variant="kaarten"] tbody > tr > [data-label]:last-child {
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tbody > tr > td[data-label]:not(:has([data-cel-label]))::before {
+    content: attr(data-label);
+  }
+  /* Gestapeld: het zichtbare label heeft een lege alternatieve tekst; de schermlezer krijgt de kolomkop één keer. */
+  table[data-variant="gestapeld"] tbody > tr > td[data-label]:not(:has([data-cel-label]))::before {
+    content: attr(data-label);
+    content: attr(data-label) / "";
+  }
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tbody > tr > [data-label]:last-child {
     border-bottom: 0;
   }
-  table[data-variant="kaarten"] tbody > tr[data-gemarkeerd] > :first-child {
+  table:is([data-variant="kaarten"], [data-variant="gestapeld"]) tbody > tr[data-gemarkeerd] > :first-child {
     box-shadow: inset 4px 0 0 var(--color-primary);
+    padding-left: 0.5rem;
   }
 }
 
@@ -1355,7 +1793,20 @@
     :root[data-theme="vivid"] button:not(:disabled):active:where(:not([data-immersief], [data-immersief] *)) {
       transform: translateY(0) scale(0.98);
     }
-    :root[data-theme="vivid"] [data-kaart]:where(:not([data-immersief], [data-immersief] *)) {
+    :root[data-theme="vivid"] [data-kaart]:where(
+      :not(
+        [data-als-link],
+        [data-gemarkeerd],
+        [data-accent="aandacht"],
+        [data-accent="kritiek"],
+        [data-accent="succes"],
+        [data-kaart] [data-kaart],
+        [class*="bg-status-"],
+        [class*="bg-surface-"],
+        [class*="border-status-"],
+        [class*="border-l-"]
+      )
+    ):where(:not([data-immersief], [data-immersief] *)) {
       background-image: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
       background-repeat: no-repeat;
       background-size: 100% 3px;
@@ -1387,6 +1838,13 @@
       }
     }
   }
+  @media (forced-colors: active) {
+    :root[data-theme="vivid"] [data-kaart]:where(:not([data-immersief], [data-immersief] *)) {
+      background-image: none;
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+  }
 }
 
 /*
@@ -1396,6 +1854,31 @@
  * beide uiteinden (gemeten in apps/web/src/app/tokensContrast.test.ts).
  */
 @layer components {
+  [data-kaart] {
+    background-color: var(--color-surface-container-lowest);
+  }
+  [data-weergave="balk"] {
+    border-bottom: 1px solid var(--color-outline-variant);
+    background-color: var(--color-surface-container-lowest);
+  }
+  [data-formulierwerkvlak] {
+    background-color: var(--color-surface-container-lowest);
+    box-shadow: var(--shadow-werkvlak);
+  }
+  [data-formulierwerkvlak] > [data-werkvlak-kop] {
+    background-color: var(--color-surface-container-low);
+  }
+  [data-wizard-venster] {
+    background-color: var(--color-surface-container-lowest);
+  }
+  @media (min-width: 40rem) {
+    [data-wizard-venster] {
+      border-radius: 0.75rem;
+      border: 1px solid var(--color-outline-variant);
+      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    }
+  }
+
   @media screen {
     :root:is([data-theme="gradient"], [data-theme="nocturne"]) [data-weergave="pagina"]:where(:not([data-immersief], [data-immersief] *)) {
       background-image: var(--weergave-pagina, none);
@@ -1607,6 +2090,11 @@
       animation: none;
     }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .verloop-rijzen {
+      animation: none;
+    }
+  }
 
   /* Op papier geen verloop en geen schaduw: wit vlak met zwarte tekst. De themaselectoren staan er
      bij, zodat deze regel ook wint van `:root[data-theme="gradient"] .verloop-hero` hierboven. */
@@ -1644,13 +2132,17 @@
   --color-background: #f6f2ec;
   --color-on-surface: #14162b;
   --color-on-surface-variant: #3d4056;
+  --color-placeholder: #666878;
   --color-outline: #757684;
   --color-outline-variant: #ddd9e3;
   --color-primary: #2b3bc4;
+  --color-primary-tint: #eef0fd;
+  --color-primary-tint-strong: #dfe3fa;
+  --color-on-primary-tint: #1e2ba6;
   --color-status-succes-tekst: #047857;
   --color-status-succes-vlak: #ecfdf5;
   --color-status-succes-rand: #a7f3d0;
-  --color-status-aandacht-tekst: #b45309;
+  --color-status-aandacht-tekst: #aa4e09;
   --color-status-aandacht-vlak: #fffbeb;
   --color-status-aandacht-rand: #fde68a;
   --color-status-kritiek-tekst: #b91c1c;
@@ -1850,7 +2342,7 @@
  * Bannerbeeld (B-12, UI-spec §5.9b): elke banner heeft een licht en een donker bestand in de bundel; de donkere
  * thema's tonen het donkere beeld. De app zet altijd `data-theme` (ook bij "Volg het systeem"); zonder dat
  * attribuut volgt het beeld `prefers-color-scheme`. Het verborgen beeld is `display: none` en `loading="lazy"`;
- * beide bestanden zijn lokaal, er is nooit een verzoek naar een server. Afdrukken blijft licht.
+ * beide bestanden zijn lokaal, er is nooit een verzoek naar een server. Op papier en in PDF blijven banners verborgen.
  */
 .banner-beeld-donker {
   display: none;
@@ -1869,20 +2361,25 @@
     display: block;
   }
 }
+.documentviewer-vlak {
+  max-height: var(--documentviewer-hoogte);
+}
 @media print {
-  .banner-beeld-licht {
-    display: block !important;
-  }
+  .banner-beeld-licht,
   .banner-beeld-donker {
     display: none !important;
+  }
+  .documentviewer-vlak {
+    max-height: none;
   }
 }
 
 /*
  * Afdrukken (ADR-0007, UI-spec §10): één beperkte tokenreset, geen eigen opmaaktaal. Alle vlakken
  * gaan naar wit en alle tekst naar zwart, zodat papier en PDF geen tonerzware achtergronden en geen
- * onleesbare donkere-themakleuren krijgen. Gevulde elementen (badges, knoppen) krijgen de lichte
- * tokenwaarden terug; `print-color-adjust: exact` laat hun kleur staan.
+ * onleesbare donkere-themakleuren krijgen. Standaard geldt `print-color-adjust: economy`; alleen
+ * expliciete opt-in-vlakken (`[data-print-exact]`, `figure.grafiek svg`, `svg[data-qrcode]`)
+ * gebruiken `print-color-adjust: exact`.
  */
 @media print {
   :root,
@@ -1914,31 +2411,35 @@
     --color-on-surface: #000000;
     --color-on-background: #000000;
     --color-on-surface-variant: #111111;
+    --color-placeholder: #111111;
     /* Een invers vlak is op papier geen donker vlak: het wordt wit met zwarte tekst. */
     --color-inverse-surface: #ffffff;
     --color-inverse-on-surface: #000000;
-    --color-disabled-vlak: #ebe8f4;
+    --color-disabled-vlak: #ffffff;
     --color-on-disabled: #3d4056;
     --color-overlay: #0d1030;
     --color-outline: #757684;
     --color-outline-variant: #ddd9e3;
-    --color-surface-tint: #2b3bc4;
+    --color-surface-tint: transparent;
     --color-primary: #2b3bc4;
-    --color-on-primary: #ffffff;
-    --color-primary-container: #4a5cf0;
-    --color-on-primary-container: #f2f3ff;
+    --color-on-primary: #000000;
+    --color-primary-container: #ffffff;
+    --color-on-primary-container: #000000;
+    --color-primary-tint: #ffffff;
+    --color-primary-tint-strong: #f3f0f7;
+    --color-on-primary-tint: #1e2ba6;
     --color-inverse-primary: #000000;
     --color-secondary: #3f51e0;
-    --color-on-secondary: #ffffff;
-    --color-secondary-container: #7f93ff;
-    --color-on-secondary-container: #0b1038;
+    --color-on-secondary: #000000;
+    --color-secondary-container: #ffffff;
+    --color-on-secondary-container: #000000;
     --color-tertiary: #6b4fc4;
-    --color-on-tertiary: #ffffff;
-    --color-tertiary-container: #7a5ad6;
-    --color-on-tertiary-container: #ffffff;
+    --color-on-tertiary: #000000;
+    --color-tertiary-container: #ffffff;
+    --color-on-tertiary-container: #000000;
     --color-error: #ba1a1a;
-    --color-on-error: #ffffff;
-    --color-error-container: #ffdad6;
+    --color-on-error: #93000a;
+    --color-error-container: #ffffff;
     --color-on-error-container: #93000a;
     --color-status-succes-tekst: #047857;
     --color-status-succes-vlak: #ffffff;
@@ -1953,11 +2454,305 @@
     --color-status-info-vlak: #ffffff;
     --color-status-info-rand: #c9d0ff;
     --color-tabel-zebra: #ffffff;
+
+    --podium-gloed-1: transparent;
+    --podium-gloed-2: transparent;
+    --podium-gloed-3: transparent;
+    --podium-gloed-4: transparent;
+    --podium-van: #ffffff;
+    --podium-naar: #ffffff;
+    --podium-rand: #ddd9e3;
+    --podium-ruit: transparent;
+    --podium-schaduw: none;
+    --podium-kaart: #ffffff;
+    --podium-balk: #ffffff;
+    --podium-balk-schaduw: none;
   }
   html,
   body {
+    -webkit-print-color-adjust: economy;
+    print-color-adjust: economy;
+  }
+
+  /*
+   * Vector- en lijnregels bij afdrukken en PDF-export: schaalonafhankelijke lijndikte
+   * (`vector-effect: non-scaling-stroke`) op alle SVG-paden en vormen, en omzetting van zware
+   * vlakvullingen in scherpe 1px-vectorlijnen om toner en inkt te besparen. QR-codes (`[data-qrcode]`)
+   * blijven uitgesloten omdat scanners massieve zwarte modules nodig hebben.
+   */
+  svg :is(path, line, polyline, polygon, rect, circle, ellipse) {
+    vector-effect: non-scaling-stroke;
+  }
+  [data-vector-indicator] [data-vector-vulling]:not([data-saldografiek-negatief]),
+  [data-saldografiek] rect:not([data-saldografiek-negatief]) {
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1px !important;
+    vector-effect: non-scaling-stroke;
+  }
+  [data-saldografiek] rect[data-saldografiek-negatief] {
+    fill: var(--color-error-container, #fde8e8) !important;
+    stroke: var(--color-error, #b3261e) !important;
+    stroke-width: 1.5px !important;
+    stroke-dasharray: 3 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  [data-print-exact],
+  figure.grafiek svg,
+  svg[data-qrcode] {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+  [data-vector-indicator] line,
+  [data-saldografiek] line,
+  [data-rapport-lijn] line {
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+  [data-trendlijn] [data-trendlijn-vlak],
+  [data-trendlijn] [data-trendlijn-gloed] {
+    display: none !important;
+  }
+  [data-trendlijn] [data-trendlijn-pad],
+  [data-kerncijfer-reeks] path {
+    fill: none !important;
+    stroke: var(--color-on-surface) !important;
+    stroke-width: 1px !important;
+    vector-effect: non-scaling-stroke;
+  }
+  [data-trendlijn] [data-trendlijn-eind] {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: 1px solid var(--color-on-surface) !important;
+  }
+  .kerncijfer-hero {
+    background: #ffffff !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+  [role="progressbar"] {
+    background: #ffffff !important;
+    border: 1px solid var(--color-outline) !important;
+  }
+  .voortgang-vulling,
+  .voortgang-vulling-aandacht {
+    background: none !important;
+    background-image: none !important;
+    border-right: 2px solid var(--color-on-surface) !important;
+    box-shadow: inset 0 0 0 1px var(--color-on-surface) !important;
+  }
+  .rapportdocument,
+  [data-rapport-vector] {
+    background: #ffffff !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+  .rapportdocument :is(th, td, [data-kaart], [role="status"]) {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+  .rapportdocument svg:not([data-qrcode]):not(figure.grafiek svg) :is(path, rect, circle, polygon):not([fill="none"]):not([fill="transparent"]):not([fill="#fff"]):not([fill="#ffffff"]):not([fill-opacity="0"]) {
+    fill: none !important;
+    stroke: var(--color-on-surface) !important;
+    stroke-width: 1px !important;
+    vector-effect: non-scaling-stroke;
+  }
+  .print\:grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+}
+
+/*
+ * Schaalbare SVG-vectorgrafieken en hoge-DPI afdruktokens: op het scherm volgen sporen, vullingen en
+ * markeringen de actieve themakleuren met geometrische precisie; op papier en in PDF-uitvoer gaan
+ * zware kleurvlakken over naar lichte tinten met scherpe vectoromtrekken van hoogstens 0,75 pt (1 px)
+ * en niet-schalende lijndikte (`vector-effect: non-scaling-stroke`).
+ */
+:root {
+  --vector-lijnbreedte: 1.5px;
+  --vector-spoor-lijnbreedte: 1px;
+  --vector-spoor-vulling: var(--color-surface-container-high);
+  --vector-spoor-omtrek: var(--color-outline-variant);
+  --vector-as-omtrek: color-mix(in srgb, var(--color-on-surface) 28%, var(--color-surface-container-lowest));
+}
+
+[data-vector-grafiek] :is(path, rect, line, circle, polygon, polyline) {
+  shape-rendering: geometricPrecision;
+}
+
+[data-vector-grafiek] {
+  --vector-toon-kleur: var(--color-primary);
+}
+
+[data-vector-grafiek] [data-toon="primair"] {
+  --vector-toon-kleur: var(--color-primary);
+}
+[data-vector-grafiek] [data-toon="secundair"] {
+  --vector-toon-kleur: var(--color-secondary);
+}
+[data-vector-grafiek] [data-toon="succes"] {
+  --vector-toon-kleur: var(--color-status-succes-tekst);
+}
+[data-vector-grafiek] [data-toon="aandacht"] {
+  --vector-toon-kleur: var(--color-status-aandacht-tekst);
+}
+[data-vector-grafiek] [data-toon="kritiek"] {
+  --vector-toon-kleur: var(--color-status-kritiek-tekst);
+}
+[data-vector-grafiek] [data-toon="neutraal"] {
+  --vector-toon-kleur: var(--color-on-surface-variant);
+}
+
+[data-vector-grafiek] [data-vector-spoor] {
+  fill: var(--vector-spoor-vulling);
+  stroke: var(--vector-spoor-omtrek);
+  stroke-width: var(--vector-spoor-lijnbreedte);
+}
+
+[data-vector-grafiek] [data-vector-as] {
+  stroke: var(--vector-as-omtrek);
+  stroke-width: var(--vector-spoor-lijnbreedte);
+}
+
+:is([data-vector-grafiek="schaal"], [data-vector-grafiek="voortgang"]) [data-vector-vulling] {
+  fill: var(--vector-toon-kleur);
+  stroke: var(--vector-toon-kleur);
+  stroke-width: var(--vector-spoor-lijnbreedte);
+}
+
+[data-vector-grafiek="markering"] [data-vector-vulling] {
+  fill: color-mix(in srgb, var(--vector-toon-kleur) 14%, var(--color-surface-container-lowest));
+  stroke: var(--vector-toon-kleur);
+  stroke-width: 1.25px;
+}
+
+[data-vector-grafiek="markering"] [data-vector-lijn] {
+  stroke: var(--vector-toon-kleur);
+  stroke-width: var(--vector-lijnbreedte);
+}
+
+@media print {
+  .briefdocument {
+    position: relative;
+  }
+
+  .briefdocument [data-brief-sectie="adresblok"] {
+    min-height: 45mm;
+  }
+
+  /* DIN 5008 Form B en NEN 1026 vensterenvelop (45mm boven, 20mm links, 85mm breed, 45mm hoog),
+     gecompenseerd voor de actieve @page-marge via --brief-pagina-marge-{boven,links}. */
+  .briefdocument [data-adresblok] {
+    position: absolute;
+    top: calc(45mm - var(--brief-pagina-marge-boven, 15mm));
+    left: calc(20mm - var(--brief-pagina-marge-links, 15mm));
+    width: 85mm;
+    height: 45mm;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  :root,
+  .rapportdocument,
+  .factuurdocument,
+  .briefdocument {
+    --print-vector-lijnbreedte: 0.75pt;
+    --print-vector-spoor-lijnbreedte: 0.5pt;
+    --print-vector-spoor-omtrek: #525466;
+    --print-vector-primair-omtrek: #1f2ea3;
+    --print-vector-primair-vulling: #f4f5ff;
+    --print-vector-secundair-omtrek: #2838b5;
+    --print-vector-secundair-vulling: #f4f6ff;
+    --print-vector-succes-omtrek: #046c4e;
+    --print-vector-succes-vulling: #f0fdf4;
+    --print-vector-aandacht-omtrek: #92400e;
+    --print-vector-aandacht-vulling: #fffbeb;
+    --print-vector-kritiek-omtrek: #991b1b;
+    --print-vector-kritiek-vulling: #fef2f2;
+    --print-vector-neutraal-omtrek: #3d4056;
+    --print-vector-neutraal-vulling: transparent;
+  }
+
+  [data-vector-grafiek] {
+    --vector-print-omtrek: var(--print-vector-primair-omtrek);
+    --vector-print-vulling: var(--print-vector-primair-vulling);
+  }
+  [data-vector-grafiek] [data-toon="primair"] {
+    --vector-print-omtrek: var(--print-vector-primair-omtrek);
+    --vector-print-vulling: var(--print-vector-primair-vulling);
+  }
+  [data-vector-grafiek] [data-toon="secundair"] {
+    --vector-print-omtrek: var(--print-vector-secundair-omtrek);
+    --vector-print-vulling: var(--print-vector-secundair-vulling);
+  }
+  [data-vector-grafiek] [data-toon="succes"] {
+    --vector-print-omtrek: var(--print-vector-succes-omtrek);
+    --vector-print-vulling: var(--print-vector-succes-vulling);
+  }
+  [data-vector-grafiek] [data-toon="aandacht"] {
+    --vector-print-omtrek: var(--print-vector-aandacht-omtrek);
+    --vector-print-vulling: var(--print-vector-aandacht-vulling);
+  }
+  [data-vector-grafiek] [data-toon="kritiek"] {
+    --vector-print-omtrek: var(--print-vector-kritiek-omtrek);
+    --vector-print-vulling: var(--print-vector-kritiek-vulling);
+  }
+  [data-vector-grafiek] [data-toon="neutraal"] {
+    --vector-print-omtrek: var(--print-vector-neutraal-omtrek);
+    --vector-print-vulling: var(--print-vector-neutraal-vulling);
+  }
+
+  [data-vector-grafiek] :is(path, rect, line, circle, polygon, polyline) {
+    vector-effect: non-scaling-stroke !important;
+    shape-rendering: geometricPrecision;
+    filter: none !important;
+  }
+
+  [data-vector-grafiek] [data-vector-spoor] {
+    fill: transparent !important;
+    stroke: var(--print-vector-spoor-omtrek) !important;
+    stroke-width: var(--print-vector-spoor-lijnbreedte) !important;
+  }
+
+  [data-vector-grafiek] [data-vector-vlak] {
+    fill: var(--print-vector-primair-vulling) !important;
+    fill-opacity: 0.4 !important;
+    stroke: none !important;
+  }
+
+  [data-vector-grafiek] [data-vector-gloed] {
+    display: none !important;
+  }
+
+  [data-vector-grafiek] [data-vector-vulling] {
+    fill: var(--vector-print-vulling) !important;
+    stroke: var(--vector-print-omtrek) !important;
+    stroke-width: var(--print-vector-lijnbreedte) !important;
+  }
+
+  [data-vector-grafiek] [data-vector-lijn] {
+    stroke: var(--vector-print-omtrek) !important;
+    stroke-width: var(--print-vector-lijnbreedte) !important;
+  }
+
+  [data-vector-grafiek] [data-vector-as] {
+    stroke: var(--print-vector-spoor-omtrek) !important;
+    stroke-width: var(--print-vector-spoor-lijnbreedte) !important;
+  }
+
+  [data-vector-grafiek="echarts"] svg :is(path, rect, circle, polygon, polyline):where(:not(defs *, clipPath *)) {
+    vector-effect: non-scaling-stroke !important;
+  }
+
+  [data-vector-grafiek="echarts"] svg :is(path[fill="none"], polyline[fill="none"], line):where(:not(defs *, clipPath *)) {
+    stroke-width: var(--print-vector-lijnbreedte) !important;
+  }
+
+  [data-trendlijn-eind] {
+    background-color: #ffffff !important;
+    border: 0.75pt solid var(--print-vector-primair-omtrek) !important;
+    box-shadow: none !important;
   }
 }
 
@@ -2065,58 +2860,70 @@
     :root[data-theme="zachtglas"] :is(input, select, textarea):focus-visible:where(:not([data-immersief], [data-immersief] *)) {
       box-shadow: var(--weergave-focus, none);
     }
+    :root[data-theme="zachtglas"] [data-kaart]:where(
+      :not(
+        [data-als-link],
+        [data-gemarkeerd],
+        [data-accent="aandacht"],
+        [data-accent="kritiek"],
+        [data-accent="succes"],
+        [data-kaart] [data-kaart],
+        [class*="bg-status-"],
+        [class*="bg-surface-"],
+        [class*="border-status-"],
+        [class*="border-l-"]
+      )
+    ) {
+      background-color: color-mix(in srgb, var(--color-surface-container-lowest) var(--zachtglas-kaart), transparent);
+      -webkit-backdrop-filter: blur(var(--zachtglas-vervaging)) saturate(140%);
+      backdrop-filter: blur(var(--zachtglas-vervaging)) saturate(140%);
+      box-shadow: var(--weergave-schaduw-kaart);
+    }
+    :root[data-theme="zachtglas"] [data-kaart][data-als-link]:hover {
+      background-color: color-mix(in srgb, var(--color-surface-container-lowest) 80%, transparent);
+    }
+    :root[data-theme="zachtglas"] :is([data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+      background-color: color-mix(in srgb, var(--color-surface-container-lowest) var(--zachtglas-balk), transparent);
+      -webkit-backdrop-filter: blur(calc(var(--zachtglas-vervaging) * 0.8)) saturate(140%);
+      backdrop-filter: blur(calc(var(--zachtglas-vervaging) * 0.8)) saturate(140%);
+      border-color: rgb(255 255 255 / 0.6);
+    }
+    /* De actieve menuregel: het huisblauw met witte tekst; pictogram en teller erven de kleur. */
+    :root[data-theme="zachtglas"] [data-weergave="zijbalk"] :is(a, button)[aria-current="page"] {
+      background-color: var(--color-primary);
+      background-image: var(--weergave-menu-actief, none);
+      box-shadow: none;
+      color: var(--color-on-primary);
+    }
+    :root[data-theme="zachtglas"] [data-weergave="zijbalk"] :is(a, button)[aria-current="page"] * {
+      color: inherit;
+    }
   }
-}
-@media screen {
-  :root[data-theme="zachtglas"] [data-kaart] {
-    background-color: color-mix(in srgb, var(--color-surface-container-lowest) var(--zachtglas-kaart), transparent);
-    -webkit-backdrop-filter: blur(var(--zachtglas-vervaging)) saturate(140%);
-    backdrop-filter: blur(var(--zachtglas-vervaging)) saturate(140%);
-    border-color: rgb(255 255 255 / 0.7);
-    box-shadow: var(--weergave-schaduw-kaart);
-  }
-  :root[data-theme="zachtglas"] [data-kaart][data-als-link]:hover {
-    background-color: color-mix(in srgb, var(--color-surface-container-lowest) 80%, transparent);
-  }
-  :root[data-theme="zachtglas"] :is([data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
-    background-color: color-mix(in srgb, var(--color-surface-container-lowest) var(--zachtglas-balk), transparent);
-    -webkit-backdrop-filter: blur(calc(var(--zachtglas-vervaging) * 0.8)) saturate(140%);
-    backdrop-filter: blur(calc(var(--zachtglas-vervaging) * 0.8)) saturate(140%);
-    border-color: rgb(255 255 255 / 0.6);
-  }
-  /* De actieve menuregel: het huisblauw met witte tekst; pictogram en teller erven de kleur. */
-  :root[data-theme="zachtglas"] [data-weergave="zijbalk"] :is(a, button)[aria-current="page"] {
-    background-color: var(--color-primary);
-    background-image: var(--weergave-menu-actief, none);
-    box-shadow: none;
-    color: var(--color-on-primary);
-  }
-  :root[data-theme="zachtglas"] [data-weergave="zijbalk"] :is(a, button)[aria-current="page"] * {
-    color: inherit;
-  }
-}
-:root[data-theme="zachtglas"][data-glas="uit"] :is([data-kaart], [data-kaart][data-als-link]:hover, [data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
-  background-color: var(--color-surface-container-lowest);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-@media (prefers-reduced-transparency: reduce) {
-  :root[data-theme="zachtglas"] :is([data-kaart], [data-kaart][data-als-link]:hover, [data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+  :root[data-theme="zachtglas"][data-glas="uit"] :is([data-kaart], [data-kaart][data-als-link]:hover, [data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
     background-color: var(--color-surface-container-lowest);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-}
-@media (forced-colors: active) {
-  :root[data-theme="zachtglas"] :is([data-kaart], [data-kaart][data-als-link]:hover, [data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
-    background-color: Canvas;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+  @media (prefers-reduced-transparency: reduce) {
+    :root[data-theme="zachtglas"] :is([data-kaart], [data-kaart][data-als-link]:hover, [data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+      background-color: var(--color-surface-container-lowest);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
-}
-@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  :root[data-theme="zachtglas"] :is([data-kaart], [data-kaart][data-als-link]:hover, [data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
-    background-color: var(--color-surface-container-lowest);
+  @media (forced-colors: active) {
+    :root[data-theme="zachtglas"] :is([data-kaart], [data-kaart][data-als-link]:hover, [data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+      background-color: Canvas;
+      border-color: CanvasText;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    :root[data-theme="zachtglas"] :is([data-kaart], [data-kaart][data-als-link]:hover, [data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+      background-color: var(--color-surface-container-lowest);
+    }
   }
 }
 
@@ -2127,51 +2934,57 @@
  * geforceerde systeemkleuren en een browser zonder `backdrop-filter` (de vlakken zijn dan effen). Het effect is nooit de
  * enige drager van betekenis (D-4).
  */
-@media screen {
-  :root[data-theme="loop"] [data-kaart] {
-    border-radius: 24px;
+@layer components {
+  @media screen {
+    :root[data-theme="loop"] [data-kaart] {
+      border-radius: 24px;
+    }
+    :root[data-theme="loop"] :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]), select, textarea) {
+      border-radius: 14px;
+    }
+    :root[data-theme="loop"] :is([role="dialog"], [role="alertdialog"]):where(:not([data-immersief], [data-immersief] *)) {
+      border-radius: 32px;
+    }
+    :root[data-theme="loop"] :is([data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+      background-color: color-mix(in srgb, var(--color-surface-container-lowest) var(--loop-balk), transparent);
+      -webkit-backdrop-filter: blur(var(--loop-vervaging));
+      backdrop-filter: blur(var(--loop-vervaging));
+    }
+    :root[data-theme="loop"] [data-weergave="balk"]:where(:not([data-immersief], [data-immersief] *)) {
+      background-image: var(--weergave-merk, none);
+      background-size: 100% 3px;
+      background-position: left bottom;
+      background-repeat: no-repeat;
+    }
   }
-  :root[data-theme="loop"] :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]), select, textarea) {
-    border-radius: 14px;
-  }
-  :root[data-theme="loop"] :is([role="dialog"], [role="alertdialog"]):where(:not([data-immersief], [data-immersief] *)) {
-    border-radius: 32px;
-  }
-  :root[data-theme="loop"] :is([data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
-    background-color: color-mix(in srgb, var(--color-surface-container-lowest) var(--loop-balk), transparent);
-    -webkit-backdrop-filter: blur(var(--loop-vervaging));
-    backdrop-filter: blur(var(--loop-vervaging));
-  }
-  :root[data-theme="loop"] [data-weergave="balk"]:where(:not([data-immersief], [data-immersief] *)) {
-    background-image: var(--weergave-merk, none);
-    background-size: 100% 3px;
-    background-position: left bottom;
-    background-repeat: no-repeat;
-  }
-}
-:root[data-theme="loop"][data-glas="uit"] :is([data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
-  background-color: var(--color-surface-container-lowest);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-@media (prefers-reduced-transparency: reduce) {
-  :root[data-theme="loop"] :is([data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+  :root[data-theme="loop"][data-glas="uit"] :is([data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
     background-color: var(--color-surface-container-lowest);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-@media (forced-colors: active) {
-  :root[data-theme="loop"] :is([data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
-    background-color: Canvas;
     background-image: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-}
-@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  :root[data-theme="loop"] :is([data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
-    background-color: var(--color-surface-container-lowest);
+  @media (prefers-reduced-transparency: reduce) {
+    :root[data-theme="loop"] :is([data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+      background-color: var(--color-surface-container-lowest);
+      background-image: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  @media (forced-colors: active) {
+    :root[data-theme="loop"] :is([data-kaart], [data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"], footer[aria-label]) {
+      background-color: Canvas;
+      background-image: none;
+      border-color: CanvasText;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    :root[data-theme="loop"] :is([data-weergave="balk"], [data-weergave="zijbalk"], [data-weergave="commandobalk"], [data-weergave="statusbalk"]) {
+      background-color: var(--color-surface-container-lowest);
+    }
   }
 }
 
@@ -2181,11 +2994,10 @@
  * `[data-immersief]` en alles daarbinnen en gebruiken `!important`, omdat de eigen opmaak van het component
  * (vervaging, beweging) anders zou winnen; zij zetten alleen effecten uit, geen kleur of indeling.
  *
- * Beweging. "Alle animaties uit" (ANIM-1, `html.animaties-uit`) maakt elke animatie al direct klaar via de
- * basisregel bovenaan; hier komen de aanwijshaken bij (kantelen en meeschuiven zetten waarden in de inline stijl).
- * Er is sinds KEUZE-1-A6/B2 één schakelaar *Animaties*; er bestaat geen aparte categorie Premium meer. De regel
- * hieronder herhaalt de basisregel buiten de laag voor de immersieve componenten: de animatie springt naar haar
- * eindtoestand, zodat niets onzichtbaar blijft. `prefers-reduced-motion` volgt de app bewust niet (besluit operator 09-11-2026).
+ * Beweging. Zowel "Alle animaties uit" (`html.animaties-uit`) als `prefers-reduced-motion: reduce` maken elke animatie
+ * al direct klaar via de basisregel bovenaan; hier komen de aanwijshaken bij (kantelen en meeschuiven zetten waarden
+ * in de inline stijl). De regel hieronder herhaalt de basisregel buiten de laag voor de immersieve componenten: de
+ * animatie springt naar haar eindtoestand, zodat niets onzichtbaar blijft.
  */
 :root.animaties-uit :is([data-immersief], [data-immersief] *),
 :root.animaties-uit :is([data-immersief], [data-immersief] *)::before,
@@ -2201,6 +3013,23 @@
 }
 :root.animaties-uit :is([data-immersief][data-im-magneet], [data-immersief] [data-im-magneet]) {
   translate: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is([data-immersief], [data-immersief] *),
+  :is([data-immersief], [data-immersief] *)::before,
+  :is([data-immersief], [data-immersief] *)::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  :is([data-immersief][data-im-tilt], [data-immersief] [data-im-tilt]) {
+    --rx: 0deg !important;
+    --ry: 0deg !important;
+  }
+  :is([data-immersief][data-im-magneet], [data-immersief] [data-im-magneet]) {
+    translate: none !important;
+  }
 }
 
 /*
@@ -2289,42 +3118,53 @@
  * één kop. Bewust buiten een laag: Tailwind-hulpklassen (`rounded-md`) zouden een regel in een laag anders
  * overschrijven. Alleen op het scherm en alleen in dit thema; de andere thema's en de afdruk veranderen niet.
  */
-@media screen {
-  :root[data-theme="loop"] :is(button, a):is(.anim-druk, .min-h-11).rounded-md:not(.w-full, [role="menuitem"], [role="tab"], [aria-current]):where(:not([data-immersief], [data-immersief] *)) {
-    border-radius: 999px;
-  }
-  :root[data-theme="loop"] :is(input:not([type="checkbox"], [type="radio"]), select, textarea):where(:not([data-immersief], [data-immersief] *)) {
-    border-radius: 14px;
-  }
-  :root[data-theme="loop"] [data-kaart]:where(:not([data-immersief], [data-immersief] *)),
-  :root[data-theme="loop"] [data-ikwil-tegel] {
-    border-radius: 24px;
-  }
-  :root[data-theme="loop"] [data-kaart]:where(:not([data-immersief], [data-immersief] *)) {
-    border-color: transparent;
-    box-shadow: 0 1px 0 #0b0b0d08, 0 18px 40px -34px #0b0b0d59;
-  }
-  :root[data-theme="loop"] [data-kaart-accent]:where(:not([data-immersief], [data-immersief] *)) {
-    left: 1.5rem;
-    right: 1.5rem;
-    border-radius: 0 0 999px 999px;
-  }
+@layer components {
+  @media screen {
+    :root[data-theme="loop"] :is(button, a):is(.anim-druk, .min-h-11).rounded-md:not(.w-full, [role="menuitem"], [role="tab"], [aria-current]):where(:not([data-immersief], [data-immersief] *)) {
+      border-radius: 999px;
+    }
+    :root[data-theme="loop"] :is(input:not([type="checkbox"], [type="radio"]), select, textarea):where(:not([data-immersief], [data-immersief] *)) {
+      border-radius: 14px;
+    }
+    :root[data-theme="loop"] [data-kaart]:where(:not([data-immersief], [data-immersief] *)),
+    :root[data-theme="loop"] [data-ikwil-tegel] {
+      border-radius: 24px;
+    }
+    :root[data-theme="loop"] [data-kaart]:where(:not([data-immersief], [data-immersief] *)) {
+      box-shadow: 0 1px 0 #0b0b0d08, 0 18px 40px -34px #0b0b0d59;
+    }
+    :root[data-theme="loop"] [data-kaart]:not([data-als-link], [data-kaart] [data-kaart], .border-outline, [class*="border-status-"], [class*="border-l-"], [class*="border-primary"]):where(:not([data-immersief], [data-immersief] *)) {
+      border-color: transparent;
+    }
+    :root[data-theme="loop"] [data-kaart-accent]:where(:not([data-immersief], [data-immersief] *)) {
+      left: 1.5rem;
+      right: 1.5rem;
+      border-radius: 0 0 999px 999px;
+    }
 
-  :root[data-theme="loop"] [data-weergave="pagina"] {
-    padding: 0.75rem;
-    row-gap: 0;
+    :root[data-theme="loop"] [data-weergave="pagina"] {
+      padding: 0.75rem;
+      row-gap: 0;
+    }
+    :root[data-theme="loop"] [data-weergave="pagina"] :is([data-weergave="commandobalk"], [data-weergave="zijbalk"], footer[aria-label]) {
+      border: 1px solid transparent;
+      border-radius: 0;
+      box-shadow: 0 1px 0 #0b0b0d08, 0 18px 40px -34px #0b0b0d59;
+    }
+    :root[data-theme="loop"] [data-weergave="pagina"] [data-weergave="commandobalk"] {
+      margin-bottom: 0.75rem;
+      border-top: 1px solid var(--color-outline-variant);
+    }
+    :root[data-theme="loop"] [data-weergave="pagina"] [data-weergave="werkrij"] {
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
   }
-  :root[data-theme="loop"] [data-weergave="pagina"] :is([data-weergave="balk"], [data-weergave="commandobalk"], [data-weergave="zijbalk"], footer[aria-label]) {
-    border: 1px solid transparent;
-    border-radius: 0;
-    box-shadow: 0 1px 0 #0b0b0d08, 0 18px 40px -34px #0b0b0d59;
-  }
-  :root[data-theme="loop"] [data-weergave="pagina"] [data-weergave="commandobalk"] {
-    margin-bottom: 0.75rem;
-    border-top: 1px solid var(--color-outline-variant);
-  }
-  :root[data-theme="loop"] [data-weergave="pagina"] [data-weergave="werkrij"] {
-    gap: 0.75rem;
-    margin-bottom: 0.75rem;
+  @media (forced-colors: active) {
+    :root[data-theme="loop"] [data-kaart]:not([data-als-link], [data-kaart] [data-kaart], .border-outline, [class*="border-status-"], [class*="border-l-"], [class*="border-primary"]):where(:not([data-immersief], [data-immersief] *)),
+    :root[data-theme="loop"] [data-weergave="pagina"] :is([data-weergave="balk"], [data-weergave="commandobalk"], [data-weergave="zijbalk"], footer[aria-label]) {
+      border-color: CanvasText;
+      box-shadow: none;
+    }
   }
 }

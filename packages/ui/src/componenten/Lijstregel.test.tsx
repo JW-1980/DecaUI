@@ -33,4 +33,16 @@ describe("Lijstregel", () => {
     expect(container.querySelector("li[data-lijstregel]")).not.toBeNull();
     await controleerToegankelijkheid(container);
   });
+
+  it("toont de pijl alleen bij een doorklikbare regel", () => {
+    const { container, rerender } = render(<Lijstregel label="Taak" href="#/x" pijl pictogram={<span>i</span>} />);
+    expect(container.querySelector("[data-lijstregel-pijl]")).not.toBeNull();
+    rerender(<Lijstregel label="Taak" pijl pictogram={<span>i</span>} />);
+    expect(container.querySelector("[data-lijstregel-pijl]")).toBeNull();
+  });
+
+  it("zet de badge met pictogram ook onder de titel voor smalle schermen", () => {
+    const { container } = render(<Lijstregel label="Taak" pictogram={<span>i</span>} badge={{ tekst: "Vandaag", toon: "kritiek" }} />);
+    expect(container.querySelector("[data-badge-onder]")).not.toBeNull();
+  });
 });

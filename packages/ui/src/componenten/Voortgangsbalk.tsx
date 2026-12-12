@@ -49,7 +49,7 @@ export function Voortgangsbalk({
     markeringen ??
     (stappen && stappen > 1 ? Array.from({ length: stappen - 1 }, (_, i) => ((i + 1) * 100) / stappen) : []);
   return (
-    <div>
+    <div data-immersief={bekend ? "vulling" : "bezig"}>
       <div className="flex items-center gap-3">
         <div
           role="progressbar"
@@ -58,28 +58,95 @@ export function Voortgangsbalk({
           aria-valuemax={100}
           aria-valuenow={waarde ?? undefined}
           aria-valuetext={waardetekst}
-          className={`relative ${grootte === "groot" ? "h-6" : "h-2.5"} w-full overflow-hidden rounded-full bg-surface-container-high`}
+          className={`relative ${grootte === "groot" ? "h-6" : "h-2.5"} w-full overflow-hidden rounded-full`}
         >
+          <svg
+            aria-hidden="true"
+            data-vector-grafiek="voortgang"
+            viewBox="0 0 100 10"
+            preserveAspectRatio="none"
+            className="block h-full w-full select-none"
+          >
+            <rect
+              x="0.5"
+              y="0.5"
+              width="99"
+              height="9"
+              rx="1"
+              ry="4.5"
+              data-vector-spoor=""
+              vectorEffect="non-scaling-stroke"
+            />
+            {waarde !== null ? (
+              waarde > 0 ? (
+                <rect
+                  x="0.5"
+                  y="0.5"
+                  width={((waarde / 100) * 99).toFixed(2)}
+                  height="9"
+                  rx="1"
+                  ry="4.5"
+                  data-vector-vulling=""
+                  data-toon={toon === "aandacht" ? "aandacht" : "primair"}
+                  vectorEffect="non-scaling-stroke"
+                  className="transition-[width] duration-200 motion-reduce:transition-none"
+                />
+              ) : null
+            ) : (
+              <rect
+                x="0.5"
+                y="0.5"
+                width="33"
+                height="9"
+                rx="1"
+                ry="4.5"
+                data-vector-vulling=""
+                data-toon="primair"
+                vectorEffect="non-scaling-stroke"
+                className="animate-pulse motion-reduce:animate-none opacity-65"
+              />
+            )}
+            {posities.map((positie, index) => {
+              const x = (0.5 + (Math.min(100, Math.max(0, positie)) / 100) * 99).toFixed(2);
+              return (
+                <line
+                  key={`${positie}-${index}`}
+                  x1={x}
+                  y1="0.5"
+                  x2={x}
+                  y2="9.5"
+                  data-markering={positie}
+                  data-vector-as=""
+                  vectorEffect="non-scaling-stroke"
+                />
+              );
+            })}
+          </svg>
           {waarde !== null ? (
             <div
-              className={`h-full rounded-full transition-[width] duration-200 ${toon === "aandacht" ? "voortgang-vulling-aandacht" : "voortgang-vulling"} ${streepjes ? "voortgang-streepjes" : ""}`}
-              style={{ width: `${waarde}%` }}
+              aria-hidden="true"
+              data-voortgang-vulling=""
+              className={`pointer-events-none absolute inset-0 origin-left rounded-full transition-transform duration-200 motion-reduce:transition-none [.animaties-uit_&]:transition-none print:hidden ${
+                toon === "aandacht"
+                  ? "voortgang-vulling-aandacht"
+                  : streepjes
+                    ? "voortgang-vulling"
+                    : "voortgang-vulling bg-[linear-gradient(90deg,var(--immersie-accent-1),var(--immersie-accent-2))]"
+              } ${streepjes ? "voortgang-streepjes" : ""}`}
+              style={{ transform: `scaleX(${waarde / 100})` }}
             />
-          ) : (
-            <div className="h-full w-1/3 animate-pulse rounded-full bg-primary-container/60" />
-          )}
+          ) : null}
           {posities.map((positie, index) => (
             <span
-              key={`${positie}-${index}`}
+              key={`scherm-${positie}-${index}`}
               aria-hidden="true"
-              data-markering={positie}
-              className="absolute inset-y-0 w-px bg-surface-container-lowest/80"
+              className="pointer-events-none absolute inset-y-0 w-px bg-surface-container-lowest/80 print:hidden"
               style={{ left: `${Math.min(100, Math.max(0, positie))}%` }}
             />
           ))}
         </div>
         {onAnnuleer ? (
-          <Knop variant="tekst" onClick={onAnnuleer} className="shrink-0">
+          <Knop variant="tekst" onClick={onAnnuleer} className="shrink-0 print:hidden">
             {annuleerLabel}
           </Knop>
         ) : null}

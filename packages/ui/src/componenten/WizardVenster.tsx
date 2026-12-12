@@ -136,7 +136,7 @@ export function WizardVenster({
       <RadixDialog.Portal>
         <RadixDialog.Overlay
           data-wizard-deklaag=""
-          className="glas-deklaag anim-overlay fixed inset-0 z-40 bg-overlay/30"
+          className="glas-deklaag anim-overlay fixed inset-0 z-40 bg-overlay/30 print:hidden"
         />
         <RadixDialog.Content
           aria-modal="true"
@@ -172,14 +172,14 @@ export function WizardVenster({
               terug.current.focus();
             }
           }}
-          className={`anim-dialoog fixed inset-0 z-50 flex h-dvh w-full flex-col bg-surface-container-lowest focus:outline-none sm:inset-auto sm:left-1/2 sm:top-1/2 sm:h-auto sm:max-h-[90vh] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-xl sm:border sm:border-outline-variant sm:shadow-2xl ${BREEDTE[breedte]}`}
+          className={`anim-dialoog fixed inset-0 z-50 flex h-dvh w-full flex-col focus:outline-none sm:inset-auto sm:left-1/2 sm:top-1/2 sm:h-auto sm:max-h-[90vh] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-xl sm:border ${BREEDTE[breedte]} print:static print:inset-auto print:h-auto print:max-h-none print:w-full print:translate-x-0 print:translate-y-0 print:rounded-none print:border-0 print:shadow-none`}
         >
           <div className="relative flex shrink-0 items-center gap-2 border-b border-outline-variant px-2 py-1.5 sm:items-start sm:gap-4 sm:px-6 sm:py-4">
             {sluitbaar ? (
-            <Tip tekst={sluitLabel} className="order-first inline-flex shrink-0 sm:order-last" uitlijning="einde">
+            <Tip tekst={sluitLabel} className="order-first inline-flex shrink-0 sm:order-last print:hidden" uitlijning="einde" laatEscapeBijFocusDoor>
               <RadixDialog.Close
                 disabled={bezig}
-                className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-on-surface-variant hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-secondary disabled:opacity-50"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-on-surface-variant hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-secondary disabled:opacity-50 print:hidden"
                 aria-label={sluitLabel}
               >
                 <X size={20} aria-hidden="true" />
@@ -209,7 +209,7 @@ export function WizardVenster({
               <span
                 aria-hidden="true"
                 data-wizard-teller=""
-                className="shrink-0 pr-3 font-mono text-label-md text-on-surface-variant sm:hidden"
+                className="shrink-0 pr-3 font-mono text-label-md text-on-surface-variant sm:hidden print:hidden"
               >
                 {stapNummer}/{totaal}
               </span>
@@ -217,19 +217,19 @@ export function WizardVenster({
             <span
               aria-hidden="true"
               data-wizard-accent=""
-              className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 bg-gradient-to-r from-primary to-secondary"
+              className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 bg-gradient-to-r from-primary to-secondary print:hidden"
             />
           </div>
           {stapper ? (
             <div
               data-wizard-stapper=""
-              className={`shrink-0 border-b border-outline-variant px-4 py-3 sm:px-6 ${compact ? "max-sm:hidden" : ""}`.trim()}
+              className={`shrink-0 border-b border-outline-variant px-4 py-3 sm:px-6 print:hidden ${compact ? "max-sm:hidden" : ""}`.trim()}
             >
               {stapper}
             </div>
           ) : null}
           {compact ? (
-            <div data-wizard-stapregel="" aria-hidden="true" className="shrink-0 border-b border-outline-variant sm:hidden">
+            <div data-wizard-stapregel="" aria-hidden="true" className="shrink-0 border-b border-outline-variant sm:hidden print:hidden">
               <div className="flex items-center justify-between gap-3 px-4 py-2 text-body-sm">
                 <span className="min-w-0 truncate font-semibold text-on-surface">
                   Stap {stapNummer}: {stapNamen?.[stapNummer - 1]}
@@ -245,7 +245,7 @@ export function WizardVenster({
           ) : null}
           <div
             data-wizard-inhoud=""
-            className={`min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 ${inhoudClassName}`.trim()}
+            className={`min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 print:overflow-visible ${inhoudClassName}`.trim()}
           >
             {children}
           </div>
@@ -253,7 +253,7 @@ export function WizardVenster({
             <InWizardVenster.Provider value={true}>
               <div
                 data-wizard-voet=""
-                className="shrink-0 border-t border-outline-variant bg-surface-container-lowest px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4"
+                className="shrink-0 border-t border-outline-variant bg-surface-container-lowest px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4 print:hidden"
               >
                 {voet}
               </div>

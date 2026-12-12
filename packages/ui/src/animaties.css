@@ -1,10 +1,9 @@
 /*
  * Gedeelde animatielaag (docs/ANIMATIES-FO.md). Alleen transform en opacity (GPU-vriendelijk), geen
  * JS-lussen waar CSS volstaat. Uitzetten via het contract:
- *   html.animaties-uit                   → alles uit (de enige schakelaar *Animaties*, KEUZE-1-A6/B2;
- *                                          de vroegere categorieën bestaan niet meer)
- * prefers-reduced-motion wordt bewust niet gevolgd (besluit operator 09-11-2026); de basisregel voor
- * html.animaties-uit staat in tokens.css.
+ *   html.animaties-uit                   → handmatige schakelaar *Animaties* (boekhouder.animaties)
+ *   @media (prefers-reduced-motion: reduce) → systeemvoorkeur voor minder beweging (WCAG 2.1 niveau A)
+ * De basisregel voor beide staat in tokens.css.
  * Tijden: micro 120–180 ms, panelen 180–220 ms, pagina 200 ms (onder de ~250 ms van de bronnen).
  */
 :root {
@@ -24,13 +23,13 @@
     transform: scale(0.97);
   }
 
-  /* Micro: focusrand die zacht naar buiten schuift. */
+  /* Micro: focusrand die zacht invaagt zonder geometrie (alleen opacity). */
   .anim-focus:focus-visible {
     animation: anim-focus-in var(--anim-normaal) var(--anim-uit);
   }
   @keyframes anim-focus-in {
-    from { outline-offset: 0; }
-    to { outline-offset: 2px; }
+    from { opacity: 0.7; }
+    to { opacity: 1; }
   }
 
   /* Micro: bolletje van een schakelaar; de positie zet de component (Tailwind `translate`). */
@@ -263,7 +262,7 @@
     0%, 80%, 100% { opacity: 0.25; }
     40% { opacity: 1; }
   }
-  /* #32 Keuzerondje: het gekozen rondje veert kort (de stip zelf is de eigen weergave van de browser). */
+  /* #32 Keuzerondje: het gekozen rondje veert kort (ring en stip op tokens, zie `tokens.css`). */
   .anim-radio:checked {
     animation: anim-radio-in var(--anim-normaal) var(--anim-uit);
   }
@@ -320,9 +319,13 @@
     to { opacity: 1; transform: none; }
   }
 
-  /* --- Uitzetten: de basisregel in tokens.css (html.animaties-uit *) zet alle beweging stil; dit is de rest. --- */
+  /* --- Uitzetten: de basisregel in tokens.css zet alle beweging stil; dit stopt pseudo-lagen en oneindige lussen. --- */
   html.animaties-uit .anim-skelet::after {
     display: none;
+    animation: none;
+  }
+  html.animaties-uit .anim-ai-glinster {
+    animation: none;
   }
   html.animaties-uit .anim-typpuntjes > span {
     animation: none;
@@ -332,6 +335,24 @@
   html.animaties-uit .anim-premium-kaart:hover {
     transform: none;
     box-shadow: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .anim-skelet::after {
+      display: none;
+      animation: none;
+    }
+    .anim-ai-glinster {
+      animation: none;
+    }
+    .anim-typpuntjes > span {
+      animation: none;
+      opacity: 0.6;
+    }
+    .anim-druk:active,
+    .anim-premium-kaart:hover {
+      transform: none;
+      box-shadow: none;
+    }
   }
 }
 
@@ -368,6 +389,14 @@
   html.animaties-uit .anim-ai-vulling {
     animation: none;
     transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .anim-statusitem-icoon,
+    .anim-statusitem-tekst,
+    .anim-ai-vulling {
+      animation: none;
+      transition: none;
+    }
   }
 
   /* Ronde 30-11-2026, deel 2 (afgewezen items na Stitch, ANIMATIES-FO §7.1). */
@@ -434,5 +463,337 @@
   html.animaties-uit .anim-rij-bewaard > th::after,
   html.animaties-uit .anim-naar-boven {
     animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .anim-luisteren > span,
+    .anim-tooltip,
+    .anim-rij-bewaard > td::after,
+    .anim-rij-bewaard > th::after,
+    .anim-naar-boven {
+      animation: none;
+    }
+  }
+
+  /*
+   * Immersieve componentvarianten per scherm (`docs/THEMA-IMMERSIEF-FO.md`, `ImmersieProvider`).
+   * Alleen actief op elementen met `data-immersief`; verbruikt uitsluitend `--immersie-*`-tokens uit
+   * `tokens.css` en animeert enkel `transform` en `opacity` (GPU-vriendelijk).
+   * In `tokens.css` worden `animation`, `transition`, `backdrop-filter` en de `--immersie-*`-tokens al
+   * teruggezet bij `html.animaties-uit`, `[data-theme="high-contrast"]`, `[data-glas="uit"]`,
+   * `prefers-reduced-transparency`, `forced-colors` en `@media print`.
+   */
+
+  /* Knop: D1 (Fysieke druk) & D2 (Zwevende primaire actie met verloop en diepteschaduw). */
+  button[data-immersief^="knop·"],
+  a[data-immersief^="knop·"] {
+    transition: transform var(--anim-snel) var(--anim-uit), opacity var(--anim-snel) ease;
+  }
+  button[data-immersief="knop·D1"]:not(:disabled),
+  a[data-immersief="knop·D1"] {
+    box-shadow: var(--immersie-schaduw);
+  }
+  button[data-immersief="knop·D1"]:active:not(:disabled),
+  a[data-immersief="knop·D1"]:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  button[data-immersief="knop·D2"].bg-primary:not(:disabled),
+  a[data-immersief="knop·D2"].bg-primary {
+    background-image: linear-gradient(135deg, var(--immersie-accent-1), var(--immersie-accent-2));
+    color: var(--immersie-op-accent);
+    box-shadow: var(--immersie-schaduw), 0 0 0 1px var(--immersie-rand) inset;
+  }
+  button[data-immersief="knop·D2"]:hover:not(:disabled),
+  a[data-immersief="knop·D2"]:hover {
+    transform: translateY(-1px);
+  }
+  button[data-immersief="knop·D2"]:active:not(:disabled),
+  a[data-immersief="knop·D2"]:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* Invoerveld & Bedragveld: groeiende onderlijn (`invoerveld·3`, `bedragveld·1`) en verloopring (`invoerveld·1`). */
+  [data-immersief="invoerveld·3"],
+  [data-immersief="bedragveld·1"] {
+    position: relative;
+  }
+  [data-immersief="invoerveld·3"]::after,
+  [data-immersief="bedragveld·1"]::after {
+    content: "";
+    position: absolute;
+    left: 0.375rem;
+    right: 0.375rem;
+    bottom: 0;
+    height: 2px;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--immersie-accent-1), var(--immersie-accent-2));
+    transform: scaleX(0);
+    opacity: 0;
+    transform-origin: center;
+    transition: transform var(--anim-normaal) var(--anim-uit), opacity var(--anim-snel) ease;
+  }
+  [data-immersief="invoerveld·3"]:focus-within::after,
+  [data-immersief="bedragveld·1"]:focus-within::after {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  [data-immersief="invoerveld·1"]:focus-within {
+    box-shadow: 0 0 0 3px var(--immersie-gloed);
+  }
+
+  /* Keuzelijst & Datumveld: diepte en subtiel verheven focusvlak (`keuzelijst·2`, `keuzelijst·D1`, `keuzelijst·D2`, `datumveld·3`, `datumveld·D1`, `datumveld·D2`). */
+  [data-immersief^="keuzelijst·"],
+  [data-immersief^="datumveld·"] {
+    transition: transform var(--anim-normaal) var(--anim-uit), opacity var(--anim-snel) ease;
+  }
+  [data-immersief="keuzelijst·D1"]:focus,
+  [data-immersief="keuzelijst·D1"]:focus-within,
+  [data-immersief="keuzelijst·D2"]:focus,
+  [data-immersief="keuzelijst·D2"]:focus-within,
+  [data-immersief="datumveld·D1"]:focus-within,
+  [data-immersief="datumveld·D2"]:focus-within {
+    transform: translateY(-1px);
+    box-shadow: var(--immersie-schaduw), 0 0 0 2px var(--immersie-gloed);
+  }
+  [data-immersief="datumveld·D1"] [role="dialog"] {
+    background-color: var(--immersie-glas);
+    border-color: var(--immersie-rand);
+    box-shadow: var(--immersie-schaduw);
+    backdrop-filter: blur(12px);
+  }
+
+  /* Tabs: glijdende verloopstreep (`tabs·1`) en verheven pil (`tabs·2`). */
+  [data-immersief="tabs·1"] [role="tab"] {
+    position: relative;
+  }
+  [data-immersief="tabs·1"] [role="tab"][aria-selected="true"] {
+    border-bottom-color: transparent;
+  }
+  [data-immersief="tabs·1"] [role="tab"][aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--immersie-accent-1), var(--immersie-accent-2));
+    animation: anim-tab-streep var(--anim-traag) var(--anim-uit) both;
+  }
+  [data-immersief="tabs·2"] [role="tab"][aria-selected="true"] {
+    box-shadow: var(--immersie-schaduw);
+    border-color: var(--immersie-rand);
+  }
+
+  /* Uitklapper: zachte binnenkomst (`uitklapper·1`) en accentlijn (`uitklapper·2`). */
+  [data-immersief="uitklapper·2"] {
+    position: relative;
+  }
+  [data-immersief="uitklapper·2"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, var(--immersie-accent-1), var(--immersie-accent-2));
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  /* Paginakop: subtiele verloop-onderlijn en glans (`paginakop·D1`, `paginakop·2`). */
+  [data-immersief^="paginakop·"] {
+    position: relative;
+  }
+  [data-immersief^="paginakop·"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: min(14rem, 45%);
+    height: 2px;
+    border-radius: 9999px;
+    pointer-events: none;
+    transform-origin: left center;
+    background: linear-gradient(90deg, var(--immersie-accent-1), var(--immersie-accent-2), transparent);
+    animation: anim-tab-streep var(--anim-traag) var(--anim-uit) both;
+  }
+
+  /*
+   * IMMERSIEF-STANDAARD-1, partij 2: de standaardvarianten van kaart, melding, statuslabel, toestanden, tabel en
+   * dialoog (catalogus `tools/componenten/immersief/`). Alleen bestaande tokens (`--pn-*`, `--immersie-*`, `--anim-*`).
+   */
+
+  /* Kaart `kaart·D1` Hoogteniveaus (diepte/kaart.mjs): rust op niveau 1 (PodiumNext), een klikbare kaart tilt bij
+     aanwijzen of focus 3 px op naar niveau 3 en zakt bij indrukken 1 px onder rust (familie optillen). */
+  [data-immersief="kaart·D1"][data-als-link] {
+    transition: translate var(--anim-traag) var(--anim-uit), transform var(--anim-traag) var(--anim-uit), box-shadow var(--anim-traag) var(--anim-uit), border-color var(--anim-traag) ease;
+  }
+  [data-immersief="kaart·D1"][data-als-link]:is(:hover, :focus-within) {
+    translate: 0 -3px;
+    box-shadow: var(--pn-schaduw-3, 0 12px 28px var(--immersie-schaduw));
+  }
+  [data-immersief="kaart·D1"][data-als-link]:active {
+    translate: 0 1px;
+    box-shadow: var(--pn-schaduw-1, none);
+    transition-duration: var(--anim-snel);
+  }
+
+  /* Melding `melding·8` Stil bijwerkend (extra/melding.mjs): kleur, vlak en rand vloeien in 400 ms over. */
+  [data-immersief="melding·8"] {
+    transition: opacity var(--anim-normaal) ease, transform var(--anim-normaal) var(--anim-uit), color 400ms ease, background-color 400ms ease, border-color 400ms ease;
+  }
+  [data-immersief="melding·8"] > div > span[aria-hidden="true"] {
+    transition: color 400ms ease, opacity 300ms ease;
+  }
+
+  /* Statuslabel `statuslabel·4` Statuswissel (extra/statuslabel.mjs): kleur van vlak, rand, tekst en pictogram vloeit
+     in 400 ms over; de nieuwe inhoud rijst op via `useWisselAnimatie` (niet bij het eerste tonen). */
+  [data-immersief="statuslabel·4"],
+  [data-immersief="statuslabel·4"] > span[aria-hidden="true"] {
+    transition: color 400ms ease, background-color 400ms ease, border-color 400ms ease;
+  }
+
+  /* Toestanden `toestanden·4` Skelet naar inhoud (extra/toestanden.mjs): het skelet en de lege toestand vagen in
+     400 ms in op de plek van de inhoud (eenmalig, zonder zweven of springende stippen). */
+  [data-immersief="toestanden·4"] {
+    animation: anim-toestand-in 400ms ease both;
+  }
+  @keyframes anim-toestand-in { from { opacity: 0; } }
+
+  /* Tabel `tabel·4` Rij en kolom lichten op (extra/tabel.mjs): rij en kolom krijgen de zachte tint (al in `Tabel`),
+     de cel onder de aanwijzer een iets diepere, en de rij ook bij focus. In compacte weergave alleen de rij. */
+  table[data-immersief="tabel·4"] :is(td, th) {
+    transition: background-color 250ms ease;
+  }
+  table[data-immersief="tabel·4"] tbody > tr:is(:hover, :focus-within) > :is(td, th) {
+    background-color: var(--immersie-gloed);
+  }
+  /* De cel zelf: de sterke gloed, iets dieper dan rij en kolom. */
+  table[data-immersief="tabel·4"] tbody > tr:hover > [data-kolom-hover]:hover {
+    background-color: var(--immersie-gloed-sterk);
+  }
+
+  /* Dialoog `dialoog·1` Schalen vanuit de knop (deel-b.mjs): het venster groeit in 280 ms uit de knop die het opende
+     (transform-origin uit `Dialoog`), met de schaduw van het hoogste niveau en de sluier van `Deklaag`. */
+  .anim-dialoog[data-immersief="dialoog·1"][data-state="open"] {
+    animation: anim-dialoog-uit-knop 280ms cubic-bezier(0.2, 1.2, 0.4, 1) both;
+    box-shadow: var(--pn-schaduw-3, 0 18px 40px var(--immersie-schaduw));
+  }
+  @keyframes anim-dialoog-uit-knop {
+    from { opacity: 0; transform: scale(0.6); }
+    60% { opacity: 1; }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Datumveld `datumveld·3` Lezing onder het veld (deel-a.mjs): de uitgeschreven datum staat in een rustig infovak. */
+  [data-immersief="datumveld·3"] [data-datum-voorbeeld] {
+    margin-top: 0.375rem;
+    padding: 0.375rem 0.625rem;
+    border: 1px solid var(--color-status-info-rand);
+    border-radius: 0.5rem;
+    background-color: var(--color-status-info-vlak);
+    color: var(--color-status-info-tekst);
+    animation: anim-toestand-in 250ms ease both;
+  }
+
+  /* Keuzelijst `keuzelijst·2` (deel-a.mjs): de pijl kleurt primair en draait in 250 ms bij focus. */
+  select[data-immersief="keuzelijst·2"] ~ [data-keuze-chevron] {
+    transition: transform 250ms var(--anim-uit), color 250ms ease;
+  }
+  select[data-immersief="keuzelijst·2"]:is(:hover, :focus) ~ [data-keuze-chevron] {
+    color: var(--color-primary);
+  }
+
+  /*
+   * IMMERSIEF-STANDAARD-2: accent- en functionele/ondersteunende varianten, alleen te kiezen met de prop `immersief`
+   * of via `scherm-keuze.json`, nooit standaard aan. Eenmalig, alleen transform en opacity, binnen 600 ms.
+   */
+
+  /* Knop `knop·6` Veerkrachtig indrukken (extra/knop.mjs): indrukken in 120 ms, terugveren in 450 ms. */
+  :is(button, a)[data-immersief="knop·6"] {
+    transition: transform 450ms cubic-bezier(0.3, 1.6, 0.5, 1), background-color 200ms ease;
+  }
+  :is(button, a)[data-immersief="knop·6"]:active:not(:disabled, [aria-disabled="true"]) {
+    transform: scale(0.95);
+    transition-duration: 120ms;
+  }
+
+  /* Kaart `kaart·4` Klikbare kaart (extra/kaart.mjs): alleen een klikbare kaart tilt 2 px op en krijgt een primaire
+     rand; de accentstreep van de catalogus vervalt (gelijktrekken). */
+  [data-immersief="kaart·4"][data-als-link] {
+    transition: transform 350ms var(--anim-uit), border-color 350ms ease;
+  }
+  [data-immersief="kaart·4"][data-als-link]:is(:hover, :focus-within) {
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+  }
+
+  /* Melding `melding·1` Inschuiven (deel-a.mjs): schuift eenmalig in 500 ms op; de tijdbalk is niet overgenomen
+     (een melding sluit hier niet vanzelf). */
+  [data-immersief="melding·1"] {
+    animation: anim-melding-in 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes anim-melding-in {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+
+  /* Melding `melding·3` Kritiek met accentrand (deel-a.mjs): een rand in de tekstkleur van de toon groeit eenmalig
+     van boven naar beneden over de linkerrand. */
+  [data-immersief="melding·3"]::before {
+    content: "";
+    position: absolute;
+    inset-block: -1px;
+    inset-inline-start: -4px;
+    width: 4px;
+    border-start-start-radius: inherit;
+    border-end-start-radius: inherit;
+    background-color: currentColor;
+    transform-origin: top;
+    animation: anim-rand-groei 600ms 150ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    pointer-events: none;
+  }
+  @keyframes anim-rand-groei {
+    from { transform: scaleY(0); }
+  }
+
+  /* Tabs `tabs·3` Paneel vervaagt in (extra/tabs.mjs): het nieuwe paneel vaagt in 200 ms in. */
+  [role="tablist"][data-immersief="tabs·3"] ~ [role="tabpanel"] {
+    animation: anim-melding-in 200ms var(--anim-uit) both;
+  }
+
+  /* Paginakop `paginakop·1` Gestaffeld binnenkomen (deel-b.mjs): de delen van de kop komen bij het eerste tonen na
+     elkaar binnen, samen binnen 600 ms. */
+  [data-paginakop][data-immersief="paginakop·1"] > * {
+    animation: anim-melding-in 300ms ease-out both;
+  }
+  [data-paginakop][data-immersief="paginakop·1"] > :nth-child(2) { animation-delay: 80ms; }
+  [data-paginakop][data-immersief="paginakop·1"] > :nth-child(3) { animation-delay: 160ms; }
+  [data-paginakop][data-immersief="paginakop·1"] > :nth-child(n + 4) { animation-delay: 240ms; }
+
+  /* Dialoog `dialoog·3` Waarschuwing (deel-b.mjs): een kritieke bovenrand op het venster; het venster groeit zoals
+     de standaard uit zijn knop. */
+  .anim-dialoog[data-immersief="dialoog·3"] {
+    border-top: 4px solid var(--color-status-kritiek-rand);
+  }
+  .anim-dialoog[data-immersief="dialoog·3"][data-state="open"] {
+    animation: anim-dialoog-uit-knop 280ms cubic-bezier(0.2, 1.2, 0.4, 1) both;
+  }
+
+  html.animaties-uit button[data-immersief^="knop·"]:hover,
+  html.animaties-uit button[data-immersief^="knop·"]:active,
+  html.animaties-uit a[data-immersief^="knop·"]:hover,
+  html.animaties-uit a[data-immersief^="knop·"]:active,
+  html.animaties-uit [data-immersief^="keuzelijst·"]:focus-within,
+  html.animaties-uit [data-immersief^="datumveld·"]:focus-within,
+  html.animaties-uit [data-immersief="kaart·D1"][data-als-link],
+  html.animaties-uit [data-immersief="kaart·4"][data-als-link],
+  html.animaties-uit :is(button, a)[data-immersief="knop·6"]:active {
+    transform: none;
+    translate: none;
+  }
+  [data-theme="high-contrast"] [data-immersief="datumveld·D1"] [role="dialog"],
+  [data-glas="uit"] [data-immersief="datumveld·D1"] [role="dialog"] {
+    backdrop-filter: none;
   }
 }

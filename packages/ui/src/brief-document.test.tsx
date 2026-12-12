@@ -60,4 +60,27 @@ describe("BriefDocument", () => {
     expect(screen.getByText("Sjabloonvariabelen ontbreken")).toBeInTheDocument();
     expect(screen.getAllByText(/ontbrekend_bedrag/).length).toBeGreaterThan(0);
   });
+
+  it("toont de IBAN altijd in kop en voettekst (IBAN-BRIEF-1)", () => {
+    render(<BriefDocument brief={testBrief} />);
+    expect(screen.getAllByText(/NL91ABNA0417164300/).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("houdt twee kolommen bij A4-afdruk, zet vensterenvelop-marges en formatteert datums per taal/regio", () => {
+    const { container } = render(
+      <BriefDocument
+        brief={{ ...testBrief, vervalDatum: "2026-10-30" }}
+        huisstijl={{ margeMm: 18, regioProfiel: "DE", documentTaal: "de" }}
+      />,
+    );
+    const artikel = container.querySelector("article.briefdocument") as HTMLElement;
+    expect(artikel.style.getPropertyValue("--brief-pagina-marge-boven")).toBe("18mm");
+    expect(artikel.style.getPropertyValue("--brief-pagina-marge-links")).toBe("18mm");
+
+    const adresSectie = container.querySelector('[data-brief-sectie="adresblok"]') as HTMLElement;
+    expect(adresSectie.parentElement?.className).toContain("print:grid-cols-2");
+    expect(container.querySelector("address[data-adresblok]")).toBeInTheDocument();
+    expect(artikel.textContent).toContain("16.10.2026");
+    expect(artikel.textContent).toContain("30.10.2026");
+  });
 });
