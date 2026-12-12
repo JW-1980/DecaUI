@@ -121,7 +121,8 @@ export function verplaatsBriefSectie(secties: BriefSectie[], id: BriefSectieId, 
   if (naar === van) return secties;
   const uit = secties.slice();
   const [s] = uit.splice(van, 1);
-  uit.splice(naar, 0, s!);
+  if (s === undefined) return secties;
+  uit.splice(naar, 0, s);
   return uit;
 }
 
