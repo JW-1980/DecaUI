@@ -3,14 +3,15 @@
 // als packages/ui/src/componenten/QrCode.tsx) en bevatten uitsluitend een voorbeeldtekst, nooit een echte
 // koppelcode of TOTP-sleutel.
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
 import { variant, staat } from "../runtime.mjs";
 
 const N = "nw-qr-code-";
 const X = "im-x-qr-code-";
 
-const require = createRequire(import.meta.url);
-const qrcode = require(fileURLToPath(new URL("../../../../packages/ui/node_modules/qrcode-generator/dist/qrcode.js", import.meta.url)));
+// Module-resolutie vanuit packages/ui, waar qrcode-generator als afhankelijkheid staat; npm kan het pakket naar de
+// wortel hijsen, en createRequire zoekt vanaf die map omhoog (geen vast pad, geen symlink nodig).
+const require = createRequire(new URL("../../../../packages/ui/package.json", import.meta.url));
+const qrcode = require("qrcode-generator");
 
 const RAND = 4; // stille zone van vier modules (QR-norm)
 const VOORBEELD = "VOORBEELD: geen echte koppelcode";

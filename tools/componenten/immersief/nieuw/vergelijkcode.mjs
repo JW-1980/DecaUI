@@ -1,12 +1,12 @@
 // Vergelijkcode (packages/ui/src/componenten/Vergelijkcode.tsx, sleutelscherm, ONTWERP-REGIE-1, 30-11-2026): een code in
 // groepen in een raster, om op twee schermen te vergelijken. Alle codes zijn verzonnen voorbeelden.
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
 import { variant, staat } from "../runtime.mjs";
 
 // De QR in het voorbeeld is echt, met dezelfde bibliotheek als packages/ui (qrcode-generator) en een voorbeeldtekst.
-const require = createRequire(import.meta.url);
-const qrcode = require(fileURLToPath(new URL("../../../../packages/ui/node_modules/qrcode-generator/dist/qrcode.js", import.meta.url)));
+// Module-resolutie vanuit packages/ui (waar de afhankelijkheid staat), zonder vast pad of symlink.
+const require = createRequire(new URL("../../../../packages/ui/package.json", import.meta.url));
+const qrcode = require("qrcode-generator");
 
 const N = "nw-vergelijkcode-";
 const X = "im-x-vergelijkcode-";
