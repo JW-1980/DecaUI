@@ -100,8 +100,16 @@ test("een component heeft geen of precies twee varianten met diepte, onder het k
   }
 });
 
+// Uitzondering (besluit operator DECAUI-HERSTEL-1): Deklaag is de achtergrondlaag achter een Dialoog en heeft bewust
+// geen eigen immersieve variant; er wordt er geen verzonnen.
+const ZONDER_IMMERSIEVE_VARIANT = new Set(["deklaag"]);
+
 test("elke component heeft precies acht immersieve varianten", () => {
   for (const sectie of secties) {
+    if (ZONDER_IMMERSIEVE_VARIANT.has(sectie.id)) {
+      assert.equal(sectie.varianten, 0, `${sectie.id} heeft bewust geen immersieve varianten, maar ${sectie.varianten}`);
+      continue;
+    }
     assert.equal(sectie.varianten, 8, `${sectie.id} heeft ${sectie.varianten} immersieve varianten`);
   }
 });
