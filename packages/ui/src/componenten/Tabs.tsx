@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { immersieRolVoor, useImmersieVariant, type ImmersiefOptie } from "../animaties/immersie";
 
 export interface TabItem {
@@ -66,16 +66,34 @@ export function Tabpaneel({ id, tabId, children, className = "" }: TabpaneelProp
   );
 }
 
+/**
+ * TABS-SMAL-1 (ontwerpreview 12-12-2026): randvervaging aan de kant waar nog tabs staan, gestuurd door de scrollpositie
+ * (`data-rand-links`, `data-rand-rechts`). Statisch, geen beweging; dus ook met animaties uit gelijk.
+ */
+const randVervaging = [
+  "data-[rand-rechts]:[mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)]",
+  "data-[rand-links]:[mask-image:linear-gradient(to_right,transparent,#000_2.5rem)]",
+  "data-[rand-links]:data-[rand-rechts]:[mask-image:linear-gradient(to_right,transparent,#000_2.5rem,#000_calc(100%-2.5rem),transparent)]",
+].join(" ");
+
+/** Marge rond de actieve tab bij inscrollen: groter dan de vervaging, zodat de buurtab deels zichtbaar blijft. */
+const SCROLLMARGE = 48;
+
 const tabStijl: Record<TabsVariant, { lijst: string; tab: string; actief: string; rust: string }> = {
   onderstreept: {
-    lijst: "anim-tabs relative flex flex-wrap gap-1 border-b border-outline-variant",
-    tab: "-mb-px inline-flex min-h-11 items-center gap-2 border-b-2 px-2 text-title-md sm:px-3 focus-visible:outline-2 focus-visible:outline-secondary disabled:cursor-not-allowed disabled:text-on-disabled",
+    // TABS-SMAL-1: op smalle breedte scrollt de lijst zijwaarts in plaats van af te breken, zodat de markering
+    // onder de juiste tab blijft (de indicator staat in de scrollende lijst en schuift mee).
+    lijst: `anim-tabs relative flex flex-nowrap gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-px-12 border-b border-outline-variant [scrollbar-width:thin] ${randVervaging}`,
+    // Focusring binnen de tab, getekend op ::before: de scrollende lijst knipt alles buiten haar rand af, en de
+    // ring eindigt 2 px boven de markering van de actieve tab (onderste 2 px), zodat focus én markering
+    // tegelijk zichtbaar zijn. De eigen outline van de tab staat bij focus uit.
+    tab: "relative -mb-px inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap border-b-2 px-2 text-title-md sm:px-3 focus-visible:outline-none focus-visible:before:pointer-events-none focus-visible:before:absolute focus-visible:before:inset-x-0 focus-visible:before:top-0 focus-visible:before:bottom-1 focus-visible:before:rounded-sm focus-visible:before:outline-2 focus-visible:before:-outline-offset-2 focus-visible:before:outline-secondary focus-visible:before:content-[''] disabled:cursor-not-allowed disabled:text-on-disabled",
     actief: "border-primary text-primary",
     rust: "border-transparent text-on-surface-variant hover:bg-surface-container-low",
   },
   pil: {
-    lijst: "inline-flex flex-wrap gap-1 rounded-md bg-surface-container p-1",
-    tab: "inline-flex min-h-11 items-center gap-2 rounded px-3 text-label-md focus-visible:outline-2 focus-visible:outline-secondary disabled:cursor-not-allowed disabled:text-on-disabled",
+    lijst: `relative inline-flex max-w-full flex-nowrap gap-1 overflow-x-auto scroll-px-12 rounded-md bg-surface-container p-1 [scrollbar-width:thin] ${randVervaging}`,
+    tab: "inline-flex min-h-11 shrink-0 items-center whitespace-nowrap gap-2 rounded px-3 text-label-md focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary disabled:cursor-not-allowed disabled:text-on-disabled",
     actief: "bg-surface-container-lowest font-semibold text-primary shadow-sm ring-1 ring-outline-variant",
     rust: "text-on-surface-variant hover:bg-surface-container-low",
   },
@@ -111,6 +129,43 @@ export function Tabs({ label, tabs, actief, onWijzig, variant = "onderstreept", 
     rovingFocus && rovingFocus.actief === actieveTab?.id && bruikbaar.some((t) => t.id === rovingFocus.focusId)
       ? rovingFocus.focusId
       : actieveTab?.id;
+
+  // TABS-SMAL-1: zet de randvervaging aan de kant(en) waar nog tabs buiten beeld staan.
+  const werkRandBij = useCallback(() => {
+    const lijst = lijstRef.current;
+    if (!lijst || variant === "kaarten") return;
+    const max = lijst.scrollWidth - lijst.clientWidth;
+    const links = max > 1 && lijst.scrollLeft > 1;
+    const rechts = max > 1 && lijst.scrollLeft < max - 1;
+    if (links) lijst.dataset.randLinks = "";
+    else delete lijst.dataset.randLinks;
+    if (rechts) lijst.dataset.randRechts = "";
+    else delete lijst.dataset.randRechts;
+  }, [variant]);
+
+  // TABS-SMAL-1: de actieve tab scrollt in beeld binnen de lijst (alleen zijwaarts, de pagina springt niet), met
+  // een marge zodat de volgende of vorige tab deels zichtbaar blijft. Direct, zonder scrollbeweging.
+  useLayoutEffect(() => {
+    if (variant === "kaarten" || !actieveTab) return;
+    const lijst = lijstRef.current;
+    const knop = knoppen.current.get(actieveTab.id);
+    if (lijst && knop && lijst.scrollWidth > lijst.clientWidth) {
+      const max = lijst.scrollWidth - lijst.clientWidth;
+      const links = knop.offsetLeft - SCROLLMARGE;
+      const rechts = knop.offsetLeft + knop.offsetWidth + SCROLLMARGE - lijst.clientWidth;
+      if (lijst.scrollLeft > links) lijst.scrollLeft = Math.max(0, links);
+      else if (lijst.scrollLeft < rechts) lijst.scrollLeft = Math.min(max, rechts);
+    }
+    werkRandBij();
+  }, [variant, actieveTab, werkRandBij]);
+
+  useEffect(() => {
+    const lijst = lijstRef.current;
+    if (!lijst || variant === "kaarten" || typeof ResizeObserver !== "function") return;
+    const obs = new ResizeObserver(werkRandBij);
+    obs.observe(lijst);
+    return () => obs.disconnect();
+  }, [variant, werkRandBij]);
 
   useLayoutEffect(() => {
     if (variant !== "onderstreept" || !actieveTab) return;
@@ -191,6 +246,7 @@ export function Tabs({ label, tabs, actief, onWijzig, variant = "onderstreept", 
           .filter(Boolean)
           .join(" ")}
         onKeyDown={bijToets}
+        onScroll={werkRandBij}
       >
         {tabs.map((t) => {
           const isActief = actieveTab?.id === t.id;

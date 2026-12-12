@@ -54,15 +54,20 @@
     to { transform: translateX(100%); }
   }
 
-  /* Micro: het glinsterpunt op een werkende AI-knop (AI-KNOP-4). Rustig: één korte flonkering per
-     vier seconden, alleen transform en opacity; een uitgeschakelde knop heeft geen glinsterpunt. */
+  /* Micro: het glinsterpunt op een werkende AI-knop (AI-KNOP-4). AI-GLINSTER-1 (besluit operator 12-12-2026,
+     ontwerpreview 12-12-2026): eenmalig per schermopening twee korte flonkeringen van 300 ms, samen 600 ms, dus klaar
+     vóór de meting van regel 5 van het bewegingsbudget (docs/IMMERSIEF-BEELDTAAL.md §4). Een knop die later op
+     hetzelfde scherm opnieuw verschijnt (filteren, bladeren) krijgt de klasse niet (`AiToverknop`, `magAiGlinsteren`).
+     De eindtoestand (100 %) is de rusttoestand van het punt, gelijk aan die zonder animatie; alleen transform en
+     opacity; een uitgeschakelde knop heeft geen glinsterpunt. */
   .anim-ai-glinster {
-    animation: anim-ai-glinster 4s var(--anim-uit) infinite;
+    animation: anim-ai-glinster 300ms var(--anim-uit) 2 both;
   }
   @keyframes anim-ai-glinster {
-    0%, 70%, 100% { opacity: 0.55; transform: scale(0.8) rotate(0deg); }
-    80% { opacity: 1; transform: scale(1.15) rotate(45deg); }
-    90% { opacity: 0.8; transform: scale(0.95) rotate(90deg); }
+    0%, 40% { opacity: 0.55; transform: scale(0.8) rotate(0deg); }
+    65% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+    85% { opacity: 0.8; transform: scale(0.95) rotate(90deg); }
+    100% { opacity: 1; transform: none; }
   }
 
   /* Pagina-overgang bij navigatie. */
@@ -686,6 +691,17 @@
     to { opacity: 1; transform: none; }
   }
 
+  /* Menu `menu·1` Ontvouwen vanuit de knop (nieuw/menu.mjs), voor `Flyout` (FLYOUT-1): het venster groeit in 200 ms
+     uit de kant van zijn opener (transform-origin uit `Flyout`) met de schaduw van niveau 3 (gelijktrekken: 280 ms
+     wordt 200 ms); eenmalig, alleen transform en opacity. */
+  [data-flyout][data-immersief="menu·1"] {
+    animation: anim-flyout-ontvouw 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    box-shadow: var(--pn-schaduw-3, 0 12px 28px var(--immersie-schaduw));
+  }
+  @keyframes anim-flyout-ontvouw {
+    from { opacity: 0; transform: scale(0.94); }
+  }
+
   /* Datumveld `datumveld·3` Lezing onder het veld (deel-a.mjs): de uitgeschreven datum staat in een rustig infovak. */
   [data-immersief="datumveld·3"] [data-datum-voorbeeld] {
     margin-top: 0.375rem;
@@ -703,6 +719,24 @@
   }
   select[data-immersief="keuzelijst·2"]:is(:hover, :focus) ~ [data-keuze-chevron] {
     color: var(--color-primary);
+  }
+
+  /* Werkomgevingwisselaar `werkomgevingwisselaar·1` Rustige reactie op aanwijzen (extra/werkomgevingwisselaar.mjs,
+     IMMERSIEF-WISSELAAR-1): rand iets sterker en pijl primair (direct, zonder overgang); de pijl wijst 2 px omlaag en
+     indrukken zakt 1 px. Alleen transform beweegt (budgetregel 12), in --anim-snel. Niets beweegt vanzelf. */
+  button[data-immersief="werkomgevingwisselaar·1"],
+  button[data-immersief="werkomgevingwisselaar·1"] [data-wissel-pijl] {
+    transition: transform var(--anim-snel) var(--anim-uit);
+  }
+  button[data-immersief="werkomgevingwisselaar·1"]:is(:hover, :focus-visible):not(:disabled) {
+    border-color: var(--color-outline);
+  }
+  button[data-immersief="werkomgevingwisselaar·1"]:is(:hover, :focus-visible):not(:disabled) [data-wissel-pijl] {
+    color: var(--color-primary);
+    transform: translateY(2px);
+  }
+  button[data-immersief="werkomgevingwisselaar·1"]:active:not(:disabled) {
+    transform: translateY(1px);
   }
 
   /*
@@ -788,7 +822,8 @@
   html.animaties-uit [data-immersief^="datumveld·"]:focus-within,
   html.animaties-uit [data-immersief="kaart·D1"][data-als-link],
   html.animaties-uit [data-immersief="kaart·4"][data-als-link],
-  html.animaties-uit :is(button, a)[data-immersief="knop·6"]:active {
+  html.animaties-uit :is(button, a)[data-immersief="knop·6"]:active,
+  html.animaties-uit button[data-immersief="werkomgevingwisselaar·1"]:active {
     transform: none;
     translate: none;
   }

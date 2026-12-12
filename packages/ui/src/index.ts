@@ -64,6 +64,8 @@ export * from "./componenten/WizardVenster";
 export * from "./componenten/Formulierwerkvlak";
 export * from "./componenten/Paginakop";
 export * from "./componenten/LaadSkelet";
+export * from "./componenten/Laadwissel";
+export * from "./componenten/Flyout";
 export * from "./tabel/DataTabel";
 export * from "./tabel/tabelLogica";
 export * from "./sortering";

@@ -93,7 +93,8 @@
   :root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-weergave="podium"]::before {
     display: none;
   }
-  /* Kaart: hoek --pn-r-m en schaduw van niveau 1; geneste kaarten (blokken) houden hun vlak. */
+  /* Kaart (KAARTSCHADUW-1, besluit operator 12-12-2026; vervangt "geen schaduw" D-8): hoek --pn-r-m en in rust
+     schaduw van niveau 1; een klikbare kaart tilt bij aanwijzen of focus naar niveau 3 (`kaart·D1`). */
   :root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-kaart] {
     border-radius: var(--pn-r-m);
     box-shadow: var(--pn-schaduw-1);
@@ -101,8 +102,8 @@
   :root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-kaart][data-als-link] {
     transition: transform var(--pn-duur-2) var(--pn-veer), box-shadow var(--pn-duur-2) var(--pn-veer);
   }
-  :root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-kaart][data-als-link]:hover {
-    box-shadow: var(--pn-schaduw-2);
+  :root:is([data-theme="light"], [data-theme="dark"], :not([data-theme])) [data-kaart][data-als-link]:is(:hover, :focus-within) {
+    box-shadow: var(--pn-schaduw-3);
   }
   /* Vensters: niveau 3 en hoek --pn-r-l. */
   @media (min-width: 40rem) {

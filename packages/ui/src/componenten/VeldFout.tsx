@@ -36,8 +36,9 @@ export function metHeleDatums(inhoud: ReactNode): ReactNode {
 /** De badge in de labelregel van een ongeldig veld. */
 export function VeldFoutBadge({ fout }: { fout?: string | null }) {
   if (!fout) return null;
+  // `-my-0.5`: de badge maakt de labelregel niet hoger, zodat een veld met fout op één lijn blijft met zijn buren.
   return (
-    <span data-veldfout-badge="" className="shrink-0 whitespace-nowrap rounded-full bg-status-kritiek-vlak px-2 py-0.5 text-label-sm font-medium tracking-normal text-status-kritiek-tekst">
+    <span data-veldfout-badge="" className="-my-0.5 shrink-0 whitespace-nowrap rounded-full bg-status-kritiek-vlak px-2 py-0.5 text-label-sm font-medium tracking-normal text-status-kritiek-tekst">
       Ongeldige invoer
     </span>
   );

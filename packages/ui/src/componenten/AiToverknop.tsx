@@ -251,6 +251,46 @@ export function standaardUitleg(toestand: AiKnopweergave, watAiDoet: string): st
   }
 }
 
+/** Hoe lang na de eerste glinster op een scherm andere knoppen van dezelfde opening nog mogen meeglinsteren. */
+const AI_GLINSTER_VENSTER_MS = 600;
+let aiGlinsterScherm: { sleutel: string; start: number } | null = null;
+let aiGlinsterLuistert = false;
+
+/** Het scherm: pad plus het routedeel van de hash, zonder zoek- of filterparameters. */
+function aiGlinsterSchermSleutel(): string {
+  if (typeof location === "undefined") return "";
+  return `${location.pathname}${location.hash.split("?")[0] ?? ""}`;
+}
+
+/**
+ * AI-GLINSTER-1 (ontwerpreview 12-12-2026): het glinsterpunt speelt eenmalig per schermopening. Knoppen die bij de
+ * opening samen verschijnen glinsteren mee; een knop die later op hetzelfde scherm opnieuw wordt gemonteerd (filteren,
+ * bladeren, een lijst die herlaadt) niet. Naar een ander scherm en terug is een nieuwe opening.
+ */
+export function magAiGlinsteren(): boolean {
+  if (typeof window === "undefined") return true;
+  if (!aiGlinsterLuistert) {
+    aiGlinsterLuistert = true;
+    const bijNavigatie = () => {
+      if (aiGlinsterScherm && aiGlinsterScherm.sleutel !== aiGlinsterSchermSleutel()) aiGlinsterScherm = null;
+    };
+    window.addEventListener("hashchange", bijNavigatie);
+    window.addEventListener("popstate", bijNavigatie);
+  }
+  const sleutel = aiGlinsterSchermSleutel();
+  const nu = typeof performance !== "undefined" ? performance.now() : Date.now();
+  if (!aiGlinsterScherm || aiGlinsterScherm.sleutel !== sleutel) {
+    aiGlinsterScherm = { sleutel, start: nu };
+    return true;
+  }
+  return nu - aiGlinsterScherm.start < AI_GLINSTER_VENSTER_MS;
+}
+
+/** Alleen voor tests: vergeet welk scherm al heeft geglinsterd. */
+export function herstelAiGlinster(): void {
+  aiGlinsterScherm = null;
+}
+
 export function AiToverknop({
   functie,
   label,
@@ -280,6 +320,7 @@ export function AiToverknop({
   const id = useId();
   const iconOnly = alleenIcoon || compact;
   const [open, setOpen] = useState(false);
+  const [glinstert] = useState(magAiGlinsteren);
   const hover = useRef<number | null>(null);
   const wrapper = useRef<HTMLSpanElement>(null);
   const uitlegVak = useRef<HTMLSpanElement>(null);
@@ -524,9 +565,9 @@ export function AiToverknop({
           // niet afknipt (TK-1): alleen op een werkende knop (AI-KNOP-4).
           <span
             aria-hidden="true"
-            data-ai-glinster=""
+            data-ai-glinster={glinstert ? "speelt" : "stil"}
             data-im-rol="decoratief"
-            className="anim-ai-glinster pointer-events-none absolute right-0.5 top-0.5 inline-flex h-2.5 w-2.5 items-center justify-center text-(--ai-vlak)"
+            className={`${glinstert ? "anim-ai-glinster " : ""}pointer-events-none absolute right-0.5 top-0.5 inline-flex h-2.5 w-2.5 items-center justify-center text-(--ai-vlak)`}
           >
             <svg viewBox="0 0 16 16" width="10" height="10" className="drop-shadow-[0_0_2px_var(--ai-gloed)]">
               <path fill="currentColor" stroke="var(--ai-glinster)" strokeWidth="1" d="M8 0.8 9.6 6.4 15.2 8 9.6 9.6 8 15.2 6.4 9.6 0.8 8 6.4 6.4Z" />

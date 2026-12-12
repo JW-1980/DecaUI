@@ -69,13 +69,20 @@ function veldStijl(grootte: InvoerGrootte = "normaal"): string {
 // Invoergroep (Tailwind-patroon): één rand om het geheel, een niet-bewerkbaar voor- of achtervoegsel
 // als eigen vak met een scheidingsrand, en het invoerveld zonder eigen rand. De rand van de groep
 // kleurt rood bij een fout; de focusring staat op de groep, zodat het geheel één bediening lijkt.
-const groepStijl = "flex w-full overflow-hidden rounded-md border bg-surface-container-lowest has-[input:disabled]:border-dashed has-[input:disabled]:bg-disabled-vlak transition-colors duration-150 focus-within:outline-2 focus-within:outline-secondary focus-within:shadow-veld-focus";
+// DATUMVELD-HOOGTE-1 (besluit operator 12-12-2026): de groep zelf draagt de veldhoogte `min-h-11` (border-box, rand
+// inbegrepen), net als `veldstijl`; de delen erin rekken mee zonder eigen minimum. Zo is een groep (Datumveld,
+// Bedragveld, velden met voor- of achtervoegsel) even hoog als Invoerveld en Keuzelijst in plaats van 2 px hoger.
+// Geen `overflow-hidden`: dan kan de kalenderknop van Datumveld 1 px over de rand heen reiken en zo een raakvlak van
+// 44 px hebben (TOEGANKELIJKHEID §2.2) zonder het veld hoger te maken; de voor- en achtervoegsels volgen de hoek zelf.
+// De focusring van de groep hoort bij het invoerveld zelf; een knop in de groep (kalender) toont zijn eigen ring,
+// zodat er nooit twee ringen tegelijk staan (ontwerpreview standaardcomponenten 2, punt 6).
+const groepStijl = "flex min-h-11 w-full items-stretch rounded-md border bg-surface-container-lowest has-[input:disabled]:border-dashed has-[input:disabled]:bg-disabled-vlak transition-colors duration-150 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-secondary has-[input:focus-visible]:shadow-veld-focus";
 const groepInvoer =
-  "min-h-11 min-w-0 flex-1 bg-transparent px-3 text-body-lg text-on-surface placeholder:text-placeholder focus:outline-none disabled:cursor-not-allowed disabled:text-on-disabled";
+  "min-w-0 flex-1 bg-transparent px-3 text-body-lg text-on-surface placeholder:text-placeholder focus:outline-none disabled:cursor-not-allowed disabled:text-on-disabled";
 const groepInvoerCompact =
-  "min-h-11 min-w-0 flex-1 bg-transparent px-2 text-body-md text-on-surface placeholder:text-placeholder focus:outline-none disabled:cursor-not-allowed disabled:text-on-disabled";
+  "min-w-0 flex-1 bg-transparent px-2 text-body-md text-on-surface placeholder:text-placeholder focus:outline-none disabled:cursor-not-allowed disabled:text-on-disabled";
 const groepToevoeging =
-  "inline-flex min-h-11 shrink-0 select-none items-center bg-surface-container px-3 text-body-lg text-on-surface-variant";
+  "inline-flex shrink-0 select-none items-center bg-surface-container px-3 text-body-lg text-on-surface-variant";
 
 // Het voor- of achtervoegsel is een `span`, geen uitgeschakeld `input`: een uitgeschakeld veld wordt
 // overgeslagen door toetsenbord en schermlezers en voegt een formulierbesturing zonder eigen label toe.
@@ -254,13 +261,13 @@ export const Invoerveld = forwardRef<HTMLInputElement, InvoerveldProps>(function
       {groep ? (
         <div data-invoergroep="" data-immersief={immersieVariant} className={`group/veld relative ${groepStijl} ${fout ? "border-2 border-error bg-status-kritiek-vlak" : "border-outline"}`}>
           {voorvoegsel ? (
-            <span className={`${groepToevoeging} border-r border-outline`} aria-hidden={typeof voorvoegsel === "string" ? true : undefined}>
+            <span className={`${groepToevoeging} rounded-l-[inherit] border-r border-outline`} aria-hidden={typeof voorvoegsel === "string" ? true : undefined}>
               {voorvoegsel}
             </span>
           ) : null}
           {invoer}
           {nasuffix ? (
-            <span className={`${groepToevoeging} border-l border-outline`} aria-hidden={typeof nasuffix === "string" ? true : undefined}>
+            <span className={`${groepToevoeging} rounded-r-[inherit] border-l border-outline`} aria-hidden={typeof nasuffix === "string" ? true : undefined}>
               {nasuffix}
             </span>
           ) : null}
@@ -452,7 +459,11 @@ export const Datumveld = forwardRef<HTMLInputElement, DatumveldProps>(function D
       aria-controls={open ? dialoogId : undefined}
       aria-label={gelezen.ok ? `Kies datum uit kalender, gekozen: ${datumVoluit(gelezen.iso)}` : "Kies datum uit kalender"}
       onClick={() => setOpen((o) => !o)}
-      className="-mx-3 grid min-h-11 w-11 place-items-center text-on-surface-variant hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary disabled:cursor-not-allowed"
+      data-kalenderknop=""
+      // Raakvlak 44 px: de knop reikt over de boven- en onderrand van de groep (die zelf 44 px hoog is, rand
+      // inbegrepen), zodat het veld niet hoger wordt: 1 px over de gewone rand, 2 px over de foutrand (`border-2`).
+      data-over-rand={fout ? "2" : "1"}
+      className={`relative -mx-3 ${fout ? "-my-0.5 h-[calc(100%+4px)]" : "-my-px h-[calc(100%+2px)]"} grid min-h-11 w-11 place-items-center rounded-r-[inherit] text-on-surface-variant hover:bg-surface-container-high hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary disabled:cursor-not-allowed`}
     >
       <CalendarDays size={18} aria-hidden="true" />
     </button>

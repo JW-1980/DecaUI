@@ -60,7 +60,10 @@ const ACCENT: Record<Exclude<KaartAccent, "geen">, string> = {
   neutraal: "from-outline to-outline-variant",
 };
 
-/** Kaart (UI-spec §4). Diepte via tint en 1px-rand, geen schaduw (D-8). */
+/**
+ * Kaart (UI-spec §4). Diepte via tint, 1px-rand en de PodiumNext-schaduw: in rust niveau 1, een klikbare kaart bij
+ * aanwijzen of focus niveau 3 (KAARTSCHADUW-1, besluit operator 12-12-2026; vervangt "geen schaduw" D-8).
+ */
 export function Kaart({
   titel,
   niveau = 2,
