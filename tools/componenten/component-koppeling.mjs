@@ -65,7 +65,10 @@ export const koppeling = {
   toestanden: [
     { bestand: c("Toestanden"), exports: ["LegeToestand", "TabelLeeg", "FoutToestand", "Skelet", "Laden"] },
     { bestand: c("LaadSkelet"), exports: ["LaadSkelet"] },
+    { bestand: c("Laadwissel"), exports: ["Laadwissel"] },
   ],
+  // FLYOUT-1: Flyout heeft nog geen eigen catalogussectie met acht immersieve varianten; `menu` is een kandidaat en
+  // kan geen koppeling krijgen. Tot die sectie er is (ontwerpopdracht, zie VOORTGANG.md) staat Flyout hier niet.
   paginakop: [{ bestand: c("Paginakop"), exports: ["Paginakop"] }],
   tabel: [{ bestand: c("Tabel"), exports: ["Tabel", "TabelKop", "TabelRij", "TabelCel", "TabelScroller", "TabelSkelet"] }],
   tabelhulp: [{ bestand: c("Tabelhulp"), exports: ["SorteerKop", "TabelWerkbalk", "TabelGeenResultaat"] }],
@@ -90,6 +93,7 @@ export const koppeling = {
   formuliervoet: [{ bestand: c("Wizard"), exports: ["FormulierVoet"] }],
   dialoog: [{ bestand: c("Dialoog"), exports: ["Dialoog", "useBevestigDialoog", "Afschermlaag"] }],
   deklaag: [{ bestand: c("Deklaag"), exports: ["Deklaag", "deklaagKlassen"] }],
+  werkomgevingwisselaar: [{ bestand: c("Werkomgevingwisselaar"), exports: ["Werkomgevingwisselaar"] }],
   zoekkeuze: [{ bestand: c("Zoekkeuze"), exports: ["Zoekkeuze"] }],
   keuzekaarten: [{ bestand: c("Keuzekaarten"), exports: ["Keuzekaarten"] }],
   "ai-knoppen": [

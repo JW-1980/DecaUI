@@ -36,9 +36,17 @@ test("elke component-id uit de catalogus heeft een paragraaf", () => {
   }
 });
 
+// Uitzondering (besluit operator DECAUI-HERSTEL-1), zoals in catalogus.test.mjs: Deklaag heeft bewust geen immersieve
+// variant.
+const ZONDER_IMMERSIEVE_VARIANT = new Set(["deklaag"]);
+
 test("elke paragraaf noemt acht varianten met titel", () => {
   assert.ok(paragrafen.size > 0);
   for (const [id, tekst] of paragrafen) {
+    if (ZONDER_IMMERSIEVE_VARIANT.has(id)) {
+      assert.match(tekst, /\*\*Varianten \(0\)\.\*\*/, `${id} heeft bewust geen varianten`);
+      continue;
+    }
     assert.match(tekst, /\*\*Varianten \(8\)\.\*\*/, `${id} noemt niet acht varianten`);
     const rijen = tekst.split("\n").filter((r) => /^\| `?[a-z0-9-]+·\d+`? \| /.test(r));
     assert.equal(rijen.length, 8, `${id} heeft ${rijen.length} variantrijen`);

@@ -994,7 +994,6 @@
     "aantalBestanden": 86,
     "voorbeelden": [
       "apps/web/src/paginas/dossier/DossierActies.tsx",
-      "apps/web/src/gemeenschap/ActieKaart.tsx",
       "apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx",
       "packages/ui/src/componenten/Paginering.tsx"
     ],
@@ -1396,7 +1395,6 @@
     "voorbeelden": [
       "apps/web/src/paginas/KasPagina.tsx",
       "apps/web/src/paginas/VasteActivaPagina.tsx",
-      "apps/web/src/gemeenschap/ActieKaart.tsx",
       "apps/mobiel/src/Diagnostiek.tsx"
     ],
     "bestaatEenmalig": null,

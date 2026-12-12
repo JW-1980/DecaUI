@@ -313,7 +313,7 @@ secties.push(
   sectie({
     id: "kaart",
     titel: "Kaart",
-    doel: "Container met een kop, optioneel icoon en acties. Diepte via een tint en 1px-rand, geen schaduw. Padding is een bewuste keuze, niet iets om met className te overschrijven.",
+    doel: "Container met een kop, optioneel icoon en acties. Diepte via een tint, 1px-rand en de rustschaduw van niveau 1; een klikbare kaart tilt bij aanwijzen of focus naar niveau 3 (KAARTSCHADUW-1). Padding is een bewuste keuze, niet iets om met className te overschrijven.",
     props: [
       ["titel", "ReactNode", "Kop van de kaart; zonder titel geen kopregel."],
       ["niveau", "2 | 3", "Kopniveau (h2 of h3)."],
@@ -587,8 +587,8 @@ secties.push(
 secties.push(
   sectie({
     id: "toestanden",
-    titel: "LegeToestand, Skelet, Laden en LaadSkelet",
-    doel: "De vaste toestanden voor een scherm dat nog niets, nog niet alles of niets meer toont. Nooit een witte pagina en nooit een lege tabel zonder uitleg. `LaadSkelet` combineert `Laden` en `Skelet` voor een pagina of kaart.",
+    titel: "LegeToestand, Skelet, Laden, LaadSkelet en Laadwissel",
+    doel: "De vaste toestanden voor een scherm dat nog niets, nog niet alles of niets meer toont. Nooit een witte pagina en nooit een lege tabel zonder uitleg. `LaadSkelet` combineert `Laden` en `Skelet` voor een pagina of kaart; `Laadwissel` (SKELET-OVERGANG-1) wisselt van skelet naar inhoud met `toestanden·4` zonder sprong in de lay-out.",
     props: [
       ["LegeToestand.icoon", "ReactNode", "Decoratief pictogram."],
       ["LegeToestand.titel", "string", "Wat er ontbreekt."],
@@ -598,15 +598,17 @@ secties.push(
       ["Skelet.className", "string", "Afmeting en vorm van het blok."],
       ["Laden.label", "string", "Voor schermlezers, in een `role=\"status\"` zonder `aria-busy` (COMPONENT-LADEN-1); `aria-busy` zet de container die laadt, bijvoorbeeld de `Kaart`."],
       ["LaadSkelet.regels / label", "number / string", "Aantal skeletregels en de voorgelezen tekst."],
+      ["Laadwissel.laden / skelet / regels / label", "boolean / ReactNode / number / string", "Laden toont het skelet met `aria-busy` op de container; daarna vaagt het skelet in 400 ms weg en de inhoud in, in dezelfde rastercel. Met animaties uit direct de eindtoestand."],
     ],
     staten: [
       staat("Lege toestand met actie", `<div class="empty"><div class="empty-icon">▤</div><h4>Nog geen facturen</h4><p class="muted">Maak de eerste factuur aan.</p>${knop("primary", "Factuur maken")}</div>`),
       staat("Lege toestand zonder actie", `<div class="empty"><div class="empty-icon">🔒</div><h4>Geen toegang</h4><p class="muted">Uw rol leest deze administratie niet.</p></div>`),
       staat("Skeletregels", `<div class="skeletons"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton short"></div></div>`),
       staat("LaadSkelet", `<div class="loading" role="status"><span class="spinner" aria-hidden="true"></span> Gegevens laden…</div><div class="skeletons" style="margin-top:8px"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton short"></div></div>`),
+      staat("Laadwissel: skelet en inhoud in één cel", `<div style="display:grid" aria-busy="false"><div class="skeletons" style="grid-area:1/1;opacity:.35" aria-hidden="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton short"></div></div><div style="grid-area:1/1"><p>3 artikelen, waarde € 1.234,56</p></div></div>`, "Tijdens de wissel liggen skelet en inhoud op elkaar; de hoogte blijft gelijk (SKELET-OVERGANG-1)."),
       staat("Laden in een kaart die laadt", `<section class="card" aria-busy="true" aria-label="Mobiele back-ups"><div class="loading" role="status"><span class="spinner" aria-hidden="true"></span> Gegevens laden…</div></section>`, "`aria-busy` op de kaart, niet op de status (COMPONENT-LADEN-1)."),
     ],
-    verbeterpunten: ["Een `TabelLeeg`-rij die dezelfde tekst in een tabel toont.", "Een `fout`-variant die Melding en LegeToestand combineert.", "Een `minHoogte`-prop zodat een laadtoestand niet verspringt."],
+    verbeterpunten: ["Een `TabelLeeg`-rij die dezelfde tekst in een tabel toont.", "Een `fout`-variant die Melding en LegeToestand combineert.", "Een `minHoogte`-prop zodat een laadtoestand niet verspringt.", "Gebouwd 12-12-2026: `Laadwissel` (SKELET-OVERGANG-1), eerste gebruik op Voorraad."],
   }),
 );
 
@@ -1657,8 +1659,8 @@ secties.push(
       ["uitgeschakeld", "boolean", "Knop zichtbaar maar uit."],
     ],
     staten: [
-      staat("Wisselbaar", woKnop(`<span class="muted">Werkomgeving:</span> <strong>Kantoor De Vries</strong> <span class="badge badge-succes">Eigenaar</span> ▾`)),
-      staat("Eén werkomgeving", `<span style="display:inline-flex;align-items:center;gap:8px;min-height:44px"><span class="muted">Werkomgeving:</span> <strong>Kantoor De Vries</strong> <span class="badge badge-succes">Eigenaar</span></span>`),
+      staat("Wisselbaar", woKnop(`<span class="muted">Werkomgeving:</span> <strong>Kantoor De Vries</strong> <span class="badge badge-info">Eigenaar</span> ▾`)),
+      staat("Eén werkomgeving", `<span style="display:inline-flex;align-items:center;gap:8px;min-height:44px"><span class="muted">Werkomgeving:</span> <strong>Kantoor De Vries</strong> <span class="badge badge-info">Eigenaar</span></span>`),
       staat("Laden", `<span role="status" aria-busy="true" class="muted">Werkomgeving laden…</span>`),
       staat("Uitgeschakeld", woKnop(`<span class="muted">Werkomgeving:</span> <strong>Kantoor De Vries</strong> ▾`, ";opacity:.6").replace("<button ", "<button disabled ")),
       staat("Op het podium", `<div style="background:var(--podium-balk, var(--surface-lowest));box-shadow:var(--podium-balk-schaduw, none);border-radius:var(--podium-venster-radius, 12px);padding:8px 12px">${woKnop(`<span class="muted">Werkomgeving:</span> <strong>Bakkerij Jansen B.V.</strong> <span class="badge badge-info">Accountant</span> ▾`)}</div>`),
@@ -1672,7 +1674,7 @@ secties.push(
   sectie({
     id: "tabs",
     titel: "Tabs",
-    doel: "Tablist/tab/tabpanel volgens WAI-ARIA, met roving tabindex en automatische activering met pijl links/rechts, Home en End. Varianten: onderstreept (standaard) en pil.",
+    doel: "Tablist/tab/tabpanel volgens WAI-ARIA, met roving tabindex en automatische activering met pijl links/rechts, Home en End. Varianten: onderstreept (standaard) en pil. Op smalle breedte scrollt de lijst zijwaarts, scrollt de actieve tab in beeld met de buurtab deels zichtbaar en vervaagt de rand aan de kant waar nog tabs staan (TABS-SMAL-1).",
     props: [
       ["label", "string", "Toegankelijke naam van de tablijst."],
       ["tabs", "{ id, label, inhoud, icoon?, uitgeschakeld? }[]", "Uitgeschakelde tabs worden overgeslagen."],
@@ -1811,6 +1813,7 @@ secties.push(
       ["Afbeelding verhouding='vrij'", "'vrij'", "Geen kader of vaste verhouding (QR-code, schermafbeelding)."],
       ["Veldgroep ref / tabIndex / aria-describedby", "Ref<HTMLFieldSetElement> / number / string", "Met een ref een focusdoel (tabIndex -1)."],
       ["Bestandskiezer sleepgebied", "boolean | { tekst, loslaatTekst }", "Sleepgebied om de knop; de knop blijft de toetsenbordbediening."],
+      ["Bestandskiezer label / hulptekst", "string / ReactNode", "Zichtbaar label dat de groep rond de kiezer benoemt en hulptekst via aria-describedby (BESTANDSKIEZER-LABEL-1)."],
       ["Zoekveld autoFocus / onKlaar", "boolean / (waarde) => void", "Klaar bij Enter en bij verlaten."],
       ["Knop variant='tegel' / gestippeld", "'tegel' / boolean", "Pictogram boven de tekst; gestippeld voor uploaden."],
       ["Kleurveld standaard / waarde null", "string / string | null", "Markering ‘Standaard’ of een herstelknop."],

@@ -27,6 +27,7 @@ uit `keuze.json`; `immersief={false}` blijft statisch, en een accent of andere v
 | toestanden | Skelet naar inhoud | `toestanden·4` | gebouwd (partij 2), zonder overvloeien in de inhoud (zie VOORTGANG) |
 | tabel | Rij en kolom lichten op | `tabel·4` | gebouwd (partij 2) |
 | dialoog | Schalen vanuit de knop | `dialoog·1` | gebouwd (partij 2), alleen het gecentreerde venster |
+| werkomgevingwisselaar | Rustige reactie op aanwijzen | `werkomgevingwisselaar·1` | gebouwd (IMMERSIEF-WISSELAAR-1): bij aanwijzen kleurt het vlak iets op; bij aanwijzen of focus wordt de rand sterker en kleurt de pijl primair; indrukken zakt 1 px (kleuren direct; alleen pijl 2 px omlaag en indrukken met `transform`, `--anim-snel`); alleen op de wisselbare knop. Accent *Naam vloeit over na wisselen* (`·2`) is niet gebouwd. Harnas: `apps/web/e2e/harnas/immersief-wisselaar.html` (ook in de budgettoets); schermafbeeldingen: `design/podium-next/immersief-wisselaar-1/` |
 
 ### Extra varianten op aanvraag (IMMERSIEF-STANDAARD-2)
 

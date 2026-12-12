@@ -8467,6 +8467,55 @@
           "sterkte": "geen"
         }
       }
+    },
+    "werkomgevingwisselaar": {
+      "standaard": "Rustige reactie op aanwijzen",
+      "accent": "Naam vloeit over na wisselen",
+      "reden": "De knop staat op elk scherm in de bovenbalk en wordt vaak gezien (budgetregel 10). Bij aanwijzen kleurt het vlak iets op; bij aanwijzen of focus wordt de rand sterker en kleurt de pijl primair; indrukken zakt 1 px. Kleuren wisselen direct; alleen de pijl (2 px naar het wisselscherm) en het indrukken bewegen, met transform, zoals de familie Aanwijzen en indrukken; niets beweegt vanzelf. Het accent is voor het moment van wisselen zelf: de nieuwe naam komt op dezelfde plek binnen, zodat zichtbaar is dat de werkomgeving echt veranderde.",
+      "gelijktrekken": "Het wisselscherm (WerkomgevingWisselenDialoog) gebruikt Dialoog en groeit daarmee al uit zijn knop (dialoog·1); het laden met een skelet vraagt een wijziging van de laadtoestand van het component.",
+      "varianten": {
+        "Rustige reactie op aanwijzen": {
+          "familie": "aanwijzen",
+          "rol": "functioneel",
+          "sterkte": "subtiel"
+        },
+        "Naam vloeit over na wisselen": {
+          "familie": "toestand",
+          "rol": "functioneel",
+          "sterkte": "subtiel"
+        },
+        "Wisselscherm groeit uit de knop": {
+          "familie": "overlay",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Laden in de maat van de naam": {
+          "familie": "bezig",
+          "rol": "functioneel",
+          "sterkte": "subtiel"
+        },
+        "Optillen op het podium": {
+          "familie": "optillen",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Volledige naam bij aanwijzen": {
+          "familie": "invoerhulp",
+          "rol": "functioneel",
+          "sterkte": "subtiel"
+        },
+        "Markering glijdt naar de gekozen werkomgeving": {
+          "familie": "actieve-plek",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Lichtvlek die de aanwijzer volgt": {
+          "familie": "sfeer",
+          "rol": "decoratief",
+          "sterkte": "duidelijk",
+          "let_op": "een effect dat de aanwijzer volgt is in de animatie-inventaris afgewezen (ANIMATIES-FO §7.1 #25)"
+        }
+      }
     }
   }
 }
