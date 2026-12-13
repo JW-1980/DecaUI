@@ -1,4 +1,4 @@
-import { autoUpdate, flip, offset, shift, size, useFloating, type Placement } from "@floating-ui/react-dom";
+import { autoUpdate, flip, offset, shift, size, useFloating, type Middleware, type Placement } from "@floating-ui/react-dom";
 import { useEffect, useLayoutEffect, useRef, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { verplaatsFocusVanafAnker, zichtbaarFocusbaar } from "../useFocusTrap";
@@ -46,12 +46,50 @@ export interface FlyoutProps {
   sluitBijFocusWeg?: boolean;
   /** Toetsen binnen de flyout (bijv. pijlnavigatie); Escape handelt de flyout zelf af. */
   onKeyDown?: (event: ReactKeyboardEvent<HTMLDivElement>) => void;
-  /** Immersieve variant; standaard `menu·1` *Ontvouwen vanuit de knop*. `false` is statisch. */
+  /**
+   * Immersieve variant; standaard `flyout·1` *Ontvouwen vanuit de knop*. `"flyout·3"` is het accent *Rand aan de kant
+   * van de opener*: een primaire rand ter hoogte (of breedte) van de opener, die naar de knop wijst (een opener in een
+   * rij gelijke knoppen). `false` is statisch.
+   */
   immersief?: ImmersiefOptie;
   className?: string;
   "data-testid"?: string;
   children: ReactNode;
 }
+
+/**
+ * Alleen uiterlijk (FLYOUT-CATALOGUS-1, accent `flyout·3`): zet op de flyout waar de opener ligt, langs de kant van de
+ * opener, als `--flyout-anker-start` (afstand vanaf de boven- of linkerrand van de flyout) en `--flyout-anker-maat`
+ * (hoogte of breedte van de opener), zodat de rand van het accent naar de knop wijst. De rand blijft buiten de afgeronde
+ * hoeken van de flyout (de hoekstraal uit de berekende stijl), zodat zijn begin recht en volledig zichtbaar is; wat van
+ * de opener in een hoek valt, wordt ingekort. `--flyout-anker-start` telt vanaf de binnenkant van de rand van de flyout,
+ * zoals `top`/`left` van `::before`. Staat als laatste middleware, dus na `shift`, met de definitieve positie.
+ * Verandert de plaatsing niet.
+ */
+const ankerPlek: Middleware = {
+  name: "ankerPlek",
+  fn({ x, y, rects, elements, placement }) {
+    const zijkant = placement.startsWith("left") || placement.startsWith("right");
+    const grootte = zijkant ? rects.floating.height : rects.floating.width;
+    const opener = zijkant ? rects.reference.height : rects.reference.width;
+    const start = zijkant ? rects.reference.y - y : rects.reference.x - x;
+    const straal = Math.min(grootte / 2, parseFloat(getComputedStyle(elements.floating).borderTopLeftRadius) || 0);
+    const binnen = (w: number) => Math.min(grootte - straal, Math.max(straal, w));
+    let begin = binnen(start);
+    let eind = binnen(start + opener);
+    // Valt de opener (bijna) helemaal in een hoek of naast de flyout, dan staat de rand zo dicht mogelijk bij hem.
+    const vol = Math.max(0, Math.min(opener, grootte - 2 * straal));
+    if (eind - begin < Math.min(12, vol)) {
+      begin = Math.min(grootte - straal - vol, Math.max(straal, start));
+      eind = begin + vol;
+    }
+    // `begin` telt vanaf de buitenrand (border-box), `top`/`left` van ::before vanaf de binnenkant van de rand.
+    const rand = zijkant ? elements.floating.clientTop : elements.floating.clientLeft;
+    elements.floating.style.setProperty("--flyout-anker-start", `${Math.round(begin - rand)}px`);
+    elements.floating.style.setProperty("--flyout-anker-maat", `${Math.round(eind - begin)}px`);
+    return {};
+  },
+};
 
 /** Props voor de opener van een `Flyout` (disclosure-patroon): geen `aria-haspopup`, want de flyout is geen menu of dialoog. */
 export function flyoutOpenerProps(open: boolean, id: string): { "aria-expanded": boolean; "aria-controls": string | undefined } {
@@ -67,8 +105,10 @@ export function flyoutOpenerProps(open: boolean, id: string): { "aria-expanded":
  * zonder focus te verplaatsen. Bij openen gaat de focus naar het actieve of eerste item (`focusBijOpenen`). De
  * tabvolgorde is opener → items → element na de opener: Tab op de opener gaat de flyout in, Shift+Tab op het eerste
  * item terug naar de opener, Tab op het laatste item sluit en gaat verder na de opener (WCAG 2.4.3).
- * Beweging: de immersieve standaard van `menu`, *Ontvouwen vanuit de knop* (`menu·1`): 200 ms schaal en doorzichtigheid
- * vanuit de kant van de opener, schaduw van niveau 3; met animaties uit direct de eindtoestand.
+ * Beweging: de immersieve standaard *Ontvouwen vanuit de knop* (`flyout·1`, afgeleid van `menu·1`; catalogus
+ * `tools/componenten/immersief/extra/flyout.mjs`): 200 ms schaal en doorzichtigheid vanuit de kant van de opener,
+ * schaduw van niveau 3. Accent `flyout·3`: daarnaast een primaire rand aan de kant van de opener. Met animaties uit
+ * direct de eindtoestand.
  */
 export function Flyout({
   open,
@@ -90,7 +130,7 @@ export function Flyout({
   "data-testid": testId,
   children,
 }: FlyoutProps) {
-  const immersieVariant = useImmersieVariant("menu", immersief);
+  const immersieVariant = useImmersieVariant("flyout", immersief);
   const flyoutRef = useRef<HTMLDivElement | null>(null);
   const onSluitRef = useRef(onSluit);
   useLayoutEffect(() => {
@@ -110,7 +150,7 @@ export function Flyout({
     open,
     placement: plaatsing,
     strategy: "fixed",
-    // top/left in plaats van transform: de ontvouwbeweging (`menu·1`) animeert transform zelf.
+    // top/left in plaats van transform: de ontvouwbeweging (`flyout·1`) animeert transform zelf.
     transform: false,
     whileElementsMounted: autoUpdate,
     // Volgorde: eerst de hoogte begrenzen op de ruimte vanaf de opener (de bovenkant blijft bij de opener), en pas
@@ -126,6 +166,7 @@ export function Flyout({
         },
       }),
       shift({ padding: { top: bovenmarge, left: 8, right: 8, bottom: ondermarge } }),
+      ankerPlek,
     ],
   });
 

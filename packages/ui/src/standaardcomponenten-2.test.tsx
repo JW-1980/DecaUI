@@ -8,6 +8,7 @@ import { bewaarAnimatieVoorkeur, herlaadAnimatieVoorkeur, pasAnimatieVoorkeurToe
 import { AiToverknop, herstelAiGlinster } from "./componenten/AiToverknop";
 import { Bestandskiezer } from "./componenten/Bestandskiezer";
 import { Flyout, flyoutOpenerProps } from "./componenten/Flyout";
+import { immersieRolVoor, standaardImmersieVariant } from "./animaties/immersie";
 import { Datumveld, Invoerveld } from "./componenten/Invoer";
 import { Kaart } from "./componenten/Kaart";
 import { Laadwissel, LAADWISSEL_DUUR_MS } from "./componenten/Laadwissel";
@@ -204,7 +205,8 @@ describe("FLYOUT-1 Flyout", () => {
     expect(opener).toHaveAttribute("aria-expanded", "true");
     expect(opener).toHaveAttribute("aria-controls", "proef-flyout");
     expect(screen.queryByRole("dialog")).toBeNull();
-    expect(flyout).toHaveAttribute("data-immersief", "menu·1");
+    expect(flyout).toHaveAttribute("data-immersief", "flyout·1");
+    expect(flyout).toHaveAttribute("data-im-rol", "ondersteunend");
     expect(flyout.style.position).toBe("fixed");
     expect(flyout.style.transform).toBe("");
     expect(within(flyout).getByRole("link", { name: "Kas" })).toBeInTheDocument();
@@ -335,9 +337,138 @@ describe("FLYOUT-1 Flyout", () => {
       </Flyout>,
     );
     expect(screen.getByRole("group", { name: "Stil" })).not.toHaveAttribute("data-immersief");
-    const decl = regel(css, '[data-flyout][data-immersief="menu·1"]');
+    const decl = regel(css, '[data-flyout][data-immersief="flyout·1"]');
     expect(decl).toContain("200ms");
     expect(decl).toContain("--pn-schaduw-3");
+  });
+
+  it("standaard en accent komen uit keuze.json (FLYOUT-CATALOGUS-1)", () => {
+    const keuze = JSON.parse(readFileSync(resolve(__dirname, "../../../tools/componenten/immersief/keuze.json"), "utf8")) as {
+      componenten: Record<string, { standaard: string; accent: string | null; varianten: Record<string, { rol: string; let_op?: string }> }>;
+    };
+    const flyout = keuze.componenten.flyout;
+    if (!flyout) throw new Error("keuze.json mist het component flyout");
+    const titels = Object.keys(flyout.varianten);
+    expect(titels).toHaveLength(8);
+    expect(titels.indexOf(flyout.standaard)).toBe(0);
+    expect(titels.indexOf(flyout.accent ?? "")).toBe(2);
+    expect(standaardImmersieVariant("flyout")).toBe("flyout·1");
+    expect(immersieRolVoor("flyout·3")).toBe("ondersteunend");
+    // Het accent en de standaard worden overgenomen; geen van beide draagt "niet overnemen".
+    expect(flyout.varianten[flyout.standaard]?.let_op).toBeUndefined();
+    expect(flyout.varianten[flyout.accent ?? ""]?.let_op).toBeUndefined();
+  });
+
+  it("zet het accent flyout·3 met rol en een rand aan de kant van de opener", () => {
+    const knop = { current: document.createElement("button") };
+    render(
+      <Flyout open onSluit={() => {}} ankerRef={knop} id="f3" label="Accent" immersief="flyout·3">
+        <a href="#/kas">Kas</a>
+      </Flyout>,
+    );
+    const groep = screen.getByRole("group", { name: "Accent" });
+    expect(groep).toHaveAttribute("data-immersief", "flyout·3");
+    expect(groep).toHaveAttribute("data-im-rol", "ondersteunend");
+    const venster = regel(css, '[data-flyout][data-immersief="flyout·3"]');
+    expect(venster).toContain("anim-flyout-ontvouw 200ms");
+    expect(venster).not.toMatch(/infinite/);
+    const rand = regel(css, '[data-flyout][data-immersief="flyout·3"]::before');
+    expect(rand).toContain("width: 3px");
+    expect(rand).toContain("var(--color-primary)");
+    expect(rand).toContain("anim-rand-groei 200ms 80ms");
+    expect(rand).not.toMatch(/infinite/);
+    // De kant volgt de plaatsing van Floating UI.
+    expect(regel(css, '[data-flyout][data-immersief="flyout·3"][data-plaatsing^="left"]::before')).toContain("right: 0");
+    expect(regel(css, '[data-flyout][data-immersief="flyout·3"]:is([data-plaatsing^="bottom"], [data-plaatsing^="top"])::before')).toContain("anim-rand-groei-x");
+  });
+
+  /**
+   * Rendert het accent met een opener van 40 px hoog op `openerY` en een flyout van 256 x 300 px. jsdom heeft geen
+   * vensterhoogte, dus `shift` schuift de flyout omhoog tot de bovenmarge (y = 12). `hoek` zet een hoekstraal op de
+   * flyout via een stijlblad (jsdom berekent die stijl). Geeft start en maat van de rand terug.
+   */
+  async function ankerVan(openerY: number, hoek?: string, { opener = 40, flyout = 300 } = {}): Promise<{ start: string; maat: string; top: string }> {
+    const rechthoek = (x: number, y: number, width: number, height: number) =>
+      ({ x, y, left: x, top: y, width, height, right: x + width, bottom: y + height, toJSON: () => ({}) }) as DOMRect;
+    const knopEl = document.createElement("button");
+    document.body.appendChild(knopEl);
+    const stijl = document.createElement("style");
+    if (hoek) stijl.textContent = `[data-flyout] { border-top-left-radius: ${hoek}; }`;
+    document.head.appendChild(stijl);
+    const spion = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      return this === knopEl ? rechthoek(12, openerY, 40, opener) : rechthoek(0, 0, 256, flyout);
+    });
+    // Floating UI meet de flyout met offsetWidth/offsetHeight; jsdom geeft daar 0.
+    const hoogte = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(function (this: HTMLElement) {
+      return this === knopEl ? opener : flyout;
+    });
+    const breedte = vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(function (this: HTMLElement) {
+      return this === knopEl ? 40 : 256;
+    });
+    try {
+      const knop = { current: knopEl };
+      const { unmount } = render(
+        <Flyout open onSluit={() => {}} ankerRef={knop} id="f4" label="Anker" immersief="flyout·3">
+          <a href="#/kas">Kas</a>
+        </Flyout>,
+      );
+      const groep = screen.getByRole("group", { name: "Anker" });
+      await vi.waitFor(() => expect(groep.style.getPropertyValue("--flyout-anker-maat")).not.toBe(""));
+      const uit = { start: groep.style.getPropertyValue("--flyout-anker-start"), maat: groep.style.getPropertyValue("--flyout-anker-maat"), top: groep.style.top };
+      unmount();
+      return uit;
+    } finally {
+      spion.mockRestore();
+      hoogte.mockRestore();
+      breedte.mockRestore();
+      knopEl.remove();
+      stijl.remove();
+    }
+  }
+
+  it("zet de plek van de opener op de flyout, zodat de rand van het accent naar de knop wijst (F4)", async () => {
+    // Opener op y = 150, flyout op y = 12: de rand staat 138 px onder de bovenkant, 40 px lang, naast de knop.
+    expect(await ankerVan(150)).toEqual({ start: "138px", maat: "40px", top: "12px" });
+  });
+
+  it("houdt de rand van het accent buiten de afgeronde hoek van de flyout (N2)", async () => {
+    // Opener gelijk met de bovenkant van de flyout (y = 12) en een hoekstraal van 16 px: de rand begint op 16 px en
+    // eindigt bij de onderkant van de opener (40 px), dus 24 px lang en volledig recht zichtbaar.
+    expect(await ankerVan(12, "16px")).toEqual({ start: "16px", maat: "24px", top: "12px" });
+    // Zonder hoekstraal volgt de rand de opener precies.
+    expect(await ankerVan(12)).toEqual({ start: "0px", maat: "40px", top: "12px" });
+    // Ver van de hoek verandert de hoekstraal niets.
+    expect(await ankerVan(150, "16px")).toEqual({ start: "138px", maat: "40px", top: "12px" });
+  });
+
+  // R3-1: de terugval van ankerPlek. Zonder terugval bleef bij een opener van 20 px half in de hoek (straal 16) maar
+  // 16 tot 20 px over (4 px), en lag de rand bij een opener onder de flyout op de onderste hoek met 0 px.
+  it.each([
+    ["opener van 20 px half in de hoek", 12, { opener: 20 }, { start: "16px", maat: "20px", top: "12px" }],
+    ["opener onder de flyout (op 320 px van 300 px)", 332, {}, { start: "244px", maat: "40px", top: "12px" }],
+    ["opener boven de flyout (geschoven, 40 px erboven)", -28, {}, { start: "16px", maat: "40px", top: "12px" }],
+  ] as const)("zet de rand zo dicht mogelijk bij de opener: %s (R3-1)", async (_naam, openerY, maten, verwacht) => {
+    expect(await ankerVan(openerY, "16px", maten)).toEqual(verwacht);
+  });
+
+  it("geeft een rand van 0 px als de flyout lager is dan twee hoekstralen (R3-1)", async () => {
+    // Flyout van 20 px met straal 16: de straal telt hoogstens voor de halve hoogte, er is geen recht stuk over.
+    expect(await ankerVan(12, "16px", { flyout: 20 })).toEqual({ start: "10px", maat: "0px", top: "12px" });
+  });
+
+  it("beperkt de rand van het accent tot de opener en laat hem groeien zoals de flyout (F4, F7)", () => {
+    const rand = regel(css, '[data-flyout][data-immersief="flyout·3"]::before');
+    expect(rand).toContain("top: var(--flyout-anker-start");
+    expect(rand).toContain("height: var(--flyout-anker-maat");
+    expect(rand).toContain("max-height: 100%");
+    expect(rand).toContain("transform-origin: top");
+    const horizontaal = regel(css, '[data-flyout][data-immersief="flyout·3"]:is([data-plaatsing^="bottom"], [data-plaatsing^="top"])::before');
+    expect(horizontaal).toContain("left: var(--flyout-anker-start");
+    expect(horizontaal).toContain("width: var(--flyout-anker-maat");
+    expect(horizontaal).toContain("transform-origin: left");
+    // Bij `*-end` groeit de flyout van onder of rechts; de rand groeit dezelfde kant op.
+    expect(regel(css, '[data-flyout][data-immersief="flyout·3"]:is([data-plaatsing^="left"], [data-plaatsing^="right"])[data-plaatsing$="-end"]::before')).toContain("transform-origin: bottom");
+    expect(regel(css, '[data-flyout][data-immersief="flyout·3"]:is([data-plaatsing^="bottom"], [data-plaatsing^="top"])[data-plaatsing$="-end"]::before')).toContain("transform-origin: right");
   });
 });
 

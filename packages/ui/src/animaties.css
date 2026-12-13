@@ -691,10 +691,10 @@
     to { opacity: 1; transform: none; }
   }
 
-  /* Menu `menu·1` Ontvouwen vanuit de knop (nieuw/menu.mjs), voor `Flyout` (FLYOUT-1): het venster groeit in 200 ms
-     uit de kant van zijn opener (transform-origin uit `Flyout`) met de schaduw van niveau 3 (gelijktrekken: 280 ms
-     wordt 200 ms); eenmalig, alleen transform en opacity. */
-  [data-flyout][data-immersief="menu·1"] {
+  /* Flyout `flyout·1` Ontvouwen vanuit de knop (extra/flyout.mjs, afgeleid van `menu·1`; FLYOUT-1): het venster groeit
+     in 200 ms uit de kant van zijn opener (transform-origin uit `Flyout`) met de schaduw van niveau 3 (gelijktrekken:
+     280 ms wordt 200 ms); eenmalig, alleen transform en opacity. */
+  [data-flyout][data-immersief="flyout·1"] {
     animation: anim-flyout-ontvouw 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
     box-shadow: var(--pn-schaduw-3, 0 12px 28px var(--immersie-schaduw));
   }
@@ -812,6 +812,60 @@
   }
   .anim-dialoog[data-immersief="dialoog·3"][data-state="open"] {
     animation: anim-dialoog-uit-knop 280ms cubic-bezier(0.2, 1.2, 0.4, 1) both;
+  }
+
+  /* Flyout `flyout·3` Rand aan de kant van de opener (extra/flyout.mjs, accent; FLYOUT-CATALOGUS-1): ontvouwen zoals
+     `flyout·1`, en aan de kant van de opener groeit een primaire rand van 3 px ter hoogte (of breedte) van de opener
+     (200 ms, 80 ms na het openen, alleen transform), zodat hij naar de knop wijst. Plek en maat zet `Flyout` als
+     `--flyout-anker-start` en `--flyout-anker-maat`, buiten de afgeronde hoeken van de flyout; de kant volgt `data-plaatsing`, de groeirichting die van de
+     flyout (bij `*-end` van onder of rechts). Voor een opener in een rij gelijke knoppen. */
+  [data-flyout][data-immersief="flyout·3"] {
+    animation: anim-flyout-ontvouw 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    box-shadow: var(--pn-schaduw-3, 0 12px 28px var(--immersie-schaduw));
+  }
+  [data-flyout][data-immersief="flyout·3"]::before {
+    content: "";
+    position: absolute;
+    z-index: 20;
+    top: var(--flyout-anker-start, 0px);
+    left: 0;
+    width: 3px;
+    height: var(--flyout-anker-maat, 44px);
+    max-height: 100%;
+    border-radius: 0 9999px 9999px 0;
+    background-color: var(--color-primary);
+    transform-origin: top;
+    animation: anim-rand-groei 200ms 80ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    pointer-events: none;
+  }
+  [data-flyout][data-immersief="flyout·3"][data-plaatsing^="left"]::before {
+    left: auto;
+    right: 0;
+    border-radius: 9999px 0 0 9999px;
+  }
+  [data-flyout][data-immersief="flyout·3"]:is([data-plaatsing^="left"], [data-plaatsing^="right"])[data-plaatsing$="-end"]::before {
+    transform-origin: bottom;
+  }
+  [data-flyout][data-immersief="flyout·3"]:is([data-plaatsing^="bottom"], [data-plaatsing^="top"])::before {
+    top: 0;
+    left: var(--flyout-anker-start, 0px);
+    width: var(--flyout-anker-maat, 44px);
+    max-width: 100%;
+    height: 3px;
+    border-radius: 0 0 9999px 9999px;
+    transform-origin: left;
+    animation-name: anim-rand-groei-x;
+  }
+  [data-flyout][data-immersief="flyout·3"][data-plaatsing^="top"]::before {
+    top: auto;
+    bottom: 0;
+    border-radius: 9999px 9999px 0 0;
+  }
+  [data-flyout][data-immersief="flyout·3"]:is([data-plaatsing^="bottom"], [data-plaatsing^="top"])[data-plaatsing$="-end"]::before {
+    transform-origin: right;
+  }
+  @keyframes anim-rand-groei-x {
+    from { transform: scaleX(0); }
   }
 
   html.animaties-uit button[data-immersief^="knop·"]:hover,
