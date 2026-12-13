@@ -28,6 +28,7 @@ uit `keuze.json`; `immersief={false}` blijft statisch, en een accent of andere v
 | tabel | Rij en kolom lichten op | `tabel·4` | gebouwd (partij 2) |
 | dialoog | Schalen vanuit de knop | `dialoog·1` | gebouwd (partij 2), alleen het gecentreerde venster |
 | werkomgevingwisselaar | Rustige reactie op aanwijzen | `werkomgevingwisselaar·1` | gebouwd (IMMERSIEF-WISSELAAR-1): bij aanwijzen kleurt het vlak iets op; bij aanwijzen of focus wordt de rand sterker en kleurt de pijl primair; indrukken zakt 1 px (kleuren direct; alleen pijl 2 px omlaag en indrukken met `transform`, `--anim-snel`); alleen op de wisselbare knop. Accent *Naam vloeit over na wisselen* (`·2`) is niet gebouwd. Harnas: `apps/web/e2e/harnas/immersief-wisselaar.html` (ook in de budgettoets); schermafbeeldingen: `design/podium-next/immersief-wisselaar-1/` |
+| flyout | Ontvouwen vanuit de knop | `flyout·1` | gebouwd (FLYOUT-1; FLYOUT-CATALOGUS-1): 200 ms schaal en invagen vanuit de kant van de opener, schaduw niveau 3 (voorheen onder de code `menu·1`). Accent *Rand aan de kant van de opener* (`flyout·3`, een primaire rand ter hoogte van de opener) is gebouwd en alleen te kiezen met `immersief="flyout·3"`; ·2, ·4 en ·6 zijn `ONTWERP`, ·5, ·7 en ·8 *Niet overnemen*. Harnas: `apps/web/e2e/harnas/immersief-flyout.html` (zoals de ingeklapte hoofdnavigatie: kop met telling, schuifhint met `?lang=1`, `?plaatsing=right-start|left-start|bottom-start`; ook in de budgettoets); schermafbeeldingen: `design/podium-next/flyout-catalogus-1/` |
 
 ### Extra varianten op aanvraag (IMMERSIEF-STANDAARD-2)
 

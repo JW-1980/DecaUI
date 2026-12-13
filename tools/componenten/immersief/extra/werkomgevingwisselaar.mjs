@@ -250,7 +250,7 @@ export const varianten = [
   variant(
     "Wisselscherm groeit uit de knop",
     w(balk(knop("v3", { attr: ` aria-expanded="false" aria-controls="${p}v3-paneel"` })) + `<div class="${p}achter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>` + lijst("v3"), `${p}v3w`),
-    "Klik of Enter laat het wisselscherm uit de knop groeien (schaal 96 % naar 100 % en invagen, 220 ms) en de pijl draait mee; een keuze of Esc sluit het en zet de focus terug op de knop. In het product is het wisselscherm een Dialoog, die al uit zijn knop groeit (`dialoog·1`); deze variant laat zien hoe dat samen oogt.",
+    "Klik of Enter laat het wisselscherm uit de knop groeien (schaal 96\u00a0% naar 100\u00a0% en invagen, 220 ms) en de pijl draait mee; een keuze of Esc sluit het en zet de focus terug op de knop. In het product is het wisselscherm een Dialoog, die al uit zijn knop groeit (`dialoog·1`); deze variant laat zien hoe dat samen oogt.",
   ),
   variant(
     "Laden in de maat van de naam",

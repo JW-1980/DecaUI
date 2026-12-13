@@ -4253,6 +4253,57 @@
         }
       }
     },
+    "flyout": {
+      "standaard": "Ontvouwen vanuit de knop",
+      "accent": "Rand aan de kant van de opener",
+      "reden": "De flyout groeit uit de kant van zijn opener (familie overlay), zoals de standaard van Menu (`menu·1`); hij wordt vele keren per dag geopend, dus hoogstens subtiel (budgetregel 10) en alleen bij openen (regel 2). Het accent is voor een opener in een rij gelijke knoppen, zoals de ingeklapte zijbalk: de rand aan de kant van de opener, ter hoogte van die knop, laat zien bij welke knop de groep hoort.",
+      "gelijktrekken": "Duur van `menu·1` (280 ms) wordt 200 ms en de schaduw is niveau 3 (`--pn-schaduw-3`), zoals `Flyout` al doet. Het gestaffelde binnenkomen van de items uit `menu·1` vervalt (zie variant 5).",
+      "varianten": {
+        "Ontvouwen vanuit de knop": {
+          "familie": "overlay",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Glijdende markering": {
+          "familie": "actieve-plek",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Rand aan de kant van de opener": {
+          "familie": "overlay",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Schuift uit de zijbalk": {
+          "familie": "overlay",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Items komen na elkaar binnen": {
+          "familie": "inhoud-verschijnt",
+          "rol": "ondersteunend",
+          "sterkte": "duidelijk",
+          "let_op": "een element dat vele keren per dag opent krijgt hoogstens subtiele beweging (budgetregel 10), en items die elk 30 ms later binnenkomen duren bij meer dan vijf items langer dan 300 ms, de bovengrens voor een overlay (budgetregel 6)"
+        },
+        "Sluiten krimpt terug naar de knop": {
+          "familie": "overlay",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Telefoon: blad van onderen": {
+          "familie": "overlay",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel",
+          "let_op": "onder 1024 px opent Meer in de onderbalk de zijbalk als uitschuifpaneel en is er geen ingeklapte zijbalk (besluit PODIUMNEXT-BREEKPUNT-1); een blad met sluier is een modaal venster en hoort bij `Dialoog` (variant lade), niet bij de niet-modale flyout"
+        },
+        "Glazen paneel met lichtrand": {
+          "familie": "sfeer",
+          "rol": "decoratief",
+          "sterkte": "duidelijk",
+          "let_op": "decoratief op een navigatie-element dat vele keren per dag opent (budgetregels 3 en 10), en de leesbaarheid van tekst op doorschijnend glas hangt af van wat erachter ligt (contrast WCAG 2.1 AA niet te garanderen)"
+        }
+      }
+    },
     "onbekend-waarde": {
       "standaard": "Waarom-uitklap",
       "accent": null,

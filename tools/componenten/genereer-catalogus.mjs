@@ -110,9 +110,20 @@ const kiezer = themakiezer(
   leesThemaNamen(readFileSync(resolve(hier, "..", "..", "packages", "weergave", "src", "index.ts"), "utf8")),
   leesThemas(tokensCss).themas.map((t) => t.id),
 );
+// Schuifhint van de staat Flyout "Lang, met schuifhint": zoals GroepFlyout staat het verloop er alleen zolang onder de
+// lijst nog items zijn (FLYOUT-CATALOGUS-1, ontwerpreview ronde 2, N5).
+const flyoutSchuifhintJs = `(() => {
+  const werkBij = (lijst) => {
+    const hint = lijst.parentElement && lijst.parentElement.querySelector(".flyout-schuifhint");
+    if (hint) hint.hidden = !(lijst.scrollHeight > lijst.clientHeight + 2 && lijst.scrollTop + lijst.clientHeight < lijst.scrollHeight - 2);
+  };
+  document.addEventListener("scroll", (e) => { if (e.target instanceof Element && e.target.matches("[data-flyout-schuiflijst]")) werkBij(e.target); }, true);
+  const alles = () => document.querySelectorAll("[data-flyout-schuiflijst]").forEach(werkBij);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", alles); else alles();
+})();`;
 // Elke module krijgt een eigen <script>: een fout in de ene module zet de andere niet stil.
 const immersiefScripts = [
-  ...[kiezer.js, schakelaar.js, basisJs].map((js) => ({ id: null, js })),
+  ...[kiezer.js, schakelaar.js, basisJs, flyoutSchuifhintJs].map((js) => ({ id: null, js })),
   ...moduleVoorId.map(({ id, m }) => ({ id, js: m.js ?? "" })),
 ]
   .filter(({ js }) => js.trim() !== "")
@@ -1669,6 +1680,56 @@ secties.push(
   }),
 );
 
+// 39c. Flyout (besluit operator FLYOUT-1, 12-12-2026)
+// Kop zoals GroepFlyout: titel label-sm (.6875rem / .875rem) vet in hoofdletters met tracking-wider (.05em) en de
+// telling als pil zonder rand (rounded-full, surface-container-low, px-2 py-0.5, label-sm semibold, .02em); px-4 py-3.
+const flyoutKop = (titel, telling) =>
+  `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1px solid var(--outline-variant)"><p id="flyout-kop-${telling}" style="margin:0;font-size:.6875rem;line-height:.875rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--on-surface-variant)">${titel}</p><span aria-hidden="true" style="flex:none;border-radius:9999px;background:var(--surface-low);padding:2px 8px;font-size:.6875rem;line-height:.875rem;letter-spacing:.02em;font-weight:600;color:var(--on-surface-variant)">${telling}</span></div>`;
+// Het venster zoals GroepFlyout: vaste kop met telling, een schuiflijst en (lang) de schuifhint onderaan; schaduw van
+// niveau 3 zoals `Flyout` (`--pn-schaduw-3`, met terugval).
+const flyoutVenster = (inhoud, telling, { hoogte = "", schuifhint = false, id = "", titel = "Boekhouding", breedte = "min(100%,240px)", voet = "" } = {}) =>
+  `<div${id ? ` id="${id}"` : ""} role="group" aria-labelledby="flyout-kop-${telling}" style="position:relative;display:flex;flex-direction:column;width:${breedte};max-width:100%;overflow:hidden;border:1px solid var(--outline-variant);border-radius:16px;background:var(--surface-lowest);box-shadow:var(--pn-schaduw-3, 0 12px 28px var(--immersie-schaduw))${hoogte ? `;max-height:${hoogte}` : ""}">${flyoutKop(titel, telling)}<div style="position:relative;display:flex;min-height:0;flex:1;flex-direction:column"><div${schuifhint ? " data-flyout-schuiflijst" : ""} style="min-height:0;flex:1;overflow-y:auto"><ul style="display:grid;gap:2px;margin:0;padding:8px;list-style:none">${inhoud}</ul></div>${schuifhint ? `<div aria-hidden="true" class="flyout-schuifhint"></div>` : ""}</div>${voet ? `<div style="flex:none;padding:8px;border-top:1px solid var(--outline-variant);background:var(--surface-lowest)">${voet}</div>` : ""}</div>`;
+const flyoutItem = (naam, actief = false) =>
+  `<li><a href="#flyout" class="flyout-item" style="display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;color:${actief ? "var(--primary);font-weight:600;background:var(--surface-container);box-shadow:inset 3px 0 0 var(--primary)" : "var(--on-surface)"}"${actief ? ' aria-current="page"' : ""}>${naam}</a></li>`;
+// De opener zoals de groepsknop in de ingeklapte zijbalk (groepOpenerKlasse): lucide BookOpen, primaire tint voor de
+// groep met het actieve scherm, open sterker met een binnenrand.
+const flyoutOpener = (open) =>
+  `<button type="button" class="btn btn-icoon flyout-opener" aria-label="Boekhouding" aria-expanded="${open}"${open ? ' aria-controls="flyout-voorbeeld"' : ""}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></button>`;
+secties.push(
+  sectie({
+    id: "flyout",
+    titel: "Flyout",
+    doel: "Niet-modaal, aan zijn opener verankerd uitklapvenster (FLYOUT-1), bijvoorbeeld de groepen van de ingeklapte hoofdnavigatie. Een benoemde groep (`role=\"group\"`), geen dialoog en geen menu: de focus wordt niet gevangen en de rest van de pagina blijft bedienbaar. Plaatsing met Floating UI via een portaal.",
+    props: [
+      ["open / onSluit", "boolean / (reden: \"escape\" | \"buiten\" | \"focus-weg\" | \"tab\") => void", "Een gesloten flyout staat niet in de boom. Escape zet de focus terug op de opener; Tab op het laatste item gaat naar het element na de opener."],
+      ["ankerRef / id", "RefObject<HTMLElement> / string", "De opener en de id van de flyout; geef de opener `flyoutOpenerProps(open, id)` (`aria-expanded`, `aria-controls`, geen `aria-haspopup`)."],
+      ["label / labelledBy", "string / string", "Toegankelijke naam van de groep."],
+      ["plaatsing / afstand", "Placement / number", "Standaard `right-start` en 8 px."],
+      ["bovenmarge / ondermarge / minHoogte", "number", "Ruimte die vrij blijft (bovenbalk, statusbalk); de hoogte wordt eerst begrensd, pas onder `minHoogte` (200 px) schuift de flyout omhoog."],
+      ["focusBijOpenen", "\"actief\" | \"eerste\" | false", "Standaard het actieve item (`aria-current`), anders het eerste."],
+      ["sluitBijFocusWeg / onKeyDown", "boolean / (e) => void", "Sluiten als de focus flyout en opener verlaat (standaard aan); eigen toetsen zoals pijlnavigatie."],
+      ["immersief", "boolean | string", "Standaard `flyout·1` *Ontvouwen vanuit de knop*; `\"flyout·3\"` is het accent *Rand aan de kant van de opener* (een primaire rand ter hoogte van de opener; `Flyout` zet de plek als `--flyout-anker-start` en `--flyout-anker-maat`); `false` is statisch."],
+    ],
+    staten: [
+      staat("Gesloten", flyoutOpener(false), "Geen flyout in de boom; de opener draagt `aria-expanded=\"false\"` en geen `aria-controls`."),
+      staat("Open", `<div style="display:flex;gap:8px;align-items:flex-start">${flyoutOpener(true)}${flyoutVenster(["Journaal", "Memoriaal", "Bank"].map((n, i) => flyoutItem(n, i === 0)).join(""), 3, { id: "flyout-voorbeeld" })}</div>`, "De focus staat op het actieve item."),
+      staat("Lang, met schuifhint", flyoutVenster(["Journaal", "Memoriaal", "Bank", "Kas", "Grootboek", "Activa", "Btw"].map((n) => flyoutItem(n)).join(""), 7, { hoogte: "260px", schuifhint: true }), "De hoogte wordt begrensd op de ruimte vanaf de opener; de kop blijft staan, de lijst scrolt en een verloop onderaan laat zien dat er meer items zijn. Het verloop verdwijnt onderaan de lijst."),
+      staat(
+        "Met voet",
+        flyoutVenster(flyoutItem("Abonnementen") + flyoutItem("Voorraad"), 2, {
+          titel: "Meer",
+          breedte: "256px",
+          // Zoals de voet van GroepFlyout bij de groep Meer: Knop variant rij, 12 px tekst (text-body-sm), onderstreept.
+          voet: `<button type="button" class="btn-rij" style="flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:0 12px;font-size:.75rem;line-height:1rem;color:var(--on-surface-variant);text-decoration:underline"><svg viewBox="0 0 24 24" width="16" height="16" style="flex:none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg>Altijd het volledige menu tonen</button>`,
+        }),
+        "Zoals de groep Meer in de eenvoudige weergave: vaste kop met telling, de lijst en een vaste voet eronder (`voet` van GroepFlyout).",
+      ),
+      staat("Toetsenbord", `<p class="muted">Tab op de opener gaat de flyout in, Shift+Tab op het eerste item terug naar de opener, Tab op het laatste item sluit en gaat verder na de opener (WCAG 2.4.3). Escape sluit en zet de focus terug op de opener.</p>`),
+    ],
+    verbeterpunten: ["Gebouwd 12-12-2026 (FLYOUT-1); tests in `standaardcomponenten-2.test.tsx`. Immersieve varianten: FLYOUT-CATALOGUS-1."],
+  }),
+);
+
 // 40. Tabs
 secties.push(
   sectie({
@@ -2186,6 +2247,12 @@ code { font-family: var(--mono); font-size: .92em; }
 .btn-link:hover:not(:disabled) { text-decoration: underline; }
 .btn-link:disabled { color: var(--on-disabled); cursor: not-allowed; }
 .btn-icoon { width: 44px; padding: 0; }
+.flyout-opener { border: 0; color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--surface-lowest)); }
+.flyout-opener[aria-expanded="true"] { background: color-mix(in srgb, var(--primary) 16%, var(--surface-lowest)); outline: 1px solid var(--primary); outline-offset: -1px; }
+.flyout-item:hover { background: var(--surface-low); }
+.flyout-item:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.flyout-schuifhint[hidden] { display: none; }
+.flyout-schuifhint { pointer-events: none; position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: linear-gradient(to top, var(--surface-lowest), color-mix(in srgb, var(--surface-lowest) 85%, transparent), transparent); }
 .badge-stip { position: absolute; right: 4px; top: 4px; min-width: 20px; border-radius: 999px; padding: 0 4px; background: var(--status-aandacht-tekst); color: var(--on-primary); font-size: 12px; line-height: 20px; }
 .btn-gedrukt { background: var(--primary); color: #fff; border-color: var(--primary); }
 .rij-knoppen { display: flex; gap: 8px; flex-wrap: wrap; }

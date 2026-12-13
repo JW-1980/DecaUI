@@ -67,8 +67,9 @@ export const koppeling = {
     { bestand: c("LaadSkelet"), exports: ["LaadSkelet"] },
     { bestand: c("Laadwissel"), exports: ["Laadwissel"] },
   ],
-  // FLYOUT-1: Flyout heeft nog geen eigen catalogussectie met acht immersieve varianten; `menu` is een kandidaat en
-  // kan geen koppeling krijgen. Tot die sectie er is (ontwerpopdracht, zie VOORTGANG.md) staat Flyout hier niet.
+  // FLYOUT-1: eigen catalogussectie `flyout` met acht immersieve varianten (FLYOUT-CATALOGUS-1), afgeleid van de
+  // kandidaat `menu`.
+  flyout: [{ bestand: c("Flyout"), exports: ["Flyout", "flyoutOpenerProps"] }],
   paginakop: [{ bestand: c("Paginakop"), exports: ["Paginakop"] }],
   tabel: [{ bestand: c("Tabel"), exports: ["Tabel", "TabelKop", "TabelRij", "TabelCel", "TabelScroller", "TabelSkelet"] }],
   tabelhulp: [{ bestand: c("Tabelhulp"), exports: ["SorteerKop", "TabelWerkbalk", "TabelGeenResultaat"] }],
