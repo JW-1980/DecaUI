@@ -336,7 +336,8 @@
     animation: none;
     opacity: 0.6;
   }
-  html.animaties-uit .anim-druk:active,
+  /* Een knop met `knop·D1` of `knop·D2` houdt zijn schaduw bij indrukken: die beweegt niet (KNOP-D1-SCHADUW-1, R4). */
+  html.animaties-uit .anim-druk:active:not([data-immersief="knop·D1"], [data-immersief="knop·D2"]),
   html.animaties-uit .anim-premium-kaart:hover {
     transform: none;
     box-shadow: none;
@@ -353,7 +354,7 @@
       animation: none;
       opacity: 0.6;
     }
-    .anim-druk:active,
+    .anim-druk:active:not([data-immersief="knop·D1"], [data-immersief="knop·D2"]),
     .anim-premium-kaart:hover {
       transform: none;
       box-shadow: none;
@@ -493,27 +494,123 @@
   a[data-immersief^="knop·"] {
     transition: transform var(--anim-snel) var(--anim-uit), opacity var(--anim-snel) ease;
   }
-  button[data-immersief="knop·D1"]:not(:disabled),
-  a[data-immersief="knop·D1"] {
-    box-shadow: var(--immersie-schaduw);
+  /* Diepte in de kleur van de overlay, zodat elke schaduw hieronder de dekking a uit de catalogus letterlijk overneemt;
+     voor velden en kalender volgt de overlay het thema. Een diepteknop (`knop·D1`, `knop·D2`) krijgt hieronder in licht
+     én donker de catalogusinkt rgba(15,42,92) via `--knopdiepte-inkt` (diepte/knop.mjs, N4). Hoog contrast tekent geen
+     diepte (tokens.css). */
+  [data-immersief],
+  [data-datumkiezer-portaal] {
+    --diepte-kleur: var(--color-overlay);
   }
-  button[data-immersief="knop·D1"]:active:not(:disabled),
-  a[data-immersief="knop·D1"]:active {
+  :root[data-theme="high-contrast"] :is([data-immersief], [data-datumkiezer-portaal]) {
+    --diepte-kleur: transparent;
+  }
+  /* Een diepteknop gebruikt in licht én donker de inktkleur van de catalogus (diepte/knop.mjs r.9, r.11, r.13, r.17,
+     r.31, r.34, r.39, donker r.48 en r.50: rgba(15,42,92)), via één token (KNOP-D1-SCHADUW-1, F3 en N4). In hoog
+     contrast blijft `--diepte-kleur` transparant: de regel hierboven is specifieker. De donkere catalogusregels
+     verderop gelden voor elk donker thema (`dark`, `navy`, `nocturne`, eigen thema in het donkere kleurschema, F10). */
+  :is(button, a)[data-immersief^="knop·"] {
+    --diepte-kleur: var(--knopdiepte-inkt);
+  }
+  /* `knop·D1` Fysieke druk, de beweging (tools/componenten/immersief/diepte/knop.mjs r.14 en r.17, `.im-d-knop-druk`).
+     De catalogus legt deze diepte op `.btn-primary` en `.btn-secondary`; de andere knoppen (tekst, link, alleen-icoon,
+     rij, kaal, tegel, gedrukt, gevaar) volgen `knop-varianten` *Fysieke druk* (extra/knop-varianten.mjs r.18–19):
+     alleen een korte indruk. Alleen-icoon is daar `.btn .btn-secondary .btn-icoon`, zonder de diepte. Aanwijzen tilt
+     alleen op een apparaat dat kan aanwijzen (`@media (hover: hover)`, zoals nieuw/pictogramknop.mjs r.53), zodat de
+     knop op een aanraakscherm niet opgetild blijft hangen. De schaduwen staan in `@layer components` onderaan. */
+  :is(button, a)[data-immersief="knop·D1"]:not([data-knop-variant="link"], :disabled, [aria-disabled="true"]):active {
     transform: translateY(1px) scale(0.98);
   }
+  :is(button, a)[data-immersief="knop·D1"][data-knop-variant="link"]:active {
+    transform: translateY(1px);
+  }
+  @media (hover: hover) {
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):hover {
+      transform: translateY(-2px);
+    }
+  }
+  :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):focus-visible {
+    transform: translateY(-2px);
+  }
+  :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):active {
+    transform: translateY(1px);
+    transition-duration: 60ms;
+  }
+  /* Donker (knop.mjs r.47 en r.49): rand in `outline`, secundair op `surface-low`. */
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+    border-color: var(--color-outline);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) :is(button, a)[data-immersief="knop·D1"][data-knop-variant="secundair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+    background-color: var(--color-surface-container-low);
+  }
+  /* `knop·D2` Zwevende primaire actie (diepte/knop.mjs r.27–41, `.im-d-knop-zweefknop` in `.im-d-knop-zweef`): een
+     pil (r.29) die in rust 4 px boven zijn plek zweeft, bij aanwijzen of focus 7 px en ingedrukt 1 px (r.30, r.35, r.39).
+     Het verloop en de tekstkleur bestonden al. */
   button[data-immersief="knop·D2"].bg-primary:not(:disabled),
   a[data-immersief="knop·D2"].bg-primary {
     background-image: linear-gradient(135deg, var(--immersie-accent-1), var(--immersie-accent-2));
     color: var(--immersie-op-accent);
-    box-shadow: var(--immersie-schaduw), 0 0 0 1px var(--immersie-rand) inset;
   }
-  button[data-immersief="knop·D2"]:hover:not(:disabled),
-  a[data-immersief="knop·D2"]:hover {
+  /* De vorm (r.29) geldt ook uitgeschakeld en bezig, zodat de knop niet van vorm of breedte springt; alleen zweven,
+     ellips en schaduw vallen dan weg, zoals bij `.btn:disabled` (KNOP-D1-SCHADUW-1, N1). */
+  :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not([aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+    border-radius: 999px;
+    padding: 0 22px;
+  }
+  :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+    transform: translateY(-4px);
+    transition: transform var(--anim-normaal) var(--anim-uit), opacity var(--anim-snel) ease;
+  }
+  /* De contactschaduw op de vloer (r.28, donker r.51): een ellips die kleiner en lichter wordt als de knop stijgt (r.37)
+     en groter als hij wordt ingedrukt (r.41). De catalogus tekent haar op de omhullende `.im-d-knop-zweef`; een
+     omhullende om de productknop zou de layoutklassen van de gebruiker (`w-full`, `ml-auto`, `col-span-2`, `mt-3`)
+     van het buitenste vak halen. Daarom staat zij op `::before` van de knop zelf en beweegt zij precies tegengesteld
+     aan de knop (zelfde duur en kromme), zodat zij op de vloer blijft liggen. */
+  :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::before {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: -10px;
+    z-index: -1;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, var(--immersie-schaduw), transparent 70%);
+    pointer-events: none;
+    transform: translateY(4px);
+    transform-origin: center;
+    transition: transform var(--anim-normaal) var(--anim-uit), opacity var(--anim-normaal) var(--anim-uit);
+  }
+  @media (hover: hover) {
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):hover {
+      transform: translateY(-7px);
+    }
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):hover::before {
+      transform: translateY(7px) scale(0.82);
+      opacity: 0.7;
+    }
+  }
+  :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):focus-visible {
+    transform: translateY(-7px);
+  }
+  :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):focus-visible::before {
+    transform: translateY(7px) scale(0.82);
+    opacity: 0.7;
+  }
+  :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):active {
     transform: translateY(-1px);
+    transition-duration: 60ms;
   }
-  button[data-immersief="knop·D2"]:active:not(:disabled),
-  a[data-immersief="knop·D2"]:active {
-    transform: translateY(0) scale(0.98);
+  :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):active::before {
+    transform: translateY(1px) scale(1.1);
+    opacity: 1;
+    transition-duration: 60ms;
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+    border-color: var(--color-outline);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::before {
+    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--color-overlay) 50%, transparent), transparent 70%);
   }
 
   /* Invoerveld & Bedragveld: groeiende onderlijn (`invoerveld·3`, `bedragveld·1`) en verloopring (`invoerveld·1`). */
@@ -546,25 +643,290 @@
     box-shadow: 0 0 0 3px var(--immersie-gloed);
   }
 
-  /* Keuzelijst & Datumveld: diepte en subtiel verheven focusvlak (`keuzelijst·2`, `keuzelijst·D1`, `keuzelijst·D2`, `datumveld·3`, `datumveld·D1`, `datumveld·D2`). */
+  /* Keuzelijst & Datumveld (`keuzelijst·2`, `keuzelijst·D1`, `keuzelijst·D2`, `datumveld·3`, `datumveld·D1`, `datumveld·D2`). */
   [data-immersief^="keuzelijst·"],
   [data-immersief^="datumveld·"] {
     transition: transform var(--anim-normaal) var(--anim-uit), opacity var(--anim-snel) ease;
   }
-  [data-immersief="keuzelijst·D1"]:focus,
-  [data-immersief="keuzelijst·D1"]:focus-within,
-  [data-immersief="keuzelijst·D2"]:focus,
-  [data-immersief="keuzelijst·D2"]:focus-within,
-  [data-immersief="datumveld·D1"]:focus-within,
-  [data-immersief="datumveld·D2"]:focus-within {
-    transform: translateY(-1px);
-    box-shadow: var(--immersie-schaduw), 0 0 0 2px var(--immersie-gloed);
+  /* `keuzelijst·D1` Verzonken veld (diepte/keuzelijst.mjs r.31–43, niveaus r.27, donker r.74–77). De catalogus legt de kuil en de
+     hogere schaduw op pseudo-elementen van een omhullende en vaagt ze met opacity; een select heeft geen
+     pseudo-elementen, dus hier staan dezelfde schaduwen op het veld zelf en wisselen ze direct. De focusschaduw van het
+     veld (`shadow-veld-focus`) bestond al en blijft staan. */
+  select[data-immersief="keuzelijst·D1"]:not(:disabled) {
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 14%, transparent), inset 0 1px 1px color-mix(in srgb, var(--diepte-kleur) 10%, transparent);
   }
-  [data-immersief="datumveld·D1"] [role="dialog"] {
-    background-color: var(--immersie-glas);
-    border-color: var(--immersie-rand);
-    box-shadow: var(--immersie-schaduw);
-    backdrop-filter: blur(12px);
+  select[data-immersief="keuzelijst·D1"]:not(:disabled):not([aria-invalid="true"]) {
+    background-color: var(--color-surface-container-low);
+  }
+  select[data-immersief="keuzelijst·D1"]:not(:disabled):is(:hover, :focus) {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+  }
+  select[data-immersief="keuzelijst·D1"]:not(:disabled):focus-visible {
+    outline-offset: 1px;
+    box-shadow: var(--shadow-veld-focus), 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+  }
+  select[data-immersief="keuzelijst·D1"]:not(:disabled):not([aria-invalid="true"]):is(:hover, :focus) {
+    background-color: var(--color-surface-container-lowest);
+  }
+  select[data-immersief="keuzelijst·D1"]:not(:disabled):active {
+    transform: translateY(0);
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 14%, transparent), inset 0 1px 1px color-mix(in srgb, var(--diepte-kleur) 10%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D1"]:not(:disabled) {
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 65%, transparent), inset 0 1px 0 color-mix(in srgb, var(--diepte-kleur) 70%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--color-on-surface) 6%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D1"]:not(:disabled):not([aria-invalid="true"]) {
+    background-color: var(--color-surface-container-lowest);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D1"]:not(:disabled):is(:hover, :focus) {
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 45%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D1"]:not(:disabled):focus-visible {
+    box-shadow: var(--shadow-veld-focus), 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 45%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D1"]:not(:disabled):not([aria-invalid="true"]):is(:hover, :focus) {
+    background-color: var(--color-surface-container);
+    border-color: var(--color-outline);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D1"]:not(:disabled):active {
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 65%, transparent), inset 0 1px 0 color-mix(in srgb, var(--diepte-kleur) 70%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--color-on-surface) 6%, transparent);
+  }
+  /* `keuzelijst·D2` Zwevende lijst (diepte/keuzelijst.mjs r.51–55, niveaus r.27, donker r.77–78): het veld ligt op niveau 1 en komt bij
+     aanwijzen of openen 1 px omhoog naar niveau 2. De zwevende lijst zelf bestaat in het product niet (een gewoon select). */
+  select[data-immersief="keuzelijst·D2"]:not(:disabled) {
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 1px 3px color-mix(in srgb, var(--diepte-kleur) 10%, transparent);
+  }
+  select[data-immersief="keuzelijst·D2"]:not(:disabled):is(:hover, :focus) {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+  }
+  select[data-immersief="keuzelijst·D2"]:not(:disabled):focus-visible {
+    outline-offset: 1px;
+    box-shadow: var(--shadow-veld-focus), 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D2"]:not(:disabled) {
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 1px 3px color-mix(in srgb, var(--diepte-kleur) 40%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D2"]:not(:disabled):is(:hover, :focus) {
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 45%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D2"]:not(:disabled):focus-visible {
+    box-shadow: var(--shadow-veld-focus), 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 45%, transparent);
+  }
+  /* `datumveld·D1` Kalenderpopover (diepte/datumveld.mjs r.110–138, niveaus r.99, donker r.178–182). De kalenderknop
+     ligt op het veld (r.110) en krijgt bij aanwijzen of open niveau 1 (r.111–113), indrukken zet hem 1 px terug (r.114).
+     De kalender zweeft op niveau 3 onder het veld met een pijltje naar de knop en schaalt uit de knop (r.117–121); de
+     knoppen voor de vorige en volgende maand tillen 1 px op (r.124–126); een dag tilt bij aanwijzen en focus naar
+     niveau 2 en de gekozen dag ligt op niveau 2 (r.130–139). De kalender staat in een portaal onder `body`, dus de
+     variant staat op de kalender zelf (`data-datumveld-variant`). Het veld zelf tilt niet. */
+  [data-immersief="datumveld·D1"] [data-kalenderknop] {
+    background-color: var(--color-surface-container);
+    border-left: 1px solid var(--color-outline);
+    color: var(--color-primary);
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  [data-immersief="datumveld·D1"] [data-kalenderknop]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 1px 3px color-mix(in srgb, var(--diepte-kleur) 10%, transparent);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 200ms;
+  }
+  [data-immersief="datumveld·D1"] [data-kalenderknop]:is(:hover, [aria-expanded="true"])::after {
+    opacity: 1;
+  }
+  [data-immersief="datumveld·D1"] [data-kalenderknop][aria-expanded="true"] {
+    background-color: var(--color-surface-container-low);
+  }
+  [data-immersief="datumveld·D1"] [data-kalenderknop]:active {
+    transform: translateY(1px);
+  }
+  [data-immersief="datumveld·D1"] [data-kalenderknop]:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-immersief="datumveld·D1"] [data-kalenderknop]::after {
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 1px 3px color-mix(in srgb, var(--diepte-kleur) 40%, transparent);
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] {
+    padding: 4px;
+    border-radius: 12px;
+    background-color: var(--color-surface-container-lowest);
+    border-color: var(--color-outline-variant);
+    box-shadow: 0 4px 8px color-mix(in srgb, var(--diepte-kleur) 9%, transparent), 0 12px 28px color-mix(in srgb, var(--diepte-kleur) 14%, transparent);
+    transform-origin: top right;
+    animation: anim-kalender-op 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  /* Past de kalender niet onder het veld, dan staat hij erboven en groeit hij uit de onderrand (dezelfde oorsprong:
+     de knop); het pijltje van de catalogus wijst alleen omlaag naar een kalender eronder, dus erboven is er geen. */
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"][data-plaatsing="boven"] {
+    transform-origin: bottom right;
+  }
+  @keyframes anim-kalender-op {
+    from { opacity: 0; transform: scale(0.94) translateY(-4px); }
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"][data-plaatsing="onder"][data-pijl]::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    right: calc(var(--kalender-pijl-rechts) - 6px);
+    width: 10px;
+    height: 10px;
+    background: var(--color-surface-container-lowest);
+    border-top: 1px solid var(--color-outline-variant);
+    border-left: 1px solid var(--color-outline-variant);
+    transform: rotate(45deg);
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-nav] {
+    width: 44px;
+    height: 44px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-primary);
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-nav]:hover {
+    background: var(--color-surface-container-low);
+    border-color: var(--color-outline-variant);
+    transform: translateY(-1px);
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-nav]:active {
+    transform: translateY(0);
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-nav]:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+  /* Het rooster van datumveld.mjs r.127–129 heeft geen rijvlak: de algemene zebra van tokens.css
+     (tbody > tr:nth-child(even), r.1522) geldt hier niet, net als de opt-out van r.1525–1527. */
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] tbody > tr {
+    background-color: transparent;
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-dag] {
+    width: 36px;
+    height: 36px;
+    max-width: 100%;
+    border-radius: 10px;
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 200ms;
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-dag] > .anim-dag-gekozen {
+    border-radius: inherit;
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-dag]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+    opacity: 0;
+    transition: opacity 200ms;
+    pointer-events: none;
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"]:not([aria-disabled="true"]):is(:hover, :focus-visible) > [data-kalender-dag] {
+    transform: translateY(-1px);
+    background: var(--color-surface-container-lowest);
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"]:not([aria-disabled="true"]):is(:hover, :focus-visible) > [data-kalender-dag]::before {
+    opacity: 1;
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"]:active > [data-kalender-dag] {
+    transform: translateY(0);
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"]:active > [data-kalender-dag]::before {
+    opacity: 0;
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"]:focus-visible > [data-kalender-dag] {
+    outline-offset: 2px;
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"][aria-selected="true"] > [data-kalender-dag] {
+    font-weight: 700;
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"][aria-selected="true"]:is(:hover, :focus-visible) > [data-kalender-dag] {
+    background: var(--color-primary);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] {
+    background-color: var(--color-surface-container-high);
+    border-color: var(--color-outline);
+    box-shadow: 0 4px 8px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 12px 28px color-mix(in srgb, var(--diepte-kleur) 50%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"][data-plaatsing="onder"][data-pijl]::before {
+    background: var(--color-surface-container-high);
+    border-color: var(--color-outline);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"][aria-selected="true"] > [data-kalender-dag],
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-dag]::before {
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 45%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"]:not([aria-disabled="true"]):is(:hover, :focus-visible) > [data-kalender-dag] {
+    background: var(--color-surface-container);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"][aria-selected="true"]:is(:hover, :focus-visible) > [data-kalender-dag] {
+    background: var(--color-primary);
+  }
+  /* `datumveld·D2` Verzonken veld op een blad dat oprijst (diepte/datumveld.mjs r.151–161, niveaus r.99, donker r.178–186): het blad is de
+     houder van het veld (met label en hulptekst) op niveau 2, bij focus 3 px omhoog met een hogere schaduw; het veld is
+     verzonken. */
+  [data-immersief="datumveld·D2"] {
+    position: relative;
+    z-index: 0;
+    padding: 14px 14px 10px;
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 14px;
+    background-color: var(--color-surface-container-lowest);
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+    transition: transform var(--anim-normaal) var(--anim-uit), opacity var(--anim-snel) ease;
+  }
+  [data-immersief="datumveld·D2"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: 0 8px 14px color-mix(in srgb, var(--diepte-kleur) 10%, transparent), 0 20px 44px color-mix(in srgb, var(--diepte-kleur) 15%, transparent);
+    opacity: 0;
+    transition: opacity var(--anim-normaal) var(--anim-uit);
+    pointer-events: none;
+  }
+  [data-immersief="datumveld·D2"]:focus-within {
+    transform: translateY(-3px);
+  }
+  [data-immersief="datumveld·D2"]:focus-within::after {
+    opacity: 1;
+  }
+  [data-immersief="datumveld·D2"] [data-invoergroep] {
+    background-color: var(--color-surface-container-low);
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 12%, transparent), inset 0 1px 1px color-mix(in srgb, var(--diepte-kleur) 8%, transparent);
+  }
+  [data-immersief="datumveld·D2"] [data-invoergroep]:focus-within {
+    background-color: var(--color-surface-container-lowest);
+  }
+  [data-immersief="datumveld·D2"] [data-kalenderknop] {
+    background-color: var(--color-surface-container);
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 8%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-immersief="datumveld·D2"] {
+    background-color: var(--color-surface-container-high);
+    border-color: var(--color-outline);
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 45%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-immersief="datumveld·D2"]::after {
+    box-shadow: 0 8px 14px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 20px 44px color-mix(in srgb, var(--diepte-kleur) 50%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-immersief="datumveld·D2"] [data-invoergroep] {
+    background-color: var(--color-surface-container-lowest);
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 65%, transparent), inset 0 1px 1px color-mix(in srgb, var(--diepte-kleur) 50%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-immersief="datumveld·D2"] [data-invoergroep]:focus-within {
+    background-color: var(--color-surface-container-low);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-immersief="datumveld·D2"] [data-kalenderknop] {
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 50%, transparent);
   }
 
   /* Tabs: glijdende verloopstreep (`tabs·1`) en verheven pil (`tabs·2`). */
@@ -585,7 +947,8 @@
     animation: anim-tab-streep var(--anim-traag) var(--anim-uit) both;
   }
   [data-immersief="tabs·2"] [role="tab"][aria-selected="true"] {
-    box-shadow: var(--immersie-schaduw);
+    /* Verheven pil (extra/tabs.mjs r.25, `0 1px 2px rgb(11 28 48 / .12)`). */
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
     border-color: var(--immersie-rand);
   }
 
@@ -881,8 +1244,157 @@
     transform: none;
     translate: none;
   }
-  [data-theme="high-contrast"] [data-immersief="datumveld·D1"] [role="dialog"],
-  [data-glas="uit"] [data-immersief="datumveld·D1"] [role="dialog"] {
-    backdrop-filter: none;
+  /* Diepteknoppen en -velden met Animaties uit of minder beweging: eindtoestand zonder beweging. De catalogus zet dan de
+     overgangen en de opkomst uit (diepte/knop.mjs r.53, keuzelijst.mjs r.81–84, datumveld.mjs r.188–191); het product
+     zet daarnaast de verschuiving uit (de bestaande regel hierboven), ook waar een diepteregel specifieker is, en de
+     contactschaduw van `knop·D2` staat dan op de vloer onder een knop die niet zweeft. De schaduwen blijven: die
+     bewegen niet. */
+  html.animaties-uit :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):is(:hover, :focus-visible, :active),
+  html.animaties-uit :is(button, a)[data-immersief="knop·D1"]:not(:disabled, [aria-disabled="true"]):active,
+  html.animaties-uit :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):is(:hover, :focus-visible, :active),
+  html.animaties-uit :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]),
+  html.animaties-uit :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::before,
+  html.animaties-uit :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):is(:hover, :focus-visible, :active)::before,
+  html.animaties-uit [data-immersief="datumveld·D1"] [data-kalenderknop]:active,
+  html.animaties-uit [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-nav]:is(:hover, :active),
+  html.animaties-uit [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"] > [data-kalender-dag] {
+    transform: none;
+  }
+  html.animaties-uit :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]),
+  html.animaties-uit :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::after,
+  html.animaties-uit :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]),
+  html.animaties-uit :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::after,
+  html.animaties-uit :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::before,
+  html.animaties-uit [data-immersief="keuzelijst·D1"],
+  html.animaties-uit [data-immersief="keuzelijst·D2"],
+  html.animaties-uit [data-immersief="datumveld·D1"] [data-kalenderknop],
+  html.animaties-uit [data-immersief="datumveld·D1"] [data-kalenderknop]::after,
+  html.animaties-uit [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-nav],
+  html.animaties-uit [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-dag],
+  html.animaties-uit [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-dag]::before,
+  html.animaties-uit [data-immersief="datumveld·D2"],
+  html.animaties-uit [data-immersief="datumveld·D2"]::after {
+    transition: none;
+  }
+  html.animaties-uit [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):is(:hover, :focus-visible, :active),
+    :is(button, a)[data-immersief="knop·D1"]:not(:disabled, [aria-disabled="true"]):active,
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):is(:hover, :focus-visible, :active),
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]),
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::before,
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):is(:hover, :focus-visible, :active)::before,
+    [data-immersief="datumveld·D1"] [data-kalenderknop]:active,
+    [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-nav]:is(:hover, :active),
+    [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"] > [data-kalender-dag] {
+      transform: none;
+    }
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]),
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::after,
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]),
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::after,
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::before,
+    [data-immersief="keuzelijst·D1"],
+    [data-immersief="keuzelijst·D2"],
+    [data-immersief="datumveld·D1"] [data-kalenderknop],
+    [data-immersief="datumveld·D1"] [data-kalenderknop]::after,
+    [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-nav],
+    [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-dag],
+    [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-dag]::before,
+    [data-immersief="datumveld·D2"],
+    [data-immersief="datumveld·D2"]::after {
+      transition: none;
+    }
+    [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] {
+      animation: none;
+    }
+  }
+}
+
+/*
+ * `knop·D1` Fysieke druk en `knop·D2` Zwevende primaire actie, de schaduwen en de focus
+ * (tools/componenten/immersief/diepte/knop.mjs; KNOP-D1-SCHADUW-1). In `@layer components`, dus onder de utilities: een
+ * ring of `shadow-*` op een knop wint en wordt niet gewist, en `absolute` of `sticky` op een knop blijft staan.
+ * Letterlijk uit de catalogus: rust r.9, secundair r.11, het hogere niveau vooraf op `::after` r.12–15 (alleen opacity
+ * beweegt; aanwijzen alleen met `@media (hover: hover)`), focus r.16, ingedrukt r.17–18, donker r.48 en r.50; D2 r.31, r.33–34 en r.38–40.
+ * De kleur is `--diepte-kleur` met de dekking uit de catalogus: in licht en donker de inktkleur rgba(15,42,92) van de
+ * catalogus (`--knopdiepte-inkt`, r.9–17, r.31–39, r.48 en r.50; hoog contrast transparant); de witte binnenrand in donker
+ * is `on-surface`. Een uitgeschakelde knop ligt plat (PASSKEY-COMP-1), een aan/uit-knop is geen `.btn-primary` of
+ * `.btn-secondary`, alleen-icoon is `.btn-icoon` zonder diepte (extra/knop-varianten.mjs r.102) en een verloopknop heeft
+ * zijn eigen gloed. De AI-knop draagt geen knopcode en valt erbuiten.
+ * Focus: de diepteknoppen 3 px `secondary` op 3 px (knop.mjs r.16 en r.38); link, alleen-icoon, gedrukt en rij 3 px
+ * `primary` op 2 px (extra/knop-varianten.mjs r.13). De catalogus noemt die twee maten zelf.
+ */
+@layer components {
+  @media screen {
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+      position: relative;
+      isolation: isolate;
+      box-shadow: 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 14%, transparent), 0 1px 3px color-mix(in srgb, var(--diepte-kleur) 10%, transparent);
+    }
+    :is(button, a)[data-immersief="knop·D1"][data-knop-variant="secundair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+      box-shadow: 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 10%, transparent), 0 1px 3px color-mix(in srgb, var(--diepte-kleur) 8%, transparent);
+    }
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::after,
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 12%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 16%, transparent);
+      transition: opacity var(--anim-normaal) var(--anim-uit);
+    }
+    @media (hover: hover) {
+      :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):hover::after,
+      :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):hover::after {
+        opacity: 1;
+      }
+    }
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):focus-visible::after,
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):focus-visible::after {
+      opacity: 1;
+    }
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):focus-visible,
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):focus-visible {
+      outline: 3px solid var(--color-secondary);
+      outline-offset: 3px;
+    }
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="link"], [data-knop-variant="rij"], [aria-pressed], [data-knop-alleen-icoon]:not([data-knop-variant="kaal"])):focus-visible {
+      outline: 3px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):active {
+      box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 14%, transparent);
+    }
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):active::after,
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):active::after {
+      opacity: 0;
+      transition: none;
+    }
+    :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-on-surface) 16%, transparent), 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 14%, transparent), 0 1px 3px color-mix(in srgb, var(--diepte-kleur) 10%, transparent);
+    }
+    :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):active {
+      box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 14%, transparent);
+    }
+    /* D2: de accentrand binnenin bestond al en blijft. De knop houdt boven zich de 7 px vrij die hij bij aanwijzen en
+       focus stijgt, zodat hij niets bedekt (in de catalogus doet de omhullende vloer dat, r.25). Een `mt-*` van de
+       gebruiker wint (utilities) en bepaalt dan zelf de ruimte. */
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+      position: relative;
+      isolation: isolate;
+      box-shadow: 0 4px 8px color-mix(in srgb, var(--diepte-kleur) 12%, transparent), 0 12px 28px color-mix(in srgb, var(--diepte-kleur) 16%, transparent), 0 0 0 1px var(--immersie-rand) inset;
+    }
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::after {
+      box-shadow: 0 8px 16px color-mix(in srgb, var(--diepte-kleur) 12%, transparent), 0 20px 40px color-mix(in srgb, var(--diepte-kleur) 16%, transparent);
+    }
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):active {
+      box-shadow: 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 14%, transparent), 0 2px 6px color-mix(in srgb, var(--diepte-kleur) 12%, transparent), 0 0 0 1px var(--immersie-rand) inset;
+    }
   }
 }

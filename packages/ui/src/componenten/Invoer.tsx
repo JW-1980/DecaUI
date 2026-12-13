@@ -6,6 +6,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
   type FocusEvent,
   type InputHTMLAttributes,
   type ReactNode,
@@ -392,7 +393,7 @@ export const Datumveld = forwardRef<HTMLInputElement, DatumveldProps>(function D
   };
   const [aangeraakt, setAangeraakt] = useState(false);
   const [open, setOpen] = useState(false);
-  const [positie, setPositie] = useState<{ top: number; left: number } | null>(null);
+  const [positie, setPositie] = useState<{ top: number; left: number; boven: boolean; pijlRechts: number | null } | null>(null);
   const veldHouder = useRef<HTMLDivElement>(null);
   const knop = useRef<HTMLButtonElement>(null);
   const dialoog = useRef<HTMLDivElement>(null);
@@ -424,10 +425,16 @@ export const Datumveld = forwardRef<HTMLInputElement, DatumveldProps>(function D
       const r = anker.getBoundingClientRect();
       const breedte = Math.min(352, Math.max(240, window.innerWidth - 32));
       const hoogte = dialoog.current?.offsetHeight ?? 360;
-      const pastOnder = r.bottom + 4 + hoogte <= window.innerHeight || r.top < hoogte;
-      const top = pastOnder ? Math.max(8, r.bottom + 4) : Math.max(8, r.top - hoogte - 4);
+      // `datumveld·D1` zweeft 8 px onder het veld, met een pijltje naar de kalenderknop (diepte/datumveld.mjs r.117 en r.121).
+      const tussenruimte = immersieVariant === "datumveld·D1" ? 8 : 4;
+      const pastOnder = r.bottom + tussenruimte + hoogte <= window.innerHeight || r.top < hoogte;
+      const top = pastOnder ? Math.max(8, r.bottom + tussenruimte) : Math.max(8, r.top - hoogte - tussenruimte);
       const left = Math.max(16, Math.min(r.right - breedte, window.innerWidth - breedte - 16));
-      setPositie({ top, left });
+      // Afstand van de rechterrand van de kalender tot het midden van de kalenderknop; buiten de kalender geen pijltje.
+      const k = knop.current?.getBoundingClientRect();
+      const midden = k ? left + breedte - (k.left + k.width / 2) : null;
+      const pijlRechts = midden !== null && midden >= 16 && midden <= breedte - 16 ? Math.round(midden) : null;
+      setPositie({ top, left, boven: !pastOnder, pijlRechts });
     };
     werkPositieBij();
     window.addEventListener("scroll", werkPositieBij, true);
@@ -436,7 +443,7 @@ export const Datumveld = forwardRef<HTMLInputElement, DatumveldProps>(function D
       window.removeEventListener("scroll", werkPositieBij, true);
       window.removeEventListener("resize", werkPositieBij);
     };
-  }, [open]);
+  }, [open, immersieVariant]);
   useEffect(() => {
     if (!open) return;
     const buiten = (e: MouseEvent) => {
@@ -525,9 +532,20 @@ export const Datumveld = forwardRef<HTMLInputElement, DatumveldProps>(function D
               aria-modal="true"
               aria-label="Kies een datum"
               data-datumkiezer-portaal=""
+              data-datumveld-variant={immersief === false ? undefined : immersieVariant}
+              data-plaatsing={positie ? (positie.boven ? "boven" : "onder") : undefined}
+              data-pijl={positie?.pijlRechts != null ? "" : undefined}
               data-sluit-escape-zelf=""
               data-immersief="invoerhulp"
-              style={positie ? { top: `${positie.top}px`, left: `${positie.left}px` } : undefined}
+              style={
+                positie
+                  ? ({
+                      top: `${positie.top}px`,
+                      left: `${positie.left}px`,
+                      ...(positie.pijlRechts != null ? { "--kalender-pijl-rechts": `${positie.pijlRechts}px` } : {}),
+                    } as CSSProperties)
+                  : undefined
+              }
               className="anim-tip fixed z-50 w-[min(22rem,calc(100vw-2rem))] rounded-lg border border-outline-variant bg-surface-container-lowest p-3 shadow-lg"
               onKeyDown={(e) => {
                 if (e.key === "Escape") {

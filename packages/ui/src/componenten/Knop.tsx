@@ -104,9 +104,15 @@ const stijl: Record<KnopVariant, string> = {
 const verloopStijl =
   "bg-[linear-gradient(135deg,var(--immersie-accent-1),var(--immersie-accent-2))] text-[var(--immersie-op-accent)] shadow-[0_4px_14px_-4px_var(--immersie-gloed-sterk)] enabled:hover:brightness-105 disabled:bg-none disabled:bg-disabled-vlak disabled:text-on-disabled disabled:shadow-none forced-colors:bg-[ButtonFace] forced-colors:bg-none forced-colors:text-[ButtonText] print:border print:border-on-surface print:bg-none print:bg-transparent print:text-on-surface print:shadow-none";
 
-/** Actief-stijl van een gedrukte knop (zelfde taal als de aan/uit-chips in apps/web). */
+/**
+ * Actief-stijl van een gedrukte knop (zelfde taal als de aan/uit-chips in apps/web; catalogus `.btn-gedrukt`).
+ * Uitgeschakeld én gedrukt volgt de catalogus van Knoppengroep en Chip (KNOP-D1-SCHADUW-1, F8): het vlak
+ * `outline-variant` met tekst in `on-surface-variant` (tools/componenten/immersief/nieuw/knoppengroep.mjs r.71) en het
+ * vinkje ervoor (knoppengroep.mjs r.68, chip.mjs r.43), zodat de gekozen stand ook uitgeschakeld te zien is en anders
+ * oogt dan een gewone uitgeschakelde knop (`.btn:disabled`, PASSKEY-COMP-1). De rand valt weg zoals bij `.btn:disabled`.
+ */
 const gedruktStijl =
-  "border border-primary bg-primary text-on-primary hover:bg-primary-container print:border-on-surface print:bg-transparent print:text-on-surface";
+  "border border-primary bg-primary text-on-primary enabled:hover:bg-primary-container print:border-on-surface print:bg-transparent print:text-on-surface disabled:border-transparent disabled:bg-outline-variant disabled:text-on-surface-variant disabled:before:font-bold disabled:before:content-['✓']";
 
 /** Basisvorm per soort; de bestaande vier varianten houden exact hun eerdere klassen. */
 function vorm(variant: KnopVariant, alleenIcoon: boolean): string {
@@ -115,7 +121,7 @@ function vorm(variant: KnopVariant, alleenIcoon: boolean): string {
       ? "inline-flex size-11 shrink-0 items-center justify-center disabled:cursor-not-allowed"
       : "disabled:cursor-not-allowed";
   if (variant === "link")
-    return "anim-druk inline rounded-sm text-left [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary disabled:cursor-not-allowed max-sm:min-h-11 max-sm:min-w-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11";
+    return "anim-druk inline rounded-sm text-left [overflow-wrap:anywhere] disabled:cursor-not-allowed max-sm:min-h-11 max-sm:min-w-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11";
   if (variant === "tegel")
     return "anim-druk flex min-h-24 min-w-24 flex-col items-center justify-center gap-2 rounded-lg px-3 py-3 text-center text-title-sm [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary disabled:cursor-not-allowed [&>[data-knop-icoon]]:text-primary";
   if (variant === "rij")
@@ -243,6 +249,8 @@ export const Knop = forwardRef<HTMLButtonElement, KnopProps>(function Knop(
       data-immersief={immersief === false ? undefined : (immersieVariant ?? "aanwijzen")}
       data-im-rol={immersief === false ? undefined : immersieRolVoor(immersieVariant)}
       data-verloop={verloop ? "" : undefined}
+      data-knop-variant={variant}
+      data-knop-alleen-icoon={alleenIcoon ? "" : undefined}
       disabled={disabled || bezig}
       className={
         variant === "kaal"
@@ -340,7 +348,8 @@ export const KnopLink = forwardRef<HTMLAnchorElement, KnopLinkProps>(function Kn
       data-immersief={immersief === false ? undefined : (immersieVariant ?? "aanwijzen")}
       data-im-rol={immersief === false ? undefined : immersieRolVoor(immersieVariant)}
       data-verloop={verloop ? "" : undefined}
-      className={`${vorm(variant, false)} ${verloop ? verloopStijl : stijl[variant]} no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${breed ? "w-full" : ""} ${className}`}
+      data-knop-variant={variant}
+      className={`${vorm(variant, false)} ${verloop ? verloopStijl : stijl[variant]} no-underline ${breed ? "w-full" : ""} ${className}`}
       {...rest}
     >
       {icoon ? (

@@ -216,13 +216,13 @@ export function Kalender({ waarde, onKies, min, max, termijnen, weeknummers = fa
   return (
     <div className={`w-full max-w-sm min-w-0 ${className}`} data-immersief="selecteren">
       <div className="mb-1 flex items-center justify-between gap-2">
-        <button type="button" className={navKnop} aria-label={`Vorige maand, ${titelVan(vorigeMaand)}`} onClick={() => ga(vorigeMaand, false)}>
+        <button type="button" data-kalender-nav="" className={navKnop} aria-label={`Vorige maand, ${titelVan(vorigeMaand)}`} onClick={() => ga(vorigeMaand, false)}>
           <ChevronLeft size={18} aria-hidden="true" />
         </button>
         <p id={`${id}-titel`} aria-live="polite" className="m-0 text-title-sm font-semibold text-on-surface first-letter:uppercase">
           {maandTitel(p.j, p.m)}
         </p>
-        <button type="button" className={navKnop} aria-label={`Volgende maand, ${titelVan(volgendeMaand)}`} onClick={() => ga(volgendeMaand, false)}>
+        <button type="button" data-kalender-nav="" className={navKnop} aria-label={`Volgende maand, ${titelVan(volgendeMaand)}`} onClick={() => ga(volgendeMaand, false)}>
           <ChevronRight size={18} aria-hidden="true" />
         </button>
       </div>
@@ -281,6 +281,7 @@ export function Kalender({ waarde, onKies, min, max, termijnen, weeknummers = fa
                     >
                       <span
                         aria-hidden="true"
+                        data-kalender-dag=""
                         className={`relative mx-auto grid size-10 place-items-center rounded-full ${
                           dag === vandaagWaarde && !gekozen ? "border border-primary" : ""
                         } ${toegestaan && !gekozen ? "hover:bg-surface-container" : ""}`}

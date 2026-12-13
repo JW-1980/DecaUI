@@ -39,8 +39,9 @@ describe("CSS-contract (ANIMATIES-FO §7.1, deel 2)", () => {
     const keyframes = deel.match(/@keyframes[^{]+\{(?:[^{}]*\{[^}]*\})+\s*\}/g) ?? [];
     // 4 uit deel 2, 2 uit IMMERSIEF-STANDAARD-1 (toestand-in, dialoog-uit-knop).
     // plus 2 uit IMMERSIEF-STANDAARD-2 (melding-in, rand-groei) en 1 uit FLYOUT-1 (flyout-ontvouw),
-    // plus 1 uit FLYOUT-CATALOGUS-1 (rand-groei-x, de rand van het accent flyout·3 boven of onder).
-    expect(keyframes.length).toBe(10);
+    // plus 1 uit FLYOUT-CATALOGUS-1 (rand-groei-x, de rand van het accent flyout·3 boven of onder),
+    // plus 1 uit KNOP-D1-SCHADUW-1 (kalender-op, de kalender van datumveld·D1 schaalt uit zijn knop).
+    expect(keyframes.length).toBe(11);
     for (const k of keyframes) {
       const eigenschappen = [...k.matchAll(/([a-z-]+)\s*:/g)].map((m) => m[1]);
       expect(eigenschappen.every((e) => e === "transform" || e === "opacity")).toBe(true);

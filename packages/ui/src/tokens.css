@@ -2275,6 +2275,13 @@
   /* Decoratieve rand in de accentkleur; een rand die een bediening aanwijst blijft `--color-outline`. */
   --immersie-rand: color-mix(in srgb, var(--immersie-accent-2) 45%, var(--color-surface-container-lowest));
 }
+
+/* Schaduwkleur van een diepteknop (`knop·D1`, `knop·D2`) in licht en donker: de catalogus houdt de inktkleur
+   rgba(15,42,92) aan (tools/componenten/immersief/diepte/knop.mjs r.9, r.11, r.13, r.17, r.31, r.34, r.39, r.48 en
+   r.50; KNOP-D1-SCHADUW-1). Bewust buiten het blok hierboven: dat blok is het contract van tien immersietokens. */
+:root {
+  --knopdiepte-inkt: #0f2a5c;
+}
 /*
  * Het lichte standaardthema: de stops zijn precies de kleuren waarmee de immersieve varianten zijn ontworpen
  * (#2b3bc4, #4a5cf0, #7a4fd0 en wit), zodat het vervangen van zo'n vaste kleur door het token in dit thema
