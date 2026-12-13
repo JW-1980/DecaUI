@@ -214,11 +214,11 @@ export const Keuzerondjegroep = forwardRef<HTMLInputElement, KeuzerondjegroepPro
     >
       {/* Het i-icoon staat buiten de legend: anders wordt "Uitleg over …" deel van de groepsnaam. Met
           uitleg is de legend alleen voor hulpmiddelen; de zichtbare kop staat ernaast met het icoon. */}
-      <legend className={labelZichtbaar && !uitleg && !compact ? "mb-1 text-label-md text-on-surface" : "sr-only"}>{label}</legend>
+      <legend className={labelZichtbaar && !uitleg && !compact ? "mb-1 text-label-md font-semibold text-on-surface" : "sr-only"}>{label}</legend>
       {uitleg && !compact ? (
         <div className="mb-1 flex items-center gap-1">
           {labelZichtbaar ? (
-            <span aria-hidden="true" className="text-label-md text-on-surface">
+            <span aria-hidden="true" className="text-label-md font-semibold text-on-surface">
               {label}
             </span>
           ) : null}

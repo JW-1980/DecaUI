@@ -159,6 +159,16 @@ export function useMinderBeweging(): boolean {
   return minder;
 }
 
+/**
+ * Met *Alle animaties uit* of met minder beweging (OS) staat een glijdend vlak (de pil van
+ * `knoppengroep·1` en `tabs·2`) direct op de nieuwe plek: geen FLIP. De CSS zet de overgang dan ook uit, maar zonder
+ * deze controle ligt het vlak tot het volgende frame nog op de oude plek.
+ */
+export function magGlijden(): boolean {
+  if (typeof document !== "undefined" && document.documentElement.classList.contains("animaties-uit")) return false;
+  return !systeemWilMinderBeweging();
+}
+
 /** Zuivere beslisregel: mag er bewogen worden? Zowel de eigen schakelaar als het OS moeten beweging toestaan. */
 export function animatieToegestaan(v: AnimatieVoorkeur, minderBeweging = systeemWilMinderBeweging()): boolean {
   return v.aan && !minderBeweging;

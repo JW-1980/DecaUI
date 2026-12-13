@@ -170,7 +170,7 @@ export function SelectievakjeGroep({
   const toonTelling = telling ?? Boolean(alles);
   return (
     <fieldset className={`m-0 min-w-0 border-0 p-0 ${className}`} aria-describedby={groepBeschrijving}>
-      <legend className={legendaZichtbaar ? "mb-1 p-0 text-label-md text-on-surface-variant" : "sr-only"}>{legenda}</legend>
+      <legend className={legendaZichtbaar ? "mb-1 p-0 text-label-md font-semibold text-on-surface" : "sr-only"}>{legenda}</legend>
       {alles ? (
         <Selectievakje
           label={<span className="font-semibold">{typeof alles === "string" ? alles : "Alles selecteren"}</span>}

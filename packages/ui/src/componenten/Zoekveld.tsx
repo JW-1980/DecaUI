@@ -118,7 +118,7 @@ export const Zoekveld = forwardRef<HTMLInputElement, ZoekveldProps>(function Zoe
 
   return (
     <Omhulsel role="search" aria-label={landmarkLabel} className={`min-w-0 ${className}`} onSubmit={opVerzend} data-immersief="invoerhulp">
-      <label htmlFor={id} className={labelZichtbaar ? "mb-1 block text-label-md text-on-surface" : "sr-only"}>
+      <label htmlFor={id} className={labelZichtbaar ? "mb-1 block text-label-md font-semibold text-on-surface" : "sr-only"}>
         {label}
       </label>
       <div

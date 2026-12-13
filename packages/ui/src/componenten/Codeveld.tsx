@@ -194,7 +194,7 @@ const EnkelCodeveld = forwardRef<HTMLInputElement, CodeveldProps>(function Enkel
   return (
     <div className={className} data-immersief="invoerhulp">
       <div className="mb-1 flex items-baseline justify-between gap-2">
-        <label htmlFor={id} className="block text-label-md text-on-surface">
+        <label htmlFor={id} className="block text-label-md font-semibold text-on-surface">
           {label}
         </label>
         {labelMeta ? <span className="text-label-sm text-on-surface-variant">{labelMeta}</span> : null}
@@ -366,7 +366,7 @@ const GegroepeerdCodeveld = forwardRef<HTMLInputElement, CodeveldProps>(function
         data-codeveld-groepen=""
       >
         <div className={vakjesOpEenRij && !labelMeta && !fout ? "sr-only" : "mb-2 flex items-baseline justify-between gap-2"}>
-          <p id={`${id}-label`} className={vakjesOpEenRij ? "sr-only" : "block text-label-md text-on-surface"}>
+          <p id={`${id}-label`} className={vakjesOpEenRij ? "sr-only" : "block text-label-md font-semibold text-on-surface"}>
             {label}
           </p>
           <span className="flex items-center gap-2">

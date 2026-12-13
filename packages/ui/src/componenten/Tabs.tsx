@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { immersieRolVoor, useImmersieVariant, type ImmersiefOptie } from "../animaties/immersie";
+import { magGlijden } from "../animaties/voorkeur";
 
 export interface TabItem {
   id: string;
@@ -105,6 +106,9 @@ const tabStijl: Record<TabsVariant, { lijst: string; tab: string; actief: string
   },
 };
 
+/** De actieve tab boven de glijdende pil (`tabs·2`): geen eigen vlak, schaduw of ring (extra/tabs.mjs r.24). */
+const pilActief = "font-semibold text-primary";
+
 /**
  * Tabs volgens het WAI-ARIA-patroon: `tablist`/`tab`/`tabpanel`, roving tabindex (één tab staat in de
  * tabvolgorde, ook wanneer pijltoetsen een link-tab zonder activering focussen) en automatische activering
@@ -112,6 +116,14 @@ const tabStijl: Record<TabsVariant, { lijst: string; tab: string; actief: string
  */
 export function Tabs({ label, tabs, actief, onWijzig, variant = "onderstreept", className = "", paneelClassName = "", alleenLijst = false, immersief, toonBijAfdruk = false }: TabsProps) {
   const immersieVariant = useImmersieVariant("tabs", immersief);
+  // `tabs·2` *Glijdende pil* (extra/tabs.mjs r.22–25; IMMERSIEF-BATCH-3) glijdt alleen op een pil-tablijst en alleen
+  // waar een scherm of de prop `immersief` hem kiest; de standaard blijft wat keuze.json zegt (`tabs·1`).
+  const pilGlijdt = variant === "pil" && immersieVariant === "tabs·2";
+  const pilRef = useRef<HTMLSpanElement>(null);
+  const vorigePil = useRef<{ x: number; b: number } | null>(null);
+  // Het vlak glijdt alleen na een handeling op een tab (budgetregels 2 en 5, docs/IMMERSIEF-BEELDTAAL.md §4); een
+  // actieve tab die van buiten verandert, staat direct op zijn plek.
+  const doorGebruiker = useRef(false);
   const basis = useId();
   const lijstRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
@@ -192,11 +204,52 @@ export function Tabs({ label, tabs, actief, onWijzig, variant = "onderstreept", 
     }
     return undefined;
   }, [variant, actieveTab, tabs]);
+  // `tabs·2` Glijdende pil (extra/tabs.mjs r.22–25): een vlak onder de actieve tab dat in 240 ms naar de nieuwe tab
+  // glijdt. De catalogus schaalt een vlak van 1 px breed (r.25); dat vervormt de hoeken, dus hier krijgt het vlak de
+  // breedte van de tab en glijdt het met alleen `transform` (verschuiven en schalen vanaf de vorige tab, FLIP).
+  useLayoutEffect(() => {
+    if (!pilGlijdt || !actieveTab) return;
+    const pil = pilRef.current;
+    const lijst = lijstRef.current;
+    if (!pil || !lijst) return;
+    const zet = (glij: boolean) => {
+      const knop = knoppen.current.get(actieveTab.id);
+      if (!knop || knop.offsetWidth <= 0) {
+        pil.style.opacity = "0";
+        vorigePil.current = null;
+        return;
+      }
+      const nieuw = { x: knop.offsetLeft, b: knop.offsetWidth };
+      const oud = vorigePil.current;
+      pil.style.opacity = "1";
+      pil.style.left = `${nieuw.x}px`;
+      pil.style.width = `${nieuw.b}px`;
+      if (glij && magGlijden() && oud && (oud.x !== nieuw.x || oud.b !== nieuw.b)) {
+        pil.style.transition = "none";
+        pil.style.transform = `translateX(${oud.x - nieuw.x}px) scaleX(${oud.b / nieuw.b})`;
+        void pil.offsetWidth;
+        pil.style.transition = "";
+        pil.style.transform = "";
+      }
+      vorigePil.current = nieuw;
+    };
+    zet(doorGebruiker.current);
+    doorGebruiker.current = false;
+    if (typeof ResizeObserver !== "function") return;
+    const obs = new ResizeObserver(() => zet(false));
+    obs.observe(lijst);
+    // Ook de opties zelf: de gekozen optie wordt vet en dus iets breder, waardoor de opties erna verschuiven terwijl
+    // de maat van de lijst gelijk blijft.
+    for (const knop of knoppen.current.values()) obs.observe(knop);
+    return () => obs.disconnect();
+  }, [pilGlijdt, actieveTab, tabs]);
   const tabId = (id: string) => tabs.find((t) => t.id === id)?.tabId ?? `${basis}-tab-${id}`;
   const paneelId = (id: string) => (alleenLijst ? tabs.find((t) => t.id === id)?.paneelId : undefined) ?? `${basis}-paneel-${id}`;
 
   function ga(id: string) {
     zetRovingFocus(actieveTab?.id ?? id, id);
+    // Alleen een andere tab telt als handeling die de pil laat glijden; de al actieve tab kiezen verandert niets.
+    if (id !== actieveTab?.id) doorGebruiker.current = true;
     onWijzig(id);
     knoppen.current.get(id)?.focus();
   }
@@ -248,6 +301,7 @@ export function Tabs({ label, tabs, actief, onWijzig, variant = "onderstreept", 
         onKeyDown={bijToets}
         onScroll={werkRandBij}
       >
+        {pilGlijdt && actieveTab ? <span ref={pilRef} aria-hidden="true" data-tabs-pil="" /> : null}
         {tabs.map((t) => {
           const isActief = actieveTab?.id === t.id;
           const inTabvolgorde = !t.uitgeschakeld && rovingId === t.id;
@@ -309,7 +363,7 @@ export function Tabs({ label, tabs, actief, onWijzig, variant = "onderstreept", 
             onFocus: () => {
               if (!t.uitgeschakeld && actieveTab) zetRovingFocus(actieveTab.id, t.id);
             },
-            className: `${stijl.tab} ${isActief ? stijl.actief : stijl.rust}`,
+            className: `${stijl.tab} ${pilGlijdt ? `relative z-[1] ${isActief ? pilActief : stijl.rust}` : isActief ? stijl.actief : stijl.rust}`,
           } as const;
           if (t.href !== undefined && !t.uitgeschakeld) {
             return (
@@ -321,6 +375,7 @@ export function Tabs({ label, tabs, actief, onWijzig, variant = "onderstreept", 
                 aria-current={isActief ? "page" : undefined}
                 onClick={() => {
                   zetRovingFocus(actieveTab?.id ?? t.id, t.id);
+                  if (t.id !== actieveTab?.id) doorGebruiker.current = true;
                   onWijzig(t.id);
                 }}
               >
@@ -337,6 +392,7 @@ export function Tabs({ label, tabs, actief, onWijzig, variant = "onderstreept", 
               disabled={t.uitgeschakeld}
               onClick={() => {
                 zetRovingFocus(actieveTab?.id ?? t.id, t.id);
+                if (t.id !== actieveTab?.id) doorGebruiker.current = true;
                 onWijzig(t.id);
               }}
             >

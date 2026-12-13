@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { vindScrollOuder } from "./Paginakop";
-import { Knop } from "./Knop";
+import { FormulierVoetBevestigingContext, Knop } from "./Knop";
 import { Stapper, type StapperVariatie } from "./Stapper";
 import { Voortgangsbalk } from "./Voortgangsbalk";
 import { useWisselAnimatie, WISSEL_FRAMES } from "../animaties/hooks";
+import { immersieRolVoor, useImmersieVariant, type ImmersiefOptie } from "../animaties/immersie";
 import { useInWizardVenster, WizardVenster, type WizardVensterBreedte } from "./WizardVenster";
 
 export interface WizardVoortgang {
@@ -248,11 +249,18 @@ export interface FormulierVoetProps {
   uitleg?: ReactNode;
   /** Blijft op lange formulieren onderaan het venster staan. */
   sticky?: boolean;
+  /**
+   * Immersieve variant; standaard `formuliervoet·2` *Opslaan wordt bevestiging* (keuze.json): een knop in de voet met
+   * `voltooid` laat zijn label wegschuiven en de bevestiging op dezelfde plek inschuiven.
+   */
+  immersief?: ImmersiefOptie;
   className?: string;
 }
 
 /** De vaste actiebalk onder een formulier of wizard: links secundair, rechts primair. */
-export function FormulierVoet({ links, rechts, bezig = false, uitleg, sticky = false, className = "" }: FormulierVoetProps) {
+export function FormulierVoet({ links, rechts, bezig = false, uitleg, sticky = false, immersief, className = "" }: FormulierVoetProps) {
+  const immersieVariant = useImmersieVariant("formuliervoet", immersief);
+  const bevestiging = immersieVariant === "formuliervoet·2";
   // In een wizardvenster geeft de vaste voet van het venster de rand en de plaats.
   const inVenster = useInWizardVenster();
   const voetRef = useRef<HTMLDivElement>(null);
@@ -292,16 +300,20 @@ export function FormulierVoet({ links, rechts, bezig = false, uitleg, sticky = f
       ref={voetRef}
       data-formuliervoet=""
       data-vast={vast ? "" : undefined}
+      data-immersief={immersieVariant}
+      data-im-rol={immersieRolVoor(immersieVariant)}
       className={`${inVenster ? "" : `mt-5 border-t border-outline-variant pt-4 ${sticky ? "sticky bottom-0 z-10 -mx-1 rounded-t-[var(--pn-r-m,0.5rem)] bg-surface-container-lowest px-4 pb-3" : ""}`} ${className}`.trim()}
       aria-busy={bezig || undefined}
     >
       {uitleg ? <div className="mb-2 text-body-sm text-status-kritiek-tekst">{uitleg}</div> : null}
-      <fieldset disabled={bezig} className="contents">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">{links}</div>
-          <div className="flex flex-wrap items-center gap-2">{rechts}</div>
-        </div>
-      </fieldset>
+      <FormulierVoetBevestigingContext.Provider value={bevestiging}>
+        <fieldset disabled={bezig} className="contents">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">{links}</div>
+            <div className="flex flex-wrap items-center gap-2">{rechts}</div>
+          </div>
+        </fieldset>
+      </FormulierVoetBevestigingContext.Provider>
     </div>
   );
 }

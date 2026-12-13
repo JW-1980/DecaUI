@@ -1,5 +1,5 @@
-import { ArrowLeft, ArrowRight, Copy, ExternalLink, Loader2, X } from "lucide-react";
-import { forwardRef, useEffect, useRef, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { ArrowLeft, ArrowRight, Check, Copy, ExternalLink, Loader2, X } from "lucide-react";
+import { createContext, forwardRef, useContext, useEffect, useRef, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { SuccesVinkje } from "../animaties/hooks";
 import { immersieRolVoor, useImmersieVariant, type ImmersiefOptie } from "../animaties/immersie";
 import { kopieerNaarKlembord } from "../klembord";
@@ -10,6 +10,12 @@ import { kopieerNaarKlembord } from "../klembord";
  * meerregelige vrije inhoud. `kaal` levert het toegankelijke `<button>`-gedrag zonder vaste opmaakklassen.
  */
 export type KnopVariant = "primair" | "secundair" | "tekst" | "gevaar" | "link" | "rij" | "tegel" | "kaal";
+
+/**
+ * Waar in een `FormulierVoet` met `formuliervoet·2` *Opslaan wordt bevestiging* (deel-b.mjs r.191–195, r.443) een knop
+ * met `voltooid` staat, schuift het label weg en schuift de bevestiging op dezelfde plek in. De voet zet deze context.
+ */
+export const FormulierVoetBevestigingContext = createContext(false);
 
 /** Vaste plaats voor een navigatiepictogram in een wizardvoet. */
 export type KnopPijl = "vorige" | "volgende";
@@ -144,7 +150,7 @@ export const Knop = forwardRef<HTMLButtonElement, KnopProps>(function Knop(
     type = "button",
     children,
     bezig = false,
-    voltooid = false,
+    voltooid: voltooidProp,
     voltooidLabel,
     verloop = false,
     pijl,
@@ -166,6 +172,11 @@ export const Knop = forwardRef<HTMLButtonElement, KnopProps>(function Knop(
   ref,
 ) {
   const immersieVariant = useImmersieVariant("knop", immersief);
+  const voltooid = voltooidProp ?? false;
+  // `formuliervoet·2`: alleen een knop die `voltooid` doorgeeft (ook als `false`) krijgt de twee lagen, zodat de
+  // bevestiging al klaarstaat en kan inschuiven; de knop houdt de breedte van zijn label.
+  const inBevestigingsvoet = useContext(FormulierVoetBevestigingContext);
+  const wordtBevestiging = inBevestigingsvoet && voltooidProp !== undefined && !alleenIcoon && kopieerWaarde === undefined;
   if (alleenIcoon && !rest["aria-label"]?.trim()) {
     throw new Error("Knop met alleenIcoon vraagt een niet-lege aria-label.");
   }
@@ -191,7 +202,7 @@ export const Knop = forwardRef<HTMLButtonElement, KnopProps>(function Knop(
 
   const toonBadge = badge !== undefined && badge !== null && badge !== 0 && badge !== "";
   const badgeTekst = typeof badge === "number" && badge > 99 ? "99+" : String(badge);
-  const toonSucces = !bezig && (voltooid || (kopieerWaarde !== undefined && kopieerStand === "gelukt"));
+  const toonSucces = !wordtBevestiging && !bezig && (voltooid || (kopieerWaarde !== undefined && kopieerStand === "gelukt"));
   const vinkjeKleur = variant === "primair" || gedrukt || verloop ? "text-current" : "text-status-succes-tekst";
 
   const pijlIcoon =
@@ -251,6 +262,8 @@ export const Knop = forwardRef<HTMLButtonElement, KnopProps>(function Knop(
       data-verloop={verloop ? "" : undefined}
       data-knop-variant={variant}
       data-knop-alleen-icoon={alleenIcoon ? "" : undefined}
+      data-wordt-bevestiging={wordtBevestiging ? "" : undefined}
+      data-voltooid={wordtBevestiging && voltooid && !bezig ? "" : undefined}
       disabled={disabled || bezig}
       className={
         variant === "kaal"
@@ -268,6 +281,22 @@ export const Knop = forwardRef<HTMLButtonElement, KnopProps>(function Knop(
             {toonIcoon}
           </span>
         )
+      ) : wordtBevestiging ? (
+        <>
+          {/* De toegankelijke naam volgt de zichtbare laag: bij voltooid is dat `voltooidLabel`, net als buiten de voet. */}
+          <span data-knop-lbl="" aria-hidden={voltooid && !bezig ? "true" : undefined} className="inline-flex items-center gap-2">
+            {toonIcoon ? (
+              <span aria-hidden="true" data-knop-icoon="" className="inline-flex shrink-0">
+                {toonIcoon}
+              </span>
+            ) : null}
+            {children}
+          </span>
+          <span data-knop-ok="" aria-hidden={voltooid && !bezig ? undefined : "true"}>
+            <Check size={16} strokeWidth={2.4} aria-hidden="true" />
+            {voltooidLabel ?? children}
+          </span>
+        </>
       ) : toonSucces ? (
         <SuccesVinkje className={vinkjeKleur}>{tekst}</SuccesVinkje>
       ) : (

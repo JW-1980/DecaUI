@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { Invoerveld, MeervoudigeKeuzelijst } from "./componenten/Invoer";
 import { Zoekkeuze } from "./componenten/Zoekkeuze";
 import { controleerToegankelijkheid } from "./test/axe";
 
@@ -618,5 +619,32 @@ describe("Zoekkeuze: optienormalisatie en selectiefout-feedback", () => {
     expect(opslaanKnop).toHaveFocus();
     expect(veld).toHaveAttribute("aria-expanded", "false");
     expect(veld).not.toHaveAttribute("aria-invalid");
+  });
+  // D1 (ontwerpreview IMMERSIEF-BATCH-3): het label van Zoekkeuze en MeervoudigeKeuzelijst heeft hetzelfde gewicht
+  // als het label van elk ander veld (VeldLabel in Invoer.tsx), zodat velden naast elkaar gelijk ogen.
+  it("label heeft hetzelfde gewicht als het label van Invoer", () => {
+    render(
+      <>
+        <Invoerveld label="Omschrijving" value="" onChange={() => {}} />
+        <Zoekkeuze label="Rekening" opties={opties} waarde="" onChange={() => {}} geenResultaat="Niets gevonden." />
+        <Zoekkeuze label="Relatie" uitleg={{ kort: "Kies een relatie." }} opties={opties} waarde="" onChange={() => {}} geenResultaat="Niets gevonden." />
+        <MeervoudigeKeuzelijst label="Kostenplaatsen" opties={opties} waarden={[]} onWijzig={() => {}} />
+      </>,
+    );
+    expect(screen.getByText("Omschrijving").className).toContain("font-semibold");
+    for (const naam of ["Rekening", "Relatie", "Kostenplaatsen"]) {
+      expect(screen.getByText(naam).className).toContain("font-semibold");
+    }
+  });
+  // F1 (ontwerpreview IMMERSIEF-BATCH-3): geen veldlabel of groepslegenda in packages/ui is lichter dan VeldLabel.
+  it("veldlabels in de componentbronnen dragen font-semibold", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { resolve } = await import("node:path");
+    for (const bestand of ["Wachtwoordveld.tsx", "Codeveld.tsx", "Beoordeling.tsx", "Keuzevelden.tsx", "Zoekveld.tsx", "Zoekkeuze.tsx", "HulpPaneel.tsx", "Selectievakje.tsx"]) {
+      const bron = readFileSync(resolve(__dirname, "componenten", bestand), "utf8");
+      const labels = bron.match(/<(?:label|legend|p|span)\b[^>]*text-label-md[^>]*text-on-surface(?:-variant)?["\s}][^>]*>/g) ?? [];
+      expect(labels.length, bestand).toBeGreaterThan(0);
+      for (const regel of labels) expect(regel, bestand).toContain("font-semibold");
+    }
   });
 });

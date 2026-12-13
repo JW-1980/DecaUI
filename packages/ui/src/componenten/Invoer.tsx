@@ -1,4 +1,4 @@
-import { CalendarDays, ChevronDown, Search, X } from "lucide-react";
+import { CalendarDays, Check, ChevronDown, Search, X } from "lucide-react";
 import {
   forwardRef,
   useEffect,
@@ -412,6 +412,14 @@ export const Datumveld = forwardRef<HTMLInputElement, DatumveldProps>(function D
     : null;
   const actieveFout = fout ?? eigenFout;
   const datumVoorbeeld = gelezen.ok && !actieveFout && !bereikFout ? datumVoluit(gelezen.iso) : null;
+  const lezingKaart = immersief !== false && immersieVariant === "datumveld·D2";
+  // Het lezingkaartje komt alleen binnen als het na het eerste tonen verschijnt (catalogus: `.toon` wisselt pas na
+  // invoer), zodat een formulier bij openen stil blijft (bewegingsbudget, regel 5).
+  // Bijgehouden als state die tijdens het renderen wordt bijgesteld (geen ref lezen tijdens render).
+  const heeftLezing = datumVoorbeeld !== null;
+  const [lezingSpoor, setLezingSpoor] = useState({ heeft: heeftLezing, nieuw: false });
+  if (lezingSpoor.heeft !== heeftLezing) setLezingSpoor({ heeft: heeftLezing, nieuw: heeftLezing });
+  const lezingNieuw = lezingKaart && heeftLezing && lezingSpoor.nieuw;
 
   const sluit = () => {
     setOpen(false);
@@ -497,6 +505,8 @@ export const Datumveld = forwardRef<HTMLInputElement, DatumveldProps>(function D
         placeholder={rest.placeholder ?? "dd-mm-jjjj"}
         value={waarde}
         hulptekst={hulptekstOf(hulptekst)}
+        // `datumveld·D2` (diepte/datumveld.mjs r.155): de hulptekst blijft ook bij een fout onder het veld staan.
+        hulpBijFout={lezingKaart ? (rest.hulpBijFout ?? true) : rest.hulpBijFout}
         fout={actieveFout}
         onChange={(e) => {
           onWijzig(maskeerDatumInvoer(e.target.value));
@@ -518,7 +528,25 @@ export const Datumveld = forwardRef<HTMLInputElement, DatumveldProps>(function D
           onBlur?.(e);
         }}
       />
-      {datumVoorbeeld ? (
+      {lezingKaart ? (
+        // `datumveld·D2` (diepte/datumveld.mjs r.94 en r.165–173): lezing en fout delen een vak van minstens 84 px
+        // (r.165–167), zodat het blad niet verspringt. De lezing is een kaartje (`role="status"`, r.94) met een vinkje en
+        // *Gelezen als* boven de datum; het komt alleen binnen als de lezing na het eerste tonen verschijnt. De fout blijft
+        // de bestaande melding van het veld (`role="alert"`, aria-describedby) en ligt met CSS absoluut in dit vak.
+        <div data-lezingvak="" className="mt-1.5">
+          {datumVoorbeeld && !actieveFout ? (
+            <p id={voorvertoningId} role="status" data-datum-voorbeeld="" data-lezingkaart="" data-lezing-nieuw={lezingNieuw ? "" : undefined}>
+              <span data-lezing-vink="" aria-hidden="true">
+                <Check size={16} strokeWidth={2.4} />
+              </span>
+              <span className="min-w-0">
+                <small>Gelezen als</small>
+                <strong>{datumVoorbeeld}</strong>
+              </span>
+            </p>
+          ) : null}
+        </div>
+      ) : datumVoorbeeld && !lezingKaart ? (
         <p id={voorvertoningId} data-datum-voorbeeld="" className="mt-1 text-body-sm font-medium text-on-surface">
           {datumVoorbeeld}
         </p>
@@ -751,7 +779,7 @@ export const Keuzelijst = forwardRef<HTMLSelectElement, KeuzelijstProps>(functio
           size={16}
           aria-hidden="true"
           data-keuze-chevron=""
-          className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant transition-transform duration-150 group-focus-within/keuze:rotate-180 [.animaties-uit_&]:transition-none"
+          className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 ${rest.disabled ? "text-on-disabled" : "text-on-surface-variant"} transition-transform duration-150 group-focus-within/keuze:rotate-180 [.animaties-uit_&]:transition-none`}
         />
         {!fout ? (
           <span
@@ -807,7 +835,7 @@ export function MeervoudigeKeuzelijst({
     <div className={className}>
       <div data-veldlabel="" className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
         <span className="min-w-0 whitespace-nowrap text-label-md leading-snug">
-          <span id={`${id}-label`} className="whitespace-normal text-label-md leading-snug text-on-surface">
+          <span id={`${id}-label`} className="whitespace-normal text-label-md leading-snug font-semibold text-on-surface">
             {label}
           </span>
           {uitleg ? (

@@ -29,7 +29,7 @@ verder gaat dan een component wordt volgens `CLAUDE.md` §0.7 D4 en §0.4 vastge
 | **MeerUitleg** | Eén korte zin met de link ‘meer…’ (`Knop variant="link"`) die de rest ter plaatse uitklapt; ‘minder’ klapt in; `aria-expanded`/`aria-controls` (CLAUDE.md §4.14; COMPONENT-STANDAARD-1, 30-11-2026). Tests: `packages/ui/src/componenten/MeerUitleg.test.tsx`. | `kort`, `meer`, `meerLabel`, `minderLabel`, `grootte` (`klein`, `inleiding`), `standaardOpen`, `id`, `dichtInDom` (§12e) | [Korte uitleg met ‘meer…’](componenten.html#meer-uitleg) |
 | **Uitklapper** | `Uitklapkop` met het paneel eronder, gecontroleerd (`open`, `onOpenChange`) of ongecontroleerd (`standaardOpen`), optioneel als `Kaart`; een dicht paneel staat niet in de pagina (COMPONENT-STANDAARD-1, 30-11-2026). Tests: `packages/ui/src/componenten/Uitklapper.test.tsx`. | `titel`, `meta`, `open`, `onOpenChange`, `standaardOpen`, `kopNiveau`, `alsKaart`, `paneelId`, `dichtInDom` (§12e) | [Uitklapper](componenten.html#uitklapper) |
 | **Formulierwerkvlak / FormulierSectie** | Werkvlak van een gewoon invoerformulier (geen wizard, geen venster): wit vlak met rand, accentbalk links, getinte kopband met icoontegel, secties in twee kolommen en een vaste actiebalk. De sectie met focus krijgt een lichte tint. | `titel`, `omschrijving`, `icoon`, `kopActies`, `onSubmit`, `noValidate`, `links`, `rechts`, `uitleg`, `bezig`; sectie: `titel`, `uitleg`, `kolommen` | [Formulierwerkvlak](componenten.html#formulierwerkvlak) |
-| **FormulierVoet** | Vaste actiebalk: links secundair, rechts primair. | `links`, `rechts`, `className` | [FormulierVoet](componenten.html#formuliervoet) |
+| **FormulierVoet** | Vaste actiebalk: links secundair, rechts primair. Standaard `formuliervoet·2` *Opslaan wordt bevestiging* (§12d). | `links`, `rechts`, `bezig`, `uitleg`, `sticky`, `immersief`, `className` | [FormulierVoet](componenten.html#formuliervoet) |
 
 ## 2. Formulieren en invoer
 
@@ -305,6 +305,32 @@ varianten staan in [`tools/componenten/immersief/README.md`](../tools/componente
 binnenkomen* en Dialoog `dialoog·3` *Waarschuwing*. De standaard van Datumveld (`datumveld·3`, de uitgeschreven datum
 in een infovak) en Keuzelijst (`keuzelijst·2`, de pijl draait en kleurt primair) heeft nu ook zichtbare CSS. Knop, Tabs
 en Paginakop dragen `data-im-rol` uit `keuze.json` (`immersieRolVoor`).
+
+**IMMERSIEF-BATCH-3 (13-12-2026).** Vijf standaardvarianten uit `keuze.json`, letterlijk naar de catalogus gebouwd:
+**Knoppengroep** `knoppengroep·1` *Glijdende pil* (`nieuw/knoppengroep.mjs` r.97–103: rij met rand `outline-variant`,
+3 px binnenruimte en hoek 12 px; onder de gekozen optie een pil `surface-container-lowest` met hoek 9 px, schaduw
+`0 1px 3px` 20 % en een binnenrand `--immersie-rand`, die in 380 ms `cubic-bezier(.2,.8,.2,1)` naar een nieuwe keuze
+glijdt; de pil krijgt de gemeten plaats en maat van de gekozen optie, omdat de opties hier zo breed zijn als hun tekst
+en kunnen afbreken; meerkeuze heeft geen pil; `data-im-rol="ondersteunend"`; de rij heeft geen tussenruimte (r.98),
+elke optie gewicht 600 (r.58), focusring 3 px `secondary` op 2 px (r.66) en een uitgeschakelde optie `on-disabled` met
+dekking .75 (r.70)); **Tabs**: de glijdende pil van `tabs·2` (`extra/tabs.mjs` r.22–25: vlak 4 px van boven en onder,
+hoek 4 px, schaduw `0 1px 2px` 12 %, 240 ms) is gebouwd voor pil-tabs, maar alleen waar een scherm of de prop
+`immersief="tabs·2"` hem kiest; de standaard blijft `tabs·1` uit `keuze.json`. De pil van knoppengroep en tabs glijdt
+alleen na een klik of toets op een andere optie; verandert de waarde van buiten, dan staat hij direct op zijn plek
+(budgetregels 2 en 5); **Datumveld**: vandaag is in de kalender van
+`datumveld·D1` een streepje van 12×2 px onder de dag (`diepte/datumveld.mjs` r.140–141; met `forced-colors: active`
+blijft de ring van de basiskalender), en `datumveld·D2` krijgt het lezingkaartje met vinkje in een vak van minstens
+84 px met `role="status"` (r.94, r.165); bij een fout neemt de veldmelding de plek en minimale hoogte van dat vak in en blijft zij in de stroom (r.165–167; de hulptekst blijft bij een fout staan, r.155), zodat het blad leeg, met lezing en met fout even hoog is en de uitleg-popover op een smal scherm het blad laat meegroeien in plaats van over de inhoud eronder te vallen, de foutkuil en de rand links van de kalenderknop (r.151–176); **Zoekkeuze** `zoekkeuze·D1`
+*Zwevende lijst met contactschaduw* (`diepte/zoekkeuze.mjs` variant A: veld in rust verzonken, bij focus of open 1 px
+omhoog naar niveau 2 met een contactschaduw eronder, lijst op niveau 3 die in 260 ms verschijnt, actieve optie tonaal
+met een streep `secondary` links, gekozen optie vet met vinkje, opties 44 px hoog, de pijl draait met `rotate` in
+220 ms (r.79–80); uitgeschakeld met de stippelrand van Invoer en de pijl in `on-disabled`, net als de pijl van Keuzelijst, zodat hij ook in hoog contrast zichtbaar is; geen spellingscontrole op de invoer); **FormulierVoet** `formuliervoet·2`
+*Opslaan wordt bevestiging* (`deel-b.mjs` r.191–195: in de voet schuift bij een `Knop` met `voltooid` het label 8 px
+omhoog weg en de bevestiging van onderen in, in 250 ms, op het vlak `status-succes-tekst`; de knop houdt de breedte van
+zijn label; alleen een knop die `voltooid` doorgeeft, ook als `false`; bij voltooid is de toegankelijke naam
+`voltooidLabel`, net als bij een Knop met `voltooid` buiten de voet). Alle vijf: donker in elk donker thema, met
+*Alle animaties uit* en minder beweging direct de eindtoestand, hoog contrast zonder diepte; `immersief={false}`
+statisch. Test `packages/ui/src/immersief-batch-3.test.tsx`.
 
 Elk component in [`componenten.html`](componenten.html) heeft onder de vijf toestanden een blok *Immersieve
 varianten*: acht ontwerpen. Zij zijn nog **geen** onderdeel van `packages/ui`, maar gelden sinds 25-11-2026 als

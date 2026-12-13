@@ -87,13 +87,13 @@ export const Wachtwoordveld = forwardRef<HTMLInputElement, WachtwoordveldProps>(
       <div className="mb-1 flex items-baseline justify-between gap-2">
         {uitleg ? (
           <span className="inline-flex items-center gap-1">
-            <label htmlFor={id} className="block text-label-md text-on-surface">
+            <label htmlFor={id} className="block text-label-md font-semibold text-on-surface">
               {label}
             </label>
             <VeldUitlegKnop label={label} uitleg={uitleg} />
           </span>
         ) : (
-          <label htmlFor={id} className="block text-label-md text-on-surface">
+          <label htmlFor={id} className="block text-label-md font-semibold text-on-surface">
             {label}
           </label>
         )}

@@ -446,7 +446,7 @@ export function HulpPaneel({
             <div className="min-h-0 space-y-3 overflow-hidden">
               {zoekbaar ? (
                 <div className="flex flex-col gap-1">
-                  <label htmlFor={zoekId} className="text-label-md text-on-surface">
+                  <label htmlFor={zoekId} className="text-label-md font-semibold text-on-surface">
                     {zoekLabel}
                   </label>
                   <input

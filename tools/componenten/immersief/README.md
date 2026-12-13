@@ -18,7 +18,7 @@ uit `keuze.json`; `immersief={false}` blijft statisch, en een accent of andere v
 | bedragveld | Duizendtallen tijdens typen | `bedragveld·1` | gebouwd (al eerder), nu standaard aan |
 | paginakop | Kop die bij scrollen loskomt | `paginakop·D1` | gebouwd (al eerder), nu standaard aan |
 | tabs | Glijdende onderstreping | `tabs·1` | gebouwd (al eerder), nu standaard aan |
-| datumveld | Lezing in gewone taal | `datumveld·3` | gebouwd: de uitgeschreven datum onder het veld staat in een infovak |
+| datumveld | Lezing in gewone taal | `datumveld·3` | gebouwd: de uitgeschreven datum onder het veld staat in een infovak. IMMERSIEF-BATCH-3: vandaag-streepje in de kalender van `datumveld·D1`; lezingkaartje, foutkuil en kalenderknoprand van `datumveld·D2` (op aanvraag) |
 | keuzelijst | Draaiende pijl | `keuzelijst·2` | gebouwd: de pijl draait in 250 ms en kleurt primair bij aanwijzen en focus |
 | uitklapper | Zachte hoogte | `uitklapper·1` | code staat aan; de zachte hoogte is het basisgedrag van `Uitklapper` |
 | kaart | Hoogteniveaus | `kaart·D1` | gebouwd (partij 2) |
@@ -29,6 +29,9 @@ uit `keuze.json`; `immersief={false}` blijft statisch, en een accent of andere v
 | dialoog | Schalen vanuit de knop | `dialoog·1` | gebouwd (partij 2), alleen het gecentreerde venster |
 | werkomgevingwisselaar | Rustige reactie op aanwijzen | `werkomgevingwisselaar·1` | gebouwd (IMMERSIEF-WISSELAAR-1): bij aanwijzen kleurt het vlak iets op; bij aanwijzen of focus wordt de rand sterker en kleurt de pijl primair; indrukken zakt 1 px (kleuren direct; alleen pijl 2 px omlaag en indrukken met `transform`, `--anim-snel`); alleen op de wisselbare knop. Accent *Naam vloeit over na wisselen* (`·2`) is niet gebouwd. Harnas: `apps/web/e2e/harnas/immersief-wisselaar.html` (ook in de budgettoets); schermafbeeldingen: `design/podium-next/immersief-wisselaar-1/` |
 | flyout | Ontvouwen vanuit de knop | `flyout·1` | gebouwd (FLYOUT-1; FLYOUT-CATALOGUS-1): 200 ms schaal en invagen vanuit de kant van de opener, schaduw niveau 3 (voorheen onder de code `menu·1`). Accent *Rand aan de kant van de opener* (`flyout·3`, een primaire rand ter hoogte van de opener) is gebouwd en alleen te kiezen met `immersief="flyout·3"`; ·2, ·4 en ·6 zijn `ONTWERP`, ·5, ·7 en ·8 *Niet overnemen*. Harnas: `apps/web/e2e/harnas/immersief-flyout.html` (zoals de ingeklapte hoofdnavigatie: kop met telling, schuifhint met `?lang=1`, `?plaatsing=right-start|left-start|bottom-start`; ook in de budgettoets); schermafbeeldingen: `design/podium-next/flyout-catalogus-1/` |
+| knoppengroep | Glijdende pil | `knoppengroep·1` | gebouwd (IMMERSIEF-BATCH-3): pil onder de gekozen optie (hoek 9 px, schaduw `0 1px 3px` 20 %, binnenrand `--immersie-rand`) die in 380 ms naar een nieuwe keuze glijdt; plaats en maat gemeten (opties zo breed als hun tekst); meerkeuze zonder pil. Ook de pil van `tabs·2` (extra/tabs.mjs) is nu gebouwd, alleen waar een scherm of prop hem kiest (de standaard blijft `tabs·1`); de pil glijdt alleen na een klik of toets. |
+| zoekkeuze | Zwevende lijst met contactschaduw | `zoekkeuze·D1` | gebouwd (IMMERSIEF-BATCH-3), variant A van `diepte/zoekkeuze.mjs`: verzonken veld dat bij focus of open 1 px oprijst, contactschaduw, lijst op niveau 3 in 260 ms, tonale actieve optie met streep, gekozen optie vet met vinkje |
+| formuliervoet | Opslaan wordt bevestiging | `formuliervoet·2` | gebouwd (IMMERSIEF-BATCH-3), `deel-b.mjs` r.191–195: label schuift weg, bevestiging schuift in (250 ms) op `status-succes-tekst`, bij een `Knop` met `voltooid` in de voet |
 
 ### Extra varianten op aanvraag (IMMERSIEF-STANDAARD-2)
 

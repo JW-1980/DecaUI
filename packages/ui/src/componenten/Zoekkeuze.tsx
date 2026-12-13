@@ -1,5 +1,5 @@
 import { autoUpdate, flip, offset, shift, size, useFloating } from "@floating-ui/react-dom";
-import { ChevronDown, X } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 import {
   forwardRef,
   useEffect,
@@ -223,7 +223,10 @@ export const Zoekkeuze = forwardRef<HTMLInputElement, ZoekkeuzeProps>(function Z
   "aria-invalid": doorgegevenOngeldig,
   ...invoerAriaRest
 }, ref) {
-  const immersieVariant = useImmersieVariant("keuzelijst", immersief);
+  // De zoekkeuze volgt haar eigen standaard uit keuze.json (`zoekkeuze·D1` Zwevende lijst met contactschaduw,
+  // diepte/zoekkeuze.mjs variant A). De immersieve stijl staat in animaties.css onder `zoekkeuze·D1`.
+  const immersieVariant = useImmersieVariant("zoekkeuze", immersief);
+  const zwevend = immersieVariant === "zoekkeuze·D1";
   const gegenereerdId = useId();
   const id = eigenId ?? gegenereerdId;
   const lijstId = `${id}-lijst`;
@@ -254,7 +257,7 @@ export const Zoekkeuze = forwardRef<HTMLInputElement, ZoekkeuzeProps>(function Z
     placement: "bottom-start",
     whileElementsMounted: autoUpdate,
     middleware: [
-      offset(4),
+      offset(zwevend ? 6 : 4),
       flip(),
       shift({ padding: 8 }),
       size({
@@ -450,7 +453,7 @@ export const Zoekkeuze = forwardRef<HTMLInputElement, ZoekkeuzeProps>(function Z
       <div data-veldlabel="" className={labelVerborgen && !uitleg ? "sr-only" : "mb-1 flex flex-wrap items-baseline justify-between gap-2"}>
         {uitleg ? (
           <span className="min-w-0 whitespace-nowrap text-label-md leading-snug">
-            <label htmlFor={id} className={labelVerborgen ? "sr-only" : "whitespace-normal text-label-md leading-snug text-on-surface"}>
+            <label htmlFor={id} className={labelVerborgen ? "sr-only" : "whitespace-normal text-label-md leading-snug font-semibold text-on-surface"}>
               {label}
             </label>
             {/* R5-1: woordverbinder (U+2060) bindt het pictogram aan het laatste woord; Chromium breekt anders vóór een inline-flex. */}
@@ -460,7 +463,7 @@ export const Zoekkeuze = forwardRef<HTMLInputElement, ZoekkeuzeProps>(function Z
             </span>
           </span>
         ) : (
-          <label htmlFor={id} className="text-label-md text-on-surface">
+          <label htmlFor={id} className="text-label-md font-semibold text-on-surface">
             {label}
           </label>
         )}
@@ -487,7 +490,12 @@ export const Zoekkeuze = forwardRef<HTMLInputElement, ZoekkeuzeProps>(function Z
         </ul>
       ) : null}
       <div ref={refs.setReference}>
-        <div className="group/veld relative">
+        <div
+          className="group/veld relative"
+          data-zoekkeuze-veld={zwevend ? "" : undefined}
+          data-open={zwevend && open && !disabled && Boolean(actiefPortaalDoel) ? "" : undefined}
+          data-gekozen={zwevend && !meervoudig && gekozen ? "" : undefined}
+        >
           <input
             {...invoerAriaRest}
             ref={(el) => {
@@ -513,8 +521,9 @@ export const Zoekkeuze = forwardRef<HTMLInputElement, ZoekkeuzeProps>(function Z
             aria-required={required || invoerAriaRest["aria-required"]}
             data-sluit-escape-zelf={open ? "" : undefined}
             autoComplete="off"
+            spellCheck={false}
             autoFocus={autoFocus}
-            className={`${veldstijl} ${!disabled && selectieMislukt ? "border-2 border-error bg-status-kritiek-vlak" : ""}${grootte === "compact" ? " text-body-md" : ""}${mono ? " font-mono" : ""} disabled:cursor-not-allowed disabled:bg-disabled-vlak disabled:text-on-disabled`}
+            className={`${veldstijl} ${!disabled && selectieMislukt ? "border-2 border-error bg-status-kritiek-vlak" : ""}${grootte === "compact" ? " text-body-md" : ""}${mono ? " font-mono" : ""} disabled:cursor-not-allowed disabled:border-dashed disabled:bg-disabled-vlak disabled:text-on-disabled`}
             placeholder={placeholder}
             value={tekst}
             disabled={disabled}
@@ -554,7 +563,7 @@ export const Zoekkeuze = forwardRef<HTMLInputElement, ZoekkeuzeProps>(function Z
             size={16}
             aria-hidden="true"
             data-keuze-chevron=""
-            className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant transition-transform duration-150 [.animaties-uit_&]:transition-none ${open ? "rotate-180" : ""}`}
+            className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 ${disabled ? "text-on-disabled" : "text-on-surface-variant"} transition-transform duration-150 [.animaties-uit_&]:transition-none ${open ? "rotate-180" : ""}`}
           />
           {!effectieveFout ? (
             <span
@@ -563,6 +572,7 @@ export const Zoekkeuze = forwardRef<HTMLInputElement, ZoekkeuzeProps>(function Z
               className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-center scale-x-0 rounded-b-md bg-[var(--immersie-accent-2)] transition-transform duration-150 group-focus-within/veld:scale-x-100 [.animaties-uit_&]:transition-none"
             />
           ) : null}
+          {zwevend ? <span aria-hidden="true" data-zoekkeuze-contact="" /> : null}
         </div>
         {effectieveFout ? <VeldFout id={id} fout={effectieveFout} hulp={hulpInFout} uitlegTabbaar={Boolean(fout)} /> : null}
       </div>
@@ -574,6 +584,7 @@ export const Zoekkeuze = forwardRef<HTMLInputElement, ZoekkeuzeProps>(function Z
             <div
               ref={refs.setFloating}
               style={floatingStyles}
+              data-zoekkeuze-lijst={zwevend ? immersieVariant : undefined}
               onMouseDown={(e) => e.preventDefault()}
               className="z-50 max-h-64 min-w-[min(18rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] overflow-y-auto rounded-md border border-outline-variant bg-surface-container-lowest py-1 shadow-lg"
             >
@@ -616,6 +627,7 @@ export const Zoekkeuze = forwardRef<HTMLInputElement, ZoekkeuzeProps>(function Z
               aria-label={label}
               aria-multiselectable={meervoudig || undefined}
               style={floatingStyles}
+              data-zoekkeuze-lijst={zwevend ? immersieVariant : undefined}
               onMouseDown={(e) => e.preventDefault()}
               className="z-50 max-h-64 min-w-[min(18rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] overflow-y-auto rounded-md border border-outline-variant bg-surface-container-lowest py-1 shadow-lg"
             >
@@ -629,6 +641,7 @@ export const Zoekkeuze = forwardRef<HTMLInputElement, ZoekkeuzeProps>(function Z
                     <div
                       id={sleutel}
                       role="option"
+                      data-actief={i === effectiefActief && !o.uitgeschakeld ? "" : undefined}
                       aria-selected={meervoudig ? o.waarde !== "" && waarden.includes(o.waarde) : gekozen?.sleutel === sleutel}
                       aria-disabled={o.uitgeschakeld || undefined}
                       className={`px-3 py-2 text-body-md ${
@@ -647,6 +660,9 @@ export const Zoekkeuze = forwardRef<HTMLInputElement, ZoekkeuzeProps>(function Z
                       }}
                     >
                       {o.label}
+                      {zwevend && (meervoudig ? o.waarde !== "" && waarden.includes(o.waarde) : gekozen?.sleutel === sleutel) ? (
+                        <Check size={18} strokeWidth={1.8} aria-hidden="true" data-optie-vink="" />
+                      ) : null}
                     </div>
                   </li>
                 );
