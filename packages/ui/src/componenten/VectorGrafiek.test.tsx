@@ -191,7 +191,7 @@ describe("Bestaande UI-indicatoren en rapportkop op inline SVG en afdrukregels",
       />,
     );
     expect(screen.getByRole("button", { name: "Cijfers als tabel" })).toHaveClass("print:hidden");
-    expect(screen.getByRole("switch").closest('[data-immersief="selecteren"]')).toHaveClass("print:hidden");
+    expect(screen.getByRole("switch").closest('[data-immersief="schakelaar·4"]')).toHaveClass("print:hidden");
     expect(container.querySelector('[data-vector-grafiek="echarts"]')).toHaveClass("print:pointer-events-none");
   });
 });

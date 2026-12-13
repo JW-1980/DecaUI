@@ -1,5 +1,6 @@
 import { Search, X } from "lucide-react";
 import { forwardRef, useEffect, useId, useImperativeHandle, useRef, type FormEvent, type ReactNode } from "react";
+import { immersieRolVoor, useImmersieVariant, type ImmersiefOptie } from "../animaties/immersie";
 
 /**
  * Zoekveld (catalogus `zoekveld`, besluit STITCH-CATALOGUS-2): een `<input type="search">` in een
@@ -37,6 +38,11 @@ export interface ZoekveldProps {
   /** `div` (standaard) of `form`: kies `form` alleen buiten een ander formulier. */
   als?: "div" | "form";
   className?: string;
+  /**
+   * Immersieve variant (keuze.json): standaard `zoekveld·6` *Aantal als pil in het veld*; `false` toont het aantal
+   * alleen in de statusregel, zonder pil en zonder beweging.
+   */
+  immersief?: ImmersiefOptie;
 }
 
 function aantalTekst(n: number, q: string): string {
@@ -63,9 +69,14 @@ export const Zoekveld = forwardRef<HTMLInputElement, ZoekveldProps>(function Zoe
     className = "",
     autoFocus,
     onKlaar,
+    immersief,
   },
   ref,
 ) {
+  const immersieVariant = useImmersieVariant("zoekveld", immersief);
+  // `zoekveld·6` (tools/componenten/immersief/nieuw/zoekveld.mjs r.165–169): de pil met het aantal en de korte veer bij
+  // een nieuw aantal.
+  const pilAan = immersieVariant === "zoekveld·6";
   const id = useId();
   const invoer = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => invoer.current as HTMLInputElement);
@@ -117,7 +128,7 @@ export const Zoekveld = forwardRef<HTMLInputElement, ZoekveldProps>(function Zoe
   const opVerzend = als === "form" ? (e: FormEvent) => { e.preventDefault(); zoekNu(waarde); onKlaar?.(waarde); } : undefined;
 
   return (
-    <Omhulsel role="search" aria-label={landmarkLabel} className={`min-w-0 ${className}`} onSubmit={opVerzend} data-immersief="invoerhulp">
+    <Omhulsel role="search" aria-label={landmarkLabel} className={`min-w-0 ${className}`} onSubmit={opVerzend} data-immersief={pilAan ? immersieVariant : "invoerhulp"} data-im-rol={pilAan ? immersieRolVoor(immersieVariant) : undefined}>
       <label htmlFor={id} className={labelZichtbaar ? "mb-1 block text-label-md font-semibold text-on-surface" : "sr-only"}>
         {label}
       </label>
@@ -126,7 +137,9 @@ export const Zoekveld = forwardRef<HTMLInputElement, ZoekveldProps>(function Zoe
           disabled ? "border-outline-variant bg-disabled-vlak text-on-disabled" : "border-outline bg-surface-container-low text-on-surface"
         }`}
       >
-        <span aria-hidden="true" className="grid w-10 shrink-0 place-items-center text-on-surface-variant">
+        {/* Uitgeschakeld draagt het vergrootglas `on-disabled`, gemeten op `disabled-vlak` (in hoog contrast is
+            `on-surface-variant` wit op het witte vlak). */}
+        <span aria-hidden="true" className={`grid w-10 shrink-0 place-items-center ${disabled ? "text-on-disabled" : "text-on-surface-variant"}`}>
           <Search size={18} />
         </span>
         <input
@@ -154,10 +167,10 @@ export const Zoekveld = forwardRef<HTMLInputElement, ZoekveldProps>(function Zoe
               onKlaar?.(waarde);
             }
           }}
-          className="min-h-11 min-w-0 flex-1 appearance-none border-0 bg-transparent px-1 text-body-lg text-inherit placeholder:text-placeholder focus:outline-none disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden"
+          className="min-h-11 min-w-0 flex-1 appearance-none border-0 bg-transparent px-1 text-body-lg text-inherit placeholder:text-placeholder focus:outline-none disabled:cursor-not-allowed disabled:placeholder:text-on-disabled [&::-webkit-search-cancel-button]:hidden"
         />
         {bezig ? <span aria-hidden="true" data-bezig="" className="mr-3 size-4 shrink-0 animate-spin motion-reduce:animate-none rounded-full border-2 border-outline-variant border-t-primary" /> : null}
-        {aantalResultaten !== null && !disabled && !bezig ? (
+        {pilAan && aantalResultaten !== null && !disabled && !bezig ? (
           <span
             key={aantalResultaten}
             aria-hidden="true"

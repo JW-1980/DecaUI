@@ -78,7 +78,7 @@ describe("knoppengroep·1 Glijdende pil (nieuw/knoppengroep.mjs r.97–103)", ()
     expect(pil).toContain("background-color: var(--color-surface-container-lowest)");
     expect(pil).toContain("inset 0 0 0 1px var(--immersie-rand)");
     expect(pil).toContain("color-mix(in srgb, var(--diepte-kleur) 20%, transparent)");
-    expect(pil).toContain("transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1)");
+    expect(pil).toContain("transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1)");
   });
 });
 
@@ -348,7 +348,8 @@ describe("Alle animaties uit en minder beweging", () => {
     ]) {
       expect(css).toContain(s);
     }
-    const minder = css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)"));
+    // Het laatste blok voor minder beweging vóór het blok van IMMERSIEF-BATCH-4 (dat erna in animaties.css staat).
+    const minder = css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)", css.indexOf("IMMERSIEF-BATCH-4:")));
     expect(minder).toContain('[data-immersief="knoppengroep·1"] > [data-knoppengroep-pil]');
     expect(minder).toContain("[data-zoekkeuze-lijst]");
   });

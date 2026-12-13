@@ -17,6 +17,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useWisselAnimatie } from "./hooks";
+import { immersieRolVoor, useImmersieVariant, type ImmersiefOptie } from "./immersie";
 import { useAnimatieInstellingen, useAnimatieVoorkeur } from "./voorkeur";
 
 /*
@@ -103,9 +104,13 @@ function berekenTipPlek(
   bubbelEl: HTMLElement | null,
   plaats: TipPlaats,
   uitlijning: "midden" | "einde",
-): { top: number; left: number } | null {
+  /** Afstand tussen trigger en tip boven of onder (standaard 4 px; `tooltip·1` 10 px, nieuw/tooltip.mjs r.115 en r.118). */
+  afstand = 4,
+): { top: number; left: number; zijde: TipPlaats } | null {
   const a = ankerEl?.getBoundingClientRect();
-  const b = bubbelEl?.getBoundingClientRect();
+  // De maat van de tip zonder transform: tijdens de groei van `tooltip·1` is hij nog geschaald, en dan zou een tip
+  // boven de trigger te laag komen en over de focusring vallen (review B6). `offset*` negeert de transform.
+  const b = bubbelEl ? { width: bubbelEl.offsetWidth, height: bubbelEl.offsetHeight } : null;
   if (!a || !b) return null;
   const marge = 8;
   if (plaats === "rechts" || plaats === "links") {
@@ -120,14 +125,14 @@ function berekenTipPlek(
     const ruwTop =
       uitlijning === "einde" ? a.bottom - b.height : a.top + a.height / 2 - b.height / 2;
     const top = Math.max(marge, Math.min(ruwTop, window.innerHeight - b.height - marge));
-    return { top, left };
+    return { top, left, zijde: left >= a.right ? "rechts" : "links" };
   }
-  let top = plaats === "onder" ? a.bottom + 4 : a.top - b.height - 4;
-  if (plaats === "onder" && top + b.height > window.innerHeight - marge) top = a.top - b.height - 4;
-  if (plaats === "boven" && top < marge) top = a.bottom + 4;
+  let top = plaats === "onder" ? a.bottom + afstand : a.top - b.height - afstand;
+  if (plaats === "onder" && top + b.height > window.innerHeight - marge) top = a.top - b.height - afstand;
+  if (plaats === "boven" && top < marge) top = a.bottom + afstand;
   const links = uitlijning === "einde" ? a.right - b.width : a.left + a.width / 2 - b.width / 2;
   const left = Math.max(marge, Math.min(links, window.innerWidth - b.width - marge));
-  return { top, left };
+  return { top, left, zijde: top >= a.bottom ? "onder" : "boven" };
 }
 
 function TipBubbel({
@@ -139,6 +144,7 @@ function TipBubbel({
   sluit,
   houdOpen,
   planVerberg,
+  variant,
 }: {
   id: string;
   tekst: string;
@@ -148,17 +154,22 @@ function TipBubbel({
   sluit: () => void;
   houdOpen: () => void;
   planVerberg: () => void;
+  /** Immersieve variant van de tip (`tooltip·1`); de werkelijke zijde staat in `data-zijde`. */
+  variant?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
+  const [pos, setPos] = useState<{ top: number; left: number; zijde: TipPlaats } | null>(null);
+  // `tooltip·1` staat 10 px van de trigger, zoals de catalogus (`top: calc(100% + 10px)`): zo blijft de focusring
+  // (3 px op 2 px) vrij en groeit de tip uit de rand van de trigger.
+  const afstand = variant === "tooltip·1" ? 10 : 4;
   useLayoutEffect(() => {
-    const nieuw = berekenTipPlek(anker.current, ref.current, plaats, uitlijning);
+    const nieuw = berekenTipPlek(anker.current, ref.current, plaats, uitlijning, afstand);
     if (nieuw) setPos(nieuw);
-  }, [anker, plaats, uitlijning, tekst]);
+  }, [anker, plaats, uitlijning, tekst, afstand]);
   useEffect(() => {
     const bijOvergang = (e: TransitionEvent) => {
       if (e.target instanceof Node && anker.current && e.target.contains(anker.current)) {
-        const nieuw = berekenTipPlek(anker.current, ref.current, plaats, uitlijning);
+        const nieuw = berekenTipPlek(anker.current, ref.current, plaats, uitlijning, afstand);
         if (nieuw) setPos(nieuw);
       }
     };
@@ -170,7 +181,7 @@ function TipBubbel({
       window.removeEventListener("scroll", sluit, true);
       window.removeEventListener("resize", sluit);
     };
-  }, [anker, plaats, uitlijning, sluit]);
+  }, [anker, plaats, uitlijning, sluit, afstand]);
   return createPortal(
     <span
       ref={ref}
@@ -178,6 +189,9 @@ function TipBubbel({
       role="tooltip"
       onMouseEnter={houdOpen}
       onMouseLeave={planVerberg}
+      data-immersief={variant}
+      data-im-rol={variant ? immersieRolVoor(variant) : undefined}
+      data-zijde={pos?.zijde ?? plaats}
       style={{ position: "fixed", top: pos?.top ?? 0, left: pos?.left ?? 0, visibility: pos ? "visible" : "hidden" }}
       className="anim-tooltip pointer-events-auto z-[100] w-max max-w-64 rounded-md bg-on-surface px-2 py-1 text-center text-label-sm font-normal normal-case tracking-normal text-surface shadow print:hidden"
     >
@@ -212,6 +226,7 @@ export function Tip({
   focusbaar = false,
   uitlijning = "midden",
   laatEscapeBijFocusDoor = false,
+  immersief,
 }: {
   tekst?: string | null;
   plaats?: TipPlaats;
@@ -222,8 +237,14 @@ export function Tip({
   uitlijning?: "midden" | "einde";
   /** Laat Escape bij toetsenbordfocus door naar een omliggende dialoog (voor de eigen sluitknop van het venster). */
   laatEscapeBijFocusDoor?: boolean;
+  /**
+   * Immersieve variant (keuze.json): standaard `tooltip·1` *Uitgroeien uit de trigger* (boven en onder); `false` houdt
+   * de gewone invaagbeweging.
+   */
+  immersief?: ImmersiefOptie;
 }) {
   const id = useId();
+  const immersieVariant = useImmersieVariant("tooltip", immersief);
   const wikkel = useRef<HTMLSpanElement>(null);
   const muisBoven = useRef(false);
   const aan = useAnimatieInstellingen().extra.tooltips !== false;
@@ -386,6 +407,7 @@ export function Tip({
             wisBrug();
           }}
           planVerberg={planVerberg}
+          variant={immersief === false ? undefined : immersieVariant}
         />
       ) : null}
     </span>

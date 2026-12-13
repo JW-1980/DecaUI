@@ -615,6 +615,17 @@
 }
 
 /*
+ * Hoog contrast, uitgeschakeld selectievakje en keuzerondje (ontwerpreview IMMERSIEF-BATCH-4, A3). Het label van een
+ * uitgeschakeld vakje krijgt hierboven het witte `disabled-vlak`; het vak zelf is ook `disabled-vlak` met een rand
+ * `outline-variant` (wit), dus het vak verdween wit op wit. De rand krijgt `on-disabled` (zwart, gemeten op
+ * `disabled-vlak`), zoals de tekst. De andere thema's blijven ongewijzigd.
+ */
+:root[data-theme="high-contrast"] input:disabled ~ [data-selectievakje-vak],
+:root[data-theme="high-contrast"] [data-keuzerondje] > input:disabled + [data-keuzerondje-cirkel] {
+  border-color: var(--color-on-disabled);
+}
+
+/*
  * Kleurenblindvriendelijk (besluit operator THEMA-1, 25-10-2026). Het lichte thema met een andere
  * statusset, afgeleid van het palet van Okabe en Ito: succes blauw, aandacht oranjebruin, kritiek
  * magenta en info bijna zwart. Geen rood-groenpaar: na simulatie van protanopie, deuteranopie en
@@ -2626,6 +2637,19 @@
   fill: var(--vector-toon-kleur);
   stroke: var(--vector-toon-kleur);
   stroke-width: var(--vector-spoor-lijnbreedte);
+}
+
+/*
+ * Voortgangsbalk: op het scherm ligt de HTML-vulling (`data-voortgang-vulling`, met `scaleX`) over de SVG-vulling. De
+ * afgeronde hoek van die laag wordt door `scaleX` iets smaller dan de vrijwel rechte hoek van de SVG-rechthoek, zodat
+ * de SVG-vulling bij grote balken als randje aan het ronde einde uitstak (licht een donkerblauwe rand, hoog contrast
+ * een geel sliertje; ontwerpreview ronde 2). Op het scherm verbergen we daarom de SVG-vulling eronder; in afdruk (de
+ * HTML-laag is `print:hidden`) en met geforceerde kleuren blijft zij de vulling.
+ */
+@media screen and (forced-colors: none) {
+  [data-vector-grafiek="voortgang"] [data-vector-vulling][data-onder-html-vulling] {
+    visibility: hidden;
+  }
 }
 
 [data-vector-grafiek="markering"] [data-vector-vulling] {

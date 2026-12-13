@@ -332,6 +332,41 @@ zijn label; alleen een knop die `voltooid` doorgeeft, ook als `false`; bij volto
 *Alle animaties uit* en minder beweging direct de eindtoestand, hoog contrast zonder diepte; `immersief={false}`
 statisch. Test `packages/ui/src/immersief-batch-3.test.tsx`.
 
+**IMMERSIEF-BATCH-4 (13-12-2026).** Acht standaardvarianten uit `keuze.json`, letterlijk uit de catalogus overgezet
+(niets nieuw ontworpen; elke duur binnen het bewegingsbudget van `docs/IMMERSIEF-BEELDTAAL.md` §4, hoogstens 300 ms).
+Alle acht hebben de prop `immersief` (zonder prop de standaard, `false` statisch, een code wint) en dragen
+`data-immersief` en `data-im-rol`. **Schakelaar** `schakelaar·4` *Standtekst die meeschuift* (`extra/schakelaar.mjs`
+r.12–16, 200 ms); **Selectievakje** `selectievakje·1` *Tekenend vinkje* (hoek 8 px, vinkje met `scaleX` in 200 ms,
+`nieuw/selectievakje.mjs` r.82–86); **Keuzerondje** en **Keuzerondjegroep** (lijst) `keuzerondjes·8` *Tegels met
+vinkpunt*, gelijkgetrokken naar een gewone lijst: een cirkel van 24 px (rand 2 px `outline`, vlak
+`surface-container-lowest`) met een punt van 12 px `primary` dat met een veer groeit; aanwijzen en gekozen rand
+`primary`, focus 3 px `secondary` op 2 px, uitgeschakeld vlak `disabled-vlak` met punt `on-disabled`, fout rand `error` op
+`status-kritiek-vlak` (`nieuw/keuzerondjes.mjs` r.24–41, r.119); het native rondje blijft de bediening; de kaarten
+houden het rondje van de browser; **Paginering** `paginering·1` *Verschuivende pil* (alleen met `nummers`, niet
+compact: pil `primary` met hoek 10 px onder de huidige pagina, die na een handeling in 300 ms glijdt; nummers minstens
+44 × 44 px; positiebalk van 4 px; `deel-b.mjs` r.46–54); **ToastHouder** `toast·1` *Stapel met diepte* (lagen 12 px
+hoger en 5 % kleiner vanaf het midden onder, binnenkomst 14 px en 98 % in 300 ms, `nieuw/toast.mjs` r.73, r.81–86);
+**Voortgangsbalk** `voortgangsbalk·7` *Aandacht bij bijna vol* (alleen voor een capaciteitsmeter, prop `meter`; nooit
+voor taakvoortgang: vanaf 90 % vaagt de aandachtstoon `status-aandacht-tekst` in en verschijnt de waarschuwing
+"▲ Bijna vol." met `aria-valuetext` "…, bijna vol"; het advies erbij geeft de aanroeper met `bijnaVolTekst` (de
+catalogus: "Bijna vol: ruim oude scans op of breid uit." voor de opslag van bonnetjes). Bewuste keuze: nog geen scherm
+geeft `meter` mee; welke meters dat krijgen, wacht op een besluit van de operator;
+`extra/voortgangsbalk.mjs` r.21–24, r.47–49, r.93); **Zoekveld** `zoekveld·6` *Aantal als pil in
+het veld* (veer 80 → 118 → 100 % in 200 ms; `false` zonder pil, de statusregel blijft; `nieuw/zoekveld.mjs`
+r.165–169); **Tip** `tooltip·1` *Uitgroeien uit de trigger* (onder en boven groeit de tip in 300 ms uit de trigger vanaf
+6 px en 90 %, na dezelfde wachttijd van 300 ms; rechts en links de gewone tip; `nieuw/tooltip.mjs` r.140–141). Met
+*Alle animaties uit* en minder beweging direct de eindtoestand; met geforceerde kleuren houden punt, pil en positiebalk
+een systeemkleur. Test `packages/ui/src/immersief-batch-4.test.tsx`. Niet gebouwd: **chip** (`chip·1`) en **pictogramknop** (`pictogramknop·3`),
+omdat er geen component in `packages/ui` voor bestaat.
+Na ontwerpreview ronde 1: het hele label van een **Selectievakje** is het aanwijsvlak (`nieuw/selectievakje.mjs`
+r.46); Selectievakje en Keuzerondjegroep tonen een fout met `VeldFout`; uitgeschakelde keuzes hebben een rij in
+`on-disabled` (zoals Selectievakje) en in hoog contrast een rand in `on-disabled`; **Paginering** krijgt in een houder van hoogstens 227 px de
+smalle toestand van `deel-b.mjs` r.51 (nummers 42 px zonder tussenruimte, raakvlak via `::after`) en de pil glijdt
+alleen na een handeling van de gebruiker; **ToastHouder** zonder variant (`immersief={false}`) houdt de stapel van
+vóór de batch (10 px, 4 %, vanaf boven, 200 ms) en met `toast·1` de compacte maat van `nieuw/toast.mjs` r.41 en r.54;
+**Tip** `tooltip·1` staat 10 px van de trigger (`nieuw/tooltip.mjs` r.115 en r.118) en rekent met de maat zonder
+transform; de pil van **Knoppengroep** `knoppengroep·1` glijdt in 300 ms (catalogus 380 ms, budgetregel 6).
+
 Elk component in [`componenten.html`](componenten.html) heeft onder de vijf toestanden een blok *Immersieve
 varianten*: acht ontwerpen. Zij zijn nog **geen** onderdeel van `packages/ui`, maar gelden sinds 25-11-2026 als
 geaccepteerd ontwerp: ze mogen zonder Stitch-ontwerp worden gebouwd (besluit operator STITCH-CATALOGUS-1). Hoe je een variant in het product krijgt, waar elk

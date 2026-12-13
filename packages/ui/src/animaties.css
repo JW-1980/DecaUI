@@ -1265,7 +1265,7 @@
      IMMERSIEF-BATCH-3): een pil met hoek 9 px, vlak `surface-container-lowest`, de schaduw `0 1px 3px` op 20 % en een
      binnenrand van 1 px (r.101: rgba(0,40,142,.2) en #b4c8f6, hier `--diepte-kleur` en `--immersie-rand`, zodat hoog
      contrast geen diepte tekent). Plek en maat zet `Knoppengroep` op de gekozen optie; alleen `transform` beweegt, in
-     380 ms (r.101). De rand en hoek van de groep en de kleuren van de opties staan in de component. */
+     300 ms (r.101 zegt 380 ms; budgetregel 6 van docs/IMMERSIEF-BEELDTAAL.md §4: hoogstens 300 ms, IMMERSIEF-BATCH-4). De rand en hoek van de groep en de kleuren van de opties staan in de component. */
   [role="radiogroup"][data-immersief="knoppengroep·1"] > [data-knoppengroep-pil] {
     position: absolute;
     z-index: 0;
@@ -1273,7 +1273,7 @@
     background-color: var(--color-surface-container-lowest);
     box-shadow: 0 1px 3px color-mix(in srgb, var(--diepte-kleur) 20%, transparent), inset 0 0 0 1px var(--immersie-rand);
     transform-origin: 0 0;
-    transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
     pointer-events: none;
   }
   /* De rij en de opties van `knoppengroep·1` (nieuw/knoppengroep.mjs): geen tussenruimte (r.98), elke optie in
@@ -1758,6 +1758,282 @@
     }
     :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):active {
       box-shadow: 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 14%, transparent), 0 2px 6px color-mix(in srgb, var(--diepte-kleur) 12%, transparent), 0 0 0 1px var(--immersie-rand) inset;
+    }
+  }
+}
+
+/*
+ * IMMERSIEF-BATCH-4: de standaardvarianten uit keuze.json voor schakelaar, selectievakje, keuzerondjes, paginering,
+ * toast, voortgangsbalk, zoekveld en tooltip, letterlijk uit de catalogus (tools/componenten/immersief/). Alleen
+ * `transform` en `opacity` bewegen (budgetregel 12); elke overgang is hoogstens 300 ms en een reactie hoogstens 200 ms
+ * (docs/IMMERSIEF-BEELDTAAL.md §4, regels 6 en 7). Waar de catalogus langer duurt, geldt het budget; het verschil staat
+ * per regel. De catalogus kent voor deze varianten geen eigen donkere waarden: de kleuren zijn tokens en volgen elk
+ * thema (dark, navy, nocturne, custom-dark, hoog contrast). Met *Animaties* uit of minder beweging staat alles direct in
+ * de eindtoestand (onderaan dit blok, naast de algemene 0,01 ms van tokens.css).
+ */
+@media screen {
+  /* `schakelaar·4` Standtekst die meeschuift (extra/schakelaar.mjs r.13): de curve van de catalogus; 200 ms in plaats
+     van 350–450 ms. */
+  [data-immersief="schakelaar·4"] .anim-schakelaar-stand {
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms ease;
+  }
+
+  /* `selectievakje·1` Tekenend vinkje (nieuw/selectievakje.mjs r.83): de curve van de catalogus, 200 ms in plaats van
+     0,38 s met 0,05 s wachten; `scaleX` vanaf links in plaats van `stroke-dashoffset`. */
+  [data-immersief="selectievakje·1"] .anim-vinkje-teken {
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity var(--anim-snel) ease;
+  }
+
+  /* `keuzerondjes·8` Tegels met vinkpunt, gelijkgetrokken naar een lijst (nieuw/keuzerondjes.mjs r.24–41 en r.119):
+     cirkel 24 px met rand 2 px `outline` op `surface-container-lowest`, punt 12 px `primary` dat van 0 naar 1 groeit met
+     de veer van de tegels (r.119: 0,35 s, hier 200 ms). Aanwijzen en gekozen: rand `primary`; focus 3 px `secondary` op
+     2 px; uitgeschakeld: vlak `disabled`, rand `outline-variant`, punt `outline`; fout: rand `error` op
+     `status-kritiek-vlak`. Het native rondje ligt onzichtbaar over de cirkel en blijft de bediening. */
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+  }
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] > input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+    appearance: none;
+  }
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] > [data-keuzerondje-cirkel] {
+    display: grid;
+    box-sizing: border-box;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--color-outline);
+    border-radius: 50%;
+    background-color: var(--color-surface-container-lowest);
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] [data-keuzerondje-punt] {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    transform: scale(0);
+    transition: transform 200ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] > input[aria-invalid="true"] + [data-keuzerondje-cirkel] {
+    border-color: var(--color-error);
+    background-color: var(--color-status-kritiek-vlak);
+  }
+  label:hover [data-immersief="keuzerondjes·8"][data-keuzerondje] > input:not(:disabled) + [data-keuzerondje-cirkel],
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] > input:checked + [data-keuzerondje-cirkel] {
+    border-color: var(--color-primary);
+  }
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] > input:checked + [data-keuzerondje-cirkel] > [data-keuzerondje-punt] {
+    transform: scale(1);
+  }
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] > input:focus-visible + [data-keuzerondje-cirkel] {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] > input:disabled + [data-keuzerondje-cirkel] {
+    border-color: var(--color-outline-variant);
+    background-color: var(--color-disabled-vlak);
+  }
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] > input:disabled + [data-keuzerondje-cirkel] > [data-keuzerondje-punt] {
+    /* `on-disabled` is in elk thema gemeten op `disabled-vlak`; in hoog contrast was `outline` wit op wit. */
+    background-color: var(--color-on-disabled);
+  }
+
+  /* `paginering·1` Verschuivende pil (deel-b.mjs r.47–54): nummers van minstens 44 × 44 px met hoek 10 px, 2 px uit
+     elkaar; de huidige pagina in `on-primary` en gewicht 700 op de pil in `primary`. De pil glijdt met de veer van de
+     catalogus (r.50: 0,35 s, hier 300 ms). Daaronder een balk van 4 px (hoek 2 px, `surface-container-high`) met de
+     positie in `primary` (r.54: 0,4 s ease-out, hier 300 ms). Plek en maat van de pil zet `Paginering`. */
+  [data-immersief="paginering·1"] [data-paginering-pil] {
+    position: absolute;
+    z-index: 0;
+    border-radius: 10px;
+    background-color: var(--color-primary);
+    transform-origin: 0 0;
+    transition: transform 300ms cubic-bezier(0.3, 1.4, 0.5, 1);
+    pointer-events: none;
+  }
+  [data-immersief="paginering·1"] [data-paginering-nummer] {
+    position: relative;
+    z-index: 1;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+    color: var(--color-on-surface);
+  }
+  [data-immersief="paginering·1"] [data-paginering-nummer][aria-current="page"] {
+    background-color: transparent;
+    color: var(--color-on-primary);
+    font-weight: 700;
+  }
+  /* De smalle toestand (deel-b.mjs r.51): is de navigatie hoogstens 227 px breed, dan staan de nummers zonder
+     tussenruimte over de volle breedte verdeeld, elk 42 px breed; een `::after` van 1 px opzij sluit de raakvlakken
+     aan elkaar. De catalogus meet het kader om de nummers; hier is dat de navigatie zelf (`container-type`). */
+  [data-immersief="paginering·1"] {
+    container-type: inline-size;
+  }
+  @container (max-width: 227px) {
+    [data-immersief="paginering·1"] [data-paginering-nummers] {
+      flex-basis: 100%;
+      gap: 0;
+      justify-content: space-between;
+    }
+    [data-immersief="paginering·1"] [data-paginering-nummer] {
+      width: 42px;
+      min-width: 42px;
+      padding-inline: 0;
+    }
+    [data-immersief="paginering·1"] [data-paginering-nummer]::after {
+      content: "";
+      position: absolute;
+      inset: 0 -1px;
+    }
+  }
+  [data-immersief="paginering·1"] > [data-paginering-voort] {
+    display: block;
+    flex-basis: 100%;
+    width: 100%;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: var(--color-surface-container-high);
+  }
+  [data-immersief="paginering·1"] > [data-paginering-voort] > [data-paginering-voort-vulling] {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-primary);
+    transform-origin: left;
+    transition: transform 300ms ease-out;
+  }
+
+  /* `toast·1` Stapel met diepte (nieuw/toast.mjs r.73–74 en r.84): een nieuwe toast komt 14 px van onderen en van 98 %
+     binnen met de curve van de catalogus (0,45 s, hier 300 ms); tekst en knoppen van de achterste lagen vagen in
+     300 ms weg (r.84). Verschuiving en schaal van de lagen zet `Stapel`. */
+  [data-immersief="toast·1"] .anim-toast {
+    padding: 10px 2px 10px 10px;
+    animation: im-toast-stapel-in 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes im-toast-stapel-in {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  }
+  [data-immersief="toast·1"] [data-stapel-laag] :is([data-toast-inhoud], button) {
+    transition: opacity 300ms ease;
+  }
+  /* De maat van de toast zelf (nieuw/toast.mjs r.41 en r.54): binnenruimte 10 px, rechts 2 px; de sluitknop van
+     44 × 44 px steekt 8 px boven en onder uit, zodat een toast met alleen een titel niet 44 px hoog wordt door de knop.
+     De binnenruimte staat bij de binnenkomst hierboven. */
+  [data-immersief="toast·1"] .anim-toast > [data-toast-sluit] {
+    margin-block: -8px;
+  }
+
+  /* `tooltip·1` Uitgroeien uit de trigger (nieuw/tooltip.mjs r.140–141): onder de trigger groeit de tip vanuit het
+     midden bovenaan van 6 px hoger en 90 % naar zijn plek, boven de trigger vanuit het midden onderaan. Dekking 200 ms
+     (r.140), beweging 300 ms in plaats van 0,34 s; de wachttijd van 300 ms van de gewone tip blijft. Rechts en links
+     kent de catalogus niet: daar blijft de gewone invaagbeweging. */
+  .anim-tooltip[data-immersief="tooltip·1"][data-zijde="onder"] {
+    transform-origin: 50% 0;
+    animation: im-tooltip-vaag 200ms ease 300ms both, im-tooltip-groei-onder 300ms cubic-bezier(0.2, 0.8, 0.2, 1) 300ms both;
+  }
+  .anim-tooltip[data-immersief="tooltip·1"][data-zijde="boven"] {
+    transform-origin: 50% 100%;
+    animation: im-tooltip-vaag 200ms ease 300ms both, im-tooltip-groei-boven 300ms cubic-bezier(0.2, 0.8, 0.2, 1) 300ms both;
+  }
+  @keyframes im-tooltip-vaag {
+    from { opacity: 0; }
+  }
+  @keyframes im-tooltip-groei-onder {
+    from { transform: translateY(-6px) scale(0.9); }
+  }
+  @keyframes im-tooltip-groei-boven {
+    from { transform: translateY(6px) scale(0.9); }
+  }
+
+  /* De waarschuwing van `voortgangsbalk·7` (extra/voortgangsbalk.mjs r.23–24): zij komt 3 px van boven en vaagt in
+     (0,35 s en 0,4 s in de catalogus, hier 300 ms). */
+  [data-voortgang-waarschuwing] > span {
+    animation: im-voortgang-waarschuwing-in 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes im-voortgang-waarschuwing-in {
+    from { opacity: 0; transform: translateY(-3px); }
+  }
+
+  /* De veer van `zoekveld·6` Aantal als pil in het veld (nieuw/zoekveld.mjs r.166 en r.169): 80 % → 118 % → 100 % met
+     de curve van de catalogus; 200 ms in plaats van 0,5 s (budgetregel 6). */
+  [data-immersief="zoekveld·6"] .anim-zoek-pil {
+    animation: im-zoek-pil-veer 200ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  @keyframes im-zoek-pil-veer {
+    0% { transform: scale(0.8); }
+    55% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+  }
+
+  /* Animaties uit of minder beweging: de eindtoestand direct. */
+  html.animaties-uit [data-immersief="schakelaar·4"] .anim-schakelaar-stand,
+  html.animaties-uit [data-immersief="selectievakje·1"] .anim-vinkje-teken,
+  html.animaties-uit [data-immersief="keuzerondjes·8"][data-keuzerondje] > [data-keuzerondje-cirkel],
+  html.animaties-uit [data-immersief="keuzerondjes·8"][data-keuzerondje] [data-keuzerondje-punt],
+  html.animaties-uit [data-immersief="paginering·1"] [data-paginering-pil],
+  html.animaties-uit [data-immersief="paginering·1"] > [data-paginering-voort] > [data-paginering-voort-vulling],
+  html.animaties-uit [data-immersief="toast·1"] [data-stapel-laag] :is([data-toast-inhoud], button) {
+    transition: none;
+  }
+  html.animaties-uit [data-immersief="toast·1"] .anim-toast,
+  html.animaties-uit [data-voortgang-waarschuwing] > span,
+  html.animaties-uit .anim-tooltip[data-immersief="tooltip·1"][data-zijde],
+  html.animaties-uit [data-immersief="zoekveld·6"] .anim-zoek-pil {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-immersief="schakelaar·4"] .anim-schakelaar-stand,
+    [data-immersief="selectievakje·1"] .anim-vinkje-teken,
+    [data-immersief="keuzerondjes·8"][data-keuzerondje] > [data-keuzerondje-cirkel],
+    [data-immersief="keuzerondjes·8"][data-keuzerondje] [data-keuzerondje-punt],
+    [data-immersief="paginering·1"] [data-paginering-pil],
+    [data-immersief="paginering·1"] > [data-paginering-voort] > [data-paginering-voort-vulling],
+    [data-immersief="toast·1"] [data-stapel-laag] :is([data-toast-inhoud], button) {
+      transition: none;
+    }
+    [data-immersief="toast·1"] .anim-toast,
+    [data-voortgang-waarschuwing] > span,
+    .anim-tooltip[data-immersief="tooltip·1"][data-zijde],
+    [data-immersief="zoekveld·6"] .anim-zoek-pil {
+      animation: none;
+    }
+  }
+
+  /* Windows Hoog contrast: een achtergrondkleur wordt `Canvas`, dus het punt van het keuzerondje, de pil en de
+     positiebalk van de paginering houden een systeemkleur (anders zou de keuze onzichtbaar worden). */
+  @media (forced-colors: active) {
+    [data-immersief="keuzerondjes·8"][data-keuzerondje] [data-keuzerondje-punt] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+    [data-immersief="keuzerondjes·8"][data-keuzerondje] > input:disabled + [data-keuzerondje-cirkel] > [data-keuzerondje-punt] {
+      background-color: GrayText;
+    }
+    [data-immersief="paginering·1"] [data-paginering-pil],
+    [data-immersief="paginering·1"] > [data-paginering-voort] > [data-paginering-voort-vulling] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+    [data-immersief="paginering·1"] [data-paginering-nummer][aria-current="page"] {
+      forced-color-adjust: none;
+      color: HighlightText;
+    }
+    [data-immersief="paginering·1"] > [data-paginering-voort] {
+      border: 1px solid CanvasText;
     }
   }
 }

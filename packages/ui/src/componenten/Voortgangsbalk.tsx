@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { immersieRolVoor, useImmersieVariant, type ImmersiefOptie } from "../animaties/immersie";
 import { formatGrootte, formatPercentage } from "../format";
 import { Knop } from "./Knop";
 
@@ -24,7 +25,35 @@ export interface VoortgangsbalkProps {
   /** Een annuleerknop naast de balk. */
   onAnnuleer?: () => void;
   annuleerLabel?: string;
+  /**
+   * De balk is een capaciteitsmeter: hij toont een gebruikte hoeveelheid (opslag, uren van een budget), geen
+   * taakvoortgang. Alleen een meter krijgt de aandacht van `voortgangsbalk·7`; de catalogus gebruikt de variant voor
+   * *Opslag bonnetjes* (extra/voortgangsbalk.mjs r.93). Een taakbalk (import, download) blijft altijd primair.
+   */
+  meter?: boolean;
+  /**
+   * Waarschuwing onder een meter vanaf 90 %. Standaard neutraal ("Bijna vol."); het advies hoort bij de meter en komt
+   * van de aanroeper (de catalogus, r.93, geeft het voorbeeld "Bijna vol: ruim oude scans op of breid uit." voor
+   * *Opslag bonnetjes*).
+   */
+  bijnaVolTekst?: string;
+  /**
+   * Immersieve variant (keuze.json): standaard `voortgangsbalk·7` *Aandacht bij bijna vol*, alleen bij `meter`: vanaf
+   * 90 % gaat de vulling vloeiend over naar de aandachtstoon, verschijnt de waarschuwing en zegt de voorgelezen waarde
+   * ", bijna vol". `false` houdt de balk zonder variant.
+   */
+  immersief?: ImmersiefOptie;
 }
+
+/**
+ * Standaardwaarschuwing van `voortgangsbalk·7`, zonder het teken ▲ ervoor. Neutraal, want de meter kan over elke
+ * hoeveelheid gaan; het advies uit de catalogus (extra/voortgangsbalk.mjs r.93) gaat over scans en komt via
+ * `bijnaVolTekst` (ontwerpreview ronde 2, N1).
+ */
+export const VOORTGANG_BIJNA_VOL_TEKST = "Bijna vol.";
+
+/** Vanaf dit percentage krijgt de vulling van `voortgangsbalk·7` de aandachtstoon (extra/voortgangsbalk.mjs r.47). */
+export const VOORTGANG_BIJNA_VOL = 90;
 
 /**
  * Voortgangsbalk met `role="progressbar"` en `aria-valuenow/min/max` (REVIEW B1). Zonder bekend
@@ -42,14 +71,28 @@ export function Voortgangsbalk({
   schatting,
   onAnnuleer,
   annuleerLabel = "Annuleren",
+  meter = false,
+  bijnaVolTekst = VOORTGANG_BIJNA_VOL_TEKST,
+  immersief,
 }: VoortgangsbalkProps) {
   const bekend = percentage !== null;
   const waarde = bekend ? Math.min(100, Math.max(0, percentage)) : null;
+  const immersieVariant = useImmersieVariant("voortgangsbalk", immersief);
+  // `voortgangsbalk·7` Aandacht bij bijna vol (tools/componenten/immersief/extra/voortgangsbalk.mjs r.11, r.21 en
+  // r.47–49): alleen bij een meter met een bekende waarde in de primaire toon; een balk die al `aandacht` is, verandert
+  // niet. De catalogus zet `aria-valuetext` op "<n>% gebruikt" en vanaf 90 % ", bijna vol" erachter (r.49).
+  const aandachtAan = meter && bekend && toon === "primair" && immersieVariant === "voortgangsbalk·7";
+  const bijnaVol = aandachtAan && waarde !== null && waarde >= VOORTGANG_BIJNA_VOL;
+  const voorgelezen = aandachtAan && waarde !== null ? `${waardetekst ?? `${Math.round(waarde)}% gebruikt`}${bijnaVol ? ", bijna vol" : ""}` : waardetekst;
   const posities =
     markeringen ??
     (stappen && stappen > 1 ? Array.from({ length: stappen - 1 }, (_, i) => ((i + 1) * 100) / stappen) : []);
   return (
-    <div data-immersief={bekend ? "vulling" : "bezig"}>
+    <div
+      data-immersief={aandachtAan ? immersieVariant : bekend ? "vulling" : "bezig"}
+      data-im-rol={aandachtAan ? immersieRolVoor(immersieVariant) : undefined}
+      data-bijna-vol={bijnaVol ? "" : undefined}
+    >
       <div className="flex items-center gap-3">
         <div
           role="progressbar"
@@ -57,7 +100,7 @@ export function Voortgangsbalk({
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={waarde ?? undefined}
-          aria-valuetext={waardetekst}
+          aria-valuetext={voorgelezen}
           className={`relative ${grootte === "groot" ? "h-6" : "h-2.5"} w-full overflow-hidden rounded-full`}
         >
           <svg
@@ -87,7 +130,11 @@ export function Voortgangsbalk({
                   rx="1"
                   ry="4.5"
                   data-vector-vulling=""
-                  data-toon={toon === "aandacht" ? "aandacht" : "primair"}
+                  // Op het scherm ligt de HTML-vulling erover; zie tokens.css (`data-onder-html-vulling`).
+                  data-onder-html-vulling=""
+                  // Bijna vol: ook de vulling eronder in de aandachtstoon, zodat er geen primaire rand langs de
+                  // aandachtslaag zichtbaar blijft.
+                  data-toon={toon === "aandacht" || bijnaVol ? "aandacht" : "primair"}
                   vectorEffect="non-scaling-stroke"
                   className="transition-[width] duration-200 motion-reduce:transition-none"
                 />
@@ -126,13 +173,24 @@ export function Voortgangsbalk({
             <div
               aria-hidden="true"
               data-voortgang-vulling=""
-              className={`pointer-events-none absolute inset-0 origin-left rounded-full transition-transform duration-200 motion-reduce:transition-none [.animaties-uit_&]:transition-none print:hidden ${
+              className={`pointer-events-none absolute inset-0 origin-left rounded-full transition-transform ${aandachtAan ? "duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]" : "duration-200"} motion-reduce:transition-none [.animaties-uit_&]:transition-none print:hidden ${
                 toon === "aandacht"
                   ? "voortgang-vulling-aandacht"
                   : streepjes
                     ? "voortgang-vulling"
                     : "voortgang-vulling bg-[linear-gradient(90deg,var(--immersie-accent-1),var(--immersie-accent-2))]"
               } ${streepjes ? "voortgang-streepjes" : ""}`}
+              style={{ transform: `scaleX(${waarde / 100})` }}
+            />
+          ) : null}
+          {aandachtAan && waarde !== null ? (
+            // De aandachtstoon ligt als tweede laag over de vulling en vaagt in of uit (de catalogus laat de
+            // achtergrondkleur overgaan; een kleurverloop kan niet overgaan, opacity wel). Zelfde maat en plek. De kleur
+            // is vlak `status-aandacht-tekst`, zoals de catalogus (r.22), en haalt zo 3:1 tegen het spoor.
+            <div
+              aria-hidden="true"
+              data-voortgang-aandacht=""
+              className={`pointer-events-none absolute inset-0 origin-left rounded-full bg-status-aandacht-tekst ${streepjes ? "voortgang-streepjes" : ""} transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none [.animaties-uit_&]:transition-none print:hidden ${bijnaVol ? "opacity-100" : "opacity-0"}`}
               style={{ transform: `scaleX(${waarde / 100})` }}
             />
           ) : null}
@@ -151,6 +209,18 @@ export function Voortgangsbalk({
           </Knop>
         ) : null}
       </div>
+      {aandachtAan ? (
+        // De waarschuwing (r.23–24 en r.93): de regel houdt altijd zijn plek, zodat de inhoud eronder niet verspringt;
+        // de tekst staat er alleen vanaf 90 % en wordt dan beleefd voorgelezen.
+        <p data-voortgang-waarschuwing="" aria-live="polite" className="mt-1.5 min-h-5 text-body-sm font-semibold text-status-aandacht-tekst">
+          {bijnaVol ? (
+            <span className="inline-flex items-center gap-1.5">
+              <span aria-hidden="true">▲</span>
+              {bijnaVolTekst}
+            </span>
+          ) : null}
+        </p>
+      ) : null}
       {schatting ? <p className="mt-1 text-body-sm text-on-surface-variant">{schatting}</p> : null}
     </div>
   );

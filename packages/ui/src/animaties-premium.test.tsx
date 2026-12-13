@@ -42,8 +42,9 @@ describe("CSS-contract (ANIMATIES-FO §7.1, deel 2)", () => {
     // plus 1 uit FLYOUT-CATALOGUS-1 (rand-groei-x, de rand van het accent flyout·3 boven of onder),
     // plus 1 uit KNOP-D1-SCHADUW-1 (kalender-op, de kalender van datumveld·D1 schaalt uit zijn knop),
     // plus 2 uit IMMERSIEF-BATCH-3 (lezing-op, het lezingkaartje van datumveld·D2; zoekkeuze-op, de lijst van
-    // zoekkeuze·D1).
-    expect(keyframes.length).toBe(13);
+    // zoekkeuze·D1), plus 6 uit IMMERSIEF-BATCH-4 (toast-stapel-in, tooltip-vaag, tooltip-groei-onder en -boven,
+    // zoek-pil-veer, voortgang-waarschuwing-in).
+    expect(keyframes.length).toBe(19);
     for (const k of keyframes) {
       const eigenschappen = [...k.matchAll(/([a-z-]+)\s*:/g)].map((m) => m[1]);
       expect(eigenschappen.every((e) => e === "transform" || e === "opacity")).toBe(true);

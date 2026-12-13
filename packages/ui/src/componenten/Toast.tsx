@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { immersieRolVoor, useImmersieVariant, type ImmersiefOptie } from "../animaties/immersie";
 import { isModaleDialoogOpen } from "./Dialoog";
 import { Knop } from "./Knop";
 import { toonIcoon, type Toon } from "./Status";
@@ -93,6 +94,11 @@ export interface ToastHouderProps {
   positie?: "rechtsonder" | "onder" | "boven";
   /** Hoogstens zichtbaar tegelijk; standaard 3. Toasts met *Ongedaan maken* worden nooit verdrongen. */
   max?: number;
+  /**
+   * Immersieve variant (keuze.json): standaard `toast·1` *Stapel met diepte*; `false` houdt de stapel statisch (de
+   * toasts liggen op dezelfde plek, zonder overgang bij het uitwaaieren).
+   */
+  immersief?: ImmersiefOptie;
 }
 
 const positieklasse = {
@@ -147,7 +153,8 @@ interface Timer {
  * eerdere handler (invoer-undo van een formulier) die de toets al afhandelt, gaat voor. Herhalingen met dezelfde
  * sleutel worden samengevoegd.
  */
-export function ToastHouder({ children, positie = "rechtsonder", max = 3 }: ToastHouderProps) {
+export function ToastHouder({ children, positie = "rechtsonder", max = 3, immersief }: ToastHouderProps) {
+  const immersieVariant = useImmersieVariant("toast", immersief);
   const [actieve, setActieve] = useState<ToastItem[]>([]);
   const [gepauzeerd, setGepauzeerd] = useState<ReadonlySet<number>>(new Set());
   const volgendeId = useRef(1);
@@ -344,7 +351,7 @@ export function ToastHouder({ children, positie = "rechtsonder", max = 3 }: Toas
         role="region"
         aria-label="Meldingen"
       >
-        <Stapel actieve={actieve} sluit={sluit} pauzeer={pauzeer} />
+        <Stapel actieve={actieve} sluit={sluit} pauzeer={pauzeer} variant={immersief === false ? undefined : immersieVariant} />
       </div>
     </Context.Provider>
   );
@@ -356,16 +363,24 @@ export function ToastHouder({ children, positie = "rechtsonder", max = 3 }: Toas
  * uit; uitgewaaierd pauzeren alle timers. Achterliggende toasts zijn `inert` tot de stapel open is; een achterliggende
  * toast met *Ongedaan maken* pauzeert zolang hij niet bedienbaar is. Eén stabiele lijst (zelfde ouder en key): alleen
  * de stijl wisselt, zodat focus, timer en aankondiging blijven.
+ *
+ * Maat en beweging van `toast·1` letterlijk uit tools/componenten/immersief/nieuw/toast.mjs r.81–86: elke laag erachter
+ * 12 px hoger en 5 % kleiner, geschaald vanaf het midden onderaan; tekst en sluitknop van de achterste lagen vagen weg.
+ * De overgang is 300 ms (catalogus 400 ms, begrensd door het bewegingsbudget). Zonder variant (`immersief={false}`)
+ * blijft de stapel gelijk van vorm, zonder overgang.
  */
 function Stapel({
   actieve,
   sluit,
   pauzeer,
+  variant,
 }: {
   actieve: ToastItem[];
   sluit: (id: number) => void;
   pauzeer: (id: number, p: boolean, bron?: string) => void;
+  variant?: string;
 }) {
+  const beweegt = variant === "toast·1";
   const [open, setOpen] = useState(false);
   const meer = actieve.length > 1;
   const isOpen = open && meer;
@@ -379,6 +394,8 @@ function Stapel({
   return (
     <div
       data-stapel={isOpen ? "open" : "dicht"}
+      data-immersief={beweegt ? variant : undefined}
+      data-im-rol={beweegt ? immersieRolVoor(variant) : undefined}
       className="flex flex-col items-stretch gap-2"
       onMouseEnter={() => meer && setOpen(true)}
       onMouseLeave={() => setOpen(false)}
@@ -407,8 +424,15 @@ function Stapel({
               key={item.id}
               data-diepte={diepte}
               inert={achter ? true : undefined}
-              style={achter ? { transform: `translateY(${-10 * Math.min(diepte, 2)}px) scale(${1 - 0.04 * Math.min(diepte, 2)})`, zIndex: 10 - diepte } : { zIndex: 10 }}
-              className={`origin-top transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none [.animaties-uit_&]:transition-none ${
+              data-stapel-laag=""
+              // `toast·1` (nieuw/toast.mjs r.82): 12 px hoger en 5 % kleiner per laag, vanaf het midden onder, in 300 ms.
+              // Zonder variant de stapel zoals vóór IMMERSIEF-BATCH-4: 10 px, 4 %, vanaf boven, in 200 ms.
+              style={achter ? { transform: `translateY(${(beweegt ? -12 : -10) * Math.min(diepte, 2)}px) scale(${1 - (beweegt ? 0.05 : 0.04) * Math.min(diepte, 2)})`, zIndex: 10 - diepte } : { zIndex: 10 }}
+              className={`${
+                beweegt
+                  ? "origin-bottom duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]"
+                  : "origin-top duration-200 ease-[cubic-bezier(0.2,0,0,1)]"
+              } transition-transform motion-reduce:transition-none [.animaties-uit_&]:transition-none ${
                 achter ? "absolute inset-0 overflow-hidden rounded-lg [&>*]:h-full [&_[data-toast-inhoud]]:opacity-0 [&_button]:opacity-0" : "relative"
               }`}
             >
@@ -491,6 +515,7 @@ function Toastkaart({ item, onSluit }: { item: ToastItem; onSluit: () => void })
       <button
         type="button"
         onClick={onSluit}
+        data-toast-sluit=""
         aria-label={`Melding sluiten: ${item.titel}`}
         className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-on-surface-variant hover:bg-surface-container-low"
       >
