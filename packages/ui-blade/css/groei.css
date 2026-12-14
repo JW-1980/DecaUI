@@ -1,8 +1,9 @@
 /*
- * grafiek "Groeiende staven" and beoordeling "Vulling groeit eenmaal" (family: groei, tier Standaard).
+ * grafiek "Groeiende staven" (family: groei, tier Standaard).
  *
- * Markup: [data-im-groei] on the holder; inside it .im-groei-x (bar from the left), .im-groei-y (column from
- * the bottom) or .im-groei-clip (a fill such as stars; it comes up with opacity).
+ * Markup: [data-im-groei] on the holder; inside it .im-groei-x (bar from the left) or .im-groei-y (column from
+ * the bottom). The beoordeling no longer grows here: its standard "Woord bij de score" has no motion
+ * (css/beoordeling.css).
  * groei.js puts .im-in-beeld on the holder when it scrolls into view: once, and not on a page reached through
  * a filter, a sort or paging. Without that class (no script, content inserted later) the end state is shown.
  */
@@ -20,11 +21,6 @@
 
     .im-in-beeld .im-groei-y:nth-child(3n + 2) { animation-delay: 40ms; }
     .im-in-beeld .im-groei-y:nth-child(3n) { animation-delay: 80ms; }
-
-    /* Fill (stars): comes up with opacity; the width of the fill itself does not change. */
-    .im-in-beeld .im-groei-clip {
-        animation: im-groei-op var(--immersie-duur-inhoud) var(--immersie-verloop) both;
-    }
 }
 
 @keyframes im-groei-x {
@@ -33,8 +29,4 @@
 
 @keyframes im-groei-y {
     from { transform: scaleY(0); }
-}
-
-@keyframes im-groei-op {
-    from { opacity: 0; }
 }

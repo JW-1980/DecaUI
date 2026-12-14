@@ -1,14 +1,106 @@
 /*
- * melding · "Succes met vonkjes" (family: geslaagd, tier Rijk: the one accent of a screen).
+ * melding · the standard "Stil bijwerkend" (family: toestand, tier Rustig) and the accent "Succes met vonkjes"
+ * (family: geslaagd, tier Rijk: the one accent of a screen).
  *
- * Only for a real completion, never for an error and never for an ordinary save. Four sparks leave the tick
- * once and are gone; the tick itself and the text do not move.
+ * Standard. A notice whose outcome is decided again on every keystroke changes tone in place; its colours shift
+ * softly. The colours are registered custom properties (@property), so only those values transition (budget
+ * rule 12). Not a live region (see js/melding.js, werkMeldingBij()).
+ *
+ * Markup: <div class="im-melding" data-im-soort="aandacht">
+ *             <span class="im-melding-teken" aria-hidden="true">!</span>
+ *             <div><p class="im-melding-titel">…</p><p class="im-melding-tekst">…</p></div></div>
+ * data-im-soort: succes | aandacht | fout | info.
+ * Tokens: --immersie-succes(-zacht), --immersie-aandacht(-zacht), --immersie-fout(-zacht), --immersie-accent-1,
+ * --immersie-accent-zacht, --immersie-op-accent, --immersie-tekst, --immersie-straal-klein, --immersie-duur-overlay.
+ *
+ * Accent. Only for a real completion, never for an error and never for an ordinary save. Four sparks leave the
+ * tick once and are gone; the tick itself and the text do not move.
  *
  * Markup: <span class="im-melding-vonken" data-im-vonken aria-hidden="true">
  *             <svg class="im-melding-vink">…tick…</svg><i></i><i></i><i></i><i></i></span>
  * followed by the visible text. melding.js adds .is-gestart when the accent may play.
  * Tokens: --immersie-succes, --immersie-succes-zacht, --immersie-duur-inhoud.
  */
+
+@property --im-melding-toon {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+}
+
+@property --im-melding-vlak {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+}
+
+.im-melding {
+    --im-melding-toon: var(--immersie-accent-1);
+    --im-melding-vlak: var(--immersie-accent-zacht);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.625rem;
+    align-items: start;
+    padding: 0.75rem;
+    border: 1px solid var(--im-melding-toon);
+    border-inline-start-width: 4px;
+    border-radius: var(--immersie-straal-klein);
+    background: var(--im-melding-vlak);
+    color: var(--immersie-tekst);
+}
+
+.im-melding[data-im-soort='succes'] {
+    --im-melding-toon: var(--immersie-succes);
+    --im-melding-vlak: var(--immersie-succes-zacht);
+}
+
+.im-melding[data-im-soort='aandacht'] {
+    --im-melding-toon: var(--immersie-aandacht);
+    --im-melding-vlak: var(--immersie-aandacht-zacht);
+}
+
+.im-melding[data-im-soort='fout'] {
+    --im-melding-toon: var(--immersie-fout);
+    --im-melding-vlak: var(--immersie-fout-zacht);
+}
+
+.im-melding > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.im-melding-titel {
+    margin: 0;
+    font-weight: 700;
+}
+
+.im-melding-tekst {
+    margin: 0.125rem 0 0;
+}
+
+.im-melding-teken {
+    display: grid;
+    place-items: center;
+    inline-size: 1.625rem;
+    block-size: 1.625rem;
+    border-radius: 50%;
+    background: var(--im-melding-toon);
+    color: var(--immersie-op-accent);
+    font-weight: 700;
+    line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-melding {
+        transition: --im-melding-toon var(--immersie-duur-overlay) var(--immersie-verloop),
+            --im-melding-vlak var(--immersie-duur-overlay) var(--immersie-verloop);
+    }
+}
+
+@media (forced-colors: active) {
+    .im-melding { border-color: CanvasText; }
+    .im-melding-teken { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
+}
 .im-melding-vonken {
     position: relative;
     display: inline-grid;

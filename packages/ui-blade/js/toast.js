@@ -8,13 +8,28 @@
  * early in <body>, or let this module mount it. Errors sit next to that region, not inside it. Only success and info close by themselves (5 s); an error gets role="alert" and stays, and so does a toast
  * with a link or action, which always has a close button.
  * Self-contained: adopt server-rendered notices with adopteer(), or create one with toon().
+ *
+ * The close button's label defaults to standaardTeksten.meldingSluiten (teksten.js). A host with other texts
+ * sets its own default once with stelToastIn({ sluitLabel }) (initImmersief() does that from its `teksten`), or
+ * passes sluitLabel per call.
  */
+import { standaardTeksten } from './teksten.js';
+
 const DUUR = 5000;
 const MAX = 3;
 let stapel = null;
 let beleefd = null;
 let volgnummer = 0;
 const timers = new Map();
+let standaardSluitLabel = standaardTeksten.meldingSluiten;
+
+/**
+ * Set the stack-wide defaults.
+ * @param {{ sluitLabel?: string }} instellingen
+ */
+export function stelToastIn({ sluitLabel } = {}) {
+    if (typeof sluitLabel === 'string' && sluitLabel.trim() !== '') standaardSluitLabel = sluitLabel;
+}
 
 function houder() {
     if (stapel?.isConnected) return stapel;
@@ -168,7 +183,7 @@ function plaats(toast, duur) {
  *        link or action never close by themselves. tekst: selector of the text node holder, whose text is put
  *        back after mounting so the live region announces it.
  */
-export function adopteer(toast, { duur = DUUR, sluitknop: sluitSelector = '', tekst = '', sluitLabel = 'Melding sluiten' } = {}) {
+export function adopteer(toast, { duur = DUUR, sluitknop: sluitSelector = '', tekst = '', sluitLabel = standaardSluitLabel } = {}) {
     toast.classList.add('im-toast');
     const fout = toast.getAttribute('role') === 'alert' || toast.dataset.imSoort === 'fout';
     // The polite region announces it; a second role="status" inside it would be read twice.
@@ -200,7 +215,7 @@ export function adopteer(toast, { duur = DUUR, sluitknop: sluitSelector = '', te
  *        soort 'fout': role="alert", stays until closed.
  * @returns {HTMLElement}
  */
-export function toon(tekst, { duur = DUUR, sluitLabel = 'Melding sluiten', sleutel = '', soort = 'info' } = {}) {
+export function toon(tekst, { duur = DUUR, sluitLabel = standaardSluitLabel, sleutel = '', soort = 'info' } = {}) {
     const doel = houder();
     if (sleutel !== '') {
         doel.querySelectorAll(`.im-toast[data-im-sleutel="${CSS.escape(sleutel)}"]`).forEach((oud) => {

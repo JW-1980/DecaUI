@@ -1,0 +1,129 @@
+/*
+ * beoordeling · "Woord bij de score" (family: invoerhulp, tier Rustig). No motion: a short word next to the stars
+ * (Onvoldoende … Uitstekend) and the sentence "4 van 5 sterren" make the choice clear without moving.
+ *
+ * Markup (one real radio per star, so arrow keys, Tab, validation and a screen reader work natively):
+ *   <fieldset class="im-beoordeling" data-im-beoordeling>
+ *     <legend>Hoe ging de sessie?</legend>
+ *     <div class="im-beoordeling-sterren">
+ *       <label class="im-beoordeling-ster"><input type="radio" name="score" value="1">
+ *         <span class="im-sr-only">1 van 5 sterren</span><svg class="im-beoordeling-svg" viewBox="0 0 24 24"
+ *         aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12
+ *         17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></label>
+ *       … value 2 to 5 …
+ *       <span class="im-beoordeling-woord" data-im-beoordeling-woord></span>
+ *     </div>
+ *     <p class="im-beoordeling-tekst" data-im-beoordeling-tekst aria-live="polite">Kies 1 tot en met 5 sterren.</p>
+ *   </fieldset>
+ * The stars fill up to the checked one with :has(), without script. beoordeling.js writes the word and the
+ * sentence (the server can render them for the checked value as well). With a mouse, pointing previews a score
+ * in a lighter fill; touch and keyboard use the checked value.
+ */
+.im-beoordeling {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.im-beoordeling-sterren {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0;
+    row-gap: 0.25rem;
+}
+
+.im-beoordeling-ster {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: var(--immersie-straal-klein);
+    cursor: pointer;
+}
+
+.im-beoordeling-ster > input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+}
+
+.im-beoordeling-svg {
+    inline-size: 1.875rem;
+    block-size: 1.875rem;
+    fill: transparent;
+    stroke: var(--immersie-rand-vorm);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+/* Filled: the checked star and every star before it. */
+.im-beoordeling-ster:has(input:checked) .im-beoordeling-svg,
+.im-beoordeling-ster:has(~ .im-beoordeling-ster input:checked) .im-beoordeling-svg {
+    fill: var(--immersie-accent-1);
+    stroke: var(--immersie-accent-1);
+}
+
+/* Mouse preview: the pointed star and the ones before it take a lighter fill; the ones after it are empty. */
+@media (hover: hover) and (pointer: fine) {
+    .im-beoordeling-sterren:has(.im-beoordeling-ster:hover input:not(:disabled)) .im-beoordeling-svg {
+        fill: transparent;
+        stroke: var(--immersie-rand-vorm);
+    }
+
+    .im-beoordeling-sterren:has(.im-beoordeling-ster:hover input:not(:disabled)) :is(.im-beoordeling-ster:hover, .im-beoordeling-ster:has(~ .im-beoordeling-ster:hover)) .im-beoordeling-svg {
+        fill: var(--immersie-accent-zacht);
+        stroke: var(--immersie-accent-1);
+    }
+}
+
+.im-beoordeling-ster:has(input:focus-visible) {
+    outline: 2px solid var(--immersie-focus);
+    outline-offset: -2px;
+}
+
+.im-beoordeling-ster:has(input:disabled) {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.im-beoordeling-woord {
+    margin-inline-start: 0.5rem;
+    padding: 0.125rem 0.625rem;
+    border: 1px solid var(--immersie-accent-1);
+    border-radius: 999px;
+    background: var(--immersie-accent-zacht);
+    color: var(--immersie-accent-1);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.im-beoordeling-woord:empty {
+    display: none;
+}
+
+.im-beoordeling-tekst {
+    margin: 0.125rem 0 0;
+    min-block-size: 1.3em;
+    color: var(--immersie-tekst-zacht);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+    .im-beoordeling-svg { stroke: CanvasText; }
+
+    .im-beoordeling-ster:has(input:checked) .im-beoordeling-svg,
+    .im-beoordeling-ster:has(~ .im-beoordeling-ster input:checked) .im-beoordeling-svg {
+        fill: Highlight;
+        stroke: Highlight;
+    }
+
+    .im-beoordeling-woord { border-color: CanvasText; }
+}

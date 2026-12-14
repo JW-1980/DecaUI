@@ -1,17 +1,75 @@
 /*
- * tabbladen · "Glijdende pil" (family: glijden, tier Standaard).
+ * tabbladen · "Glijdende onderstreping" (family: actieve plek, tier Rustig).
  *
- * Markup: [data-im-tab-actief] on the active tab of one tab bar per page (a view-transition-name has to be
- * unique). With cross-document view transitions the pill glides from the old tab to the new one; without
- * support it simply switches.
+ * Markup, tabs within the page (tabbladen.js runs the tablist: arrow keys, Home and End, roving tabindex):
+ *   <div class="im-tabbladen" data-im-tabbladen>
+ *     <div role="tablist" aria-label="…">
+ *       <button role="tab" id="t1" aria-controls="p1" aria-selected="true">…</button> …
+ *     </div>
+ *     <div role="tabpanel" id="p1" aria-labelledby="t1">…</div> …
+ *   </div>
+ * Markup, tabs that are links to other pages: the same holder with a <nav> instead of the tablist and
+ * aria-current="page" on the current link. Do not put role="tab" on links.
+ *
+ * tabbladen.js adds one .im-tabbladen-streep to the bar and moves it under the selected tab: it first stretches
+ * over the old and the new tab, then shrinks onto the new one (two short steps of --immersie-duur-reactie). Only
+ * transform moves. Without the script (or before it ran) the selected tab has a static underline instead.
+ *
+ * Between pages (link tabs) the streep carries a view-transition-name, so with cross-document view transitions
+ * it glides from the old tab to the new one. That needs the host's @view-transition rule (README, step 4); then
+ * the browser animates the ::view-transition-group, including its width and height (a recorded exception to
+ * budget rule 12, README). One tab bar per page, because a view-transition-name has to be unique.
  */
+.im-tabbladen :is([role='tablist'], nav) {
+    position: relative;
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    border-block-end: 1px solid var(--immersie-lijn);
+}
+
+.im-tabbladen :is([role='tab'], nav a) {
+    min-block-size: 2.75rem;
+}
+
+.im-tabbladen:not(.is-gekoppeld) :is([role='tab'][aria-selected='true'], nav a[aria-current='page']) {
+    box-shadow: inset 0 -3px 0 var(--immersie-accent-1);
+}
+
+.im-tabbladen [role='tabpanel'][hidden] {
+    display: none;
+}
+
+.im-tabbladen-streep {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-end: 0;
+    inline-size: 1px;
+    block-size: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--immersie-accent-1);
+    transform-origin: left;
+    transform: translateX(var(--im-streep-x, 0px)) scaleX(var(--im-streep-b, 0));
+    pointer-events: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-    [data-im-tab-actief] {
-        view-transition-name: im-actieve-pil;
+    .im-tabbladen-streep.is-glijdend {
+        transition: transform var(--immersie-duur-reactie) var(--immersie-verloop);
     }
 
-    ::view-transition-group(im-actieve-pil) {
+    .im-tabbladen nav .im-tabbladen-streep {
+        view-transition-name: im-tab-streep;
+    }
+
+    ::view-transition-group(im-tab-streep) {
         animation-duration: 260ms;
         animation-timing-function: var(--immersie-verloop);
+    }
+}
+
+@media (forced-colors: active) {
+    .im-tabbladen-streep {
+        background: Highlight;
     }
 }

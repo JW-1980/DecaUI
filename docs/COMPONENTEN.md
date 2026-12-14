@@ -522,9 +522,10 @@ Gedekte catalogus-id's: `actiedialoog`, `dialoog`, `uitklapper`, `uitklapkop`, `
 `laadindicator`, `voortgangsbalk`, `menu`, `gebruikersmenu`, `toast`, `kopieerknop`, `bewaarstatus`, `broodkruimels`,
 `themakiezer`, `sla-over-link`, `bovenbalk`, `paginakop`, `stapper`, `reactiedraad`, `knop`, `kaart`, `invoerveld`,
 `tabbladen`, `teller`, `grafiek`, `beoordeling`, `kerncijfer`, `takenlijst`, `melding`, `schakelaar`, `selectievakje`,
-`keuzerondjes`, `keuzekaarten`, `chip` en `tabel`. Bij `tabbladen`, `beoordeling`, `kerncijfer`, `melding`,
-`keuzerondjes` en `tabel` wijkt de port af van de standaard in `keuze.json` of dekt hij die maar gedeeltelijk; de
-README noemt per id wat precies. Een Vue-port (`packages/ui-vue`) volgt.
+`keuzerondjes`, `keuzekaarten`, `chip` en `tabel`. Elk id volgt de standaard in `keuze.json`; niet geport zijn
+alleen accenten (behalve *Succes met vonkjes* van `melding`) en de overige componenten, per id genoemd in de README.
+Het JavaScript koppelt één keer per wortel en geeft een opruimfunctie terug. Een eigen gedragscontrole staat in
+`packages/ui-blade/test/` (Playwright, geen onderdeel van CI). Een Vue-port (`packages/ui-vue`) volgt.
 
 ## 13. Wat de catalogus bewust niet doet
 

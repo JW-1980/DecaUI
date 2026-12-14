@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proefpagina ui-blade</title>
+<link rel="stylesheet" href="../css/index.css">
+<style>
+    body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; background: var(--immersie-pagina); color: var(--immersie-tekst); }
+    .ruimte { block-size: 160vh; }
+</style>
+</head>
+<body>
+<div data-im-melder aria-live="polite" class="im-sr-only"></div>
+
+<section id="formulieren">
+    <form id="verwijder" action="proef.html" method="get" data-im-bevestig="Dit verwijdert de regel.">
+        <input type="hidden" name="verzonden" value="ja">
+        <button type="submit">Verwijderen</button>
+    </form>
+    <button type="button" id="kopieer" data-im-kopieer="NL00BANK0123456789">Kopieer IBAN</button>
+</section>
+
+<div class="im-tabbladen" data-im-tabbladen id="tabs">
+    <div role="tablist" aria-label="Overzicht">
+        <button type="button" role="tab" id="tab-1" aria-controls="paneel-1" aria-selected="true">Facturen</button>
+        <button type="button" role="tab" id="tab-2" aria-controls="paneel-2" aria-selected="false">Offertes met een langere naam</button>
+        <button type="button" role="tab" id="tab-3" aria-controls="paneel-3" aria-selected="false">Relaties</button>
+    </div>
+    <div role="tabpanel" id="paneel-1" aria-labelledby="tab-1">Paneel facturen</div>
+    <div role="tabpanel" id="paneel-2" aria-labelledby="tab-2" hidden>Paneel offertes</div>
+    <div role="tabpanel" id="paneel-3" aria-labelledby="tab-3" hidden>Paneel relaties</div>
+</div>
+
+<fieldset class="im-beoordeling" data-im-beoordeling id="beoordeling">
+    <legend>Hoe ging de sessie?</legend>
+    <div class="im-beoordeling-sterren">
+        <label class="im-beoordeling-ster"><input type="radio" name="score" value="1"><span class="im-sr-only">1 van 5 sterren</span><svg class="im-beoordeling-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></label>
+        <label class="im-beoordeling-ster"><input type="radio" name="score" value="2"><span class="im-sr-only">2 van 5 sterren</span><svg class="im-beoordeling-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></label>
+        <label class="im-beoordeling-ster"><input type="radio" name="score" value="3"><span class="im-sr-only">3 van 5 sterren</span><svg class="im-beoordeling-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></label>
+        <label class="im-beoordeling-ster"><input type="radio" name="score" value="4"><span class="im-sr-only">4 van 5 sterren</span><svg class="im-beoordeling-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></label>
+        <label class="im-beoordeling-ster"><input type="radio" name="score" value="5"><span class="im-sr-only">5 van 5 sterren</span><svg class="im-beoordeling-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></label>
+        <span class="im-beoordeling-woord" data-im-beoordeling-woord></span>
+    </div>
+    <p class="im-beoordeling-tekst" data-im-beoordeling-tekst aria-live="polite"></p>
+</fieldset>
+
+<div class="im-melding" data-im-soort="aandacht" id="stil">
+    <span class="im-melding-teken" aria-hidden="true">!</span>
+    <div><p class="im-melding-titel">Debet en credit verschillen.</p><p class="im-melding-tekst">Verschil € 10,00.</p></div>
+</div>
+
+<fieldset class="im-keuzetegels" id="tegels">
+    <legend>Rekeningtype</legend>
+    <label class="im-keuzetegel"><input type="radio" class="im-keuzerondje" name="soort" value="bank" checked><span>Bank</span></label>
+    <label class="im-keuzetegel"><input type="radio" class="im-keuzerondje" name="soort" value="kas"><span>Kas</span></label>
+</fieldset>
+
+<table class="im-tabel" id="tabel">
+    <thead><tr><th scope="col">Factuur</th><th scope="col">Klant</th><th scope="col">Bedrag</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">F-1</th><td>Jansen</td><td>€ 100,00</td></tr>
+        <tr><th scope="row">F-2</th><td>De Vries</td><td>€ 250,00</td></tr>
+    </tbody>
+</table>
+
+<div id="balkhouder"></div>
+
+<div class="ruimte"></div>
+<a class="im-kerncijfer" href="#" id="tegel"><span class="im-kerncijfer-label">Open facturen</span><span class="im-kerncijfer-waarde" data-im-tel id="getal">1.234</span><span class="im-kerncijfer-pijl" aria-hidden="true">→</span></a>
+<div class="ruimte"></div>
+</body>
+</html>

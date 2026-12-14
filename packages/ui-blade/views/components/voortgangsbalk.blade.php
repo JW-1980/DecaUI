@@ -11,7 +11,12 @@
     valueText    aria-valuetext (default "<percent>%")
     fallbackLabel name when there is no label, srLabel or labelledby (default "Voortgang"; pass the host's own
                  translation here: this package has no translation helper)
-    track        CSS colour of the track (for a dark scene), height a CSS length
+    track        CSS colour of the track (for a dark scene): a hex colour, a colour name, var(--name) or one
+                 colour function without nesting (rgb, hsl, oklch, …); anything else falls back to the default
+    height       a CSS length (px, rem, em, %, …) or var(--name); anything else falls back to the default (8px).
+                 Both go into an inline style="" (as do the value and the fill), so a page with a Content Security
+                 Policy needs style-src to allow inline style attributes ('unsafe-inline' or 'unsafe-hashes' with
+                 the hashes); without that the bar shows no value.
     attention    true adds .is-aandacht (a value past its limit); say so in text next to the bar as well
     The fill is as wide as the track and moves with a transform, so a changing value never animates width.
 --}}
@@ -38,6 +43,9 @@
         default => 'var(--immersie-vulling-primair)',
     };
     $labelId = $label ? 'im-voortgang-'.\Illuminate\Support\Str::random(8) : null;
+    // Only plain values reach the inline style: no ";", braces, quotes or url().
+    $track = is_string($track) && preg_match('/^(#[0-9a-fA-F]{3,8}|[a-zA-Z]+|var\(--[a-zA-Z0-9_-]+\)|(rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch)\([0-9a-zA-Z.,%\s\/+-]*\))$/', trim($track)) ? trim($track) : null;
+    $height = is_string($height) && preg_match('/^(0|\d*\.?\d+(px|rem|em|%|vh|vw|svh|dvh|lvh|ch|ex|lh|rlh)|var\(--[a-zA-Z0-9_-]+\))$/', trim($height)) ? trim($height) : null;
     $style = "--im-waarde: {$percent}%; --im-vulling: {$fill}".($track ? "; --im-spoor: {$track}" : '').($height ? "; height: {$height}" : '');
 @endphp
 

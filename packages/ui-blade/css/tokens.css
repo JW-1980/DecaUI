@@ -2,17 +2,21 @@
  * Immersive layer: the theming contract (boekhouderv3 docs/THEMA-IMMERSIEF-FO.md §3).
  *
  * Every component sheet in this folder styles itself only through these --immersie-* tokens and never names a
- * host colour. This file gives each token a neutral default, so the components render without any host setup;
- * the defaults are the light values of @boekhouder/ui (packages/ui/src/tokens.css in boekhouderv3, read on
- * 14-12-2026). There is no dark default: a host maps the tokens onto its own semantic colours in an adapter
- * that it loads after this file (see voorbeeld/adapter.css), and its own themes then carry the tokens along.
- * Contrast of these defaults inside the components has not been measured for this package.
+ * host colour. This file gives each token a neutral default, so the components render without any host setup.
+ * Each colour default is the value of a light --color-* role of @boekhouder/ui (packages/ui/src/tokens.css in
+ * boekhouderv3, read on 14-12-2026; the role is named in the README); --immersie-tabel-tint and
+ * --immersie-sluier are mixed from those. Shape, elevation and time come from the source port. There is no dark
+ * default: a host maps the tokens onto its own semantic colours in an adapter that it loads after this file (see
+ * voorbeeld/adapter.css), and its own themes then carry the tokens along. The contrast of these defaults is
+ * measured in the README; that of a host's adapter is not.
+ *
+ * The defaults sit in :where(:root), which has zero specificity: on a page that also loads @boekhouder/ui, whose
+ * stylesheet sets --immersie-accent-1 and --immersie-op-accent per theme on `:root, [data-immersief]`, those
+ * values win whatever the order of the stylesheets.
  */
-:root {
+:where(:root) {
     /* Colour roles */
     --immersie-accent-1: #2b3bc4;
-    --immersie-accent-2: #3f51e0;
-    --immersie-accent-3: #6b4fc4;
     --immersie-op-accent: #ffffff;
     --immersie-accent-zacht: #eef0ff;
     --immersie-pagina: #f6f2ec;
@@ -39,6 +43,7 @@
     --immersie-fout: #ba1a1a;
     --immersie-fout-zacht: #ffdad6;
     --immersie-aandacht: #aa4e09;
+    --immersie-aandacht-zacht: #fffbeb;
     --immersie-focus: #3f51e0;
     --immersie-toast-vlak: #1f2340;
     --immersie-toast-tekst: #eceeff;
@@ -65,7 +70,7 @@
 }
 
 @media (forced-colors: active) {
-    :root {
+    :where(:root) {
         --immersie-niveau-1: none;
         --immersie-niveau-2: none;
         --immersie-niveau-3: none;

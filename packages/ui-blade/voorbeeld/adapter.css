@@ -12,15 +12,14 @@
  * :root[data-theme="dark"]). Part 2 uses made-up host classes (.host-knop, .host-invoer, [data-host-antwoord]);
  * replace them with the host's own. The source port (a Laravel site) had an adapter of this shape.
  * The contrast of this mapping has not been measured for this package: measure it in the host (WCAG 1.4.3 and
- * 1.4.11) before use.
+ * 1.4.11) before use. On a page that also loads the stylesheet of @boekhouder/ui, leave out
+ * --immersie-accent-1 and --immersie-op-accent: @boekhouder/ui sets those itself, per theme.
  */
 
 /* ── 1. Tokens ─────────────────────────────────────────────────────────── */
 
 :root {
     --immersie-accent-1: var(--color-primary);
-    --immersie-accent-2: var(--color-secondary);
-    --immersie-accent-3: var(--color-tertiary);
     --immersie-op-accent: var(--color-on-primary);
     --immersie-accent-zacht: var(--color-status-info-vlak);
     --immersie-pagina: var(--color-surface);
@@ -42,6 +41,7 @@
     --immersie-fout: var(--color-error);
     --immersie-fout-zacht: var(--color-error-container);
     --immersie-aandacht: var(--color-status-aandacht-tekst);
+    --immersie-aandacht-zacht: var(--color-status-aandacht-vlak);
     --immersie-focus: var(--color-secondary);
     --immersie-toast-vlak: var(--color-inverse-surface);
     --immersie-toast-tekst: var(--color-inverse-on-surface);

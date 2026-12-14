@@ -28,6 +28,13 @@
     .im-voortgangsbalk > span {
         transition: transform var(--immersie-duur-inhoud) var(--immersie-verloop);
     }
+
+    /* Grows once: on its first render the fill starts empty and transitions to its value. */
+    @starting-style {
+        .im-voortgangsbalk > span {
+            transform: translateX(-100%);
+        }
+    }
 }
 
 .im-voortgangsbalk.is-aandacht > span {
@@ -45,7 +52,12 @@
 }
 
 /* A page reached from the same route (filter, sort, next page) shows its value at once: growth belongs to the
-   first showing of a screen only (budget rule 5). markeerZelfdeRoute() in js/basis.js sets the class on <html>. */
+   first showing of a screen only (budget rule 5). markeerZelfdeRoute() in js/basis.js sets the class on <html>.
+   Without a transition the @starting-style above has no effect, so the fill simply stands at its value. The class
+   has to be there before the bar is first rendered: put it on <html> in the server response, or set it from a
+   small classic script in <head>. A module script (initImmersief()) runs too late for that: the growth has
+   already started and is cut short to the end value when the class arrives. In a browser without
+   @starting-style the fill stands at its value at once and only later changes move. */
 .im-zelfde-route .im-voortgangsbalk > span {
     transition: none;
 }

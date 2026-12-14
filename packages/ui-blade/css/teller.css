@@ -3,6 +3,8 @@
  *
  * teller.js sets .im-rol-op or .im-rol-neer when the value changes; the number then rolls in from the side of
  * the change. Only on a change, never at load.
+ *
+ * Host requirement: role="status" (or aria-live="polite") on the counter or a holder; see js/teller.js.
  */
 .im-rol-op {
     animation: im-rol-op 180ms var(--immersie-verloop);

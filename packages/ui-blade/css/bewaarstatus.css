@@ -3,6 +3,8 @@
  * Family: toestand. The status line changes in place: when its text really changes, the new text fades in
  * over the old spot instead of jumping (bewaarstatus.js adds .im-wissel for one cross-fade).
  * Also used for a chart that swaps its range (trendlijn: drawn once, then cross-fade).
+ *
+ * Host requirement: role="status" (or aria-live="polite") on the status line; see js/bewaarstatus.js.
  */
 @media (prefers-reduced-motion: no-preference) {
     .im-wissel {

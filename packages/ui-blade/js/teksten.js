@@ -12,6 +12,9 @@ export const standaardTeksten = Object.freeze({
     kopieerZelf: 'Kopiëren lukt niet automatisch. Kopieer de tekst hieronder zelf:',
     veldGeselecteerd: 'Kopiëren lukt niet automatisch. De tekst is geselecteerd; kopieer hem met Ctrl+C of Cmd+C.',
     meldingSluiten: 'Melding sluiten',
+    beoordelingWoorden: Object.freeze(['', 'Onvoldoende', 'Matig', 'Voldoende', 'Goed', 'Uitstekend']),
+    beoordelingScore: '{score} van 5 sterren',
+    beoordelingLeeg: 'Kies 1 tot en met 5 sterren.',
 });
 
 /**

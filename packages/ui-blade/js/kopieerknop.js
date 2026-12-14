@@ -14,7 +14,15 @@
  * @param {string[]} [options.doel]    attributes that hold a selector of the element to copy from
  * @param {(tekst: string) => void} [options.meld] announces the outcome to assistive technology
  * @param {object} [options.teksten]   { gelukt, mislukt, kopieerZelf, veldGeselecteerd }
+ * @param {AbortSignal} [options.signal] aborting it removes the listener
+ * @returns {() => void} cleanup that removes the listener
+ *
+ * Idempotent: a second call on the same root adds no listener; it updates the options and returns the same
+ * cleanup. When nested roots
+ * are both wired, one click is still handled (and announced) once.
  */
+import { koppelEenmaal } from './basis.js';
+
 const STANDAARD = {
     waarde: ['data-im-kopieer'],
     doel: ['data-im-kopieer-doel'],
@@ -129,21 +137,32 @@ function terugval(tekst, veld, options) {
     return options.teksten.mislukt;
 }
 
+const register = new WeakMap();
+const behandeld = new WeakSet();
+const optiesPerRoot = new WeakMap();
+
 export function initKopieerknop(root = document, eigen = {}) {
-    const options = { ...STANDAARD, ...eigen, teksten: { ...STANDAARD.teksten, ...(eigen.teksten ?? {}) } };
-    const selector = [...options.waarde, ...options.doel].map((naam) => `[${naam}]`).join(', ');
+    const { signal, ...rest } = eigen;
+    const options = { ...STANDAARD, ...rest, teksten: { ...STANDAARD.teksten, ...(rest.teksten ?? {}) } };
+    options.selector = [...options.waarde, ...options.doel].map((naam) => `[${naam}]`).join(', ');
+    optiesPerRoot.set(root, options);
+    root.querySelectorAll(options.selector).forEach(kleedAan);
 
-    root.querySelectorAll(selector).forEach(kleedAan);
-
-    root.addEventListener('click', async (event) => {
-        const knop = event.target.closest?.(selector);
-        if (!knop) return;
-
-        kleedAan(knop);
-        const { tekst, veld } = lees(knop, options);
-        const gelukt = tekst !== null && await naarKlembord(String(tekst));
-        toonStand(knop, gelukt ? 'gelukt' : 'fout');
-        const bericht = gelukt ? (knop.dataset.imGelukt || options.teksten.gelukt) : terugval(tekst, veld, options);
-        options.meld?.(bericht);
+    return koppelEenmaal(register, root, signal, (afbreken) => {
+        root.addEventListener('click', (event) => klik(event, optiesPerRoot.get(root)), { signal: afbreken });
     });
+}
+
+async function klik(event, options) {
+    const selector = options.selector;
+    const knop = event.target.closest?.(selector);
+    if (!knop || behandeld.has(event)) return;
+    behandeld.add(event);
+
+    kleedAan(knop);
+    const { tekst, veld } = lees(knop, options);
+    const gelukt = tekst !== null && await naarKlembord(String(tekst));
+    toonStand(knop, gelukt ? 'gelukt' : 'fout');
+    const bericht = gelukt ? (knop.dataset.imGelukt || options.teksten.gelukt) : terugval(tekst, veld, options);
+    options.meld?.(bericht);
 }

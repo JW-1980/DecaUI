@@ -1,11 +1,23 @@
 /*
- * tabel · "Rij en kolom lichten op" (family: oplichten, tier Rustig).
+ * tabel · "Rij en kolom lichten op" (family: aanwijzen, tier Rustig).
  *
- * Markup: .im-tabel on a <table> with at most 12 columns. From 768 px and only with a mouse, the column under
- * the pointer is tinted lightly (the host tints the row itself). No motion: the tint is simply there. It lies
- * as a translucent layer over a cell's own background, so a highlighted cell stays readable. The first column
- * (row headers) does not take part.
+ * Markup: .im-tabel on a <table> with at most 12 columns. The body row under the pointer, or the row that holds
+ * keyboard focus, is tinted lightly. From 768 px and only with a mouse, the column under the pointer is tinted
+ * as well and the cell where they cross a step deeper. In a compact view (narrower, or touch) only the row tints
+ * (the "gelijktrekken" of the standard). No motion: the tint is simply there, and no cascade on load or filter
+ * (budget rule 5). It lies as a translucent layer over a cell's own background, so a highlighted cell stays
+ * readable. The first column (row headers) does not take part in the column tint.
  */
+.im-tabel tbody tr:focus-within > :is(td, th) {
+    background-image: linear-gradient(var(--immersie-tabel-tint), var(--immersie-tabel-tint));
+}
+
+@media (hover: hover) {
+    .im-tabel tbody tr:hover > :is(td, th) {
+        background-image: linear-gradient(var(--immersie-tabel-tint), var(--immersie-tabel-tint));
+    }
+}
+
 @media (min-width: 768px) and (hover: hover) {
     .im-tabel:has(:is(td, th):nth-child(2):hover) :is(td, th):nth-child(2),
     .im-tabel:has(:is(td, th):nth-child(3):hover) :is(td, th):nth-child(3),
@@ -19,6 +31,12 @@
     .im-tabel:has(:is(td, th):nth-child(11):hover) :is(td, th):nth-child(11),
     .im-tabel:has(:is(td, th):nth-child(12):hover) :is(td, th):nth-child(12) {
         background-image: linear-gradient(var(--immersie-tabel-tint), var(--immersie-tabel-tint));
+    }
+
+    /* Where row and column cross: two layers of the tint. */
+    .im-tabel.im-tabel tbody tr:hover > :is(td, th):hover:not(:first-child) {
+        background-image: linear-gradient(var(--immersie-tabel-tint), var(--immersie-tabel-tint)),
+            linear-gradient(var(--immersie-tabel-tint), var(--immersie-tabel-tint));
     }
 }
 

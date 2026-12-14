@@ -19,7 +19,14 @@
  * @param {string} [options.gevaarKlasse] class for the confirm button of a destructive question
  * @param {(form: HTMLFormElement) => boolean} [options.overslaan] return true to let a submit through unasked
  *                                        (for example a form the host already marked as submitting)
+ * @param {AbortSignal} [options.signal]  aborting it removes the listener (same as calling the returned cleanup)
+ * @returns {() => void} cleanup that removes the listener
+ *
+ * Idempotent: a second call on the same root adds no listener; it updates the options and returns the same
+ * cleanup. All roots share one set of confirmed forms, so nested roots (document and a section) ask once.
  */
+import { koppelEenmaal } from './basis.js';
+
 const STANDAARD = {
     attribuut: 'data-im-bevestig',
     veiligAttribuut: 'data-im-veilig',
@@ -32,6 +39,12 @@ const STANDAARD = {
 
 let volgnummer = 0;
 let gedeeld = null;
+// Forms whose confirmed submit is being dispatched right now. Shared by every root: the mark is set just before
+// requestSubmit() and removed right after it (the submit event is dispatched synchronously), so any listener
+// that sees the re-dispatched event lets it through.
+const bevestigd = new WeakSet();
+const register = new WeakMap();
+const optiesPerRoot = new WeakMap();
 
 function bouw(options) {
     volgnummer += 1;
@@ -174,11 +187,12 @@ export function vraagBevestiging(bericht, keuze = {}) {
 }
 
 export function initActiedialoog(root = document, eigen = {}) {
-    const options = metStandaard(eigen);
-    const bevestigd = new WeakSet();
-    gedeeld = { options, delen: gedeeld?.delen ?? null };
+    const { signal, ...rest } = eigen;
+    optiesPerRoot.set(root, metStandaard(rest));
+    gedeeld = { options: optiesPerRoot.get(root), delen: gedeeld?.delen ?? null };
 
-    root.addEventListener('submit', (event) => {
+    return koppelEenmaal(register, root, signal, (afbreken) => root.addEventListener('submit', (event) => {
+        const options = optiesPerRoot.get(root);
         const form = event.target;
         if (!(form instanceof HTMLFormElement)) return;
 
@@ -186,10 +200,7 @@ export function initActiedialoog(root = document, eigen = {}) {
         const drager = knop?.hasAttribute(options.attribuut) ? knop : (form.hasAttribute(options.attribuut) ? form : null);
         if (!drager) return;
 
-        if (bevestigd.has(form)) {
-            bevestigd.delete(form);
-            return;
-        }
+        if (bevestigd.has(form)) return;
 
         if (typeof options.overslaan === 'function' && options.overslaan(form)) return;
 
@@ -215,17 +226,20 @@ export function initActiedialoog(root = document, eigen = {}) {
             // The submit event of requestSubmit is dispatched synchronously; when validation stops it, no event
             // comes, and the mark must not stay behind for a later attempt.
             bevestigd.add(form);
-            if (knop?.isConnected) {
-                form.requestSubmit(knop);
-            } else {
-                form.requestSubmit();
+            try {
+                if (knop?.isConnected) {
+                    form.requestSubmit(knop);
+                } else {
+                    form.requestSubmit();
+                }
+            } finally {
+                bevestigd.delete(form);
             }
-            bevestigd.delete(form);
             // When the page stays (a script handled the submit, or validation stopped it), focus goes back to
             // the button that asked instead of being lost on <body>.
             window.setTimeout(() => {
                 if (document.activeElement === document.body || document.activeElement === null) geefFocusTerug(bron);
             }, 0);
         });
-    }, true);
+    }, { capture: true, signal: afbreken }));
 }

@@ -1,0 +1,122 @@
+/*
+ * kerncijfer · "Tegels die optillen" (family: optillen, tier Rustig).
+ *
+ * Markup: a list of key figures, each a whole link or button:
+ *   <a class="im-kerncijfer" href="…"><span class="im-kerncijfer-label">Open facturen</span>
+ *     <span class="im-kerncijfer-waarde" data-im-tel>1.234</span>
+ *     <span class="im-kerncijfer-pijl" aria-hidden="true">→</span></a>
+ * At rest a tile lies on level 1; pointing or keyboard focus lifts it 3 px with the level-2 shadow, which is drawn
+ * beforehand on ::after and only fades in; the arrow moves 3 px along. Pressing sets it down. aria-current="true"
+ * (or "page") marks the chosen tile. Only transform and opacity move. The amount counts up once at its first
+ * showing (js/kerncijfer.js, the "gelijktrekken" of the standard). Positioning sits in the `components` layer.
+ * The accent "Uitgelichte tegel" is not ported.
+ */
+@layer components {
+    .im-kerncijfer {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        min-inline-size: 0;
+        min-block-size: 2.75rem;
+        padding: 0.875rem 2.25rem 0.875rem 1rem;
+        border: 1px solid var(--immersie-lijn);
+        border-radius: var(--immersie-straal);
+        background: var(--immersie-vlak);
+        color: var(--immersie-tekst);
+        text-align: start;
+        text-decoration: none;
+        font: inherit;
+        cursor: pointer;
+    }
+}
+
+.im-kerncijfer {
+    box-shadow: var(--immersie-niveau-1);
+}
+
+.im-kerncijfer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: var(--immersie-niveau-2);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.im-kerncijfer-label {
+    color: var(--immersie-tekst-zacht);
+    font-size: 0.875rem;
+}
+
+.im-kerncijfer-waarde {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.im-kerncijfer-pijl {
+    position: absolute;
+    inset-block-start: 0.875rem;
+    inset-inline-end: 0.75rem;
+    color: var(--immersie-accent-1);
+    line-height: 1;
+}
+
+.im-kerncijfer:is(:hover, :focus-visible) {
+    border-color: var(--immersie-rand-vorm);
+    transform: translateY(-3px);
+}
+
+.im-kerncijfer:is(:hover, :focus-visible)::after {
+    opacity: 1;
+}
+
+.im-kerncijfer:is(:hover, :focus-visible) .im-kerncijfer-pijl {
+    transform: translateX(3px);
+}
+
+.im-kerncijfer:active {
+    transform: translateY(1px);
+}
+
+.im-kerncijfer:active::after {
+    opacity: 0;
+}
+
+.im-kerncijfer:focus-visible {
+    outline: 2px solid var(--immersie-focus);
+    outline-offset: 3px;
+}
+
+.im-kerncijfer:is([aria-current='true'], [aria-current='page']) {
+    border-color: var(--immersie-accent-1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-kerncijfer,
+    .im-kerncijfer-pijl {
+        transition: transform 200ms var(--immersie-verloop);
+    }
+
+    .im-kerncijfer::after {
+        transition: opacity 200ms var(--immersie-verloop);
+    }
+}
+
+/* Under reduced motion the tile does not move; the shadow and the border still show where the pointer is. */
+@media (prefers-reduced-motion: reduce) {
+    .im-kerncijfer:is(:hover, :focus-visible, :active),
+    .im-kerncijfer:is(:hover, :focus-visible) .im-kerncijfer-pijl {
+        transform: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .im-kerncijfer { border-color: CanvasText; }
+    .im-kerncijfer::after { display: none; }
+    .im-kerncijfer:is([aria-current='true'], [aria-current='page']) { border-color: Highlight; border-width: 2px; }
+}
