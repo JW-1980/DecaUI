@@ -12,8 +12,11 @@
  * on the reader's own action.
  * A host with its own slot attribute maps it in its adapter with the same declarations
  * (see voorbeeld/adapter.css).
+ *
+ * The selectors sit in :where(), so a child that sets its own height or overflow (a fixed-height or scrolling
+ * composer) keeps them: it then grows to its own height and scrolls as before.
  */
-[data-im-antwoordveld] > * {
+:where([data-im-antwoordveld]) > :where(*) {
     animation: im-reactiedraad-zicht var(--immersie-duur-overlay) var(--immersie-verloop) both;
 }
 
@@ -25,7 +28,7 @@
 
 @supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
     @media (prefers-reduced-motion: no-preference) {
-        [data-im-antwoordveld] > * {
+        :where([data-im-antwoordveld]) > :where(*) {
             interpolate-size: allow-keywords;
             height: auto;
             overflow: visible;
@@ -36,7 +39,7 @@
         }
 
         @starting-style {
-            [data-im-antwoordveld] > * {
+            :where([data-im-antwoordveld]) > :where(*) {
                 height: 0;
                 opacity: 0;
                 overflow: clip;
