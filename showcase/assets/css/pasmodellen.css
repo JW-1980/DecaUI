@@ -3375,5 +3375,118 @@
   flex: 1 1 auto;
 }
 
+/* ==========================================================================
+   10. Kleine pas (onder 320 px): leesbare naam en IBAN
+   ========================================================================== */
+
+/* Vaste mono-font voor de IBAN in de kleine stand: de nul is gedot, de 1 en I
+   hebben duidelijke voetjes. Zo ziet de IBAN er op elke computer hetzelfde uit.
+   (SIL Open Font License, zie assets/fonts/JetBrainsMono-OFL.txt) */
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+
+.pm-klein .pm-fit--naam {
+  font-weight: 700;
+}
+
+.pm-klein .pm-fit--iban {
+  font-family: "JetBrains Mono", var(--d-mono);
+  font-size: 4cqw;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+}
+
+/* Op klein formaat is er geen ruimte om de plaatshouder te dimmen. */
+.pm-klein .pm-fit > .is-leeg {
+  opacity: 1;
+}
+
+/* Zachte lichtlaag achter de gegevens, alleen op klein formaat. De gradients
+   per pas staan hieronder; de laag ligt boven de achtergrond en onder de
+   logo's, chip en gegevens, zodat er geen zichtbaar kader ontstaat. */
+.pm-leeslicht {
+  display: none;
+}
+
+.pm-klein .pm-leeslicht {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Witte tekst op een felle pas: een zachte donkere voet, alsof het licht
+   van onderen wegvalt. Alleen op klein formaat. */
+.pas-abn .pm-leeslicht,
+.pas-bunq .pm-leeslicht,
+.pas-knab-credit .pm-leeslicht,
+.pas-triodos .pm-leeslicht {
+  background: linear-gradient(
+    to top,
+    rgba(2, 30, 28, 0.58) 0%,
+    rgba(2, 30, 28, 0.5) 24%,
+    rgba(2, 30, 28, 0.3) 42%,
+    rgba(2, 30, 28, 0) 64%
+  );
+}
+
+.pas-ing .pm-leeslicht {
+  background: linear-gradient(
+    to top,
+    rgba(92, 32, 0, 0.56) 0%,
+    rgba(92, 32, 0, 0.48) 24%,
+    rgba(92, 32, 0, 0.28) 42%,
+    rgba(92, 32, 0, 0) 64%
+  );
+}
+
+.pas-knab-credit .pm-leeslicht {
+  background: linear-gradient(
+    to top,
+    rgba(2, 34, 44, 0.62) 0%,
+    rgba(2, 34, 44, 0.54) 24%,
+    rgba(2, 34, 44, 0.32) 42%,
+    rgba(2, 34, 44, 0) 64%
+  );
+}
+
+.pas-asn-credit .pm-leeslicht {
+  background: linear-gradient(
+    to top,
+    rgba(92, 18, 20, 0.5) 0%,
+    rgba(92, 18, 20, 0.44) 24%,
+    rgba(92, 18, 20, 0.26) 42%,
+    rgba(92, 18, 20, 0) 64%
+  );
+}
+
+/* Donkere tekst op een lichte pas: een zachte lichte glans achter de gegevens
+   in plaats van een donkere voet. */
+.pas-rabo .pm-leeslicht {
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.8) 34%,
+    rgba(255, 255, 255, 0.4) 52%,
+    rgba(255, 255, 255, 0) 72%
+  );
+}
+
+.pas-revolut-credit .pm-leeslicht {
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.64) 0%,
+    rgba(255, 255, 255, 0.52) 30%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 68%
+  );
+}
+
 /* Einde pasmodellen.css */
 

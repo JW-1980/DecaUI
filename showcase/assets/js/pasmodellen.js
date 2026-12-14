@@ -829,6 +829,13 @@
       <span class="pm-rand" style="--z:0.65" aria-hidden="true"></span>
       ${gezichtHtml(bank)}
       ${achterHtml(bank)}`;
+    const voorVlak = kaart.querySelector('.pm-voor');
+    if (voorVlak) {
+      const leeslicht = document.createElement('span');
+      leeslicht.className = 'pm-leeslicht';
+      leeslicht.setAttribute('aria-hidden', 'true');
+      voorVlak.insertBefore(leeslicht, voorVlak.firstChild);
+    }
     kaart.style.setProperty('--rand-1', bank.rand[0]);
     kaart.style.setProperty('--rand-2', bank.rand[1]);
     const stage = $('[data-pm-stage]');
@@ -1051,6 +1058,37 @@
     $$('[data-pm-signatuur]').forEach((el) => el.classList.toggle('is-leeg', !schoon));
   }
 
+  /* Naam en IBAN staan in de canvastextuur, die een schermlezer niet leest.
+     Daarom staan ze daarnaast als echte tekst in de pagina (verborgen voor
+     het oog) en in de toegankelijke naam van elke miniatuur. */
+  function werkToegankelijkheid() {
+    const bank = huidigeBank();
+    const credit = bank.soort === 'credit';
+    const naam = staat.naam.replace(/\s+/g, ' ').trim() || NAAM_PLACEHOLDER;
+    const iban = staat.iban.trim() || IBAN_PLACEHOLDER;
+    const nummer = staat.pasnummer.trim() || NUMMER_PLACEHOLDER;
+    const verval = staat.verval.trim() || VERVAL_PLACEHOLDER;
+    const gegevensZin = credit
+      ? `Kaartgegevens: naam ${naam}, kaartnummer ${nummer}, vervaldatum ${verval}.`
+      : `Kaartgegevens: naam ${naam}, IBAN ${iban}.`;
+    $$('[data-pm-toegankelijk]').forEach((el) => {
+      el.textContent = gegevensZin;
+    });
+    $$('[data-pm-mini]').forEach((knop) => {
+      const [id, soort] = (knop.dataset.pmMini || '').split(':');
+      const miniBank = bankVan(id, soort || 'debit');
+      if (!miniBank) return;
+      const miniCredit = miniBank.soort === 'credit';
+      const miniGegevens = miniCredit
+        ? `Naam ${naam}, kaartnummer ${nummer}, vervaldatum ${verval}`
+        : `Naam ${naam}, IBAN ${iban}`;
+      knop.setAttribute(
+        'aria-label',
+        `${miniBank.naam}, ${miniCredit ? 'Creditcard' : 'Betaalpas'}, ${netLabel(huidigNetwerk(miniBank), miniBank.soort)}. ${miniGegevens}. Open in de studio.`
+      );
+    });
+  }
+
   function werkTekstenBij(vertraging = 140) {
     const naam = staat.naam.replace(/\s+/g, ' ').trim();
     const iban = staat.iban.trim();
@@ -1073,6 +1111,7 @@
       el.classList.toggle('is-leeg', !verval);
     });
     werkSignatuurBij(naam);
+    werkToegankelijkheid();
     pasAlleFitsToe();
     planFit();
     vraagTexturen(vertraging);
@@ -1116,6 +1155,53 @@
   let animatieTimer = 0;
   let autoAan = true;
   let zweef = 0;
+  const KLEINE_KAART_GRENS = 320;
+  let kleinStand = false;
+
+  function rustHoek() {
+    return kleinStand ? 0 : RUST_RY;
+  }
+
+  function geefDisplayBreedte() {
+    if (threeScene && threeScene.actief && typeof threeScene.geefDisplayBreedte === 'function') {
+      const breedte = threeScene.geefDisplayBreedte();
+      if (breedte > 0) return breedte;
+    }
+    return kaartEl ? kaartEl.clientWidth : 0;
+  }
+
+  function isKleineKaart() {
+    const breedte = geefDisplayBreedte();
+    return breedte > 0 && breedte < KLEINE_KAART_GRENS;
+  }
+
+  /* Onder 320 px: rechtop, geen zweefstand en de kleine tekststijl. */
+  function werkKleinStand(nieuw = isKleineKaart()) {
+    if (!kaartEl) return;
+    nieuw = !!nieuw;
+    if (nieuw === kleinStand) {
+      kaartEl.classList.toggle('pm-klein', nieuw);
+      return;
+    }
+    const oudeRust = kleinStand ? 0 : RUST_RY;
+    const wasRust = !draai.sleep && Math.abs(draai.ry - oudeRust) < 0.01;
+    kleinStand = nieuw;
+    kaartEl.classList.toggle('pm-klein', nieuw);
+    if (wasRust) {
+      draai.rx = 0;
+      draai.ry = rustHoek();
+      draai.laatste = performance.now();
+      zetDraai();
+      if (threeScene && threeScene.actief) {
+        threeScene.weergave.rx = 0;
+        threeScene.weergave.ry = draai.ry;
+      }
+    }
+    if (nieuw) stopZweef();
+    pasAlleFitsToe();
+    planFit();
+    werkAutoKnopBij();
+  }
 
   function zetDraai() {
     if (kaartEl) {
@@ -1196,7 +1282,7 @@
   }
 
   function magBewegen() {
-    return autoAan && !html.classList.contains('animaties-uit') && !mediaReduce.matches;
+    return autoAan && !kleinStand && !html.classList.contains('animaties-uit') && !mediaReduce.matches;
   }
 
   function magVloeiendScrollen() {
@@ -1206,25 +1292,27 @@
   function werkAutoKnopBij() {
     const knop = $('[data-pm-auto]');
     if (!knop) return;
-    const mag = !html.classList.contains('animaties-uit') && !mediaReduce.matches;
+    const mag = !kleinStand && !html.classList.contains('animaties-uit') && !mediaReduce.matches;
     knop.disabled = !mag;
     knop.setAttribute('aria-pressed', String(mag && autoAan));
-    knop.title = !mag
-      ? 'Beweging staat uit via de schakelaar of je systeeminstelling'
-      : autoAan
-        ? 'Laat de pas zachter zweven'
-        : 'Laat de pas weer zweven';
+    knop.title = kleinStand
+      ? 'Op dit formaat staat de pas recht voor je'
+      : !mag
+        ? 'Beweging staat uit via de schakelaar of je systeeminstelling'
+        : autoAan
+          ? 'Laat de pas zachter zweven'
+          : 'Laat de pas weer zweven';
     if (!mag) stopZweef();
   }
 
   function zweeflus(nu) {
     let doel = 0;
-    if (magBewegen() && !draai.sleep && nu - draai.laatste > 1200) doel = 1;
+    if (magBewegen() && !kleinStand && !draai.sleep && nu - draai.laatste > 1200) doel = 1;
     zweef += (doel - zweef) * 0.06;
     let zRy = 0;
     let zRx = 0;
     let zY = 0;
-    if (zweef > 0.004 && magBewegen() && !draai.sleep) {
+    if (zweef > 0.004 && magBewegen() && !kleinStand && !draai.sleep) {
       const t = nu / 1000;
       zRy = Math.sin(t * 0.6) * 4.2 * zweef;
       zRx = Math.cos(t * 0.47) * 1.25 * zweef;
@@ -1381,12 +1469,64 @@
     stand: 'liggend',
     breedte: 0,
     hoogte: 0,
+    cssBron: '',
     cssPx: '',
+    fontDatas: { caveat: '', jetbrains: '' },
     logoData: {},
     logoWit: {},
     token: 0,
+    textuurBreedte: 0,
+    textuurKlein: false,
+    voltooid: 0,
+    hertekenTimer: 0,
     laatsteTijd: 0,
     observeerder: null,
+
+    geefDisplayBreedte() {
+      const land = this.stand !== 'staand';
+      const cardW = land ? 8.56 : 5.4;
+      if (this.camera && this.breedte > 0 && this.hoogte > 0) {
+        const aspect = this.breedte / this.hoogte;
+        const tan = Math.tan((this.camera.fov * Math.PI) / 360);
+        const z = this.camera.position.z || 1;
+        const breedte = (cardW * this.breedte) / (2 * tan * aspect * z);
+        if (isFinite(breedte) && breedte > 0) return breedte;
+      }
+      return kaartEl ? kaartEl.clientWidth : 0;
+    },
+
+    isKlein(breedte = this.geefDisplayBreedte()) {
+      return breedte > 0 && breedte < KLEINE_KAART_GRENS;
+    },
+
+    /* Figuurbreedte op het scherm × 2 (supersampling) × pixelverhouding. */
+    gewensteTextuurBreedte(weergaveBreedte = this.geefDisplayBreedte()) {
+      const weergave = weergaveBreedte > 0 ? weergaveBreedte : kaartEl ? kaartEl.clientWidth : 320;
+      const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 3);
+      const ruw = Math.round(weergave * 2 * dpr);
+      return Math.min(2400, Math.max(320, ruw));
+    },
+
+    planTextuurHerteken(vertraging = 180) {
+      if (!this.actief) return;
+      clearTimeout(this.hertekenTimer);
+      this.hertekenTimer = setTimeout(() => {
+        this.hertekenTimer = 0;
+        if (this.actief) this.werkTexturen();
+      }, vertraging);
+    },
+
+    cssVoorBreedte(W) {
+      const k = W / 100;
+      let css = (this.cssBron || '').replace(/([0-9]*\.?[0-9]+)cqw/g, (_, getal) => (parseFloat(getal) * k).toFixed(3) + 'px');
+      if (this.fontDatas.caveat) {
+        css = css.replace(/url\((["']?)\.\.\/fonts\/caveat-latin\.woff2\1\)/g, () => `url("${this.fontDatas.caveat}")`);
+      }
+      if (this.fontDatas.jetbrains) {
+        css = css.replace(/url\((["']?)\.\.\/fonts\/jetbrains-mono-latin\.woff2\1\)/g, () => `url("${this.fontDatas.jetbrains}")`);
+      }
+      return css;
+    },
 
     async start() {
       if (this.actief || this.mislukt) return;
@@ -1470,28 +1610,42 @@
         const cssUrl = cssLink ? cssLink.getAttribute('href') : 'assets/css/pasmodellen.css';
         const cssAntwoord = await fetch(cssUrl);
         if (!cssAntwoord.ok) throw new Error('css');
-        const css = await cssAntwoord.text();
-        /* Het handschriftfont voor de handtekening moet ook in de SVG-textuur
-           beschikbaar zijn; daarvoor gaan we het als data-URL in de CSS zetten. */
-        let fontData = '';
+        this.cssBron = await cssAntwoord.text();
+        /* Beide fonts moeten ook in de SVG-textuur beschikbaar zijn; daarom
+           zetten we ze als data-URL in de CSS die bij de textuur hoort. */
+        const fontDatas = { caveat: '', jetbrains: '' };
+        await Promise.all(
+          [
+            ['caveat', 'caveat-latin.woff2'],
+            ['jetbrains', 'jetbrains-mono-latin.woff2'],
+          ].map(async ([sleutel, bestand]) => {
+            try {
+              const fontAntwoord = await fetch('assets/fonts/' + bestand);
+              if (!fontAntwoord.ok) return;
+              const blob = await fontAntwoord.blob();
+              fontDatas[sleutel] = await new Promise((resolve) => {
+                const fr = new FileReader();
+                fr.onload = () => resolve(String(fr.result || ''));
+                fr.onerror = () => resolve('');
+                fr.readAsDataURL(blob);
+              });
+            } catch (_) {
+              /* dan valt de textuur terug op de systeemfont */
+            }
+          })
+        );
+        this.fontDatas = fontDatas;
         try {
-          const fontAntwoord = await fetch('assets/fonts/caveat-latin.woff2');
-          if (fontAntwoord.ok) {
-            const blob = await fontAntwoord.blob();
-            fontData = await new Promise((resolve) => {
-              const fr = new FileReader();
-              fr.onload = () => resolve(fr.result);
-              fr.onerror = () => resolve('');
-              fr.readAsDataURL(blob);
-            });
+          if (document.fonts && document.fonts.load) {
+            await Promise.all([
+              document.fonts.load('400 16px "Caveat"'),
+              document.fonts.load('500 16px "JetBrains Mono"'),
+              document.fonts.load('600 16px "JetBrains Mono"'),
+            ]);
           }
         } catch (_) {
-          fontData = '';
+          /* gebruik wat de browser heeft */
         }
-        const k = 900 / 100;
-        let cssMetingen = css.replace(/([0-9]*\.?[0-9]+)cqw/g, (_, getal) => (parseFloat(getal) * k).toFixed(3) + 'px');
-        if (fontData) cssMetingen = cssMetingen.replace(/url\((["']?)\.\.\/fonts\/caveat-latin\.woff2\1\)/g, `url("${fontData}")`);
-        this.cssPx = cssMetingen;
         const namen = ['abn.svg', 'abn-symbool.svg', 'ing.png', 'rabo-woordmerk.svg', 'knab.svg', 'asn.svg', 'asn-eekhoorn.svg', 'triodos.svg'];
         const paren = await Promise.all(
           namen.map(async (naam) => {
@@ -1529,6 +1683,7 @@
         this.observeerder.observe(sceneEl);
       }
       window.addEventListener('resize', () => this.resize());
+      this.resize();
       await this.werkTexturen();
     },
 
@@ -1653,15 +1808,16 @@
       return geo;
     },
 
-    async maakCanvas(bron, W, H) {
+    async maakCanvas(bron, W, H, klein, cssPx) {
       if (!bron) throw new Error('geen pasvlak');
       const wrap = document.createElement('div');
+      wrap.className = klein ? 'pm-klein' : '';
       wrap.setAttribute(
         'style',
         `width:${W}px;height:${H}px;position:relative;overflow:hidden;background:#101426;--d-sans:"Inter","Helvetica Neue",Arial,sans-serif;--d-mono:ui-monospace,"SF Mono","Roboto Mono",Menlo,Consolas,monospace;`
       );
       const stijl = document.createElement('style');
-      stijl.textContent = this.cssPx;
+      stijl.textContent = cssPx;
       wrap.appendChild(stijl);
       const kloon = bron.cloneNode(true);
       kloon.style.position = 'absolute';
@@ -1690,7 +1846,7 @@
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       await Promise.race([
         img.decode(),
-        new Promise((_, reject) => setTimeout(() => reject(new Error('textuur-timeout')), 5000)),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('textuur-timeout')), 8000)),
       ]);
       const canvas = document.createElement('canvas');
       canvas.width = W;
@@ -1713,24 +1869,36 @@
       const token = ++this.token;
       const bank = huidigeBank();
       const land = bank.stand !== 'staand';
-      const W = 900;
-      const H = land ? 568 : 1427;
+      this.stand = land ? 'liggend' : 'staand';
+      const weergaveBreedte = this.geefDisplayBreedte();
+      const klein = this.isKlein(weergaveBreedte);
+      werkKleinStand(klein);
+      pasAlleFitsToe();
+      const W = this.gewensteTextuurBreedte(weergaveBreedte);
+      const H = land ? Math.round((W * 540) / 856) : Math.round((W * 856) / 540);
+      const cssPx = this.cssVoorBreedte(W);
       const bronVoor = $('[data-pm-kaart] .pm-voor');
       const bronAchter = $('[data-pm-kaart] .pm-achter');
       if (!bronVoor || !bronAchter) return;
       try {
         const [voorCanvas, achterCanvas] = await Promise.all([
-          this.maakCanvas(bronVoor, W, H),
-          this.maakCanvas(bronAchter, W, H),
+          this.maakCanvas(bronVoor, W, H, klein, cssPx),
+          this.maakCanvas(bronAchter, W, H, klein, cssPx),
         ]);
         if (token !== this.token || !this.actief) return;
         const THREE = this.THREE;
         const maakTex = (canvas) => {
           const tex = new THREE.CanvasTexture(canvas);
           tex.encoding = THREE.sRGBEncoding;
-          tex.generateMipmaps = false;
-          tex.minFilter = THREE.LinearFilter;
+          tex.generateMipmaps = true;
+          tex.minFilter = THREE.LinearMipmapLinearFilter;
           tex.magFilter = THREE.LinearFilter;
+          tex.wrapS = THREE.ClampToEdgeWrapping;
+          tex.wrapT = THREE.ClampToEdgeWrapping;
+          tex.anisotropy =
+            this.renderer.capabilities && this.renderer.capabilities.getMaxAnisotropy
+              ? Math.max(1, this.renderer.capabilities.getMaxAnisotropy())
+              : 1;
           tex.needsUpdate = true;
           return tex;
         };
@@ -1744,6 +1912,9 @@
         this.backMat.needsUpdate = true;
         if (oudeVoor) oudeVoor.dispose();
         if (oudeAchter) oudeAchter.dispose();
+        this.textuurBreedte = W;
+        this.textuurKlein = klein;
+        this.voltooid += 1;
         this.zetBank(bank);
         if (!this.klaar) {
           this.klaar = true;
@@ -1809,7 +1980,15 @@
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       this.renderer.setSize(w, h, false);
       this.zetCamera();
-      if (this.klaar) this.render();
+      const weergaveBreedte = this.geefDisplayBreedte();
+      const klein = this.isKlein(weergaveBreedte);
+      werkKleinStand(klein);
+      if (this.klaar) {
+        const doelW = this.gewensteTextuurBreedte(weergaveBreedte);
+        const afwijking = this.textuurBreedte > 0 ? Math.abs(doelW - this.textuurBreedte) / this.textuurBreedte : 1;
+        if (klein !== this.textuurKlein || afwijking > 0.06) this.planTextuurHerteken(180);
+        this.render();
+      }
     },
 
     render() {
@@ -1889,7 +2068,7 @@
 
   function herstartDraai() {
     draai.rx = 0;
-    draai.ry = RUST_RY;
+    draai.ry = rustHoek();
     draai.sleep = false;
     draai.verplaatst = false;
     draai.laatste = performance.now() - 600;
@@ -2332,6 +2511,7 @@
   if (kaartEl) {
     bouwKaart();
     bouwOpties();
+    werkKleinStand();
     zetDraai();
     werkSoortBij();
     werkBankkeuzeBij();
@@ -2347,9 +2527,19 @@
     werkAutoKnopBij();
     requestAnimationFrame(zweeflus);
     startThree();
-    window.addEventListener('resize', planFit);
-    window.addEventListener('load', planFit);
-    setTimeout(planFit, 80);
+    const bijFormaat = () => {
+      werkKleinStand();
+      planFit();
+    };
+    window.addEventListener('resize', bijFormaat);
+    window.addEventListener('load', bijFormaat);
+    setTimeout(bijFormaat, 80);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        pasAlleFitsToe();
+        if (threeScene && threeScene.actief) threeScene.planTextuurHerteken(60);
+      });
+    }
   }
 
   document.addEventListener('deca:animaties', werkAutoKnopBij);
@@ -2390,6 +2580,20 @@
     draaiOm: () => draaiOm(),
     rechtzetten: () => zetRecht(),
     threeActief: () => !!(threeScene && threeScene.actief && threeScene.klaar),
+    beeld: () => {
+      const t = threeScene;
+      return {
+        three: !!(t && t.actief && t.klaar),
+        klein: kleinStand,
+        rustRy: rustHoek(),
+        displayBreedte: +geefDisplayBreedte().toFixed(1),
+        textuurBreedte: t ? t.textuurBreedte : 0,
+        textuurKlein: t ? t.textuurKlein : false,
+        voltooid: t ? t.voltooid : 0,
+        dpr: window.devicePixelRatio || 1,
+        canvas: t && t.canvas ? [t.canvas.width, t.canvas.height] : null,
+      };
+    },
     staat: () => ({
       bank: staat.bank,
       soort: staat.soort,
