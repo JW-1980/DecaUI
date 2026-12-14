@@ -22,27 +22,33 @@ python3 -m http.server 8777
 
 ## Wat er ligt
 
-| Doel | Componenten | Vorm | Status |
+| Doel | Componenten | Vorm | Status na de review |
 | --- | ---: | --- | --- |
-| Vanille JS/CSS | 88 | één script per component + galerij | in jsdom gemount: 88/88, 44 met gedrag, 0 fouten |
-| React 19 | 88 | functiecomponenten + hooks | in jsdom gemount (StrictMode): 88/88 |
-| Preact | 88 | hooks via `preact/hooks` | syntax geparseerd |
-| SolidJS | 88 | `splitProps` + `onMount` | syntax geparseerd |
-| Vue 3 | 88 | SFC met `<script setup>` | SFC gecompileerd |
-| Angular | 88 | standalone component, inline template | TS + Angular-template gecompileerd |
-| Svelte 5 | 88 | runes + `onMount` | Svelte-compiler |
-| Lit | 88 | `LitElement`, licht DOM | in jsdom gemount: 88/88 |
-| Alpine.js | 88 | HTML-fragmenten met `x-init` | in jsdom gemount: 88/88 |
-| jQuery | 88 | plug-in per component + bundel | in jsdom gemount: 88/88 |
-| Ember Octane | 88 | `.gjs` + `ember-modifier` | JS + Glimmer-template gecompileerd |
-| DeepSeek | 880 varianten | 5 neumorfismen + 5 voorwerpen per component | in jsdom: 5 + 5 voor de geteste component; 88 × 10 in de data |
+| Vanille JS/CSS | 88 | één script per component + galerij | jsdom 31.3.0: 88/88 gemount, 44 met gedrag, 0 fouten |
+| React 19 | 88 | functiecomponenten + hooks | linkedom: 88/88 gemount (StrictMode), één initialisatie per instantie |
+| Preact | 88 | hooks via `preact/hooks` | linkedom: 88/88 gemount; SSR-markup gelijk op de data-attributen na |
+| SolidJS | 88 | `splitProps` + `onMount` | JSX geparseerd; markup in de WebView vergeleken (8 componenten); Solid-runtime niet gedraaid |
+| Vue 3 | 88 | SFC met `<script setup>` | SFC gecompileerd; render met een stub-runtime vergeleken |
+| Angular | 88 | standalone component, inline template | TS + Angular-template gecompileerd en als AST vergeleken; geen runtime |
+| Svelte 5 | 88 | runes + `onMount` | gecompileerd en server-side gerenderd: 88/88; `onMount` niet gedraaid |
+| Lit | 88 | `LitElement`, licht DOM | in een WebView-testpagina gemount: 88/88, 44 met gedrag bediend |
+| Alpine.js | 88 | HTML-fragmenten met `x-init` | parse5 + structuurcontrole; geen runtime-mount in de review |
+| jQuery | 88 | plug-in per component + bundel | esbuild + bytecontrole van de bundel; geen runtime-mount in de review |
+| Ember Octane | 88 | `.gjs` + `ember-modifier` | JS + Glimmer-template gecompileerd; geen Ember-runtime |
+| DeepSeek | 880 varianten | 5 neumorfismen + 5 voorwerpen per component | in de browser: 880/880 varianten gerenderd en gemeten |
 
-Samen: **968 poortbestanden** (88 × 11) en **880 varianten**.
+Samen: **968 componentbestanden** (88 × 11) en **880 varianten**. De
+reviewmatrix telt twaalf doelen — de elf poorten plus DeepSeek — en dus
+**1056 cellen** (88 × 12).
 
-De runtime-controle hierboven is gedaan in **jsdom**, niet in een echte browser
-(die was in de reviewomgeving niet beschikbaar). Daarmee zijn mount, aantal
-geïnitialiseerde componenten en consolefouten meetbaar; layout, animaties en
-visuele gelijkheid zijn dat niet.
+De omgeving verschilt per doel: jsdom (vanille), linkedom (React en Preact),
+een WebView-testpagina (Lit; Solid en Svelte zijn daar met 8 componenten
+vergeleken) en de browser (DeepSeek). Vue, Angular, Svelte, Solid en Ember zijn
+gecompileerd; alleen Svelte is daarnaast server-side gerenderd, en Vue is
+bovendien met een stub-runtime gerenderd. Van geen enkel doel zijn screenshots
+of pixelvergelijkingen gemaakt, dus layout, animaties en visuele gelijkheid
+blijven onverifieerd. De runtimecijfers komen uit de review van ronde 1; de
+automatische controles zijn in ronde 2 opnieuw gedraaid met dezelfde uitslag.
 
 ## Hoe het werkt
 
@@ -76,7 +82,9 @@ ports/deepseek/            ← 880 varianten
 
 ## Opnieuw genereren
 
-De spec staat in de repository; de generatoren hebben de showcase nodig.
+De spec staat in de repository; alleen `bouw-spec.mjs` en `bouw-css.mjs` lezen
+de showcase. `bouw-demos.mjs` heeft de esbuild-, React- en Lit-pakketten uit
+`ports/.tools/` nodig.
 
 ```sh
 node tools/bouw-spec.mjs        # showcase → spec (vereist showcase/)
@@ -92,29 +100,42 @@ De reviewfixes van december 2026 zitten in het sjabloon `tools/gedrag-kern.js`:
 prefix-normalisatie, naamgeving van componenten zonder gedrag, luisteraaropruiming
 en foutdetail. `bouw-gedrag.mjs` maakt daar `js/gedrag.js` van; de React- en
 Lit-bundels worden daarna met `bouw-demos.mjs` opnieuw gemaakt. Zie
-`review/kern.md` en `review/ronde2-kern.md`.
+`review/kern.md`; de ronde-2-controle van deze documentatie staat in
+`review/ronde2-docs.md`.
 
 ## Controleren
 
 ```sh
-node tools/controleer-bron.mjs      # showcase nog steeds ongewijzigd
-node tools/controleer-syntax.mjs    # 880 bestanden met echte parsers
+node tools/controleer-bron.mjs      # 225 showcase-bestanden nog ongewijzigd
+node tools/controleer-syntax.mjs    # 880 frameworkbestanden (10 × 88) met echte parsers
 node tools/controleer-poorten.mjs   # 1056 reviewcellen → review/matrix.md
 node tools/vergelijk-markup.mjs     # klassenpariteit per component per poort
 ```
 
-Vanuit een git-worktree gebruik je `PORTS_ROOT="$PWD/ports"` (of `"$PWD"`;
-de controles herkennen beide). De npm-hulppakketten voor de compilers staan in
-`ports/.tools/` en zijn niet in de repository opgenomen.
+De vier scripts zoeken de ports-map via `PORTS_ROOT`; zonder die variabele
+nemen ze `ports/` van de map waarin het script staat (twee niveaus omhoog).
+`PORTS_ROOT` mag zowel de ports-map als de repo-root zijn: staat er geen
+`spec/componenten` in, dan kijken de controles in `<PORTS_ROOT>/ports`.
+Ontbreekt de spec dan nog, dan stoppen ze met een fout in plaats van nul
+bestanden te melden.
 
-Draai je dit vanuit een worktree, zet dan `PORTS_ROOT` op de **ports-map**,
-bijvoorbeeld `PORTS_ROOT="$PWD/ports" node /pad/naar/ports/tools/controleer-syntax.mjs`.
-Zonder die variabele kijken de controles naar de ports-map van de hoofdwerkmap;
-met `PORTS_ROOT="$PWD"` (de repo-root) vinden ze `spec/` niet.
+Vanuit een git-worktree gelden twee extra regels:
+
+- `showcase/` is gitignored en staat alleen in de hoofdwerkmap.
+  `controleer-bron.mjs` leest `<repo>/showcase` en
+  `<repo>/ports/spec/bron-hashes.json`; draai daarom de kopie uit de
+  hoofdwerkmap: `node /pad/naar/hoofdmap/ports/tools/controleer-bron.mjs`.
+- De compilerpakketten staan alleen in `<hoofdmap>/ports/.tools/` (gitignored,
+  niet in de repository). Draai de controles dus ook uit de hoofdwerkmap, met
+  `PORTS_ROOT="$PWD/ports"`; de kopie van het script in de worktree zoekt
+  `<worktree>/ports/.tools/` en faalt met `MODULE_NOT_FOUND`.
+
+Ontbreken de pakketten, installeer ze dan in de hoofdwerkmap:
+`npm install --prefix ports/.tools esbuild @vue/compiler-sfc svelte @angular/compiler @glimmer/syntax parse5 react react-dom lit`.
 
 `controleer-syntax.mjs` gebruikt esbuild, `@vue/compiler-sfc`, de
-Svelte-compiler, `@angular/compiler`, `@glimmer/syntax` en parse5. De
-hulppakketten staan in `ports/.tools/` (niet in de repository).
+Svelte-compiler, `@angular/compiler`, `@glimmer/syntax` en parse5;
+`bouw-demos.mjs` gebruikt esbuild met React en Lit.
 
 ## DeepSeek-varianten
 
@@ -137,14 +158,18 @@ De varianten zijn nieuwe skins; markup en gedrag blijven die van de poort.
   varianten van de bronbibliotheek; de klassen en attributen zijn wel
   één-op-één overgenomen.
 - Het gedrag is de oorspronkelijke imperatieve initialisatie, per framework in
-  zijn levenscyclus gestart. React gebruikt een ref-guard voor StrictMode; de
-  andere frameworks starten in hun eigen mount-hook. Dit is bewust gekozen
-  boven 880 keer handmatig state-management, en staat per bestand uitgelegd.
-- De frameworks met een compiler (Vue, Angular, Svelte, Solid, Preact, Ember)
-  zijn **syntax-gecontroleerd met de echte compiler**. React, Lit, Alpine,
-  jQuery en vanille zijn daarnaast in jsdom gemount (88/88, 0 consolefouten);
-  een echte browser is in deze review niet gebruikt, dus visueel gedrag,
-  layout en animaties blijven onverifieerd.
+  zijn levenscyclus gestart. React en Preact gebruiken een ref-guard voor
+  StrictMode; de andere frameworks starten in hun eigen mount-hook. Dit is
+  bewust gekozen boven 880 keer handmatig state-management, en staat per
+  bestand uitgelegd.
+- Alle tien frameworkpoorten zijn met echte parsers of compilers gecontroleerd:
+  esbuild (JSX/TS), `@vue/compiler-sfc`, de Svelte-compiler,
+  `@angular/compiler`, `@glimmer/syntax` en parse5. Daarnaast zijn vanille
+  (jsdom), React en Preact (linkedom), Lit (WebView-testpagina) en DeepSeek
+  (browser) runtime gemount; Solid en Svelte zijn in de WebView met 8
+  componenten vergeleken. Alpine en jQuery zijn alleen statisch gecontroleerd.
+  Van geen enkel doel zijn screenshots of pixelvergelijkingen gemaakt, dus
+  visueel gedrag, layout en animaties blijven onverifieerd.
 - De showcase is de bron van waarheid. Zie `BUGS.md` voor fouten die daar zijn
   gevonden; de poorten lossen sommige daarvan lokaal op (bijvoorbeeld
   `.alleen-lezer` en id-namespacing), zonder de bron te wijzigen.
@@ -152,7 +177,10 @@ De varianten zijn nieuwe skins; markup en gedrag blijven die van de poort.
 ## Review
 
 `review/matrix.md` bevat alle 88 × 12 cellen met de automatische controles.
-Daarnaast schrijven reviewagents per doel een `review/<lib>.md` met hun oordeel
-en de resterende punten. Zie `review/README.md`; de review van de kern, de
+Daarnaast schrijft elke reviewagent een `review/<lib>.md` met het oordeel en de
+resterende punten; alle twaalf doelen hebben zo'n bestand. In ronde 1 staan
+Alpine en jQuery op `satisfied: nee`: hun blokkade was de kernfout die in
+`6deebc5` is gerepareerd, maar de herbeoordeling in ronde 2 moet dat nog
+bevestigen. Zie `review/README.md`; de review van de kern, de
 vanille-referentie en het bugrapport staat in `review/kern.md`,
 `review/vanille.md` en `review/bugs.md`.

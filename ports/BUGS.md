@@ -29,8 +29,8 @@ Dezelfde fout staat in de gegenereerde pagina's: `takenlijst.html:812`, `:844`,
 `.d-alleen-lezer` bestaat wel, maar wordt in de hele showcase nergens gebruikt.
 
 Gemeten met jsdom op `showcase/componenten/takenlijst.html` (alle vier de
-stylesheets geladen; jsdom doet geen layout, dus breedte en hoogte blijven
-`auto`):
+externe stylesheets plus de inline `<style>` geladen; jsdom doet geen layout,
+dus breedte en hoogte blijven `auto`):
 
 ```
 .alleen-lezer   position: static; width: auto; height: auto; margin: 0px;
@@ -166,7 +166,8 @@ staat er wel (`lijstregel.html:179`) met de kop "Nog geen variant vastgelegd."
 (regel 180) en de uitleg dat er voor dit component geen standaard of variant in
 `keuze.json` staat. De familie-regel in de samenvatting toont "—" (regel 229),
 zonder link. De catalogusbouwer slaat componenten zonder figuren over
-(`showcase/tools/bouw-catalogus.mjs`, `if (!figuren.length) continue`), dus dit
+(`showcase/tools/bouw-catalogus.mjs:179`,
+`if (!figuren.length) { zonderSectie.push(c.id); continue; }`), dus dit
 is een bewuste lege variant, geen kapotte pagina. De catalogus is met 87 van 88
 wel onvolledig als hij "alle componenten" heet te dekken.
 
@@ -279,7 +280,51 @@ buiten een selector blijft.
   prefix.
 - **Thema's**: `:root[data-theme="donker"]` (`deca.css:89`) en
   `:root[data-theme="contrast"]` (`deca.css:148`) hebben bijbehorende
-  tokenblokken; de themawissel in de poort gebruikt dezelfde waarden.
+  tokenblokken; de poort gebruikt dezelfde tokens, maar de galerij schakelt
+  alleen het donkere thema (contrast is geen knop).
+
+---
+
+## Status na ronde 2
+
+De cijfers in dit rapport zijn in ronde 2 met dezelfde methode opnieuw gemeten
+en alle zijn gereproduceerd: 87 catalogusbestanden, 77.929 selector-delen, 32.993
+topniveau-regels met `.im-podium` aan het begin tegenover 27.686 zonder
+(30.966 selector-delen), 1.409 regels met een algemene selector (1.477 delen,
+201 uniek, in 83 van de 87 bestanden), `.btn` 402, `.input` 204, `.group` 80,
+`.banner` 71, 1.628 commentaarprefixen (1.558 gevolgd door een selector, 70 door
+een at-rule), 1.521 `.im-podium @`-regels in 86 pagina's en de byte-totalen van
+BUG-003 (11.788.359 / 14.061.644 / 27.372.434; 7.361.443 / 2.152.033 /
+2.851.772 / 241.109). De jsdom-metingen zijn herhaald: de commentaarvorm is één
+geldige descendant-selector (1 regel, de stijl komt door) en `.im-podium @media`
+levert 0 regels op tegenover 1 voor de correcte vorm. BUG-001 tot en met
+BUG-008 blijven daarmee bevestigd; alleen de formuleringen hieronder zijn
+aangepast.
+
+Drie formuleringen zijn in deze ronde aangescherpt:
+
+1. BUG-001: de meting gebruikte alle vier de externe stylesheets én de inline
+   `<style>` (vijf stylesheets in jsdom), niet vier in totaal.
+2. BUG-004: de aangehaalde regel staat op `bouw-catalogus.mjs:179` en luidt
+   `if (!figuren.length) { zonderSectie.push(c.id); continue; }`.
+3. De reparatiestappen gingen ervan uit dat `ports/js/gedrag.js` handmatig was
+   herzien. Na `6deebc5` zit die fix in `tools/gedrag-kern.js`, dus opnieuw
+   genereren maakt haar niet meer ongedaan.
+
+Twee restrisico's blijven:
+
+- De catalogusdata is byte-voor-byte de paginastijl, maar de huidige bouwer
+  (`showcase/tools/bouw-catalogus.mjs`) scopet de basisregels wél
+  (regels 122-134 en 196) en schrijft `tokenCss + basisCss + scopedCss`
+  (regel 234). De gecommitte bestanden bevatten echter nog ongescopete
+  basisregels (`.btn`, `.input`, …), dus ze kunnen niet uit deze versie komen.
+  De bouwer leest bovendien een snapshot uit `HARNESS_SCRATCH/catalogus.html`
+  (regel 14) in plaats van de pagina's; opnieuw bouwen vereist dat snapshot en
+  een nieuwe meting.
+- De at-rule-fout van BUG-008 zit in de paginastijl die als bron dient. De
+  scopingfunctie van de catalogusbouwer behandelt at-rules wél correct
+  (regels 122-134), dus in die functie is niets te repareren; de bron erboven
+  moet het goede voorbeeld geven.
 
 ---
 
@@ -289,14 +334,15 @@ De poorten zijn gegenereerd uit `ports/spec/`, niet uit de pagina's. Als de
 showcase wordt gerepareerd:
 
 1. Repareer `showcase/` (dit is de originele bron).
-2. Werk `ports/spec/` bij met `node ports/tools/bouw-spec.mjs`.
+2. Werk `ports/spec/` bij met `node ports/tools/bouw-spec.mjs`; verander je
+   styling, draai dan ook `node ports/tools/bouw-css.mjs`.
 3. Genereer opnieuw: `node ports/tools/bouw-gedrag.mjs`,
    `node ports/tools/bouw-vanille.mjs`, `node ports/tools/bouw-poorten.mjs`,
-   `node ports/tools/bouw-deepseek.mjs`.
-4. Let op: `ports/js/gedrag.js` is in de review van december 2026 handmatig
-   herzien (prefix-normalisatie, naamgeving van componenten zonder gedrag,
-   luisteraaropruiming en foutdetail). Neem die wijziging eerst over in
-   `ports/tools/bouw-gedrag.mjs`; anders maakt stap 3 de fix ongedaan. Zie
-   `ports/review/kern.md`.
-5. Draai `node ports/tools/controleer-syntax.mjs` en
-   `node ports/tools/controleer-poorten.mjs`.
+   `node ports/tools/bouw-deepseek.mjs` en `node ports/tools/bouw-demos.mjs`.
+4. De reviewfixes van december 2026 zitten in het sjabloon
+   `ports/tools/gedrag-kern.js`; `bouw-gedrag.mjs` leest dat sjabloon, dus
+   opnieuw genereren maakt de fix niet ongedaan. `bouw-demos.mjs` werkt daarna
+   de React- en Lit-bundels bij. Zie `ports/review/kern.md`.
+5. Draai `node ports/tools/controleer-syntax.mjs`,
+   `node ports/tools/controleer-poorten.mjs` en
+   `node ports/tools/vergelijk-markup.mjs`.
