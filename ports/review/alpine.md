@@ -292,7 +292,7 @@ tweede implementatie van de kern.
   langste timer (`aftelling`) stopt na 15 s, dus het lek is beperkt.
 - **Bronfout BUG-006** (`href="#"`) blijft in de markup staan.
 
-## Eindoordeel
+## Eindoordeel — ronde 1 (achterhaald)
 
 Alle 88 Alpine-bestanden zijn structureel in orde en de drie officiële checks
 slagen (88/88). De expliciete eis "id's/namen worden door de kern genamespaced;
@@ -300,8 +300,198 @@ duplicaatveilig" faalt echter voor 9 van de 88 componenten door F1 in
 `ports/js/gedrag.js`. Dat bestand valt buiten deze worktree, dus de review kan
 het doel niet volledig goedkeuren.
 
-**satisfied: nee**
+**satisfied: nee** — oordeel van ronde 1; in ronde 3 herzien (zie het laatste
+oordeel onderaan dit bestand).
 
 Zodra de kern `namespaceer(root)` vóór de `gedrag[id]`-controle uitvoert (of de
 kern op een andere manier alle 88 roots namespaceert), zijn deze 88 fragmenten
 zonder wijziging in orde en wordt dit `ja`.
+
+## Ronde 3 — na de kernfix
+
+- **Werkboom:** `.worktrees/r3-alpine-jquery`, branch `review3/r3-alpine-jquery`
+- **Basiscommit:** `1cbf40e` (huidige `main`; `git merge-base --is-ancestor main HEAD`
+  is waar, dus deze worktree staat op de nieuwste main)
+- **Bereik:** `ports/alpine/**` en dit bestand. `ports/tools/`, `ports/spec/`,
+  `ports/js/`, `showcase/` en de andere poorten zijn alleen gelezen.
+- **Werkwijze:** de drie officiële checks, een eigen structurele scanner over
+  alle 88 bestanden, een hergeneratie om te bewijzen dat de bestanden geen
+  handwerk zijn, en een eigen `python3 -m http.server 8783` **vanuit deze
+  worktree** die met de gedeelde browsertool is gemeten. Geen screenshots: alle
+  getallen zijn DOM-, attribuut- en eigenschapsmetingen.
+
+### Commands
+
+```sh
+# vanuit .worktrees/r3-alpine-jquery
+MAIN=/data/user/0/com.androidharness.app/files/github-projects/DecaUI-a89fc521
+PORTS_ROOT="$PWD/ports" node "$MAIN/ports/tools/controleer-syntax.mjs"
+PORTS_ROOT="$PWD/ports" node "$MAIN/ports/tools/controleer-poorten.mjs"
+PORTS_ROOT="$PWD/ports" node "$MAIN/ports/tools/vergelijk-markup.mjs"
+
+# eigen scanners (buiten de commit; .harness/ is gitignored)
+node .harness/r3/check-alpine.mjs "$PWD"
+node .harness/r3/check-refs.mjs  "$PWD"
+
+# bewijs dat de bestanden generatoruitvoer zijn, geen handwerk
+cp -r ports .harness/r3/gen/ports && node .harness/r3/gen/ports/tools/bouw-poorten.mjs
+
+# eigen server (na de metingen gestopt)
+cd ports && python3 -m http.server 8783 --bind 127.0.0.1
+```
+
+De drie officiële checks (alle exit 0):
+
+```
+Syntaxcontrole
+  alpine   ok=88 fout=0
+  jquery   ok=88 fout=0
+  (alle 10 bibliotheken: 88/88; samen 880 bestanden, 0 fouten)
+
+Reviewmatrix
+  Alpine.js            pass=88 fail=0
+  jQuery               pass=88 fail=0
+
+Klassenpariteit
+  alpine   ok
+  jquery   ok
+  Alle 88 componenten hebben in alle 11 poorten dezelfde klassen.
+```
+
+`controleer-poorten.mjs` herschrijft `ports/review/matrix.json` en `matrix.md`
+(alleen het veld `gegenereerd`); beide zijn uit een back-up teruggezet, dus
+`git status` blijft schoon op dit reviewbestand na.
+
+Hergeneratie: `diff -rq ports/alpine .harness/r3/gen/ports/alpine` geeft **geen
+enkel verschil** (exit 0). De 88 fragmenten, `fragmenten.js`, `index.html` en
+`README.md` zijn dus byte voor byte de uitvoer van de huidige generator: geen
+handmatige edit en geen drift. Een lokaal defect zou daarmee per definitie een
+generator- of kerndefect zijn.
+
+### De 88 componenten — tellingen
+
+`check-alpine.mjs` leest alle 88 bestanden met parse5 en vergelijkt met
+`ports/spec/componenten/<id>.json`:
+
+| Controle | Uitkomst |
+| --- | --- |
+| Bestanden `componenten/*.html` | 88 |
+| Eén root-element per fragment, geen knopen ernaast | 88/88 |
+| `class="port-component"` op de root | 88/88 |
+| `data-deca` = spec-id | 88/88 |
+| `data-naam` = `spec.naam` | 88/88 |
+| `data-categorie` = `spec.categorie` | 88/88 |
+| `x-data` (leeg, zonder expressie) | 88/88 |
+| `x-init` = `window.DecaGedrag.initialiseer('<id>', $el)`, letterlijk met dubbele attribuutquotes en enkele binnenquotes, geldige JS, gebruikt `$el` | 88/88 |
+| Root met een eigen `id` (die de kern niet namespaceert) | 0/88 |
+| `fragmenten.js`: sleutels = de 88 spec-ids | 88 |
+| `fragmenten.js`: waarde gelijk aan het eigen bestand | 88/88 |
+| Galerijkaarten `[data-id]` / `data-alpine-vak`-vakken | 88 / 88 |
+| Vulscript ná de vier `<script>`-tags en vóór `Alpine.initTree(grid)` | ja |
+| id's in de fragmenten / interne verwijzingen die resolven | 32 / 32 |
+| Componenten met gedrag in de spec vs. `ja` in de browser | 44 = 44 |
+
+Laadorde in `ports/alpine/index.html:639-642`: `ports/js/helpers.js` →
+`ports/js/gedrag.js` → `ports/vendor/alpine.min.js` → `fragmenten.js`, daarna
+het inline script dat eerst alle vakken vult en pas op regel 651
+`Alpine.initTree(grid)` aanroept. In de browser gemeten versie: Alpine 3.17.6.
+
+### De negen ronde-1-slachtoffers (F1) zijn genamespacet
+
+Gemeten in de galerij, in de browser; de prefixen zijn in beide poorten gelijk
+omdat beide galerijen in dezelfde spec-volgorde opbouwen.
+
+| id | prefix | id's | formuliernamen |
+| --- | --- | --- | --- |
+| `adresveld` | `dc3-` | `dc3-av-straat`, `dc3-av-postcode`, `dc3-av-plaats` | — |
+| `formulierwerkvlak` | `dc23-` | `dc23-fw-naam`, `dc23-fw-mail` | — |
+| `ibanveld` | `dc32-` | `dc32-ib-in` | — |
+| `invoerraster` | `dc33-` | `dc33-ir-1` … `dc33-ir-4` | — |
+| `invoerveld` | `dc34-` | `dc34-iv-rel`, `dc34-iv-zoek` | — |
+| `keuzekaarten` | `dc39-` | — | `dc39-kk-soort` (2×) |
+| `keuzelijst` | `dc40-` | `dc40-kl-gb` | — |
+| `veldfout` | `dc78-` | `dc78-vf-mail`, `dc78-vf-fout` | — |
+| `veldgroep` | `dc79-` | `dc79-vg-1`, `dc79-vg-2` | — |
+
+Alle negen hebben `data-deca-gedrag="geen"` en tóch een prefix, wat precies de
+kernfix is: `namespaceer(root)` staat nu op `ports/js/gedrag.js:1841`, vóór de
+`gedrag[id]`-controle op regel 1848.
+
+### Browsermetingen — de galerij
+
+| Meting | Alpine | jQuery |
+| --- | ---: | ---: |
+| `.port-grid .port-component` (roots) | 88 | 88 |
+| `[data-deca]` | 88 | 88 |
+| `data-deca-gedrag="ja"` | 44 | 44 |
+| `data-deca-gedrag="geen"` | 44 | 44 |
+| `data-deca-gedrag="fout"` / `"bezig"` / ontbrekend | 0 / 0 / 0 | 0 / 0 / 0 |
+| Unieke `data-deca-prefix` | 88 | 88 |
+| id's op de pagina / dubbele id's | 32 / 0 | 32 / 0 |
+| Component-id's zonder de prefix van hun eigen root | 0 | 0 |
+| `label[for]` op de pagina / zonder bestaand doel / wijzend buiten de eigen root | 25 / 0 / 0 | 25 / 0 / 0 |
+| Regels in de browserconsole | geen | geen |
+
+De 25 `label[for]` staan in 17 componenten (`adresveld` 3, `invoerraster` 4,
+`formulierwerkvlak`, `invoerveld` en `veldgroep` elk 2, de rest 1); alle 25
+resolven en geen enkele wijst naar een ander exemplaar. (De "16" uit de
+ronde-2-notitie hoorde bij de DeepSeek-labpagina, niet bij deze galerij.)
+
+### Twee exemplaren op één pagina
+
+Voor de tweede exemplaren is in deze ronde **de echte weg** gebruikt, niet een
+losse kernaanroep: bij Alpine is de tweede set met `Alpine.initTree(wrap)` op de
+container gezet, zodat `x-init` zelf `initialiseer()` aanroept.
+
+| Proef | Uitkomst |
+| --- | --- |
+| Alpine, tweede `adresveld` | prefix `dc89-`, id's `dc89-av-straat/-postcode/-plaats`, `data-deca-gedrag="geen"` |
+| Overlap met het eerste exemplaar (`dc3-`) | 0 id's |
+| Labels van het tweede exemplaar | 3/3 resolven **binnen** het tweede exemplaar |
+| Alpine, tweede `keuzekaarten` | prefix `dc90-`, namen `dc90-kk-soort` |
+| Radiogroepen | `dc39-kk-soort` ≠ `dc90-kk-soort`; radio 1 in het ene en radio 2 in het andere aangeklikt → **beide blijven aangevinkt** (`[true,false]` / `[false,true]`) |
+| Dubbele id's op de pagina na toevoegen van beide tweede exemplaren | 0 |
+| `DecaGedrag.opnieuw('adresveld', root)` op bestaande markup | prefix blijft `dc91-`, id's blijven `dc91-av-*`, geen `dc91-dc91-…` (idempotent) |
+
+Daarmee is de ronde-1-blokkade ("twee exemplaren delen id's, labels en
+radiogroepen") in een echte browser met een echt tweede exemplaar weerlegd, en
+niet alleen op een mini-DOM.
+
+### Restrisico's
+
+- **Geen unmount-cleanup.** `grep -r opruimen ports/alpine` geeft 0 treffers;
+  de galerij en de fragmenten roepen `opruimen()` nooit aan. Een losgekoppelde
+  root met een interval blijft tikken. De langste timer (`aftelling`) stopt na
+  15 s, dus het lek is begrensd. Systemisch (kern), onveranderd.
+- **Bronfout BUG-006 blijft.** `hulp` en `paginakop` bevatten `href="#"`
+  (`ports/BUGS.md:147-159`); dat staat in de canonieke spec en dus in alle
+  poorten. Geen Alpine-defect, niet gewijzigd.
+- **README, cosmetisch (generator).** De codefence met de HTML-comment is nog
+  als `js` gemarkeerd (`ports/alpine/README.md:17-19`), en regel 29 zegt
+  "Alpine start" terwijl de galerij `Alpine.initTree(grid)` aanroept. Beide
+  komen uit `leesmij()` in `ports/tools/bouw-poorten.mjs`; niet in de poort te
+  fixen.
+- **Alles is gegenereerd.** De 88 fragmenten zijn byte-gelijk aan een verse
+  `bouw-poorten.mjs`-run. Een handmatige correctie hier zou bij de volgende
+  generatie verdwijnen; fixes horen in `ports/tools/` of `ports/js/`.
+- **Niet gemeten.** Pixels, layout, animaties en focusringen (geen
+  screenshots); de interacties van de 44 gedragscomponenten zijn niet allemaal
+  doorgelopen — wel `keuzekaarten` (radio's), `adresveld` (tweede exemplaar,
+  herstart) en `opnieuw()` op bestaande markup.
+
+### Eindoordeel na ronde 3
+
+De kernfix is op de huidige main aanwezig (`namespaceer(root)` vóór de
+`gedrag[id]`-controle) en werkt in een echte browser voor beide poorten: 88 van
+88 roots krijgen een eigen prefix, 44 `ja` + 44 `geen` + 0 `fout`, de negen
+ronde-1-componenten zijn geprefixt, twee exemplaren van `adresveld` hebben
+disjuncte id's met werkende labels, en twee `keuzekaarten` hebben onafhankelijke
+radiogroepen. Alle 88 fragmenten halen de vormeisen (één root, `port-component`,
+`data-deca`, `data-naam`, `data-categorie`, `x-data`, exact gequoteerde
+`x-init`), `fragmenten.js` heeft 88 sleutels die alle 88 bestanden exact
+dekken, de galerij vult 88 vakken vóór `Alpine.initTree`, en de drie officiële
+checks slagen. Wat overblijft is systemisch (cleanup in de kern, README-teksten
+uit de generator) of een bronfout (`href="#"`), en niets daarvan raakt een van
+de 88 bestanden.
+
+**satisfied: ja**

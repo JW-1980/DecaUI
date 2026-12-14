@@ -298,7 +298,7 @@ van de kern.
   (`aftelling`) stopt na 15 s, dus het lek is beperkt.
 - **Bronfout BUG-006** (`href="#"`) blijft in de markup staan.
 
-## Eindoordeel
+## Eindoordeel — ronde 1 (achterhaald)
 
 Alle 88 jQuery-bestanden zijn structureel in orde en de drie officiële checks
 slagen (88/88). De expliciete eis "id's/namen worden door de kern genamespaced;
@@ -306,9 +306,190 @@ duplicaatveilig" faalt echter voor 9 van de 88 componenten door J1 in
 `ports/js/gedrag.js`. Dat bestand valt buiten deze worktree, dus de review kan
 het doel niet volledig goedkeuren.
 
-**satisfied: nee**
+**satisfied: nee** — oordeel van ronde 1; in ronde 3 herzien (zie het laatste
+oordeel onderaan dit bestand).
 
 Zodra de kern `namespaceer(root)` vóór de `gedrag[id]`-controle uitvoert (of de
 kern op een andere manier alle 88 roots namespaceert), zijn deze 88 plug-ins
 zonder wijziging in orde en wordt dit `ja`. J2 blijft dan als kleine API-risk
 staan.
+
+## Ronde 3 — na de kernfix
+
+- **Werkboom:** `.worktrees/r3-alpine-jquery`, branch `review3/r3-alpine-jquery`
+- **Basiscommit:** `1cbf40e` (huidige `main`; `git merge-base --is-ancestor main HEAD`
+  is waar, dus deze worktree staat op de nieuwste main)
+- **Bereik:** `ports/jquery/**` en dit bestand. `ports/tools/`, `ports/spec/`,
+  `ports/js/`, `showcase/` en de andere poorten zijn alleen gelezen.
+- **Werkwijze:** de drie officiële checks, een eigen structurele scanner over
+  alle 88 plug-inbestanden, een hergeneratie om te bewijzen dat de bestanden
+  geen handwerk zijn, en een eigen `python3 -m http.server 8783` **vanuit deze
+  worktree** die met de gedeelde browsertool is gemeten. Geen screenshots: alle
+  getallen zijn DOM-, attribuut- en eigenschapsmetingen.
+
+### Commands
+
+```sh
+# vanuit .worktrees/r3-alpine-jquery
+MAIN=/data/user/0/com.androidharness.app/files/github-projects/DecaUI-a89fc521
+PORTS_ROOT="$PWD/ports" node "$MAIN/ports/tools/controleer-syntax.mjs"
+PORTS_ROOT="$PWD/ports" node "$MAIN/ports/tools/controleer-poorten.mjs"
+PORTS_ROOT="$PWD/ports" node "$MAIN/ports/tools/vergelijk-markup.mjs"
+
+# eigen scanners (buiten de commit; .harness/ is gitignored)
+node .harness/r3/check-jquery.mjs "$PWD"
+node .harness/r3/check-refs.mjs   "$PWD"
+
+# bewijs dat de bestanden generatoruitvoer zijn, geen handwerk
+cp -r ports .harness/r3/gen/ports && node .harness/r3/gen/ports/tools/bouw-poorten.mjs
+
+# eigen server (na de metingen gestopt)
+cd ports && python3 -m http.server 8783 --bind 127.0.0.1
+```
+
+De drie officiële checks (alle exit 0):
+
+```
+Syntaxcontrole
+  jquery   ok=88 fout=0
+  alpine   ok=88 fout=0
+  (alle 10 bibliotheken: 88/88; samen 880 bestanden, 0 fouten)
+
+Reviewmatrix
+  jQuery               pass=88 fail=0
+  Alpine.js            pass=88 fail=0
+
+Klassenpariteit
+  jquery   ok
+  alpine   ok
+  Alle 88 componenten hebben in alle 11 poorten dezelfde klassen.
+```
+
+`controleer-poorten.mjs` herschrijft `ports/review/matrix.json` en `matrix.md`
+(alleen het veld `gegenereerd`); beide zijn uit een back-up teruggezet.
+
+Hergeneratie: `diff -rq ports/jquery .harness/r3/gen/ports/jquery` geeft **geen
+enkel verschil** (exit 0). De 88 plug-ins, `bundel.js`, `index.html` en
+`README.md` zijn dus byte voor byte de uitvoer van de huidige generator.
+
+### De 88 plug-ins — tellingen
+
+`check-jquery.mjs` voert elk bestand uit en vergelijkt met
+`ports/spec/componenten/<id>.json`:
+
+| Controle | Uitkomst |
+| --- | --- |
+| Bestanden `componenten/*.js` | 88 |
+| Geldige JS en IIFE `(function ($) { … })(jQuery);` | 88/88 |
+| `META` deep-equal aan de spec (id, naam, categorie, wat, props, standaard, accent, heeftGedrag) | 88/88 |
+| `HTML` byte-gelijk aan `spec.demonstratie.html` | 88/88 |
+| `maak()` loopt met `$root.each(function () { … })` over de set | 88/88 |
+| Binnen die lus: `$dit.addClass("port-component").attr("data-deca", META.id).html(HTML)` | 88/88 |
+| Binnen die lus: `window.DecaGedrag.opnieuw(META.id, this)` — `this`, niet `$root[0]` | 88/88 |
+| `opnieuw(META.id, $root[0])` (de ronde-1-fout) komt niet meer voor | 0/88 |
+| `window.DecaJQuery[META.id] = { meta, html, maak }` | 88/88 |
+| `$.fn["deca<Pascal>"]`, 88 unieke namen, elk met `this.each(... maak($(this), opties))` | 88/88 |
+| `bundel.js` byte-gelijk aan de 88 bestanden in spec-volgorde | ja |
+| `bundel.js`: registraties / plug-innamen / IIFE-afsluitingen | 88 / 88 / 88 |
+| Galerijkaarten `[data-id]` / `data-jq-vak`-vakken | 88 / 88 |
+| Laadorde helpers → gedrag → jQuery → bundel, inline script erna | ja |
+| id's in de canonieke markup / interne verwijzingen die resolven | 32 / 32 |
+
+Laadorde in `ports/jquery/index.html:639-642`: `ports/js/helpers.js` →
+`ports/js/gedrag.js` → `ports/vendor/jquery.min.js` → `bundel.js`, daarna het
+inline script dat per kaart `window.DecaJQuery[id].maak(kaart.find('[data-jq-vak]'))`
+aanroept. In de browser gemeten: jQuery 3.7.1, `window.DecaJQuery` met 88
+sleutels en 88 `$.fn.deca*`-functies.
+
+### De negen ronde-1-slachtoffers (J1) zijn genamespacet
+
+| id | prefix | id's | formuliernamen |
+| --- | --- | --- | --- |
+| `adresveld` | `dc3-` | `dc3-av-straat`, `dc3-av-postcode`, `dc3-av-plaats` | — |
+| `formulierwerkvlak` | `dc23-` | `dc23-fw-naam`, `dc23-fw-mail` | — |
+| `ibanveld` | `dc32-` | `dc32-ib-in` | — |
+| `invoerraster` | `dc33-` | `dc33-ir-1` … `dc33-ir-4` | — |
+| `invoerveld` | `dc34-` | `dc34-iv-rel`, `dc34-iv-zoek` | — |
+| `keuzekaarten` | `dc39-` | — | `dc39-kk-soort` (2×) |
+| `keuzelijst` | `dc40-` | `dc40-kl-gb` | — |
+| `veldfout` | `dc78-` | `dc78-vf-mail`, `dc78-vf-fout` | — |
+| `veldgroep` | `dc79-` | `dc79-vg-1`, `dc79-vg-2` | — |
+
+Alle negen hebben `data-deca-gedrag="geen"` en tóch een prefix; de kern
+(`ports/js/gedrag.js:1841`) namespacet nu vóór de `gedrag[id]`-controle op
+regel 1848, en `maak()` bereikt die code via `opnieuw()`.
+
+### Browsermetingen — de galerij
+
+| Meting | jQuery | Alpine |
+| --- | ---: | ---: |
+| `.port-grid .port-component` (roots) | 88 | 88 |
+| `[data-deca]` | 88 | 88 |
+| `data-deca-gedrag="ja"` | 44 | 44 |
+| `data-deca-gedrag="geen"` | 44 | 44 |
+| `data-deca-gedrag="fout"` / `"bezig"` / ontbrekend | 0 / 0 / 0 | 0 / 0 / 0 |
+| Unieke `data-deca-prefix` | 88 | 88 |
+| id's op de pagina / dubbele id's | 32 / 0 | 32 / 0 |
+| Component-id's zonder de prefix van hun eigen root | 0 | 0 |
+| `label[for]` op de pagina / zonder bestaand doel / wijzend buiten de eigen root | 25 / 0 / 0 | 25 / 0 / 0 |
+| Regels in de browserconsole | geen | geen |
+
+De 25 `label[for]` staan in 17 componenten (`adresveld` 3, `invoerraster` 4,
+`formulierwerkvlak`, `invoerveld` en `veldgroep` elk 2, de rest 1); alle 25
+resolven en geen enkele wijst naar een ander exemplaar. (De "16" uit de
+ronde-2-notitie hoorde bij de DeepSeek-labpagina, niet bij deze galerij.)
+
+### De plug-in-API werkt op een set van twee elementen (J2)
+
+Dit is de ronde-1-bevinding die in ronde 2 op een VM-stub is gecontroleerd; nu
+met echte jQuery in de browser:
+
+| Proef | Uitkomst |
+| --- | --- |
+| `$('.r3-doel').decaKnop()` op twee divs | set-lengte 2; **beide** kregen `class="… port-component"`, `data-deca="knop"`, `data-deca-gedrag="ja"`, eigen prefix (`dc89-` / `dc90-`) en inhoud |
+| `window.DecaJQuery.melding.maak($(c).add(d))` (directe `maak()` op een set, zonder plug-in) | set-lengte 2; beide `data-deca-gedrag="ja"`, prefixen `dc95-` / `dc96-`, elk 31 inhoudsknopen |
+| `$(el).decaAdresveld()` / `$(el).decaKeuzekaarten()` op nieuwe elementen | prefixen `dc91-` / `dc92-`, `data-deca-gedrag="geen"`, geen overlap met `dc3-` / `dc39-` |
+| Radiogroepen naast elkaar | `dc39-kk-soort` ≠ `dc92-kk-soort`; radio 1 in het ene en radio 2 in het andere aangeklikt → **beide blijven aangevinkt** (`[true,false]` / `[false,true]`) |
+| Dubbele id's op de pagina na alle toevoegingen | 0 |
+| `DecaGedrag.opnieuw('melding', root)` op bestaande markup | prefix blijft `dc95-`, `data-deca-gedrag` blijft `ja` (idempotent) |
+
+**J2 is dus weg** — ook de directe `maak()`-route initialiseert elk element van
+de set, niet alleen het eerste.
+
+### Restrisico's
+
+- **Geen unmount-cleanup.** `grep -r opruimen ports/jquery` geeft 0 treffers;
+  de plug-ins roepen `opruimen()` nooit aan. Een losgekoppelde root met een
+  interval blijft tikken; de langste timer (`aftelling`) stopt na 15 s.
+  Systemisch (kern), onveranderd.
+- **Bronfout BUG-006 blijft.** `hulp` en `paginakop` bevatten `href="#"`
+  (`ports/BUGS.md:147-159`); dat staat in de canonieke spec en dus in alle
+  poorten. Geen jQuery-defect, niet gewijzigd.
+- **`maak()` vervangt de inhoud van elk element in de set.** Dat is de
+  gedocumenteerde werking (`maak(root, { className })`), maar een set die per
+  ongeluk twee verschillende containers bevat, krijgt twee keer dezelfde
+  markup. Geen defect, wel een valkuil; de plug-in-route (`this.each`) doet
+  precies hetzelfde.
+- **Alles is gegenereerd.** De 88 plug-ins en `bundel.js` zijn byte-gelijk aan
+  een verse `bouw-poorten.mjs`-run. Een handmatige correctie hier zou bij de
+  volgende generatie verdwijnen; fixes horen in `ports/tools/` of `ports/js/`.
+- **Niet gemeten.** Pixels, layout, animaties en focusringen (geen
+  screenshots); de interacties van de 44 gedragscomponenten zijn niet allemaal
+  doorgelopen — wel de plug-in-registratie (88/88), `decaKnop` op twee
+  elementen, `maak()` op een set, `adresveld`/`keuzekaarten` met twee
+  exemplaren en `opnieuw()`.
+
+### Eindoordeel na ronde 3
+
+De kernfix is op de huidige main aanwezig en werkt in een echte browser voor
+deze poort: 88 van 88 plug-ins registreren zich, initialiseren hun root en
+geven die een eigen prefix; 44 `ja` + 44 `geen` + 0 `fout`; de negen
+ronde-1-componenten zijn geprefixt; twee exemplaren van `adresveld` hebben
+disjuncte id's met werkende labels; twee `keuzekaarten` hebben onafhankelijke
+radiogroepen; en een plug-in-aanroep of directe `maak()` op een set van twee
+elementen initialiseert beide. `bundel.js` is byte-gelijk aan de 88 bestanden,
+de galerij laadt helpers → gedrag → jQuery → bundel en de drie officiële checks
+slagen. Wat overblijft is systemisch (cleanup in de kern) of een bronfout
+(`href="#"`), en niets daarvan raakt een van de 88 bestanden.
+
+**satisfied: ja**
