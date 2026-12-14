@@ -3,7 +3,7 @@
  *
  * Markup: .im-knop on a button or a link that looks like one; .im-knop-klein for icon buttons and chips that
  * are buttons (those shrink slightly, the ordinary button keeps the host's own :active state). One effect per
- * press, in --immersie-duur-reactie (140 ms by default; budget rule 6: reactions 100-200 ms). The source used
+ * press, in min(--immersie-duur-reactie, 120 ms) (120 ms by default, as keuze.json says; budget rule 6: reactions 100-200 ms). The source used
  * 90 ms; the catalogue does not (keuze.json "gelijktrekken" names 120 ms like .anim-druk, the variant itself
  * eases back in 250 ms after a 60 ms press), so the duration token is used here.
  * The classes themselves are package API: a host may map its own button classes onto the same rules in its
@@ -11,16 +11,16 @@
  */
 @media (prefers-reduced-motion: no-preference) {
     .im-knop:active {
-        transition-duration: var(--immersie-duur-reactie);
+        transition-duration: min(var(--immersie-duur-reactie), 120ms);
         transition-timing-function: ease-out;
     }
 
     .im-knop-klein {
-        transition: transform var(--immersie-duur-reactie) ease-out;
+        transition: transform min(var(--immersie-duur-reactie), 120ms) ease-out;
     }
 
     .im-knop-klein:active {
         transform: scale(0.96);
-        transition-duration: var(--immersie-duur-reactie);
+        transition-duration: min(var(--immersie-duur-reactie), 120ms);
     }
 }

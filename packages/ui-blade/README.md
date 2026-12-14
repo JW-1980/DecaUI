@@ -73,7 +73,7 @@ catalogus en heet het zo in de kolom *Opmerking*; een accent alleen waar het bew
 | `paginakop` | `css/bovenbalk.css`, `js/bovenbalk.js` | Kop die bij scrollen loskomt | Kop die bij scrollen loskomt | Hetzelfde mechanisme als de bovenbalk |
 | `stapper` | `css/stapper.css` | Vloeiende verbindingslijn | Vloeiende verbindingslijn | |
 | `reactiedraad` | `css/reactiedraad.css` | Antwoordveld klapt uit | Antwoordveld klapt uit | De bron schoof het veld met een `transform`; hier hoogte en doorzichtigheid, zoals de standaard. Het accent voor de telefoon is niet geport |
-| `knop` | `css/knop.css` | Fysieke druk | Fysieke druk | Indrukken in `--immersie-duur-reactie` (140 ms); de bron gebruikte 90 ms, de catalogus niet (zie *Het bewegingsbudget*). Het accent *Zwevende primaire actie* is niet geport |
+| `knop` | `css/knop.css` | Fysieke druk | Fysieke druk | Indrukken in hoogstens 120 ms (`min(--immersie-duur-reactie, 120ms)`, gelijk aan `keuze.json` en `ui-vue`); de bron gebruikte 90 ms, de catalogus niet (zie *Het bewegingsbudget*). Het accent *Zwevende primaire actie* is niet geport |
 | `kaart` | `css/kaart.css` | Hoogteniveaus | Hoogteniveaus | |
 | `invoerveld` | `css/invoerveld.css` | Groeiende onderlijn | Groeiende onderlijn | |
 | `tabbladen` | `css/tabbladen.css`, `js/tabbladen.js` | Glijdende onderstreping | Glijdende onderstreping | Binnen de pagina met een echte tablist; tussen pagina's via een view transition. De *Glijdende pil* van de bron (een andere catalogusvariant) is vervallen |
@@ -265,7 +265,7 @@ Het pakket volgt de regels van [`IMMERSIEF-BEELDTAAL.md`](../../docs/IMMERSIEF-B
 - **Hoogstens één effect per element per handeling** (regel 1); reacties 100–200 ms, overlays en uitklappen 200–300 ms,
   inhoud die verschijnt samen hoogstens 600 ms (regel 6, de tijdtokens). De onderstreping van `tabbladen` rekt eerst
   over het oude en het nieuwe tabblad en krimpt dan naar het nieuwe: één beweging in twee stappen van
-  `--immersie-duur-reactie`, samen 280 ms. `knop` drukt in met `--immersie-duur-reactie`: de bron gebruikte 90 ms,
+  `--immersie-duur-reactie`, samen 280 ms. `knop` drukt in met `min(--immersie-duur-reactie, 120ms)`: de bron gebruikte 90 ms,
   onder de ondergrens. De catalogus zelf gebruikt geen 90 ms: het *gelijktrekken* in `keuze.json` noemt 120 ms (zoals
   `.anim-druk`), en de variant in `tools/componenten/immersief/diepte/knop.mjs` drukt in 60 ms in en veert in 250 ms
   terug. Die 60 ms van de catalogusbron valt ook onder regel 6; dit pakket volgt het token.

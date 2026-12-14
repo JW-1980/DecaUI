@@ -63,7 +63,7 @@
 /* knop: the host's own button class presses in like .im-knop (css/knop.css); keep in step with that file. */
 @media (prefers-reduced-motion: no-preference) {
     .host-knop:active {
-        transition-duration: var(--immersie-duur-reactie);
+        transition-duration: min(var(--immersie-duur-reactie), 120ms);
         transition-timing-function: ease-out;
     }
 }
