@@ -27,7 +27,7 @@ export default function Voortgangsbalk(props) {
       data-deca="voortgangsbalk"
       {...rest}
     >
-      <div class="demo demo--vol" style={{ maxWidth: "20rem" }}>
+      <div class="demo demo--vol" style={{ "max-width": "20rem" }}>
       <div class="voortgang">
       <div class="voortgang__kop"><span>Bestand verwerken</span><span data-pct>40%</span></div>
       <div class="voortgang__spoor"><div class="voortgang__vulling" data-vulling style={{ width: "40%" }}></div></div>
@@ -36,7 +36,7 @@ export default function Voortgangsbalk(props) {
       <div class="voortgang__kop"><span>Controle</span><span>Klaar</span></div>
       <div class="voortgang__spoor"><div class="voortgang__vulling voortgang__vulling--succes" style={{ width: "100%" }}></div></div>
       </div>
-      <button class="knop knop--secundair" style={{ fontSize: ".72rem", minHeight: "2.2rem" }} data-verder><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>10% erbij</button>
+      <button class="knop knop--secundair" style={{ "font-size": ".72rem", "min-height": "2.2rem" }} data-verder><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>10% erbij</button>
       </div>
     </div>
   );

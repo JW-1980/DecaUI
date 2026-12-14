@@ -27,7 +27,7 @@ export default function Statusitem(props) {
       data-deca="statusitem"
       {...rest}
     >
-      <div class="statusbalk" style={{ borderRadius: "8px", width: "100%" }}>
+      <div class="statusbalk" style={{ "border-radius": "8px", width: "100%" }}>
       <span class="statusitem"><span class="statusitem__stip"></span>Verbonden</span>
       <span class="statusitem">laatst bewaard 14:05</span>
       <span class="statusitem statusitem--bezig"><span class="statusitem__stip"></span>Bezig…</span>

@@ -28,9 +28,9 @@ export default function Kbd(props) {
       {...rest}
     >
       <div class="demo">
-      <div class="demo__rij"><span class="kbd">⌘</span><span class="kbd">K</span><span class="aantal" style={{ color: "var(--on-surface-variant)", fontSize: ".75rem" }}>Commandopalet</span></div>
-      <div class="demo__rij"><span class="kbd kbd--groot">⌘</span><span class="kbd kbd--groot">↵</span><span class="aantal" style={{ color: "var(--on-surface-variant)", fontSize: ".75rem" }}>Boeken en sluiten</span></div>
-      <div class="demo__rij"><span class="kbd">Esc</span><span class="aantal" style={{ color: "var(--on-surface-variant)", fontSize: ".75rem" }}>Sluiten</span></div>
+      <div class="demo__rij"><span class="kbd">⌘</span><span class="kbd">K</span><span class="aantal" style={{ color: "var(--on-surface-variant)", "font-size": ".75rem" }}>Commandopalet</span></div>
+      <div class="demo__rij"><span class="kbd kbd--groot">⌘</span><span class="kbd kbd--groot">↵</span><span class="aantal" style={{ color: "var(--on-surface-variant)", "font-size": ".75rem" }}>Boeken en sluiten</span></div>
+      <div class="demo__rij"><span class="kbd">Esc</span><span class="aantal" style={{ color: "var(--on-surface-variant)", "font-size": ".75rem" }}>Sluiten</span></div>
       </div>
     </div>
   );

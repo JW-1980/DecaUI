@@ -29,7 +29,7 @@ export default function Aantal(props) {
     >
       <div class="demo demo--vol">
       <div class="demo__rij" style={{ gap: "1.2rem" }}>
-      <span class="aantal" style={{ fontSize: "1.25rem" }}>12<span class="aantal__eenheid">stuks</span></span>
+      <span class="aantal" style={{ "font-size": "1.25rem" }}>12<span class="aantal__eenheid">stuks</span></span>
       <span class="aantal">1.284<span class="aantal__eenheid">mutaties</span></span>
       </div>
       <div class="veld__hulp">Eenheid met vaste spatie, ook voor de schermlezer.</div>

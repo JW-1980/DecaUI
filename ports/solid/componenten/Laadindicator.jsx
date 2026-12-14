@@ -29,7 +29,7 @@ export default function Laadindicator(props) {
     >
       <div class="demo demo--vol">
       <div class="laadindicator"><span class="laadindicator__ring"></span>Mutaties ophalen…</div>
-      <div class="laadindicator" style={{ fontSize: ".75rem" }}><span class="laadindicator__ring" style={{ width: ".8rem", height: ".8rem" }}></span>Bezig met controleren</div>
+      <div class="laadindicator" style={{ "font-size": ".75rem" }}><span class="laadindicator__ring" style={{ width: ".8rem", height: ".8rem" }}></span>Bezig met controleren</div>
       <div class="veld__hulp">De tekst staat naast de ring, nooit alleen de ring.</div>
       </div>
     </div>

@@ -27,7 +27,7 @@ export default function Velduitleg(props) {
       data-deca="velduitleg"
       {...rest}
     >
-      <div class="velduitleg" style={{ width: "100%", maxWidth: "22rem" }}>
+      <div class="velduitleg" style={{ width: "100%", "max-width": "22rem" }}>
       <span class="velduitleg__term">Kostendrager
       <button class="hulpknop" aria-label="Uitleg over kostendrager" data-tip>?</button>
       </span>

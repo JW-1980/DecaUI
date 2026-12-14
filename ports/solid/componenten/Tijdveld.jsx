@@ -27,7 +27,7 @@ export default function Tijdveld(props) {
       data-deca="tijdveld"
       {...rest}
     >
-      <div class="veld" style={{ width: "100%", maxWidth: "13rem" }}>
+      <div class="veld" style={{ width: "100%", "max-width": "13rem" }}>
       <label class="veld__label" for="tv-tijd">Tijd</label>
       <input class="invoer" id="tv-tijd" type="time" value="14:30" />
       <div class="veld__hulp" data-gesproken>Half drie 's middags</div>

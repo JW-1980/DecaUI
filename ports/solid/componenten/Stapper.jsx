@@ -29,7 +29,7 @@ export default function Stapper(props) {
     >
       <div class="demo demo--vol">
       <ol class="stapper">
-      <li class="stapper__stap stapper__stap--klaar"><span class="stapper__bol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span>Relatie</li>
+      <li class="stapper__stap stapper__stap--klaar"><span class="stapper__bol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span>Relatie</li>
       <li class="stapper__lijn"></li>
       <li class="stapper__stap stapper__stap--actief"><span class="stapper__bol">2</span>Bedrag</li>
       <li class="stapper__lijn"></li>

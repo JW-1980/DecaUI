@@ -31,7 +31,7 @@ export default function Kleurkiezer(props) {
       <div class="kleurkiezer__rij"><input type="color" value="#2b3bc4" data-kleur="1" aria-label="Kleur reeks 1" /><span>Reeks 1</span><span class="kleurkiezer__contrast" data-contrast="1"></span></div>
       <div class="kleurkiezer__rij"><input type="color" value="#0f766e" data-kleur="2" aria-label="Kleur reeks 2" /><span>Reeks 2</span><span class="kleurkiezer__contrast" data-contrast="2"></span></div>
       <div class="kleurkiezer__rij"><input type="color" value="#d97706" data-kleur="3" aria-label="Kleur reeks 3" /><span>Reeks 3</span><span class="kleurkiezer__contrast" data-contrast="3"></span></div>
-      <div class="grafiek__legenda" style={{ marginTop: ".2rem" }}><div><i style={{ background: "#2b3bc4" }}></i>Omzet</div><div><i style={{ background: "#0f766e" }}></i>Kosten</div><div><i style={{ background: "#d97706" }}></i>Marge</div></div>
+      <div class="grafiek__legenda" style={{ "margin-top": ".2rem" }}><div><i style={{ background: "#2b3bc4" }}></i>Omzet</div><div><i style={{ background: "#0f766e" }}></i>Kosten</div><div><i style={{ background: "#d97706" }}></i>Marge</div></div>
       </div>
     </div>
   );

@@ -30,7 +30,7 @@ export default function Handelingregel(props) {
       <div class="demo demo--vol">
       <div class="handelingregel">
       <span class="handelingregel__tekst">Mutatie 2026-0412 verwijderd <span>· 30 dagen ongedaan te maken</span></span>
-      <button class="knop knop--tekst" style={{ fontSize: ".72rem", minHeight: "2rem" }} data-ongedaan><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-6.4 2.6L3 8" /><path d="M3 3v5h5" /></svg>Ongedaan</button>
+      <button class="knop knop--tekst" style={{ "font-size": ".72rem", "min-height": "2rem" }} data-ongedaan><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-6.4 2.6L3 8" /><path d="M3 3v5h5" /></svg>Ongedaan</button>
       </div>
       <div class="veld__hulp" data-uit>Ongedaan maken schrijft een nieuwe versie, geen verwijdering.</div>
       </div>

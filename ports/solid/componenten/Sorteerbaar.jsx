@@ -27,7 +27,7 @@ export default function Sorteerbaar(props) {
       data-deca="sorteerbaar"
       {...rest}
     >
-      <div class="demo demo--vol" style={{ maxWidth: "16rem" }}>
+      <div class="demo demo--vol" style={{ "max-width": "16rem" }}>
       <div class="veld">
       <label class="veld__label" for="sr-op">Sorteren op</label>
       <select class="select" id="sr-op">
@@ -36,7 +36,7 @@ export default function Sorteerbaar(props) {
       <option value="naam">Naam, A–Z</option>
       </select>
       </div>
-      <ol data-lijst style={{ display: "grid", gap: ".25rem", fontSize: ".78rem", listStyle: "none" }}></ol>
+      <ol data-lijst style={{ display: "grid", gap: ".25rem", "font-size": ".78rem", "list-style": "none" }}></ol>
       </div>
     </div>
   );

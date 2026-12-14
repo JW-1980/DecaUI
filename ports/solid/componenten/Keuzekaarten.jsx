@@ -28,7 +28,7 @@ export default function Keuzekaarten(props) {
       {...rest}
     >
       <fieldset class="keuzekaarten" style={{ width: "100%" }}>
-      <legend class="veld__label" style={{ marginBottom: ".4rem" }}>Soort relatie</legend>
+      <legend class="veld__label" style={{ "margin-bottom": ".4rem" }}>Soort relatie</legend>
       <label class="keuzekaart">
       <input type="radio" name="kk-soort" value="zakelijk" checked />
       <span class="keuzerondje"></span>
