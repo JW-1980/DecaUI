@@ -1,0 +1,26 @@
+/*
+ * menu · "Ontvouwen vanuit de knop" and gebruikersmenu · "Ontvouwen vanuit de initiaal"
+ * Family: overlay. The panel grows out of the corner of its button (scale and opacity) each time it is shown.
+ * The catalogue variant also staggers the items; that is left out here, because a menu is opened many times
+ * a day (budget rule 10: at most subtle motion).
+ * Markup: data-im-menu on the panel; data-im-menu="links" when the button sits at the left edge
+ * (package API).
+ */
+[data-im-menu] {
+    box-shadow: var(--immersie-niveau-3);
+    transform-origin: top right;
+}
+
+[data-im-menu='links'] {
+    transform-origin: top left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-im-menu] {
+        animation: im-menu-ontvouw 200ms var(--immersie-verloop);
+    }
+}
+
+@keyframes im-menu-ontvouw {
+    from { opacity: 0; transform: scale(0.94); }
+}

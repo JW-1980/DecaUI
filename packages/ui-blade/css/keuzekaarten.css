@@ -1,0 +1,18 @@
+/*
+ * keuzekaarten · "Vinkje dat zich tekent" (family: tekenen, tier Standaard).
+ *
+ * Markup: a <label> with the real input (checkbox or radio) and somewhere inside it an .im-keuzekaart-vink with
+ * an svg holding one <path> (the tick, about 22 long). The tick draws itself when the card is chosen; a card
+ * that is already chosen at load simply shows it.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .im-keuzekaart-vink path {
+        stroke-dasharray: 22;
+        stroke-dashoffset: 22;
+    }
+
+    label:has(input:checked) .im-keuzekaart-vink path {
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset 200ms ease-out;
+    }
+}

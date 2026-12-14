@@ -1,0 +1,100 @@
+/*
+ * toast · "Stapel met diepte"
+ * Family: overlay. Every notice lands in one stack; a new one slides in front and the older ones lie behind it,
+ * smaller and dimmed. The stack fans out on hover or focus, and then the timers pause (toast.js).
+ * Markup: toast.js builds <div class="im-toaststapel"> and moves or creates <div class="im-toast"> in it.
+ */
+.im-toaststapel {
+    position: fixed;
+    z-index: 70;
+    inset-inline: 0;
+    bottom: calc(var(--im-toast-onder, 24px) + env(safe-area-inset-bottom));
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding-inline: 4vw;
+    pointer-events: none;
+}
+
+/* The polite region is only a grouping for assistive technology: its toasts lie in the stack's own grid. */
+[data-im-toast-beleefd] {
+    display: contents;
+}
+
+.im-toast {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: min(92vw, 520px);
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--immersie-toast-vlak);
+    color: var(--immersie-toast-tekst);
+    font-size: 14px;
+    box-shadow: var(--immersie-niveau-3);
+    pointer-events: auto;
+    transform: translateY(calc(var(--im-plek, 0) * -8px)) scale(calc(1 - var(--im-plek, 0) * 0.05));
+    transition: transform var(--immersie-duur-overlay) var(--immersie-verloop), opacity var(--immersie-duur-overlay) ease;
+}
+
+/* Older notices lie behind the newest one and cannot be reached until the stack fans out. */
+.im-toast[data-im-achter] {
+    opacity: 0.55;
+}
+
+.im-toaststapel.is-open .im-toast {
+    grid-area: auto;
+    opacity: 1;
+    transform: none;
+}
+
+.im-toast.is-weg {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+.im-toast-sluit {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -10px -12px -10px 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.75;
+}
+
+.im-toast-sluit:hover,
+.im-toast-sluit:focus-visible {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-toast {
+        animation: im-toast-in var(--immersie-duur-overlay) var(--immersie-verloop);
+    }
+}
+
+@keyframes im-toast-in {
+    from { opacity: 0; translate: 0 10px; }
+}
+
+@media (forced-colors: active) {
+    .im-toast {
+        border: 1px solid CanvasText;
+    }
+}
+
+/* Added in the package: the source port relied on its host's global reduced-motion rule. */
+@media (prefers-reduced-motion: reduce) {
+    .im-toast {
+        transition: none;
+    }
+}

@@ -1,0 +1,29 @@
+/*
+ * tabel · "Rij en kolom lichten op" (family: oplichten, tier Rustig).
+ *
+ * Markup: .im-tabel on a <table> with at most 12 columns. From 768 px and only with a mouse, the column under
+ * the pointer is tinted lightly (the host tints the row itself). No motion: the tint is simply there. It lies
+ * as a translucent layer over a cell's own background, so a highlighted cell stays readable. The first column
+ * (row headers) does not take part.
+ */
+@media (min-width: 768px) and (hover: hover) {
+    .im-tabel:has(:is(td, th):nth-child(2):hover) :is(td, th):nth-child(2),
+    .im-tabel:has(:is(td, th):nth-child(3):hover) :is(td, th):nth-child(3),
+    .im-tabel:has(:is(td, th):nth-child(4):hover) :is(td, th):nth-child(4),
+    .im-tabel:has(:is(td, th):nth-child(5):hover) :is(td, th):nth-child(5),
+    .im-tabel:has(:is(td, th):nth-child(6):hover) :is(td, th):nth-child(6),
+    .im-tabel:has(:is(td, th):nth-child(7):hover) :is(td, th):nth-child(7),
+    .im-tabel:has(:is(td, th):nth-child(8):hover) :is(td, th):nth-child(8),
+    .im-tabel:has(:is(td, th):nth-child(9):hover) :is(td, th):nth-child(9),
+    .im-tabel:has(:is(td, th):nth-child(10):hover) :is(td, th):nth-child(10),
+    .im-tabel:has(:is(td, th):nth-child(11):hover) :is(td, th):nth-child(11),
+    .im-tabel:has(:is(td, th):nth-child(12):hover) :is(td, th):nth-child(12) {
+        background-image: linear-gradient(var(--immersie-tabel-tint), var(--immersie-tabel-tint));
+    }
+}
+
+@media (forced-colors: active) {
+    .im-tabel :is(td, th) {
+        background-image: none;
+    }
+}

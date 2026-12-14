@@ -1,0 +1,34 @@
+/*
+ * All immersive component sheets in one import. Load a host adapter (voorbeeld/adapter.css) after this file.
+ * A host that only needs a few components imports tokens.css and those sheets instead.
+ */
+@import './tokens.css';
+@import './actiedialoog.css';
+@import './uitklapper.css';
+@import './laadindicator.css';
+@import './voortgangsbalk.css';
+@import './menu.css';
+@import './toast.css';
+@import './kopieerknop.css';
+@import './bewaarstatus.css';
+@import './broodkruimels.css';
+@import './themakiezer.css';
+@import './sla-over-link.css';
+@import './bovenbalk.css';
+@import './stapper.css';
+@import './reactiedraad.css';
+@import './knop.css';
+@import './kaart.css';
+@import './invoerveld.css';
+@import './tabbladen.css';
+@import './teller.css';
+@import './groei.css';
+@import './takenlijst.css';
+@import './schakelaar.css';
+@import './selectievakje.css';
+@import './keuzerondje.css';
+@import './keuzekaarten.css';
+@import './chip.css';
+@import './tabel.css';
+@import './melding.css';
+@import './blade.css';

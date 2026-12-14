@@ -1,0 +1,60 @@
+/*
+ * kopieerknop · "Vinkje tekenen"
+ * Family: geslaagd. The copy icon shrinks away and a tick draws itself on the spot of the action; a failure
+ * shows a cross. Once per click; the button returns to rest after two seconds (kopieerknop.js).
+ * Markup: kopieerknop.js wraps the button's own icon in .im-kopieerknop-i and adds the tick and the cross.
+ */
+.im-kopieerknop-i {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+}
+
+.im-kopieerknop-i > * {
+    grid-area: 1 / 1;
+    transition: opacity var(--immersie-duur-reactie) ease, transform var(--immersie-duur-reactie) var(--immersie-verloop);
+}
+
+.im-kopieerknop-vink,
+.im-kopieerknop-kruis {
+    width: 1em;
+    height: 1em;
+    min-width: 16px;
+    min-height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+}
+
+.im-kopieerknop-vink path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+[data-im-stand='gelukt'] .im-kopieerknop-i > :not(.im-kopieerknop-vink),
+[data-im-stand='fout'] .im-kopieerknop-i > :not(.im-kopieerknop-kruis) {
+    opacity: 0;
+}
+
+[data-im-stand='gelukt'] .im-kopieerknop-vink,
+[data-im-stand='fout'] .im-kopieerknop-kruis {
+    opacity: 1;
+}
+
+[data-im-stand='gelukt'] .im-kopieerknop-vink path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 200ms var(--immersie-verloop) 60ms;
+}
+
+/* Added in the package: the source port relied on its host's global reduced-motion rule. */
+@media (prefers-reduced-motion: reduce) {
+    .im-kopieerknop-i > *,
+    .im-kopieerknop-vink path,
+    [data-im-stand] .im-kopieerknop-vink path {
+        transition: none;
+    }
+}

@@ -1,0 +1,23 @@
+/*
+ * themakiezer · "Stip groeit"
+ * Family: selecteren. Only the chosen option reacts: its mark grows in 160 ms. Nothing happens outside it.
+ * Markup: an element with [aria-pressed] (or [aria-checked]) that contains .im-themakiezer-stip.
+ */
+.im-themakiezer-stip {
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 160ms var(--immersie-verloop), opacity 160ms ease;
+}
+
+[aria-pressed='true'] > .im-themakiezer-stip,
+[aria-checked='true'] > .im-themakiezer-stip {
+    transform: none;
+    opacity: 1;
+}
+
+/* Added in the package: the source port relied on its host's global reduced-motion rule. */
+@media (prefers-reduced-motion: reduce) {
+    .im-themakiezer-stip {
+        transition: none;
+    }
+}

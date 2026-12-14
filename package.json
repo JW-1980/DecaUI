@@ -6,6 +6,7 @@
   "type": "module",
   "workspaces": [
     "packages/ui",
+    "packages/ui-blade",
     "packages/weergave"
   ],
   "engines": {

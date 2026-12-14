@@ -1,0 +1,109 @@
+/*
+ * Example host adapter. Not loaded by css/index.css: a host copies this file, adapts it and loads it AFTER the
+ * package sheets.
+ *
+ * An adapter does two things and nothing else:
+ *   1. it maps the --immersie-* tokens onto the host's own semantic colours, so the host's light, dark and other
+ *      themes carry the components along;
+ *   2. it connects the host's own markup to a component where adding the package class to every view is not
+ *      practical (the same declarations as the component sheet, on the host's selector).
+ *
+ * Part 1 below maps onto the tokens of @boekhouder/ui (packages/ui/src/tokens.css: --color-*, dark theme under
+ * :root[data-theme="dark"]). Part 2 uses made-up host classes (.host-knop, .host-invoer, [data-host-antwoord]);
+ * replace them with the host's own. The source port (a Laravel site) had an adapter of this shape.
+ * The contrast of this mapping has not been measured for this package: measure it in the host (WCAG 1.4.3 and
+ * 1.4.11) before use.
+ */
+
+/* ── 1. Tokens ─────────────────────────────────────────────────────────── */
+
+:root {
+    --immersie-accent-1: var(--color-primary);
+    --immersie-accent-2: var(--color-secondary);
+    --immersie-accent-3: var(--color-tertiary);
+    --immersie-op-accent: var(--color-on-primary);
+    --immersie-accent-zacht: var(--color-status-info-vlak);
+    --immersie-pagina: var(--color-surface);
+    --immersie-vlak: var(--color-surface-container-lowest);
+    --immersie-vlak-verzonken: var(--color-surface-container);
+    --immersie-tekst: var(--color-on-surface);
+    --immersie-tekst-zacht: var(--color-on-surface-variant);
+    --immersie-lijn: var(--color-outline-variant);
+    --immersie-rand-sterk: var(--color-outline);
+    --immersie-rand-vorm: var(--color-outline);
+    --immersie-schakelaar-knop: var(--color-surface-container-lowest);
+    --immersie-vulling-primair: var(--color-primary);
+    --immersie-vulling-succes: var(--color-status-succes-tekst);
+    --immersie-vulling-goud: var(--color-status-aandacht-tekst);
+    --immersie-vulling-accent: var(--color-secondary);
+    --immersie-vulling-citrus: var(--color-tertiary);
+    --immersie-succes: var(--color-status-succes-tekst);
+    --immersie-succes-zacht: var(--color-status-succes-vlak);
+    --immersie-fout: var(--color-error);
+    --immersie-fout-zacht: var(--color-error-container);
+    --immersie-aandacht: var(--color-status-aandacht-tekst);
+    --immersie-focus: var(--color-secondary);
+    --immersie-toast-vlak: var(--color-inverse-surface);
+    --immersie-toast-tekst: var(--color-inverse-on-surface);
+    --immersie-tabel-tint: color-mix(in srgb, var(--color-surface-container) 45%, transparent);
+    --immersie-sluier: color-mix(in srgb, var(--color-on-surface) 60%, transparent);
+}
+
+/* Only what the colour mapping does not carry by itself: the knob takes the page colour on a dark track, and the
+   two upper elevation levels need darker shadows. */
+:root[data-theme='dark'] {
+    --immersie-schakelaar-knop: var(--color-surface);
+    --immersie-sluier: color-mix(in srgb, black 60%, transparent);
+    --immersie-niveau-3: 0 10px 24px -14px rgb(0 0 0 / 0.6), 0 36px 90px -40px rgb(0 0 0 / 0.8);
+    --immersie-niveau-4: 0 14px 32px -16px rgb(0 0 0 / 0.65), 0 48px 120px -36px rgb(0 0 0 / 0.85);
+}
+
+/* ── 2. Host markup onto components (examples) ─────────────────────────── */
+
+/* knop: the host's own button class presses in like .im-knop (css/knop.css); keep in step with that file. */
+@media (prefers-reduced-motion: no-preference) {
+    .host-knop:active {
+        transition-duration: 90ms;
+        transition-timing-function: ease-out;
+    }
+}
+
+/* invoerveld: the host's own text field grows the underline of .im-invoerveld (css/invoerveld.css). */
+.host-invoer:not(select):not([type='checkbox']):not([type='radio']) {
+    background-image: linear-gradient(var(--immersie-accent-1), var(--immersie-accent-1));
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 0 2px;
+}
+
+.host-invoer:not(select):not([type='checkbox']):not([type='radio']):focus {
+    background-size: 100% 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .host-invoer:not(select):not([type='checkbox']):not([type='radio']) {
+        transition: background-size 160ms var(--immersie-verloop);
+    }
+}
+
+@media (forced-colors: active) {
+    .host-invoer {
+        background-image: none;
+    }
+}
+
+/* reactiedraad: a reply slot with the host's own attribute unfolds like [data-im-antwoordveld]
+   (css/reactiedraad.css). */
+@media (prefers-reduced-motion: no-preference) {
+    [data-host-antwoord] > * {
+        transform-origin: top;
+        animation: im-reactiedraad-uit var(--immersie-duur-overlay) var(--immersie-verloop) both;
+    }
+}
+
+/* toast: keep the stack clear of a fixed bar at the bottom of a phone screen. */
+@media (max-width: 1023px) {
+    body:has(.host-onderbalk) {
+        --im-toast-onder: 88px;
+    }
+}

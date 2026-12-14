@@ -1,0 +1,24 @@
+/*
+ * knop · "Fysieke druk" (family: druk, tier Rustig).
+ *
+ * Markup: .im-knop on a button or a link that looks like one; .im-knop-klein for icon buttons and chips that
+ * are buttons (those shrink slightly, the ordinary button keeps the host's own :active state). One effect per
+ * press, at most 120 ms.
+ * The classes themselves are package API: a host may map its own button classes onto the same rules in its
+ * adapter (see voorbeeld/adapter.css).
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .im-knop:active {
+        transition-duration: 90ms;
+        transition-timing-function: ease-out;
+    }
+
+    .im-knop-klein {
+        transition: transform 90ms ease-out;
+    }
+
+    .im-knop-klein:active {
+        transform: scale(0.96);
+        transition-duration: 90ms;
+    }
+}

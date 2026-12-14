@@ -1,0 +1,17 @@
+/*
+ * tabbladen · "Glijdende pil" (family: glijden, tier Standaard).
+ *
+ * Markup: [data-im-tab-actief] on the active tab of one tab bar per page (a view-transition-name has to be
+ * unique). With cross-document view transitions the pill glides from the old tab to the new one; without
+ * support it simply switches.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    [data-im-tab-actief] {
+        view-transition-name: im-actieve-pil;
+    }
+
+    ::view-transition-group(im-actieve-pil) {
+        animation-duration: 260ms;
+        animation-timing-function: var(--immersie-verloop);
+    }
+}

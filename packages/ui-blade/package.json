@@ -1,0 +1,23 @@
+{
+  "name": "@boekhouder/ui-blade",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "description": "Port van de immersieve standaardcomponenten naar CSS, vanilla JavaScript en Laravel Blade (UI-PORT-1), zonder runtime-afhankelijkheden",
+  "exports": {
+    ".": "./js/index.js",
+    "./js/*": "./js/*",
+    "./css/*": "./css/*",
+    "./voorbeeld/adapter.css": "./voorbeeld/adapter.css"
+  },
+  "files": [
+    "css",
+    "js",
+    "views",
+    "voorbeeld",
+    "README.md"
+  ]
+}

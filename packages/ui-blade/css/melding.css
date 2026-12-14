@@ -1,0 +1,60 @@
+/*
+ * melding · "Succes met vonkjes" (family: geslaagd, tier Rijk: the one accent of a screen).
+ *
+ * Only for a real completion, never for an error and never for an ordinary save. Four sparks leave the tick
+ * once and are gone; the tick itself and the text do not move.
+ *
+ * Markup: <span class="im-melding-vonken" data-im-vonken aria-hidden="true">
+ *             <svg class="im-melding-vink">…tick…</svg><i></i><i></i><i></i><i></i></span>
+ * followed by the visible text. melding.js adds .is-gestart when the accent may play.
+ * Tokens: --immersie-succes, --immersie-succes-zacht, --immersie-duur-inhoud.
+ */
+.im-melding-vonken {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--immersie-succes-zacht);
+    color: var(--immersie-succes);
+}
+
+.im-melding-vink {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+}
+
+.im-melding-vonken > i {
+    position: absolute;
+    inset-block-start: calc(50% - 2px);
+    inset-inline-start: calc(50% - 2px);
+    inline-size: 4px;
+    block-size: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.im-melding-vonken > i:nth-of-type(1) { --im-dx: 18px; --im-dy: -14px; }
+.im-melding-vonken > i:nth-of-type(2) { --im-dx: -16px; --im-dy: -12px; }
+.im-melding-vonken > i:nth-of-type(3) { --im-dx: 14px; --im-dy: 16px; }
+.im-melding-vonken > i:nth-of-type(4) { --im-dx: -12px; --im-dy: 14px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-melding-vonken.is-gestart > i {
+        animation: im-melding-vonk var(--immersie-duur-inhoud, 600ms) ease-out 1 both;
+    }
+}
+
+@keyframes im-melding-vonk {
+    0% { transform: translate(0, 0); opacity: 1; }
+    100% { transform: translate(var(--im-dx), var(--im-dy)); opacity: 0; }
+}
+
+@media (forced-colors: active) {
+    .im-melding-vonken { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
+    .im-melding-vonken > i { display: none; }
+}

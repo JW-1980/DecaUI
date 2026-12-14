@@ -1,0 +1,37 @@
+/*
+ * laadindicator · "Zachte staart"
+ * Family: bezig. A ring whose tail fades from transparent to the text colour; it only turns while the busy
+ * state lasts and sits where the wait is (inside the button that was pressed).
+ * Markup: <span class="im-laadindicator" aria-hidden="true"></span> next to a visible or sr-only text.
+ */
+.im-laadindicator {
+    display: inline-block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent, currentColor);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+    animation: im-laadindicator-draai 1.05s linear infinite;
+}
+
+@keyframes im-laadindicator-draai {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .im-laadindicator {
+        animation: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .im-laadindicator {
+        background: none;
+        -webkit-mask: none;
+        mask: none;
+        border: 2px solid CanvasText;
+        border-right-color: transparent;
+    }
+}

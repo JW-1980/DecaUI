@@ -1,0 +1,17 @@
+/*
+ * takenlijst · "Getekend vinkje" (family: tekenen, tier Standaard).
+ *
+ * Markup: <button class="im-takenlijst-vink" aria-pressed> holding an svg with one <path> (the tick). The tick
+ * draws itself when aria-pressed changes; at load it is simply there.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .im-takenlijst-vink path {
+        stroke-dasharray: 22;
+        stroke-dashoffset: 22;
+        transition: stroke-dashoffset 200ms ease-out 60ms;
+    }
+
+    .im-takenlijst-vink[aria-pressed='true'] path {
+        stroke-dashoffset: 0;
+    }
+}

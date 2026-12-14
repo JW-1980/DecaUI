@@ -1,0 +1,169 @@
+/*
+ * schakelaar · "Standtekst die meeschuift" (family: glijden, tier Standaard).
+ *
+ * Two forms, the same inside:
+ *   <label class="im-schakelaar">
+ *     <input type="checkbox" role="switch" class="im-schakelaar-invoer">       (the real input, stays in the DOM)
+ *     <span class="im-schakelaar-spoor" aria-hidden="true"><span class="im-schakelaar-knop"></span></span>
+ *     <span class="im-schakelaar-stand" aria-hidden="true">
+ *       <span class="im-schakelaar-uit">Uit</span><span class="im-schakelaar-aan">Aan</span>
+ *     </span>
+ *   </label>
+ *   <button role="switch" aria-checked="true|false" class="im-schakelaar"> …same track and state… </button>
+ *
+ * The knob slides with transform, the track colour comes up with opacity, and Uit/Aan swap with a short
+ * vertical move: the state is always there as text, not only as colour. Touch target 44 px.
+ */
+.im-schakelaar {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.im-schakelaar:disabled,
+.im-schakelaar:has(.im-schakelaar-invoer:disabled) {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.im-schakelaar-invoer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+}
+
+.im-schakelaar-spoor {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--immersie-rand-vorm);
+}
+
+.im-schakelaar-spoor::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--immersie-accent-1);
+    opacity: 0;
+}
+
+.im-schakelaar-knop {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--immersie-schakelaar-knop, var(--immersie-vlak));
+    box-shadow: var(--immersie-niveau-1);
+}
+
+.im-schakelaar-stand {
+    display: inline-grid;
+    overflow: hidden;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--immersie-tekst-zacht);
+}
+
+.im-schakelaar-uit,
+.im-schakelaar-aan {
+    grid-area: 1 / 1;
+}
+
+.im-schakelaar-aan {
+    color: var(--immersie-accent-1);
+    opacity: 0;
+    transform: translateY(100%);
+}
+
+.im-schakelaar-invoer:checked ~ .im-schakelaar-spoor::before,
+.im-schakelaar[aria-checked='true'] > .im-schakelaar-spoor::before {
+    opacity: 1;
+}
+
+.im-schakelaar-invoer:checked ~ .im-schakelaar-spoor > .im-schakelaar-knop,
+.im-schakelaar[aria-checked='true'] > .im-schakelaar-spoor > .im-schakelaar-knop {
+    transform: translateX(20px);
+}
+
+.im-schakelaar-invoer:checked ~ .im-schakelaar-stand > .im-schakelaar-uit,
+.im-schakelaar[aria-checked='true'] > .im-schakelaar-stand > .im-schakelaar-uit {
+    opacity: 0;
+    transform: translateY(-100%);
+}
+
+.im-schakelaar-invoer:checked ~ .im-schakelaar-stand > .im-schakelaar-aan,
+.im-schakelaar[aria-checked='true'] > .im-schakelaar-stand > .im-schakelaar-aan {
+    opacity: 1;
+    transform: none;
+}
+
+.im-schakelaar-invoer:focus-visible ~ .im-schakelaar-spoor,
+button.im-schakelaar:focus-visible > .im-schakelaar-spoor {
+    outline: 2px solid var(--immersie-focus);
+    outline-offset: 2px;
+}
+
+button.im-schakelaar:focus-visible {
+    outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-schakelaar-spoor::before {
+        transition: opacity var(--immersie-duur-reactie) ease-out;
+    }
+
+    .im-schakelaar-knop,
+    .im-schakelaar-uit,
+    .im-schakelaar-aan {
+        transition: transform var(--immersie-duur-reactie) var(--immersie-verloop), opacity var(--immersie-duur-reactie) ease-out;
+    }
+}
+
+@media (forced-colors: active) {
+    .im-schakelaar-spoor {
+        border: 1px solid CanvasText;
+        background: Canvas;
+        forced-color-adjust: none;
+    }
+
+    .im-schakelaar-spoor::before {
+        background: Highlight;
+    }
+
+    .im-schakelaar-knop {
+        top: 1px;
+        left: 1px;
+        background: CanvasText;
+        box-shadow: none;
+    }
+
+    .im-schakelaar-invoer:checked ~ .im-schakelaar-spoor > .im-schakelaar-knop,
+    .im-schakelaar[aria-checked='true'] > .im-schakelaar-spoor > .im-schakelaar-knop {
+        background: HighlightText;
+    }
+
+    .im-schakelaar-aan {
+        color: inherit;
+    }
+}

@@ -1,0 +1,47 @@
+/*
+ * bovenbalk · "Glas bij scrollen"
+ * Family: optillen. At rest the fixed bar is a flat, solid surface. Once the page scrolls, the solid layer
+ * fades out so the bar's own translucent (blurred) background shows, and a pre-drawn shadow on the first
+ * elevation level fades in. Only opacity changes.
+ * Markup: class im-bovenbalk on the sticky bar, which has its own translucent background; bovenbalk.js sets
+ * data-im-los once the page has scrolled. Without the script the bar simply stays solid.
+ */
+.im-bovenbalk::before,
+.im-bovenbalk::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-bovenbalk::before,
+    .im-bovenbalk::after {
+        transition: opacity var(--immersie-duur-overlay) ease;
+    }
+}
+
+.im-bovenbalk::before {
+    background: var(--immersie-pagina);
+}
+
+.im-bovenbalk::after {
+    box-shadow: var(--immersie-niveau-1);
+    opacity: 0;
+}
+
+.im-bovenbalk[data-im-los]::before {
+    opacity: 0;
+}
+
+.im-bovenbalk[data-im-los]::after {
+    opacity: 1;
+}
+
+@media (forced-colors: active) {
+    .im-bovenbalk::before,
+    .im-bovenbalk::after {
+        display: none;
+    }
+}

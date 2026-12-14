@@ -1,0 +1,28 @@
+/*
+ * teller · "Rollend getal" (family: rollen, tier Standaard).
+ *
+ * teller.js sets .im-rol-op or .im-rol-neer when the value changes; the number then rolls in from the side of
+ * the change. Only on a change, never at load.
+ */
+.im-rol-op {
+    animation: im-rol-op 180ms var(--immersie-verloop);
+}
+
+.im-rol-neer {
+    animation: im-rol-neer 180ms var(--immersie-verloop);
+}
+
+@keyframes im-rol-op {
+    from { transform: translateY(0.6em); opacity: 0; }
+}
+
+@keyframes im-rol-neer {
+    from { transform: translateY(-0.6em); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .im-rol-op,
+    .im-rol-neer {
+        animation: none;
+    }
+}

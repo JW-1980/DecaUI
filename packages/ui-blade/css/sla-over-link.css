@@ -1,0 +1,29 @@
+/*
+ * sla-over-link · "Dubbele focusring"
+ * Family: focus. A light inner ring and a focus-coloured outer ring that open softly, so the link is readable
+ * on any background and in forced colours.
+ * Markup: class im-sla-over-link on the skip link.
+ */
+.im-sla-over-link:focus,
+.im-sla-over-link:focus-visible {
+    outline: 3px solid var(--immersie-focus);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--immersie-vlak);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-sla-over-link:focus {
+        animation: im-sla-over-link-in var(--immersie-duur-reactie) var(--immersie-verloop);
+    }
+}
+
+@keyframes im-sla-over-link-in {
+    from { opacity: 0; transform: scale(0.96); }
+}
+
+@media (forced-colors: active) {
+    .im-sla-over-link:focus {
+        outline-color: Highlight;
+        box-shadow: none;
+    }
+}

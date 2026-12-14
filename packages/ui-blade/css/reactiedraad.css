@@ -1,0 +1,20 @@
+/*
+ * reactiedraad · "Antwoordveld klapt uit"
+ * Family: vouwen. Markup: an empty element [data-im-antwoordveld] that the reply form is put into. As soon as
+ * it gets a child, that child unfolds once from its top edge (transform and opacity, overlay band). No script.
+ * A host with its own slot attribute maps it in its adapter with the same declarations
+ * (see voorbeeld/adapter.css).
+ */
+@media (prefers-reduced-motion: no-preference) {
+    [data-im-antwoordveld] > * {
+        transform-origin: top;
+        animation: im-reactiedraad-uit var(--immersie-duur-overlay) var(--immersie-verloop) both;
+    }
+}
+
+@keyframes im-reactiedraad-uit {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scaleY(0.96);
+    }
+}

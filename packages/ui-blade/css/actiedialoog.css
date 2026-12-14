@@ -1,0 +1,100 @@
+/*
+ * actiedialoog · "Venster uit zijn knop" (with dialoog · "Schalen vanuit de knop")
+ * Family: overlay. A confirmation window grows out of the button that asked for it, in 240 ms; only this
+ * modal window puts the page behind a veil. On a phone it is a bottom sheet.
+ * Markup is built by actiedialoog.js (a native <dialog>, so focus trap, Escape and inert page come from the browser).
+ */
+.im-actiedialoog {
+    width: min(100% - 2rem, 28rem);
+    max-height: 85dvh;
+    margin: auto;
+    padding: 1.5rem;
+    overflow-y: auto;
+    border: 1px solid var(--immersie-lijn);
+    border-radius: var(--immersie-straal);
+    background: var(--immersie-vlak);
+    color: var(--immersie-tekst);
+    box-shadow: var(--immersie-niveau-4);
+    text-align: left;
+    transform-origin: var(--im-oorsprong-x, 50%) var(--im-oorsprong-y, 50%);
+}
+
+.im-actiedialoog::backdrop {
+    background: var(--immersie-sluier);
+}
+
+.im-actiedialoog-titel {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.im-actiedialoog-tekst {
+    margin: 0.5rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--immersie-tekst-zacht);
+    overflow-wrap: anywhere;
+}
+
+.im-actiedialoog-knoppen {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 767px) {
+    .im-actiedialoog {
+        width: 100%;
+        max-width: none;
+        margin: auto 0 0;
+        padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+        border-radius: 1.75rem 1.75rem 0 0;
+        transform-origin: 50% 100%;
+    }
+
+    .im-actiedialoog-knoppen {
+        flex-direction: column-reverse;
+    }
+
+    .im-actiedialoog-knoppen > * {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-actiedialoog[open] {
+        animation: im-actiedialoog-in var(--immersie-duur-overlay) var(--immersie-verloop);
+    }
+
+    .im-actiedialoog[open]::backdrop {
+        animation: im-actiedialoog-sluier var(--immersie-duur-overlay) ease-out;
+    }
+
+    @media (max-width: 767px) {
+        .im-actiedialoog[open] {
+            animation-name: im-actiedialoog-blad;
+        }
+    }
+}
+
+@keyframes im-actiedialoog-in {
+    from { opacity: 0; transform: scale(0.9); }
+}
+
+@keyframes im-actiedialoog-blad {
+    from { transform: translateY(100%); }
+}
+
+@keyframes im-actiedialoog-sluier {
+    from { opacity: 0; }
+}
+
+@media (forced-colors: active) {
+    .im-actiedialoog {
+        border: 2px solid CanvasText;
+    }
+}

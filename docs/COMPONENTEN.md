@@ -509,6 +509,23 @@ aanwijzen, focus of *Alle meldingen tonen*, met pauze) en heeft de optie `ongeda
 grens staan in `GRENS_ROUTES` (wijzigingsboeking, suppletie, creditnota, betaling ontkoppelen, wachten op
 synchronisatie, Hulp nodig).
 
+## 12h. Port naar CSS, JavaScript en Blade (14-12-2026)
+
+Voor een toepassing zonder React staat een port van de immersieve standaardvarianten in
+[`packages/ui-blade`](../packages/ui-blade/README.md) (`@boekhouder/ui-blade`): gewone CSS met de tokens
+`--immersie-*`, vanilla JavaScript-modules met teksten als optie, en de anonieme Blade-componenten `schakelaar`,
+`selectievakje`, `keuzerondje` en `voortgangsbalk`. `packages/ui` (React) blijft de bron van waarheid. De port volgt de
+componentcatalogus van boekhouderv3 op de stand van 14-12-2026 (besluit UI-PORT-1 daar); de kopie van de catalogus in
+deze repository is ouder.
+
+Gedekte catalogus-id's: `actiedialoog`, `dialoog`, `uitklapper`, `uitklapkop`, `meer-uitleg`, `tijdlijn`,
+`laadindicator`, `voortgangsbalk`, `menu`, `gebruikersmenu`, `toast`, `kopieerknop`, `bewaarstatus`, `broodkruimels`,
+`themakiezer`, `sla-over-link`, `bovenbalk`, `paginakop`, `stapper`, `reactiedraad`, `knop`, `kaart`, `invoerveld`,
+`tabbladen`, `teller`, `grafiek`, `beoordeling`, `kerncijfer`, `takenlijst`, `melding`, `schakelaar`, `selectievakje`,
+`keuzerondjes`, `keuzekaarten`, `chip` en `tabel`. Bij `tabbladen`, `beoordeling`, `kerncijfer`, `melding`,
+`keuzerondjes` en `tabel` wijkt de port af van de standaard in `keuze.json` of dekt hij die maar gedeeltelijk; de
+README noemt per id wat precies. Een Vue-port (`packages/ui-vue`) volgt.
+
 ## 13. Wat de catalogus bewust niet doet
 
 - Hij toont **geen live React-state**; de HTML is een statische momentopname van de bedoelde vorm.

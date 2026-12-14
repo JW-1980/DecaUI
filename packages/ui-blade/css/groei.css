@@ -1,0 +1,40 @@
+/*
+ * grafiek "Groeiende staven" and beoordeling "Vulling groeit eenmaal" (family: groei, tier Standaard).
+ *
+ * Markup: [data-im-groei] on the holder; inside it .im-groei-x (bar from the left), .im-groei-y (column from
+ * the bottom) or .im-groei-clip (a fill such as stars; it comes up with opacity).
+ * groei.js puts .im-in-beeld on the holder when it scrolls into view: once, and not on a page reached through
+ * a filter, a sort or paging. Without that class (no script, content inserted later) the end state is shown.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .im-in-beeld .im-groei-x {
+        transform-origin: left;
+        animation: im-groei-x var(--immersie-duur-inhoud) var(--immersie-verloop) both;
+    }
+
+    /* Columns: 520 ms plus at most 80 ms delay stays within the 600 ms content band. */
+    .im-in-beeld .im-groei-y {
+        transform-origin: bottom;
+        animation: im-groei-y calc(var(--immersie-duur-inhoud) - 80ms) var(--immersie-verloop) both;
+    }
+
+    .im-in-beeld .im-groei-y:nth-child(3n + 2) { animation-delay: 40ms; }
+    .im-in-beeld .im-groei-y:nth-child(3n) { animation-delay: 80ms; }
+
+    /* Fill (stars): comes up with opacity; the width of the fill itself does not change. */
+    .im-in-beeld .im-groei-clip {
+        animation: im-groei-op var(--immersie-duur-inhoud) var(--immersie-verloop) both;
+    }
+}
+
+@keyframes im-groei-x {
+    from { transform: scaleX(0); }
+}
+
+@keyframes im-groei-y {
+    from { transform: scaleY(0); }
+}
+
+@keyframes im-groei-op {
+    from { opacity: 0; }
+}

@@ -1,0 +1,115 @@
+/*
+ * selectievakje · "Tekenend vinkje" (family: tekenen, tier Standaard).
+ *
+ * Markup: the real <input type="checkbox"> itself, with .im-selectievakje, or every checkbox inside an ancestor
+ * with [data-im-keuzevelden] (for example <body>). The input stays the input: forms, validation,
+ * :indeterminate, keyboard and working without JavaScript are the browser's. Excluded: role="switch" (see
+ * schakelaar.css) and [data-im-natief] (package API).
+ *
+ * The tick draws itself from left to right through the registered property --im-teken (no width, no stroke
+ * on a pseudo-element); without @property it is there at once. Under forced-colors the browser shows its own
+ * checkbox.
+ */
+@property --im-teken {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+}
+
+/* Size and shape sit in the `components` layer, so the host's utilities (h-4, w-4, mt-1, rounded) win. */
+@layer components {
+    :is(.im-selectievakje, [data-im-keuzevelden] input[type='checkbox']):not([role='switch'], [data-im-natief]) {
+        appearance: none;
+        position: relative;
+        display: inline-block;
+        flex: none;
+        width: 1.125rem;
+        height: 1.125rem;
+        border: 1.5px solid var(--immersie-rand-vorm);
+        border-radius: 5px;
+        background: var(--immersie-vlak);
+        vertical-align: middle;
+        cursor: pointer;
+    }
+}
+
+:is(.im-selectievakje, [data-im-keuzevelden] input[type='checkbox']):not([role='switch'], [data-im-natief])::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--immersie-op-accent);
+    -webkit-mask:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.5l3.2 3.2L14 5.6' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+        linear-gradient(90deg, #000 var(--im-teken), transparent 0);
+    mask:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.5l3.2 3.2L14 5.6' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+        linear-gradient(90deg, #000 var(--im-teken), transparent 0);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+:is(.im-selectievakje, [data-im-keuzevelden] input[type='checkbox']):not([role='switch'], [data-im-natief]):is(:checked, :indeterminate) {
+    border-color: var(--immersie-accent-1);
+    background: var(--immersie-accent-1);
+}
+
+:is(.im-selectievakje, [data-im-keuzevelden] input[type='checkbox']):not([role='switch'], [data-im-natief]):checked::before {
+    --im-teken: 100%;
+}
+
+/* Partly chosen: a dash, without the drawing motion. */
+:is(.im-selectievakje, [data-im-keuzevelden] input[type='checkbox']):not([role='switch'], [data-im-natief]):indeterminate::before {
+    inset: calc(50% - 1px) 22%;
+    border-radius: 1px;
+    -webkit-mask: none;
+    mask: none;
+}
+
+:is(.im-selectievakje, [data-im-keuzevelden] input[type='checkbox']):not([role='switch'], [data-im-natief]):focus-visible {
+    outline: 2px solid var(--immersie-focus);
+    outline-offset: 2px;
+}
+
+:is(.im-selectievakje, [data-im-keuzevelden] input[type='checkbox']):not([role='switch'], [data-im-natief]):disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :is(.im-selectievakje, [data-im-keuzevelden] input[type='checkbox']):not([role='switch'], [data-im-natief])::before {
+        transition: --im-teken 200ms ease-out;
+    }
+
+    /* Unticking and the dash do not move: only ticking draws. */
+    :is(.im-selectievakje, [data-im-keuzevelden] input[type='checkbox']):not([role='switch'], [data-im-natief]):not(:checked)::before {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    :is(.im-selectievakje, [data-im-keuzevelden] input[type='checkbox']):not([role='switch'], [data-im-natief]) {
+        appearance: auto;
+    }
+
+    :is(.im-selectievakje, [data-im-keuzevelden] input[type='checkbox']):not([role='switch'], [data-im-natief])::before {
+        display: none;
+    }
+}
+
+/* Invalid (aria-invalid set by the host next to its own error text): the border takes the error colour. */
+:is(.im-selectievakje, [data-im-keuzevelden] input[type='checkbox']):not([role='switch'], [data-im-natief])[aria-invalid='true']:not(:checked) {
+    border-color: var(--immersie-fout);
+}
+
+/* Print drops backgrounds, and with them the drawn mark: the browser's own control is printed instead. */
+@media print {
+    :is(.im-selectievakje, [data-im-keuzevelden] input[type='checkbox']):not([role='switch'], [data-im-natief]) {
+        appearance: auto;
+        background: none;
+        border: 0;
+    }
+
+    :is(.im-selectievakje, [data-im-keuzevelden] input[type='checkbox']):not([role='switch'], [data-im-natief])::before {
+        display: none;
+    }
+}

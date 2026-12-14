@@ -1,0 +1,31 @@
+/*
+ * invoerveld · "Groeiende onderlijn" (family: lijn, tier Rustig).
+ *
+ * Markup: .im-invoerveld on a text field or textarea (not on a select, checkbox or radio). On focus an
+ * underline in the accent colour grows from the left, next to the host's own focus ring. Only the line moves
+ * (160 ms); an input has no pseudo-element, hence background-size instead of transform.
+ * The class itself is package API: a host may map its own input class onto the same rules in its adapter
+ * (see voorbeeld/adapter.css).
+ */
+.im-invoerveld {
+    background-image: linear-gradient(var(--immersie-accent-1), var(--immersie-accent-1));
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 0 2px;
+}
+
+.im-invoerveld:focus {
+    background-size: 100% 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-invoerveld {
+        transition: background-size 160ms var(--immersie-verloop);
+    }
+}
+
+@media (forced-colors: active) {
+    .im-invoerveld {
+        background-image: none;
+    }
+}

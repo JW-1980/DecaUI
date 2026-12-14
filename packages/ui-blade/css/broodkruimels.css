@@ -1,0 +1,39 @@
+/*
+ * broodkruimels · "Groeiende lijn"
+ * Family: aanwijzen. Under each level a line grows on hover or focus; the current page stays plain text.
+ * Markup: class im-broodkruimels on the <nav> (or its list); the links are ordinary <a> elements.
+ */
+.im-broodkruimels a {
+    position: relative;
+    text-decoration: none;
+}
+
+.im-broodkruimels a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -2px;
+    height: 1.5px;
+    border-radius: 1px;
+    background: var(--immersie-accent-1);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--immersie-duur-reactie) var(--immersie-verloop);
+}
+
+.im-broodkruimels a:hover::after,
+.im-broodkruimels a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+@media (forced-colors: active) {
+    .im-broodkruimels a::after {
+        background: LinkText;
+    }
+}
+
+/* Added in the package: the source port relied on its host's global reduced-motion rule. */
+@media (prefers-reduced-motion: reduce) {
+    .im-broodkruimels a::after {
+        transition: none;
+    }
+}

@@ -1,0 +1,38 @@
+/*
+ * chip · "Vinkje dat inspringt" (family: druk, tier Rustig). Only on selectable chips, not on navigation.
+ *
+ * Markup: a <label> with the real input (or a button with aria-pressed) and inside it
+ *   <span class="im-chip-teken"><svg class="im-chip-plus">…</svg><svg class="im-chip-vink">…</svg></span>
+ * Plus and tick share one spot; on selecting, the tick pops in (scale) and the plus is gone at once.
+ */
+.im-chip-teken {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+}
+
+.im-chip-teken > .im-chip-plus,
+.im-chip-teken > .im-chip-vink {
+    display: block;
+    grid-area: 1 / 1;
+}
+
+.im-chip-teken > .im-chip-vink {
+    opacity: 0;
+    transform: scale(0);
+}
+
+:is(label:has(input:checked), [aria-pressed='true']) .im-chip-teken > .im-chip-vink {
+    opacity: 1;
+    transform: none;
+}
+
+:is(label:has(input:checked), [aria-pressed='true']) .im-chip-teken > .im-chip-plus {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :is(label:has(input:checked), [aria-pressed='true']) .im-chip-teken > .im-chip-vink {
+        transition: transform var(--immersie-duur-reactie) var(--immersie-verloop);
+    }
+}

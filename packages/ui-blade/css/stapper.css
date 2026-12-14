@@ -1,0 +1,122 @@
+/*
+ * stapper · "Vloeiende verbindingslijn"
+ * Family: actieve-plek. The line between the steps fills smoothly up to the active step and the active dot
+ * is slightly larger. When each step is its own page, the fill carries a view-transition name, so the browser
+ * lets it flow from the previous step's length to the new one (cross-document view transitions).
+ * Markup: <ol class="im-stapper" style="--im-stap: 0.33; --im-stappen: 4"> with per step
+ *         <li class="im-stapper-stap" data-im-stand="klaar|actief|straks"> holding .im-stapper-bol and a label.
+ *         Track and fill are pseudo-elements of the list. The three states differ in shape, not only colour:
+ *         done is filled with a tick, active has a thick ring on a tinted disc, upcoming is a thin outline.
+ *         --im-stap is (active index) / (steps - 1); add data-im-vloei when every step is its own page.
+ */
+.im-stapper {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    isolation: isolate;
+}
+
+/* The line runs from the centre of the first dot to the centre of the last one. */
+.im-stapper::before,
+.im-stapper::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 13px;
+    left: calc(50% / var(--im-stappen, 4));
+    right: calc(50% / var(--im-stappen, 4));
+    height: 2px;
+    border-radius: 1px;
+    background: var(--immersie-lijn);
+}
+
+.im-stapper::after {
+    background: var(--immersie-accent-1);
+    transform: scaleX(var(--im-stap, 0));
+    transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-stapper::after {
+        transition: transform var(--immersie-duur-overlay) var(--immersie-verloop);
+    }
+}
+
+.im-stapper-stap {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--immersie-tekst-zacht);
+    text-align: center;
+}
+
+.im-stapper-stap > a {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.im-stapper-bol {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--immersie-rand-vorm);
+    border-radius: 50%;
+    background: var(--immersie-vlak);
+    color: var(--immersie-tekst-zacht);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.im-stapper-stap[data-im-stand='klaar'] .im-stapper-bol {
+    border-color: var(--immersie-accent-1);
+    background: var(--immersie-accent-1);
+    color: var(--immersie-op-accent);
+}
+
+.im-stapper-stap[data-im-stand='actief'] {
+    color: var(--immersie-tekst);
+}
+
+.im-stapper-stap[data-im-stand='actief'] .im-stapper-bol {
+    border-width: 3px;
+    border-color: var(--immersie-accent-1);
+    background: var(--immersie-accent-zacht);
+    color: var(--immersie-tekst);
+    font-weight: 700;
+    transform: scale(1.12);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-stapper[data-im-vloei]::after {
+        view-transition-name: im-stapper-lijn;
+    }
+
+    ::view-transition-group(im-stapper-lijn) {
+        animation-duration: 280ms;
+        animation-timing-function: var(--immersie-verloop);
+    }
+}
+
+@media (forced-colors: active) {
+    .im-stapper::after {
+        background: Highlight;
+    }
+
+    .im-stapper-stap[data-im-stand='klaar'] .im-stapper-bol {
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+    }
+}

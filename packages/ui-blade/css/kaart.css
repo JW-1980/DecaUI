@@ -1,0 +1,42 @@
+/*
+ * kaart · "Hoogteniveaus" (family: diepte, tier Rustig).
+ *
+ * Markup: .im-kaart on a clickable card. The raised shadow (level 2) is drawn beforehand on ::after; hover and
+ * focus-within only bring up its opacity. Positioning sits in the `components` layer, so a utility such as
+ * `absolute` on the same card wins.
+ */
+@layer components {
+    .im-kaart {
+        position: relative;
+        isolation: isolate;
+    }
+}
+
+.im-kaart::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: var(--immersie-niveau-2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+}
+
+.im-kaart:hover::after,
+.im-kaart:focus-within::after {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .im-kaart::after {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .im-kaart::after {
+        display: none;
+    }
+}

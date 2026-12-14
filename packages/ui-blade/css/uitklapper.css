@@ -1,0 +1,50 @@
+/*
+ * uitklapper / uitklapkop · "Zachte hoogte", with meer-uitleg and tijdlijn · "Pijltje dat meedraait"
+ * Family: uitklappen. Height and opacity change in one movement and the arrow turns; nothing else.
+ * Opt-in on a content <details data-im-uitklapper>; never on a <details> that is used as a menu.
+ * Browsers without interpolate-size simply open and close at once.
+ */
+details[data-im-uitklapper] > summary .im-uitklapper-pijl {
+    transition: transform var(--immersie-duur-overlay) var(--immersie-verloop);
+}
+
+details[data-im-uitklapper][open] > summary .im-uitklapper-pijl {
+    transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+        details[data-im-uitklapper] {
+            interpolate-size: allow-keywords;
+        }
+
+        details[data-im-uitklapper]::details-content {
+            block-size: 0;
+            overflow: clip;
+            opacity: 0;
+            transition:
+                block-size var(--immersie-duur-overlay) var(--immersie-verloop),
+                opacity var(--immersie-duur-overlay) ease,
+                content-visibility var(--immersie-duur-overlay) allow-discrete;
+        }
+
+        /* Open: once the height has arrived the content is no longer clipped, so focus rings stay whole. */
+        details[data-im-uitklapper][open]::details-content {
+            block-size: auto;
+            overflow: visible;
+            opacity: 1;
+            transition:
+                block-size var(--immersie-duur-overlay) var(--immersie-verloop),
+                opacity var(--immersie-duur-overlay) ease,
+                content-visibility var(--immersie-duur-overlay) allow-discrete,
+                overflow 0s var(--immersie-duur-overlay) allow-discrete;
+        }
+    }
+}
+
+/* Added in the package: the source port relied on its host's global reduced-motion rule. */
+@media (prefers-reduced-motion: reduce) {
+    details[data-im-uitklapper] > summary .im-uitklapper-pijl {
+        transition: none;
+    }
+}

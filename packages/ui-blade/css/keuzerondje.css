@@ -1,0 +1,88 @@
+/*
+ * keuzerondjes · the dot of "Tegels met vinkpunt" (family: druk, tier Rustig).
+ *
+ * Markup: the real <input type="radio"> itself, with .im-keuzerondje, or every radio inside an ancestor with
+ * [data-im-keuzevelden]. The input stays the input (group, arrow keys, validation, no JavaScript needed).
+ * Excluded: [data-im-natief] (package API). The dot pops in with a short scale;
+ * under forced-colors the browser shows its own radio.
+ */
+@layer components {
+    :is(.im-keuzerondje, [data-im-keuzevelden] input[type='radio']):not([data-im-natief]) {
+        appearance: none;
+        position: relative;
+        display: inline-block;
+        flex: none;
+        width: 1.125rem;
+        height: 1.125rem;
+        border: 1.5px solid var(--immersie-rand-vorm);
+        border-radius: 50%;
+        background: var(--immersie-vlak);
+        vertical-align: middle;
+        cursor: pointer;
+    }
+}
+
+:is(.im-keuzerondje, [data-im-keuzevelden] input[type='radio']):not([data-im-natief]) {
+    border-radius: 50%;
+}
+
+:is(.im-keuzerondje, [data-im-keuzevelden] input[type='radio']):not([data-im-natief])::before {
+    content: '';
+    position: absolute;
+    inset: 22%;
+    border-radius: 50%;
+    background: var(--immersie-accent-1);
+    transform: scale(0);
+}
+
+:is(.im-keuzerondje, [data-im-keuzevelden] input[type='radio']):not([data-im-natief]):checked {
+    border-color: var(--immersie-accent-1);
+}
+
+:is(.im-keuzerondje, [data-im-keuzevelden] input[type='radio']):not([data-im-natief]):checked::before {
+    transform: none;
+}
+
+:is(.im-keuzerondje, [data-im-keuzevelden] input[type='radio']):not([data-im-natief]):focus-visible {
+    outline: 2px solid var(--immersie-focus);
+    outline-offset: 2px;
+}
+
+:is(.im-keuzerondje, [data-im-keuzevelden] input[type='radio']):not([data-im-natief]):disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :is(.im-keuzerondje, [data-im-keuzevelden] input[type='radio']):not([data-im-natief]):checked::before {
+        transition: transform var(--immersie-duur-reactie) var(--immersie-verloop);
+    }
+}
+
+@media (forced-colors: active) {
+    :is(.im-keuzerondje, [data-im-keuzevelden] input[type='radio']):not([data-im-natief]) {
+        appearance: auto;
+    }
+
+    :is(.im-keuzerondje, [data-im-keuzevelden] input[type='radio']):not([data-im-natief])::before {
+        display: none;
+    }
+}
+
+/* Invalid (aria-invalid set by the host next to its own error text): the ring takes the error colour. */
+:is(.im-keuzerondje, [data-im-keuzevelden] input[type='radio']):not([data-im-natief])[aria-invalid='true']:not(:checked) {
+    border-color: var(--immersie-fout);
+}
+
+/* Print drops backgrounds, and with them the drawn mark: the browser's own control is printed instead. */
+@media print {
+    :is(.im-keuzerondje, [data-im-keuzevelden] input[type='radio']):not([data-im-natief]) {
+        appearance: auto;
+        background: none;
+        border: 0;
+    }
+
+    :is(.im-keuzerondje, [data-im-keuzevelden] input[type='radio']):not([data-im-natief])::before {
+        display: none;
+    }
+}
