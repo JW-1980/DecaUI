@@ -121,6 +121,21 @@ Deze regels gelden per scherm, voor alles wat tegelijk in beeld is. Ze staan in 
 11. Geen informatie hangt alleen aan beweging: met `Alle animaties uit` staat direct de eindtoestand en blijft alles begrijpelijk.
 12. Alleen `transform`, `opacity`, `filter` of een `@property`-waarde beweegt, en elk effect valt onder de animatiecategorie van zijn rol, zodat de bestaande schakelaars het kunnen uitzetten.
 
+**Vastgelegde uitzonderingen op regel 12 (BUDGET-R12-1, besluit operator 14-12-2026).** Alleen deze vier eigenschappen
+mogen daarnaast bewegen, en alleen binnen deze grenzen: het effect speelt één keer op een eigen handeling van de
+gebruiker (focus, openen, aanvinken, naar een andere pagina gaan), de duur blijft binnen de banden van regel 6, en met
+minder beweging of `Alle animaties uit` staat direct de eindtoestand (regel 11).
+
+| # | Eigenschap | Component(en) | Waarom geen `transform` of `opacity` | Herkomst |
+|---|---|---|---|---|
+| 1 | `background-size` | focuslijn van `invoerveld` | Een `<input>` heeft geen pseudo-element; een lijn met `transform` vraagt een extra element om het veld | De catalogusbron (`deel-a.mjs`, *Groeiende onderlijn*) schaalt een `::after` van een omhullend element; de uitzondering geldt voor een port zonder dat element |
+| 2 | hoogte (`height` of `block-size`), met `overflow` of `content-visibility` als discrete overgang | `uitklapper` (en daarmee `uitklapkop` en de details van `tijdlijn`) en het antwoordveld van `reactiedraad` | De familie *uitklappen* vraagt hoogte en doorzichtigheid in één beweging; een `transform` kan inhoud niet openen zonder de tekst te persen of de ruimte eronder te laten springen | Catalogusbron: `nieuw/uitklapper.mjs` (*Zachte hoogte*, `block-size` via `::details-content` en `interpolate-size`) en `nieuw/reactiedraad.mjs` (*Antwoordveld klapt uit*, dezelfde beweging met `grid-template-rows`). De 420 ms van de uitklapper in de bron valt buiten regel 6; de uitzondering geldt alleen binnen de band van 200 tot 300 ms |
+| 3 | `stroke-dashoffset` | het vinkje van `selectievakje`, `keuzekaarten`, `takenlijst` en `kopieerknop` | Een vinkje dat zich tekent, is een pad dat langer wordt; `transform` en `opacity` kunnen een pad niet tekenen | Catalogusbron: *Tekenend vinkje* (`nieuw/selectievakje.mjs`), *Vinkje dat zich tekent* (`extra/keuzekaarten.mjs`), *Afvinken met getekend vinkje* (`deel-b.mjs`) en *Vinkje tekenen* (`nieuw/kopieerknop.mjs`); de 350 ms van het vinkje in `deel-b.mjs` valt buiten regel 6, de uitzondering geldt alleen binnen de band van 100 tot 200 ms |
+| 4 | `width` en `height` van `::view-transition-group` | `tabbladen` (links naar een andere pagina) en `stapper` | Bij een view transition tussen pagina's animeert de browser zelf positie en maat van de groep; de auteur kiest die eigenschappen niet | Niet in de catalogusbron: die schuift de markering binnen één pagina met `transform`. De uitzondering geldt voor een port die de markering naar een andere pagina laat meegaan |
+
+Elke andere eigenschap die beweegt, ook een kleur, schaduw, rand of maat in een catalogusvariant zelf, valt niet onder
+deze uitzonderingen en vraagt een besluit van de operator.
+
 **Toetsbaar maken (voorstel, `ONTWERP`).** Bij de overname krijgt elk effect een attribuut met zijn rol (bijvoorbeeld
 `data-im-rol="decoratief"`) en een categorie (§6). Een Playwright-test opent een scherm, wacht een seconde zonder
 invoer en telt met `document.getAnimations()` de lopende animaties: eindeloze alleen met rol bezig of live en hoogstens

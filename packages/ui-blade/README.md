@@ -290,7 +290,9 @@ meer het vinkje van `selectievakje` (`--im-teken`) en de kleuren van de melding 
 (`--im-melding-toon`, `--im-melding-vlak`): beide zijn geregistreerde eigenschappen (`@property`). Een rand of kleur
 die bij een keuze verandert (`keuzerondjes`, `kerncijfer`, `beoordeling`, `tabel`), verandert direct, zonder
 overgang. De volgende uitzonderingen staan in het commentaar of de opzet van de bron of volgen uit de view transitions
-van de catalogus; een besluit van de operator dat ze toestaat, is er niet (zie *Open punten*):
+van de catalogus. Ze zijn **vastgelegd (BUDGET-R12-1)**, besluit operator 14-12-2026, in
+[`IMMERSIEF-BEELDTAAL.md`](../../docs/IMMERSIEF-BEELDTAAL.md) §4 onder regel 12; een andere bewegende eigenschap vraagt
+nog een besluit:
 
 | Component | Wat beweegt | Waar | Waarom |
 |---|---|---|---|
@@ -410,11 +412,8 @@ het antwoordveld van `reactiedraad` dat met hoogte en doorzichtigheid uitklapt. 
 
 - **Licentie:** de eigenaar bevestigt onder welke licentie dit pakket valt; tot dan blijft het veld `license` in
   `package.json` leeg. Aanbeveling: dezelfde licentie als de repository waarin het pakket wordt gebruikt.
-- **Uitzonderingen op budgetregel 12** (tabel onder *Het bewegingsbudget*): een besluit van de operator dat ze toestaat,
-  of een herschrijving naar `transform`/`opacity`. Aanbeveling: vastleggen als uitzondering in
-  `IMMERSIEF-BEELDTAAL.md`, omdat ze uit de catalogus zelf komen.
 - Een contrastmeting van de voorbeeldadapter in licht en donker.
 - De gedragscontrole in een testrun van de operator draaien, ook in Firefox en Safari.
 - De Vue-port staat in [`packages/ui-vue`](../ui-vue/README.md) en deelt het tokencontract van dit pakket. Zij opent
   het antwoordveld van `reactiedraad` met hoogte en doorzichtigheid, zoals de standaard; dit pakket doet dat nu ook,
-  met dezelfde uitzondering op budgetregel 12.
+  met dezelfde vastgelegde uitzondering op budgetregel 12 (BUDGET-R12-1).

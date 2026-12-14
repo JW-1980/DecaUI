@@ -218,8 +218,9 @@ formulering als ui-blade waar de regels gelijk zijn:
 
 **Regel 12** (alleen `transform`, `opacity`, `filter` of een `@property`-waarde beweegt). De volgende uitzonderingen
 staan in het commentaar van het bestand (met de woorden `RECORDED EXCEPTION`) en worden door `test/css.spec.ts` bewaakt:
-een uitzondering in een ander bestand laat die test falen. Een besluit van de operator dat ze toestaat, is er niet (zie
-*Open punten*):
+een uitzondering in een ander bestand laat die test falen. Ze zijn **vastgelegd (BUDGET-R12-1)**, besluit operator
+14-12-2026, in [`IMMERSIEF-BEELDTAAL.md`](../../docs/IMMERSIEF-BEELDTAAL.md) §4 onder regel 12; een andere bewegende
+eigenschap vraagt nog een besluit:
 
 | Component | Wat beweegt | Waar | Waarom |
 |---|---|---|---|
@@ -355,9 +356,6 @@ klassen `im-` en tokens die bestaan).
 
 - **Licentie:** de eigenaar bevestigt onder welke licentie dit pakket valt; tot dan blijft het veld `license` in
   `package.json` leeg. Aanbeveling: dezelfde licentie als de repository waarin het pakket wordt gebruikt.
-- **Uitzonderingen op budgetregel 12** (tabel onder *Het bewegingsbudget*): een besluit van de operator dat ze toestaat,
-  of een herschrijving naar `transform`/`opacity`. Aanbeveling: vastleggen als uitzondering in
-  `IMMERSIEF-BEELDTAAL.md`, samen met die van ui-blade, omdat ze uit de catalogus zelf komen.
 - **Tests in de repository:** het pakket heeft geen `devDependencies` en geen `scripts`, dus zijn tests draaien niet
   in een poort van DecaUI. Aanbeveling: Vitest, `@vue/test-utils`, jsdom en `vue-tsc` als `devDependencies` en een script `test`
   toevoegen en het pakket in CI opnemen; dat is een keuze van de eigenaar.
