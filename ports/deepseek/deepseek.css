@@ -244,6 +244,13 @@
   color: #d8bd8e;
 }
 
+/* De zoekfilter zet `hidden` op de knoppen en koppen. Zonder deze regel wint
+   `display: flex` van de UA-regel voor [hidden] en blijft de lijst staan. */
+.ds-lijst button[hidden],
+.ds-lijst__kop[hidden] {
+  display: none;
+}
+
 /* ---------- Hoofd ---------- */
 .ds-main {
   min-width: 0;
@@ -550,7 +557,7 @@
 /* ---------- Neumorfistische componenten ---------- */
 .ds-neu :is(
   .knop,
-  button,
+  button:where(:not(.kleurstaal button)),
   .filterchip,
   .chip,
   .kbd,
@@ -581,6 +588,21 @@
   border-radius: var(--nb-radius) !important;
   color: var(--nb-inkt) !important;
   box-shadow: var(--nb-buiten);
+}
+
+/* Gekozen knoppen: de brede regel hierboven zet elke knop op --nb, waardoor
+   een actieve filterchip, de huidige pagina en een ingedrukte knop hun
+   keuzestaat zouden verliezen. Kleurstaaltjes houden hun eigen kleur. */
+.ds-neu :is(
+  .paginering button[aria-current="page"],
+  .filterchip[aria-pressed="true"],
+  .knop[aria-pressed="true"],
+  .knoppengroep > button[aria-pressed="true"],
+  .periodekiezer button[aria-pressed="true"]
+) {
+  background: var(--nb-accent) !important;
+  border-color: var(--nb-accent) !important;
+  color: var(--on-primary) !important;
 }
 
 /* Het codeblok houdt zijn donkere vlak: de pastel-syntaxis is daarop getekend. */
@@ -644,6 +666,26 @@
   background: var(--nb) !important;
   border-color: transparent !important;
   box-shadow: var(--nb-binnen);
+}
+
+/* Een aangevinkt vakje of rondje moet aangevinkt blijven: de brede
+   neumorfistische regels hierboven zetten alle vlakken op --nb en zouden de
+   checked-staat anders wissen. Zelfde afspraak als in de voorwerpenfamilie. */
+.ds-neu .selectievakje input:checked,
+.ds-neu .selectievakje--onbepaald input {
+  background: var(--nb-accent) !important;
+  border-color: var(--nb-accent) !important;
+  box-shadow: var(--nb-buiten);
+}
+
+.ds-neu .keuzekaart:has(input:checked) {
+  background: color-mix(in srgb, var(--nb-accent) 10%, var(--nb)) !important;
+  border-color: var(--nb-accent) !important;
+}
+
+.ds-neu .keuzekaart input:checked ~ .keuzerondje {
+  border-color: var(--nb-accent) !important;
+  box-shadow: var(--nb-buiten);
 }
 
 .ds-neu .schakelaar__spoor {
@@ -802,7 +844,7 @@
   --d-radius: 14px;
 }
 
-.ds-obj[data-obj="hardware"] :is(.knop, button, .filterchip, .chip) {
+.ds-obj[data-obj="hardware"] :is(.knop, button:where(:not(.kleurstaal button)), .filterchip, .chip) {
   background: linear-gradient(180deg, #f4f6f7 0%, #cfd5d9 48%, #b9c1c7 100%) !important;
   border: 1px solid #8f99a0 !important;
   color: #2f363b !important;
@@ -878,7 +920,7 @@
   --d-radius: 8px;
 }
 
-.ds-obj[data-obj="papier"] :is(.knop, button, .filterchip, .chip) {
+.ds-obj[data-obj="papier"] :is(.knop, button:where(:not(.kleurstaal button)), .filterchip, .chip) {
   background: #fffdf6 !important;
   border: 1.5px solid #6e5a38 !important;
   color: #463823 !important;
@@ -954,7 +996,7 @@
   --d-radius: 14px;
 }
 
-.ds-obj[data-obj="hout"] :is(.knop, button, .filterchip, .chip) {
+.ds-obj[data-obj="hout"] :is(.knop, button:where(:not(.kleurstaal button)), .filterchip, .chip) {
   background:
     repeating-linear-gradient(90deg, transparent 0 6px, rgb(70 39 14 / 0.07) 6px 7px),
     linear-gradient(180deg, #e0b37d, #c08b50) !important;
@@ -1023,7 +1065,7 @@
   --d-radius: 16px;
 }
 
-.ds-obj[data-obj="textiel"] :is(.knop, button, .filterchip, .chip) {
+.ds-obj[data-obj="textiel"] :is(.knop, button:where(:not(.kleurstaal button)), .filterchip, .chip) {
   background:
     repeating-linear-gradient(45deg, rgb(255 255 255 / 0.16) 0 2px, transparent 2px 4px),
     #45563f !important;
@@ -1101,7 +1143,7 @@
   --d-radius: 12px;
 }
 
-.ds-obj[data-obj="keramiek"] :is(.knop, button, .filterchip, .chip) {
+.ds-obj[data-obj="keramiek"] :is(.knop, button:where(:not(.kleurstaal button)), .filterchip, .chip) {
   background: linear-gradient(180deg, #fbfaf4 0%, #e2ddce 100%) !important;
   border: 1px solid #8aa5a7 !important;
   color: #27494d !important;
@@ -1116,6 +1158,19 @@
   background: #f7f4e9 !important;
   border: 1px solid #9db7b9 !important;
   box-shadow: inset 0 3px 7px rgb(44 88 95 / 0.16);
+}
+
+/* Ook in de voorwerpenfamilie houdt een gekozen knop zijn keuzestaat. */
+.ds-obj :is(
+  .paginering button[aria-current="page"],
+  .filterchip[aria-pressed="true"],
+  .knop[aria-pressed="true"],
+  .knoppengroep > button[aria-pressed="true"],
+  .periodekiezer button[aria-pressed="true"]
+) {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: var(--on-primary) !important;
 }
 
 .ds-obj :is(.knop, button, input, select, textarea) {

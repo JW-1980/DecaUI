@@ -159,10 +159,12 @@
       }
       try {
         component.maak(vak);
-        // De gedragskern namespacet alleen componenten met een init-functie.
-        // Deze statische componenten hebben id's; zonder deze stap houden de
-        // vijf kaarten dezelfde id's en wijzen labels naar het eerste vak.
-        window.DecaGedrag?.namespaceer?.(vak);
+        // De kernel namespacet sinds de kernfix elke root, ook componenten
+        // zonder gedrag; deze stap is dan een no-op (data-deca-genamespaced).
+        // Hij blijft als vangnet voor een oudere gedrag.js staan en krijgt
+        // bewust dezelfde root als maak() gebruikte, zodat er nooit een tweede
+        // prefix op de id's komt.
+        if (vak.dataset.decaGenamespaced !== 'ja') window.DecaGedrag?.namespaceer?.(vak);
       } catch (fout) {
         console.error('[deepseek-lab] ' + c.id, fout);
         vak.textContent = 'Deze variant kon niet worden geplaatst.';
