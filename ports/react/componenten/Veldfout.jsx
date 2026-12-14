@@ -38,7 +38,7 @@ export default function Veldfout({ className = "", ...rest }) {
     >
       <div className="veld veld--fout" style={{ width: "100%", maxWidth: "20rem" }}>
       <label className="veld__label" htmlFor="vf-mail">E-mailadres</label>
-      <input className="invoer" id="vf-mail" value="jan@" aria-invalid="true" aria-describedby="vf-fout" />
+      <input className="invoer" id="vf-mail" defaultValue="jan@" aria-invalid="true" aria-describedby="vf-fout" />
       <div className="veldfout" id="vf-fout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16h.01" /></svg>Er ontbreekt een domein, bijvoorbeeld @voorbeeld.nl.</div>
       </div>
     </div>

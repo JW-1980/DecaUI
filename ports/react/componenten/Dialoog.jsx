@@ -49,7 +49,7 @@ export default function Dialoog({ className = "", ...rest }) {
       </div>
       <div className="veld">
       <label className="veld__label" htmlFor="dl-rel">Relatie</label>
-      <input className="invoer" id="dl-rel" value="Bakkerij De Vries" />
+      <input className="invoer" id="dl-rel" defaultValue="Bakkerij De Vries" />
       </div>
       <div className="dialoog__voet">
       <button className="knop knop--tekst" data-sluit>Annuleren</button>

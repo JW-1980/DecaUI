@@ -37,10 +37,10 @@ export default function Invoerraster({ className = "", ...rest }) {
       {...rest}
     >
       <div className="invoerraster" style={{ width: "100%" }}>
-      <div className="veld"><label className="veld__label" htmlFor="ir-1">Ordernummer</label><input className="invoer" id="ir-1" value="PO-2026-0081" /></div>
-      <div className="veld"><label className="veld__label" htmlFor="ir-2">Orderdatum</label><input className="invoer" id="ir-2" value="14-03-2026" /></div>
-      <div className="veld"><label className="veld__label" htmlFor="ir-3">Leverancier</label><input className="invoer" id="ir-3" value="Studio Noord" /></div>
-      <div className="veld"><label className="veld__label" htmlFor="ir-4">Kostenplaats</label><input className="invoer" id="ir-4" value="Marketing" /></div>
+      <div className="veld"><label className="veld__label" htmlFor="ir-1">Ordernummer</label><input className="invoer" id="ir-1" defaultValue="PO-2026-0081" /></div>
+      <div className="veld"><label className="veld__label" htmlFor="ir-2">Orderdatum</label><input className="invoer" id="ir-2" defaultValue="14-03-2026" /></div>
+      <div className="veld"><label className="veld__label" htmlFor="ir-3">Leverancier</label><input className="invoer" id="ir-3" defaultValue="Studio Noord" /></div>
+      <div className="veld"><label className="veld__label" htmlFor="ir-4">Kostenplaats</label><input className="invoer" id="ir-4" defaultValue="Marketing" /></div>
       </div>
     </div>
   );

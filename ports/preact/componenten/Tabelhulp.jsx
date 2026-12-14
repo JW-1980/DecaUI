@@ -46,7 +46,7 @@ export default function Tabelhulp({ className = "", ...rest }) {
       <span data-telling>24 rijen</span>
       </div>
       <div className="demo__rij">
-      <button className="knop knop--secundair" style={{ minHeight: "2.2rem", fontSize: ".75rem" }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M12 15V3M7 10l5 5 5-5" /></svg>Exporteren</button>
+      <button className="knop knop--secundair" style={{ minHeight: "2.2rem", fontSize: ".75rem" }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M12 15V3M7 10l5 5 5-5" /></svg>Exporteren</button>
       <button className="knop knop--tekst" style={{ fontSize: ".75rem" }}>Kolommen</button>
       </div>
       </div>

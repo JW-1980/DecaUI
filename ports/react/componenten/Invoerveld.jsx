@@ -39,7 +39,7 @@ export default function Invoerveld({ className = "", ...rest }) {
       <div className="demo demo--vol" style={{ maxWidth: "20rem" }}>
       <div className="veld">
       <label className="veld__label" htmlFor="iv-rel">Relatienummer</label>
-      <input className="invoer" id="iv-rel" value="REL-2026-0184" />
+      <input className="invoer" id="iv-rel" defaultValue="REL-2026-0184" />
       <div className="veld__hulp">U vindt dit nummer op de factuur.</div>
       </div>
       <div className="veld">
