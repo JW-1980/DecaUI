@@ -12,8 +12,9 @@ import { pascal } from './lib/converteer.mjs';
 
 const hier = path.dirname(fileURLToPath(import.meta.url));
 const werk = path.resolve(hier, '..', '..');
-const specMap = path.join(werk, 'ports', 'spec', 'componenten');
-const reviewMap = path.join(werk, 'ports', 'review');
+const portsRoot = process.env.PORTS_ROOT ? path.resolve(process.env.PORTS_ROOT) : path.join(werk, 'ports');
+const specMap = path.join(portsRoot, 'spec', 'componenten');
+const reviewMap = path.join(portsRoot, 'review');
 
 const specs = fs
   .readdirSync(specMap)
@@ -21,8 +22,8 @@ const specs = fs
   .map((f) => JSON.parse(fs.readFileSync(path.join(specMap, f), 'utf8')))
   .sort((a, b) => a.id.localeCompare(b.id));
 
-const objecten = JSON.parse(fs.readFileSync(path.join(werk, 'ports', 'deepseek', 'objecten.json'), 'utf8'));
-const varianten = fs.readFileSync(path.join(werk, 'ports', 'deepseek', 'varianten.js'), 'utf8');
+const objecten = JSON.parse(fs.readFileSync(path.join(portsRoot, 'deepseek', 'objecten.json'), 'utf8'));
+const varianten = fs.readFileSync(path.join(portsRoot, 'deepseek', 'varianten.js'), 'utf8');
 
 const bibliotheken = [
   { id: 'vanille', naam: 'Vanille JS/CSS', pad: (s) => `vanille/componenten/${s.id}.js` },
@@ -53,7 +54,7 @@ function kenmerk(s) {
 
 function checkCel(lib, s) {
   const rel = lib.pad(s);
-  const pad = path.join(werk, 'ports', rel);
+  const pad = path.join(portsRoot, rel);
   const bestaat = fs.existsSync(pad);
   const code = bestaat ? fs.readFileSync(pad, 'utf8') : '';
   const k = kenmerk(s);
@@ -85,7 +86,7 @@ for (const s of specs) {
     rel: 'deepseek/index.html',
     status: heeftVijf && varianten.includes(`"${s.id}"`) ? 'pass' : 'fail',
     checks: {
-      bestaat: fs.existsSync(path.join(werk, 'ports', 'deepseek', 'index.html')),
+      bestaat: fs.existsSync(path.join(portsRoot, 'deepseek', 'index.html')),
       vijfVoorwerpen: heeftVijf,
       inData: varianten.includes(`"${s.id}"`),
       tienVarianten: heeftVijf,

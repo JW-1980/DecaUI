@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const hier = path.dirname(fileURLToPath(import.meta.url));
 const werk = path.resolve(hier, '..', '..');
+const portsRoot = process.env.PORTS_ROOT ? path.resolve(process.env.PORTS_ROOT) : path.join(werk, 'ports');
 const vereis = createRequire(path.join(werk, 'ports', '.tools', 'package.json'));
 
 const esbuild = vereis('esbuild');
@@ -31,7 +32,7 @@ function lees(pad) {
 }
 
 for (const lib of bibliotheken) {
-  const map = path.join(werk, 'ports', lib, 'componenten');
+  const map = path.join(portsRoot, lib, 'componenten');
   if (!fs.existsSync(map)) continue;
   for (const naam of fs.readdirSync(map).sort()) {
     const pad = path.join(map, naam);
