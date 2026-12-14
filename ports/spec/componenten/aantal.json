@@ -1,0 +1,94 @@
+{
+  "id": "aantal",
+  "naam": "Aantal",
+  "categorie": "Weergave van getallen",
+  "wat": "Aantal in NL-notatie met duizendtallen; rondt nooit af.",
+  "props": "waarde, decimalen",
+  "immersief": {
+    "standaard": "Plus één",
+    "accent": null,
+    "familie": "getal",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Plus één",
+      "familie": "getal",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Telbadge",
+        "familie": "getal",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Staafjes op regelhoogte",
+        "familie": "vulling",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Optellen",
+        "familie": "getal",
+        "rol": "ondersteunend",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Plus één",
+        "familie": "getal",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Decimalen blijven",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Ongeldig met uitleg",
+        "familie": "overlay",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Met eenheid",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Verschil sinds gisteren",
+        "familie": "getal",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\">\n      <div class=\"demo__rij\" style=\"gap:1.2rem\">\n        <span class=\"aantal\" style=\"font-size:1.25rem\">12<span class=\"aantal__eenheid\">stuks</span></span>\n        <span class=\"aantal\">1.284<span class=\"aantal__eenheid\">mutaties</span></span>\n      </div>\n      <div class=\"veld__hulp\">Eenheid met vaste spatie, ook voor de schermlezer.</div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-b.js"
+  },
+  "aantallen": {
+    "htmlBytes": 382,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "tabelhulp",
+  "naam": "SorteerKop / TabelWerkbalk / TabelGeenResultaat",
+  "categorie": "Lijsten, tabellen en paginering",
+  "wat": "Sorteerbare kop met aria-sort, filterpaneel en afdrukken, lege filtertoestand.",
+  "props": "richting, onSorteer, filters, actieveFilters, afdrukken, acties",
+  "immersief": {
+    "standaard": "Sorteerkop in drie standen",
+    "accent": null,
+    "familie": "ordenen",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Sorteerkop in drie standen",
+      "familie": "ordenen",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Sorteerkop in drie standen",
+        "familie": "ordenen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Onderstreping glijdt naar de kolom",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Bedragkop met pijl links",
+        "familie": "ordenen",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Filterpaneel vouwt open",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Filterteller rolt mee",
+        "familie": "getal",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Kolomkeuze naast Filters",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Geen resultaat met actieve filters",
+        "familie": "lege-toestand",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Zoekterm zonder resultaat",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\">\n      <div class=\"tabelhulp\">\n        <div class=\"tabelhulp__filters\">\n          <button class=\"filterchip\" aria-pressed=\"true\" data-filter>Alles</button>\n          <button class=\"filterchip\" aria-pressed=\"false\" data-filter>Openstaand</button>\n          <button class=\"filterchip\" aria-pressed=\"false\" data-filter>Betaald</button>\n        </div>\n        <span data-telling>24 rijen</span>\n      </div>\n      <div class=\"demo__rij\">\n        <button class=\"knop knop--secundair\" style=\"min-height:2.2rem;font-size:.75rem\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M12 15V3M7 10l5 5 5-5\"/></svg>Exporteren</button>\n        <button class=\"knop knop--tekst\" style=\"font-size:.75rem\">Kolommen</button>\n      </div>\n    </div>",
+    "init": "const chips = [...root.querySelectorAll('[data-filter]')];\n      const telling = root.querySelector('[data-telling]');\n      chips.forEach((c) =>\n        c.addEventListener('click', () => {\n          chips.forEach((x) => x.setAttribute('aria-pressed', 'false'));\n          c.setAttribute('aria-pressed', 'true');\n          if (telling) telling.textContent = c.textContent === 'Alles' ? '24 rijen' : '9 rijen';\n        })\n      );",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-b.js"
+  },
+  "aantallen": {
+    "htmlBytes": 901,
+    "initBytes": 429,
+    "varianten": 8
+  }
+}

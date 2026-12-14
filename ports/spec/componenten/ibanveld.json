@@ -1,0 +1,102 @@
+{
+  "id": "ibanveld",
+  "naam": "IbanVeld / IbanWeergave",
+  "categorie": "Formulieren en invoer",
+  "wat": "IBAN-invoer die spaties en kleine letters toestaat en bij het verlaten in groepen van vier zet; het veld toont zelf geen fout, de aanroeper geeft ibanFout(waarde) als fout (Nederlandse tekst per reden uit IBAN_FOUTTEKSTEN, of eigen teksten). Alleen een voorcontrole: de kern controleert opnieuw. IbanWeergave toont een IBAN in groepen die niet afbreken (COMPONENT-STANDAARD-1, 30-11-2026). Tests: packages/ui/src/componenten/IbanVeld.test.tsx.",
+  "props": "waarde, onWaarde, alle Invoerveld-props; ibanFout(invoer, teksten?); IbanWeergave iban",
+  "immersief": {
+    "standaard": "Plakken en opschonen",
+    "accent": "Vergelijken met de administratie",
+    "familie": "invoerhulp",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Plakken en opschonen",
+      "familie": "invoerhulp",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": {
+      "naam": "Vergelijken met de administratie",
+      "familie": "invoerhulp",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": false,
+      "accent": true
+    },
+    "varianten": [
+      {
+        "naam": "Groepschips",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Landherkenning",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Voorcontrole in vijf stappen",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Rekeningkaart",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Plakken en opschonen",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Vergelijken met de administratie",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Telefoon met landtoetsen",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Kopiëren met of zonder spaties",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\">\n      <div class=\"veld\" style=\"max-width:22rem\">\n        <label class=\"veld__label\" for=\"ib-in\">IBAN</label>\n        <input class=\"invoer\" id=\"ib-in\" style=\"font-family:var(--d-mono);letter-spacing:.06em\" value=\"NL18 RABO 0123 4567 89\">\n      </div>\n      <div class=\"iban\">\n        <span class=\"iban__waarde\">NL18 RABO 0123 4567 89</span>\n        <span class=\"iban__controle\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8.5 12.5 2.5 2.5 4.5-5\"/></svg>Elfproef klopt</span>\n      </div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 667,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

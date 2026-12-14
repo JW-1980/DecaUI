@@ -1,0 +1,94 @@
+{
+  "id": "gegevenslijst",
+  "naam": "Gegevenslijst",
+  "categorie": "Lijsten, tabellen en paginering",
+  "wat": "Sleutel-waardelijst met echte dl/dt/dd; per regel optioneel een Statuslabel en een actie; lege waarde als streepje met spraaktekst (VERVOLG-30-11-2). Gebruikt in Wat de app las (web en mobiel).",
+  "props": "items (sleutel, term, waarde, leeg, bedrag, status, actie als element of { label, onKlik }), variant (standaard/dicht), uitlijning, scheiding, kolommen, totaal, laden, label, legeTekst",
+  "immersief": {
+    "standaard": "Meer tonen",
+    "accent": null,
+    "familie": "uitklappen",
+    "rol": "ondersteunend",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Meer tonen",
+      "familie": "uitklappen",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Spot op de rij",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Kopieerbare waarden",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Optellende bedragen",
+        "familie": "getal",
+        "rol": "ondersteunend",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Meer tonen",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Tijdlijn",
+        "familie": "inhoud-verschijnt",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Statusrijen",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Inline wijzigen",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Voorstel van AI",
+        "familie": "ai-voorstel",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"gegevenslijst\" style=\"width:100%\">\n      <div class=\"gegevenslijst__rij\"><span class=\"gegevenslijst__label\">Factuurnummer</span><span class=\"gegevenslijst__waarde\">2026-0412</span></div>\n      <div class=\"gegevenslijst__rij\"><span class=\"gegevenslijst__label\">Relatie</span><span class=\"gegevenslijst__waarde\">Bakkerij De Vries</span></div>\n      <div class=\"gegevenslijst__rij\"><span class=\"gegevenslijst__label\">Vervaldatum</span><span class=\"gegevenslijst__waarde\">31-03-2026</span></div>\n      <div class=\"gegevenslijst__rij\"><span class=\"gegevenslijst__label\">Openstaand</span><span class=\"gegevenslijst__waarde bedrag\">€ 84,50</span></div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-b.js"
+  },
+  "aantallen": {
+    "htmlBytes": 671,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "invoerveld",
+  "naam": "Invoerveld",
+  "categorie": "Formulieren en invoer",
+  "wat": "Tekstveld met label, hulptekst, fout en invoergroep voor voor-/achtervoegsel.",
+  "props": "label, hulptekst, fout, voorvoegsel, nasuffix",
+  "immersief": {
+    "standaard": "Groeiende onderlijn",
+    "accent": "Verloopring bij focus",
+    "familie": "focus",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Groeiende onderlijn",
+      "familie": "focus",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": {
+      "naam": "Verloopring bij focus",
+      "familie": "focus",
+      "rol": "decoratief",
+      "sterkte": "duidelijk",
+      "let_op": null,
+      "standaard": false,
+      "accent": true
+    },
+    "varianten": [
+      {
+        "naam": "Verloopring bij focus",
+        "familie": "focus",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Zwevend label",
+        "familie": "focus",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Groeiende onderlijn",
+        "familie": "focus",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Tekenteller",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Wisknop",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Sleutel tonen",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Kopiëren uit veld",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Geldig-vinkje",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\" style=\"max-width:20rem\">\n      <div class=\"veld\">\n        <label class=\"veld__label\" for=\"iv-rel\">Relatienummer</label>\n        <input class=\"invoer\" id=\"iv-rel\" value=\"REL-2026-0184\">\n        <div class=\"veld__hulp\">U vindt dit nummer op de factuur.</div>\n      </div>\n      <div class=\"veld\">\n        <label class=\"veld__label\" for=\"iv-zoek\">Zoeken</label>\n        <div class=\"veld__omhulsel\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><input class=\"invoer invoer--met-icoon\" id=\"iv-zoek\" placeholder=\"Naam of nummer\"></div>\n      </div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 742,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

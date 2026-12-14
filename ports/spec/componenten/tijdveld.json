@@ -1,0 +1,94 @@
+{
+  "id": "tijdveld",
+  "naam": "Tijdveld",
+  "categorie": "Formulier- en weergavebouwstenen",
+  "wat": "uu:mm in 24-uursnotatie met masker, normaliseren bij verlaten, min/max en stappen met pijltoetsen; hulpbron tijd-invoer.ts.",
+  "props": "waarde, onWijzig, onGelezen, min, max, stap",
+  "immersief": {
+    "standaard": "Uitgesproken tijd",
+    "accent": null,
+    "familie": "invoerhulp",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Uitgesproken tijd",
+      "familie": "invoerhulp",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Klokwijzers",
+        "familie": "invoerhulp",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Snelkeuze",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Stapknoppen",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Uren en minuten apart",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Dagbalk stille uren",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Uitgesproken tijd",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Volgende uitvoering",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Dagdeel",
+        "familie": "invoerhulp",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"veld\" style=\"width:100%;max-width:13rem\">\n      <label class=\"veld__label\" for=\"tv-tijd\">Tijd</label>\n      <input class=\"invoer\" id=\"tv-tijd\" type=\"time\" value=\"14:30\">\n      <div class=\"veld__hulp\" data-gesproken>Half drie 's middags</div>\n    </div>",
+    "init": "const v = root.querySelector('#tv-tijd');\n      const uit = root.querySelector('[data-gesproken]');\n      if (!v) return;\n      v.addEventListener('input', () => {\n        const [u, m] = v.value.split(':').map(Number);\n        if (Number.isNaN(u)) {\n          uit.textContent = 'Vul een tijd in.';\n          return;\n        }\n        const uur12 = u % 12 === 0 ? 12 : u % 12;\n        const minuten = m === 0 ? 'uur' : m === 30 ? 'half' : `${m} minuten over`;\n        const deel = u < 12 ? \"'s ochtends\" : u < 18 ? \"'s middags\" : \"'s avonds\";\n        uit.textContent = m === 30 ? `Half ${uur12 + (u === 0 ? 1 : 0)} ${deel}` : `${uur12} ${minuten} ${deel}`;\n      });",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 264,
+    "initBytes": 665,
+    "varianten": 8
+  }
+}

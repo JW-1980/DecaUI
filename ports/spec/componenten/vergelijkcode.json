@@ -1,0 +1,102 @@
+{
+  "id": "vergelijkcode",
+  "naam": "Vergelijkcode",
+  "categorie": "Meerstapsformulieren",
+  "wat": "Een code die twee schermen met elkaar vergelijken, in groepen in een raster: breed drie rijen van vier, smal zes rijen van twee, gewone lettertype met tabelcijfers. Voor een schermlezer één tekst met spaties tussen de groepen; het raster zelf is verborgen. Toont alleen.",
+  "props": "code, groepGrootte (5), label, className; hulpfunctie vergelijkcodeGroepen",
+  "immersief": {
+    "standaard": "Rustig raster",
+    "accent": "Groep onder de aanwijzer",
+    "familie": "focus",
+    "rol": "functioneel",
+    "sterkte": "geen",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Rustig raster",
+      "familie": "focus",
+      "rol": "functioneel",
+      "sterkte": "geen",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": {
+      "naam": "Groep onder de aanwijzer",
+      "familie": "aanwijzen",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": false,
+      "accent": true
+    },
+    "varianten": [
+      {
+        "naam": "Rustig raster",
+        "familie": "focus",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Groepnummers",
+        "familie": "invoerhulp",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Groep onder de aanwijzer",
+        "familie": "aanwijzen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Afwisselende groepen",
+        "familie": "invoerhulp",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Met kopieerknop",
+        "familie": "geslaagd",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Twee codes naast elkaar",
+        "familie": "toestand",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Bevestigd",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Rustig verschijnen",
+        "familie": "inhoud-verschijnt",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\">\n      <div class=\"vergelijkcode\">\n        <span class=\"vergelijkcode__groep\">8F2A</span>\n        <span class=\"vergelijkcode__groep\">K7QX</span>\n        <span class=\"vergelijkcode__groep vergelijkcode__groep--afwijkend\">3M4D</span>\n      </div>\n      <div class=\"veld__hulp\">De derde groep wijkt af. Lees hem hardop voor aan de helpdesk.</div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-b.js"
+  },
+  "aantallen": {
+    "htmlBytes": 382,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

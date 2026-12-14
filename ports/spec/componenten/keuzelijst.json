@@ -1,0 +1,108 @@
+{
+  "id": "keuzelijst",
+  "naam": "Keuzelijst",
+  "categorie": "Formulieren en invoer",
+  "wat": "Native select met label, hulp, fout en optgroups.",
+  "props": "opties (waarde, label, uitgeschakeld, groep), native selectattributen",
+  "immersief": {
+    "standaard": "Draaiende pijl",
+    "accent": null,
+    "familie": "focus",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 10,
+    "standaardFiguur": {
+      "naam": "Draaiende pijl",
+      "familie": "focus",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Optiekaarten met stip",
+        "familie": "selecteren",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Draaiende pijl",
+        "familie": "focus",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Gekozen waarde licht op",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Segmenten met glijder",
+        "familie": "selecteren",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Zoekbaar met markering",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Meervoudig met chips",
+        "familie": "selecteren",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Fout die oplost",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Met AI-voorstel",
+        "familie": "ai-voorstel",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Verzonken veld dat bij focus omhoog komt",
+        "familie": "focus",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Zwevende lijst op een eigen laag",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"veld\" style=\"width:100%;max-width:20rem\">\n      <label class=\"veld__label\" for=\"kl-gb\">Grootboekrekening</label>\n      <select class=\"select\" id=\"kl-gb\">\n        <option>4400 · Crediteuren</option>\n        <option>4700 · Inkopen kantoor</option>\n        <option>8100 · Rente en bankkosten</option>\n      </select>\n      <div class=\"veld__hulp\">De laatste keuze staat bovenaan.</div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 408,
+    "initBytes": 0,
+    "varianten": 10
+  }
+}

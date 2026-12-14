@@ -1,0 +1,102 @@
+{
+  "id": "kalender",
+  "naam": "Kalender",
+  "categorie": "Formulieren en invoer",
+  "wat": "Maandraster met roosternavigatie (pijltjes, Home/End, Page Up/Down, Shift voor een jaar), één tabstop, aria-selected, aria-current=\"date\", grenzen met aria-disabled, termijnen in de toegankelijke naam. Variant Gekozen dag groeit in.",
+  "props": "waarde, onKies, min, max, termijnen, weeknummers, vandaag, autoFocus",
+  "immersief": {
+    "standaard": "Gekozen dag groeit in",
+    "accent": "Maand schuift in de bladerrichting",
+    "familie": "selecteren",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Gekozen dag groeit in",
+      "familie": "selecteren",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": {
+      "naam": "Maand schuift in de bladerrichting",
+      "familie": "actieve-plek",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": false,
+      "accent": true
+    },
+    "varianten": [
+      {
+        "naam": "Gekozen dag groeit in",
+        "familie": "selecteren",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Maand schuift in de bladerrichting",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Dag, week en dagkop lichten mee",
+        "familie": "aanwijzen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Dagagenda onder de maand",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Kalender als onderlade",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Termijnen in de cel",
+        "familie": "inhoud-verschijnt",
+        "rol": "ondersteunend",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Nieuwe termijn vraagt even aandacht",
+        "familie": "aandacht",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Maandblad met diepte",
+        "familie": "optillen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"kalender\" data-kalender></div>",
+    "init": "const vak = root.querySelector('[data-kalender]');\n      if (!vak) return;\n      let jaar = 2026;\n      let maand = 2; // maart\n      let gekozen = 14;\n      const namen = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];\n\n      const teken = () => {\n        const eerste = new Date(jaar, maand, 1);\n        const start = (eerste.getDay() + 6) % 7;\n        const dagen = new Date(jaar, maand + 1, 0).getDate();\n        const vorige = new Date(jaar, maand, 0).getDate();\n        let cellen = '';\n        for (let k = start - 1; k >= 0; k--) cellen += `<button class=\"kalender__dag kalender__dag--buiten\" tabindex=\"-1\">${vorige - k}</button>`;\n        for (let d = 1; d <= dagen; d++) {\n          const vandaag = jaar === 2026 && maand === 2 && d === 14;\n          cellen += `<button class=\"kalender__dag${vandaag ? ' kalender__dag--vandaag' : ''}\" data-dag=\"${d}\" aria-pressed=\"${d === gekozen}\">${d}</button>`;\n        }\n        const rest = (7 - ((start + dagen) % 7)) % 7;\n        for (let d = 1; d <= rest; d++) cellen += `<button class=\"kalender__dag kalender__dag--buiten\" tabindex=\"-1\">${d}</button>`;\n        vak.innerHTML = `\n          <div class=\"kalender__kop\">\n            <div class=\"kalender__titel\">${namen[maand]} ${jaar}</div>\n            <div class=\"kalender__nav\">\n              <button data-vorige aria-label=\"Vorige maand\">${i('chevronLinks')}</button>\n              <button data-volgende aria-label=\"Volgende maand\">${i('chevronRechts')}</button>\n            </div>\n          </div>\n          <div class=\"kalender__dagen\" aria-hidden=\"true\"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>\n          <div class=\"kalender__raster\">${cellen}</div>`;\n        vak.querySelectorAll('[data-dag]').forEach((b) => {\n          b.addEventListener('click', () => {\n            gekozen = Number(b.dataset.dag);\n            teken();\n          });\n        });\n        vak.querySelector('[data-vorige]').addEventListener('click', () => {\n          maand--;\n          if (maand < 0) { maand = 11; jaar--; }\n          teken();\n        });\n        vak.querySelector('[data-volgende]').addEventListener('click', () => {\n          maand++;\n          if (maand > 11) { maand = 0; jaar++; }\n          teken();\n        });\n      };\n      teken();",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 42,
+    "initBytes": 2383,
+    "varianten": 8
+  }
+}

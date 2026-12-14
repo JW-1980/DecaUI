@@ -1,0 +1,1151 @@
+/* ==========================================================================
+   DecaUI × DeepSeek — variantenlab
+   Twee families: Sun Neumorphism (5 behandelingen) en echte voorwerpen
+   (5 materialen). De varianten zijn nieuwe skins; de componentmarkup en het
+   gedrag komen uit de DecaUI-poorten.
+   ========================================================================== */
+
+/* ---------- Labpagina ---------- */
+.ds-body {
+  margin: 0;
+  min-height: 100vh;
+  color: #322c22;
+  background:
+    radial-gradient(1100px 700px at 8% -10%, #fff8e6 0%, transparent 60%),
+    radial-gradient(900px 600px at 100% 0%, #f6e2c8 0%, transparent 55%),
+    linear-gradient(180deg, #f7f1e5 0%, #efe6d5 100%);
+  background-attachment: fixed;
+  font-family: var(--d-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ds-lab {
+  width: min(1360px, 100%);
+  margin: 0 auto;
+  padding: 20px clamp(12px, 3vw, 28px) 80px;
+}
+
+.ds-kop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 8px 0 20px;
+  border-bottom: 1px solid rgb(80 63 38 / 0.18);
+}
+
+.ds-kop__merk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #6b5637;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ds-kop__merk span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #322c22;
+  color: #ffe9bd;
+  font-size: 0.7rem;
+}
+
+.ds-kop h1 {
+  margin: 6px 0 0;
+  font-size: clamp(1.9rem, 6vw, 3.1rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  color: #2b251c;
+}
+
+.ds-kop h1 em {
+  font-style: normal;
+  background: linear-gradient(100deg, #b26a18, #e0a03c 55%, #9c5a12);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ds-kop__onder {
+  margin: 8px 0 0;
+  max-width: 60ch;
+  color: #6d5e47;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.ds-kop__acties {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ds-pil {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgb(80 63 38 / 0.22);
+  background: rgb(255 252 244 / 0.72);
+  color: #4c3f2d;
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ds-pil:hover {
+  background: #fffdf7;
+}
+
+.ds-pil--vol {
+  background: #2b251c;
+  border-color: #2b251c;
+  color: #ffe9bd;
+}
+
+.ds-pil--vol:hover {
+  background: #453a29;
+}
+
+.ds-stip {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3f9a63;
+  box-shadow: 0 0 0 3px rgb(63 154 99 / 0.18);
+}
+
+/* ---------- Indeling ---------- */
+.ds-layout {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: clamp(14px, 2.4vw, 26px);
+  margin-top: 18px;
+  align-items: start;
+}
+
+@media (max-width: 880px) {
+  .ds-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ds-zij {
+  position: sticky;
+  top: 10px;
+  max-height: calc(100vh - 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid rgb(80 63 38 / 0.16);
+  background: rgb(255 252 244 / 0.7);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+@media (max-width: 880px) {
+  .ds-zij {
+    position: static;
+    max-height: none;
+  }
+
+  .ds-lijst {
+    max-height: 44vh;
+  }
+}
+
+.ds-zoek {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 11px;
+  border: 1px solid rgb(80 63 38 / 0.2);
+  background: #fffdf8;
+  color: #322c22;
+  padding: 0 11px;
+  font: inherit;
+  font-size: 0.84rem;
+}
+
+.ds-zoek:focus-visible {
+  outline: 3px solid #b26a18;
+  outline-offset: 1px;
+}
+
+.ds-lijst {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow: auto;
+  min-height: 0;
+  padding-right: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ds-lijst__kop {
+  margin: 10px 0 3px;
+  padding: 0 8px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93805f;
+}
+
+.ds-lijst button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #4a3f2e;
+  font: inherit;
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ds-lijst button:hover {
+  background: rgb(178 106 24 / 0.09);
+}
+
+.ds-lijst button[aria-current="true"] {
+  background: #2b251c;
+  color: #fff3d8;
+  font-weight: 700;
+}
+
+.ds-lijst button span {
+  font-size: 0.62rem;
+  color: #a08b68;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-lijst button[aria-current="true"] span {
+  color: #d8bd8e;
+}
+
+/* ---------- Hoofd ---------- */
+.ds-main {
+  min-width: 0;
+}
+
+.ds-main__kop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ds-main__titel {
+  margin: 0;
+  font-size: clamp(1.5rem, 4.6vw, 2.1rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #2b251c;
+}
+
+.ds-main__meta {
+  margin: 3px 0 0;
+  color: #7a6a51;
+  font-size: 0.78rem;
+}
+
+.ds-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.ds-nav button {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgb(80 63 38 / 0.2);
+  background: #fffdf7;
+  color: #4c3f2d;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.ds-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.ds-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgb(80 63 38 / 0.16);
+  background: rgb(255 252 244 / 0.7);
+  margin: 4px 0 6px;
+}
+
+.ds-tab {
+  min-height: 38px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #6d5e47;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ds-tab[aria-selected="true"] {
+  background: #2b251c;
+  color: #ffe9bd;
+}
+
+.ds-uitleg {
+  margin: 6px 0 14px;
+  color: #7a6a51;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  max-width: 78ch;
+}
+
+.ds-uitleg b {
+  color: #4c3f2d;
+}
+
+/* ---------- Variantkaarten ---------- */
+.ds-varianten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.ds-varianten--breed {
+  grid-template-columns: 1fr;
+}
+
+.ds-kaart {
+  min-width: 0;
+  border-radius: 18px;
+  border: 1px solid rgb(80 63 38 / 0.16);
+  background: rgb(255 253 247 / 0.78);
+  box-shadow: 0 1px 2px rgb(80 63 38 / 0.06), 0 18px 36px -26px rgb(80 63 38 / 0.28);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-kaart__kop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px 8px;
+}
+
+.ds-kaart__naam {
+  margin: 0;
+  font-size: 0.86rem;
+  letter-spacing: -0.01em;
+  color: #322c22;
+}
+
+.ds-kaart__nummer {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #a08b68;
+}
+
+.ds-kaart__vak {
+  padding: 14px;
+  display: grid;
+  justify-items: stretch;
+  min-height: 210px;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.ds-varianten--breed .ds-kaart__vak {
+  min-height: 0;
+}
+
+.ds-kaart__vak > * {
+  min-width: 0;
+}
+
+.ds-kaart__voet {
+  margin-top: auto;
+  padding: 10px 14px 12px;
+  border-top: 1px solid rgb(80 63 38 / 0.12);
+  background: rgb(255 250 240 / 0.6);
+}
+
+.ds-kaart__beschrijving {
+  margin: 0;
+  color: #7a6a51;
+  font-size: 0.7rem;
+  line-height: 1.45;
+}
+
+.ds-kaart__plaatje {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 4px;
+  font-size: 0.66rem;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #a08b68;
+}
+
+/* ---------- Sun Neumorphism ---------- */
+.ds-neu__vak {
+  min-width: 0;
+}
+
+.ds-neu {
+  --nb: #e9e2d4;
+  --nb-licht: #fffdf7;
+  --nb-donker: #c6bba7;
+  --nb-inkt: #3d372c;
+  --nb-zacht: #6d6353;
+  --nb-accent: #b26a18;
+  --nb-radius: 16px;
+  --nb-buiten: -7px -7px 16px var(--nb-licht), 7px 7px 16px var(--nb-donker);
+  --nb-binnen: inset -5px -5px 12px var(--nb-licht), inset 5px 5px 12px var(--nb-donker);
+  --nb-ring: 0 0 0 0 transparent;
+
+  position: relative;
+  padding: 18px;
+  border-radius: 22px;
+  color: var(--nb-inkt);
+  background: var(--nb);
+  border: 1px solid rgb(255 255 255 / 0.55);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), var(--nb-buiten);
+  font-family: var(--d-sans);
+
+  /* Deca-tokens volgen de neumorfistische palet. */
+  --surface: var(--nb);
+  --surface-bright: var(--nb-licht);
+  --surface-lowest: var(--nb);
+  --surface-low: color-mix(in srgb, var(--nb) 88%, #fff);
+  --surface-container: color-mix(in srgb, var(--nb) 82%, #8b7c62);
+  --surface-high: color-mix(in srgb, var(--nb) 76%, #8b7c62);
+  --surface-highest: color-mix(in srgb, var(--nb) 70%, #8b7c62);
+  --on-surface: var(--nb-inkt);
+  --on-surface-variant: var(--nb-zacht);
+  --outline: color-mix(in srgb, var(--nb) 70%, #8b7c62);
+  --outline-variant: color-mix(in srgb, var(--nb) 88%, #fff);
+  --primary: var(--nb-accent);
+  --on-primary: #fff8ec;
+  --primary-container: color-mix(in srgb, var(--nb-accent) 84%, #fff);
+  --secondary: var(--nb-accent);
+  --tertiary: #8b5e34;
+  --knop-radius: var(--nb-radius);
+  --d-radius: var(--nb-radius);
+  --zebra: color-mix(in srgb, var(--nb) 94%, #fff);
+  --disabled-vlak: color-mix(in srgb, var(--nb) 90%, #8b7c62);
+}
+
+.ds-neu[data-neu="1"] {
+  --nb: #e9e2d4;
+  --nb-licht: #fffdf7;
+  --nb-donker: #c6bba7;
+  --nb-accent: #b26a18;
+}
+
+/* Zonverdiept: alles lijkt in de plaat gedrukt. */
+.ds-neu[data-neu="2"] {
+  --nb: #e4ded1;
+  --nb-licht: #fbf7ee;
+  --nb-donker: #bdb2a0;
+  --nb-accent: #8f5a1f;
+  --nb-radius: 13px;
+  --nb-buiten: inset -6px -6px 14px var(--nb-licht), inset 6px 6px 14px var(--nb-donker);
+  --nb-binnen: inset -8px -8px 18px var(--nb-licht), inset 8px 8px 18px var(--nb-donker);
+}
+
+/* Dubbele inkeping: een binnenring en een buitenring. */
+.ds-neu[data-neu="3"] {
+  --nb: #efe9dc;
+  --nb-licht: #fffdf8;
+  --nb-donker: #cabfab;
+  --nb-accent: #a8611f;
+  --nb-radius: 19px;
+  --nb-buiten:
+    -8px -8px 18px var(--nb-licht),
+    8px 8px 18px var(--nb-donker),
+    inset 0 0 0 6px color-mix(in srgb, var(--nb) 72%, #fff),
+    inset 0 0 0 7px color-mix(in srgb, var(--nb) 80%, var(--nb-donker));
+  --nb-binnen:
+    inset -4px -4px 9px var(--nb-licht),
+    inset 4px 4px 9px var(--nb-donker),
+    inset 0 0 0 2px color-mix(in srgb, var(--nb) 78%, #fff);
+}
+
+/* Zonklei: kleurige, diepe schaduwen en zachte gradients. */
+.ds-neu[data-neu="4"] {
+  --nb: #f3dfc4;
+  --nb-licht: #fff6e5;
+  --nb-donker: #d3a878;
+  --nb-accent: #c06a2e;
+  --nb-radius: 26px;
+  --nb-buiten:
+    -9px -9px 20px #fff1dc,
+    10px 12px 24px #cf9f6d,
+    inset 0 1px 0 rgb(255 255 255 / 0.8);
+  --nb-binnen:
+    inset -6px -6px 14px #ffe9cd,
+    inset 6px 6px 14px #cc9a67;
+  background:
+    radial-gradient(120% 90% at 18% 0%, #fff4e2 0%, transparent 55%),
+    linear-gradient(150deg, #f6e4cb 0%, #edcfab 100%);
+}
+
+/* Zonring: neumorfistisch met een amberen focusring. */
+.ds-neu[data-neu="5"] {
+  --nb: #ece6d8;
+  --nb-licht: #fffdf8;
+  --nb-donker: #c3b8a3;
+  --nb-accent: #b26a18;
+  --nb-radius: 15px;
+  --nb-ring: 0 0 0 2px rgb(178 106 24 / 0.45);
+  --nb-buiten:
+    -6px -6px 14px var(--nb-licht),
+    6px 6px 14px var(--nb-donker),
+    0 0 0 1px rgb(255 255 255 / 0.5);
+}
+
+/* ---------- Neumorfistische componenten ---------- */
+.ds-neu :is(
+  .knop,
+  button,
+  .filterchip,
+  .chip,
+  .kbd,
+  .statuslabel,
+  .kaart,
+  .paneel,
+  .keuzekaart,
+  .lijstregel,
+  .dialoog__vlak,
+  .melding,
+  .bannerkaart,
+  .briefdocument,
+  .rapportcontainer,
+  .codeblok,
+  .kerncijfer,
+  .hulp,
+  .hulpknop,
+  .ai-knop,
+  .tipprompt,
+  .stapper,
+  .segment,
+  .tab,
+  .paginering__knop,
+  .stapper__knop,
+  .uitklapper__knop
+) {
+  background: var(--nb) !important;
+  border-color: transparent !important;
+  border-radius: var(--nb-radius) !important;
+  color: var(--nb-inkt) !important;
+  box-shadow: var(--nb-buiten);
+}
+
+.ds-neu :is(.knop, button, .filterchip, .chip, .stapper__knop, .paginering__knop):hover {
+  box-shadow: var(--nb-buiten), 0 0 0 1px color-mix(in srgb, var(--nb-accent) 35%, transparent);
+}
+
+.ds-neu :is(.knop, button, .filterchip, .chip, .stapper__knop, .paginering__knop):active {
+  box-shadow: var(--nb-binnen);
+  transform: translateY(1px);
+}
+
+.ds-neu :is(.knop, button, .filterchip, .chip):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--nb-accent) 70%, transparent);
+  outline-offset: 3px;
+  box-shadow: var(--nb-buiten), var(--nb-ring);
+}
+
+.ds-neu :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  select,
+  textarea,
+  .invoer,
+  .select,
+  .veld__omhulsel,
+  .codeveld,
+  .maskerveld,
+  .voortgangsbalk,
+  .watermerk,
+  .tabel,
+  .datatabel,
+  .regeltabel
+) {
+  background: var(--nb) !important;
+  border-color: transparent !important;
+  border-radius: calc(var(--nb-radius) * 0.82) !important;
+  color: var(--nb-inkt) !important;
+  box-shadow: var(--nb-binnen);
+}
+
+.ds-neu :is(input, textarea, .invoer, .codeveld)::placeholder {
+  color: color-mix(in srgb, var(--nb-inkt) 48%, var(--nb));
+}
+
+.ds-neu :is(input, textarea, select, .invoer, .codeveld):focus {
+  outline: 2px solid color-mix(in srgb, var(--nb-accent) 65%, transparent);
+  outline-offset: 2px;
+}
+
+.ds-neu :is(.dialoog__vlak, .melding, .bannerkaart, .briefdocument, .rapportcontainer) {
+  box-shadow: var(--nb-buiten), 0 24px 50px -30px rgb(61 55 44 / 0.55);
+}
+
+.ds-neu .selectievakje input,
+.ds-neu .keuzerondje {
+  background: var(--nb) !important;
+  border-color: transparent !important;
+  box-shadow: var(--nb-binnen);
+}
+
+.ds-neu .schakelaar__spoor {
+  background: var(--nb) !important;
+  border-color: transparent !important;
+  box-shadow: var(--nb-binnen);
+}
+
+.ds-neu .schakelaar input:checked + .schakelaar__spoor {
+  background: color-mix(in srgb, var(--nb-accent) 82%, var(--nb)) !important;
+  box-shadow: var(--nb-buiten);
+}
+
+.ds-neu :is(.statuslabel, .chip) {
+  border-radius: 999px !important;
+  box-shadow: var(--nb-buiten);
+}
+
+.ds-neu .kaart__icoon,
+.ds-neu .kerncijfer__icoon {
+  background: var(--nb) !important;
+  box-shadow: var(--nb-binnen);
+  border-radius: 12px;
+}
+
+.ds-neu[data-neu="2"] :is(.knop, button, .filterchip, .chip, .kaart, .kaart__icoon) {
+  box-shadow: var(--nb-buiten);
+}
+
+.ds-neu[data-neu="3"] .kaart {
+  box-shadow: var(--nb-buiten);
+}
+
+.ds-neu[data-neu="4"] :is(.knop, button, .filterchip, .chip) {
+  color: #4a2f16 !important;
+  font-weight: 700;
+}
+
+.ds-neu[data-neu="5"] :is(.knop--primair, button[type="submit"]) {
+  box-shadow: var(--nb-buiten), inset 0 0 0 2px color-mix(in srgb, var(--nb-accent) 45%, transparent);
+}
+
+.ds-neu .tabel th {
+  background: color-mix(in srgb, var(--nb) 84%, #fff) !important;
+  color: var(--nb-zacht) !important;
+}
+
+/* ---------- Echte voorwerpen ---------- */
+.ds-obj {
+  --obj-rand: rgb(80 63 38 / 0.2);
+  --obj-radius: 16px;
+  --obj-inkt: #3b3327;
+  position: relative;
+  padding: 18px;
+  border-radius: var(--obj-radius);
+  background: #f6f1e6;
+  color: var(--obj-inkt);
+  border: 1px solid var(--obj-rand);
+  box-shadow: 0 20px 40px -30px rgb(58 45 27 / 0.55);
+  font-family: var(--d-sans);
+  isolation: isolate;
+}
+
+.ds-obj__vak {
+  position: relative;
+  padding: 14px;
+  border-radius: calc(var(--obj-radius) - 5px);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ds-obj__plaat {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 0.68rem;
+  line-height: 1.2;
+}
+
+.ds-obj__plaat b {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.ds-obj__plaat span {
+  font-size: 0.6rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  white-space: nowrap;
+}
+
+/* Geborsteld metaal */
+.ds-obj[data-obj="hardware"] {
+  --obj-radius: 14px;
+  background:
+    radial-gradient(circle at 13px 13px, #697077 0 2.4px, #eef1f3 2.4px 3.8px, transparent 4.4px),
+    radial-gradient(circle at calc(100% - 13px) 13px, #697077 0 2.4px, #eef1f3 2.4px 3.8px, transparent 4.4px),
+    radial-gradient(circle at 13px calc(100% - 13px), #697077 0 2.4px, #eef1f3 2.4px 3.8px, transparent 4.4px),
+    radial-gradient(circle at calc(100% - 13px) calc(100% - 13px), #697077 0 2.4px, #eef1f3 2.4px 3.8px, transparent 4.4px),
+    repeating-linear-gradient(100deg, rgb(255 255 255 / 0.08) 0 2px, transparent 2px 4px),
+    linear-gradient(150deg, #e6e9eb 0%, #bcc3c8 38%, #d5dade 62%, #aab2b8 100%);
+  border-color: #8a949b;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    inset 0 -2px 6px rgb(0 0 0 / 0.18),
+    0 22px 42px -30px rgb(28 34 39 / 0.6);
+}
+
+.ds-obj[data-obj="hardware"] .ds-obj__vak {
+  background: linear-gradient(180deg, #eef1f3 0%, #d7dcdf 100%);
+  border: 1px solid #9aa3aa;
+  box-shadow:
+    inset 0 2px 5px rgb(255 255 255 / 0.9),
+    inset 0 -3px 9px rgb(31 38 43 / 0.2);
+}
+
+.ds-obj[data-obj="hardware"] .ds-obj__plaat {
+  background: linear-gradient(180deg, #f7f9fa, #c9cfd3);
+  border: 1px solid #8c969d;
+  color: #394046;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.8);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(0 0 0 / 0.18);
+}
+
+.ds-obj[data-obj="hardware"] {
+  --surface: #e3e7e9;
+  --surface-lowest: #f1f3f4;
+  --surface-low: #d9dee1;
+  --surface-container: #ccd3d7;
+  --on-surface: #2c3338;
+  --on-surface-variant: #566168;
+  --outline: #8c969d;
+  --outline-variant: #b4bcc1;
+  --primary: #345d78;
+  --on-primary: #f4fbff;
+  --primary-container: #4a7a98;
+  --knop-radius: 7px;
+  --d-radius: 14px;
+}
+
+.ds-obj[data-obj="hardware"] :is(.knop, button, .filterchip, .chip) {
+  background: linear-gradient(180deg, #f4f6f7 0%, #cfd5d9 48%, #b9c1c7 100%) !important;
+  border: 1px solid #8f99a0 !important;
+  color: #2f363b !important;
+  border-radius: 7px !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 -2px 4px rgb(0 0 0 / 0.14),
+    0 2px 3px rgb(0 0 0 / 0.2);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+.ds-obj[data-obj="hardware"] :is(input, select, textarea, .invoer, .select) {
+  background: #eef1f3 !important;
+  border-color: #8f99a0 !important;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.18), inset 0 -1px 0 rgb(255 255 255 / 0.8);
+}
+
+/* Papier en inkt */
+.ds-obj[data-obj="papier"] {
+  --obj-radius: 4px 14px 14px 6px;
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgb(255 255 255 / 0.85) 0%, transparent 45%),
+    repeating-linear-gradient(42deg, rgb(120 96 55 / 0.035) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-42deg, rgb(120 96 55 / 0.03) 0 1px, transparent 1px 5px),
+    linear-gradient(165deg, #fdfaf1 0%, #f4ecd8 100%);
+  border: 1px solid #dfd2b6;
+  transform: rotate(-0.35deg);
+  box-shadow:
+    0 1px 0 #fff,
+    0 18px 30px -24px rgb(84 65 34 / 0.55),
+    12px 14px 0 -6px #efe5d0;
+}
+
+.ds-obj[data-obj="papier"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(225deg, #efe6d2 0 49%, #d9ccb2 50% 52%, #faf4e6 53% 100%);
+  border-bottom-left-radius: 4px;
+  box-shadow: -2px 2px 4px rgb(84 65 34 / 0.14);
+}
+
+.ds-obj[data-obj="papier"] .ds-obj__vak {
+  background: rgb(255 253 246 / 0.72);
+  border: 1px dashed #cfc0a0;
+  box-shadow: inset 0 0 24px rgb(160 132 80 / 0.08);
+}
+
+.ds-obj[data-obj="papier"] .ds-obj__plaat {
+  background: #fffaf0;
+  border: 1px dashed #c9b893;
+  color: #5c4a2c;
+  box-shadow: 1px 2px 0 #e8dcc2;
+  font-family: var(--d-mono);
+}
+
+.ds-obj[data-obj="papier"] {
+  --surface: #faf4e6;
+  --surface-lowest: #fffdf6;
+  --surface-low: #f3ecd9;
+  --surface-container: #ece1c9;
+  --on-surface: #3f3524;
+  --on-surface-variant: #6f5f43;
+  --outline: #a8946d;
+  --outline-variant: #ddcfb2;
+  --primary: #8a5a1c;
+  --on-primary: #fffaf0;
+  --primary-container: #a87430;
+  --knop-radius: 3px;
+  --d-radius: 8px;
+}
+
+.ds-obj[data-obj="papier"] :is(.knop, button, .filterchip, .chip) {
+  background: #fffdf6 !important;
+  border: 1.5px solid #6e5a38 !important;
+  color: #463823 !important;
+  border-radius: 3px !important;
+  box-shadow: 2px 2px 0 #d9c9a8;
+  font-family: var(--d-mono);
+  font-size: 0.78em;
+}
+
+.ds-obj[data-obj="papier"] :is(input, select, textarea, .invoer, .select) {
+  background: #fffdf7 !important;
+  border: 1px dashed #9b8760 !important;
+  border-radius: 2px !important;
+  box-shadow: none;
+  font-family: var(--d-mono);
+}
+
+.ds-obj[data-obj="papier"] .kaart,
+.ds-obj[data-obj="papier"] .melding {
+  border: 1.5px solid #6e5a38 !important;
+  border-radius: 3px !important;
+  box-shadow: 3px 3px 0 #e2d5bb !important;
+  background: #fffdf6 !important;
+}
+
+/* Gelakt hout */
+.ds-obj[data-obj="hout"] {
+  --obj-radius: 16px;
+  background:
+    repeating-linear-gradient(91deg, transparent 0 7px, rgb(72 40 15 / 0.08) 7px 8px, transparent 8px 15px),
+    repeating-linear-gradient(89deg, transparent 0 23px, rgb(255 220 170 / 0.09) 23px 25px),
+    linear-gradient(160deg, #c58b4f 0%, #a86a33 45%, #bd7f44 100%);
+  border: 1px solid #7c4a20;
+  box-shadow:
+    inset 0 2px 0 rgb(255 225 180 / 0.35),
+    inset 0 -3px 10px rgb(58 30 10 / 0.35),
+    0 24px 44px -30px rgb(52 29 10 / 0.65);
+}
+
+.ds-obj[data-obj="hout"] .ds-obj__vak {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 9px, rgb(73 40 14 / 0.07) 9px 10px),
+    linear-gradient(180deg, #f4e6d2 0%, #e7d3b6 100%);
+  border: 1px solid #8a5628;
+  box-shadow:
+    inset 0 3px 7px rgb(70 38 13 / 0.28),
+    inset 0 -2px 0 rgb(255 255 255 / 0.5);
+}
+
+.ds-obj[data-obj="hout"] .ds-obj__plaat {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6px, rgb(70 39 14 / 0.08) 6px 7px),
+    linear-gradient(180deg, #d9a56b, #b87b40);
+  border: 1px solid #7c4a20;
+  color: #3d2410;
+  text-shadow: 0 1px 0 rgb(255 228 190 / 0.55);
+  box-shadow: inset 0 1px 0 rgb(255 235 200 / 0.6), 0 2px 3px rgb(0 0 0 / 0.2);
+}
+
+.ds-obj[data-obj="hout"] {
+  --surface: #efe1cc;
+  --surface-lowest: #f8efe1;
+  --surface-low: #e5d2b6;
+  --surface-container: #dcc4a4;
+  --on-surface: #3a2a1a;
+  --on-surface-variant: #6e5439;
+  --outline: #9a7245;
+  --outline-variant: #cdb08d;
+  --primary: #7a4a1e;
+  --on-primary: #fff4e4;
+  --primary-container: #96602b;
+  --knop-radius: 9px;
+  --d-radius: 14px;
+}
+
+.ds-obj[data-obj="hout"] :is(.knop, button, .filterchip, .chip) {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6px, rgb(70 39 14 / 0.07) 6px 7px),
+    linear-gradient(180deg, #e0b37d, #c08b50) !important;
+  border: 1px solid #7c4a20 !important;
+  color: #3a2410 !important;
+  border-radius: 9px !important;
+  box-shadow: inset 0 1px 0 rgb(255 235 205 / 0.7), 0 3px 0 #7c4a20, 0 5px 9px rgb(60 34 12 / 0.3);
+}
+
+.ds-obj[data-obj="hout"] :is(.knop, button):active {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 4px rgb(60 34 12 / 0.35);
+}
+
+.ds-obj[data-obj="hout"] :is(input, select, textarea, .invoer, .select) {
+  background: #f7ecdc !important;
+  border: 1px solid #9a7245 !important;
+  box-shadow: inset 0 2px 4px rgb(80 48 20 / 0.2);
+}
+
+/* Geweven textiel */
+.ds-obj[data-obj="textiel"] {
+  --obj-radius: 20px;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.16) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.06) 0 2px, transparent 2px 4px),
+    linear-gradient(150deg, #7d8f7a 0%, #62765f 55%, #71856e 100%);
+  border: 1px solid #4d5d4b;
+  box-shadow:
+    inset 0 0 34px rgb(20 32 20 / 0.4),
+    0 22px 42px -30px rgb(24 38 24 / 0.65);
+}
+
+.ds-obj[data-obj="textiel"]:not(:has(.ds-obj__plaat))::after {
+  content: "";
+}
+
+.ds-obj[data-obj="textiel"] .ds-obj__vak {
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.1) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.05) 0 2px, transparent 2px 5px),
+    #f1eadb;
+  border: 2px dashed rgb(255 250 235 / 0.75);
+  outline: 1px solid rgb(40 55 40 / 0.35);
+  outline-offset: -7px;
+  box-shadow: inset 0 0 24px rgb(50 65 48 / 0.18);
+}
+
+.ds-obj[data-obj="textiel"] .ds-obj__plaat {
+  background: #f2e8d5;
+  border: 1px dashed #8b7a5c;
+  color: #4c4632;
+  box-shadow: 0 2px 4px rgb(24 38 24 / 0.25);
+  transform: rotate(0.5deg);
+}
+
+.ds-obj[data-obj="textiel"] {
+  --surface: #f1eadb;
+  --surface-lowest: #faf4e8;
+  --surface-low: #e9e1d0;
+  --surface-container: #ded5c2;
+  --on-surface: #363a2f;
+  --on-surface-variant: #626553;
+  --outline: #8b8b74;
+  --outline-variant: #cec8b6;
+  --primary: #4f6449;
+  --on-primary: #f7f3e8;
+  --primary-container: #6b8064;
+  --knop-radius: 12px;
+  --d-radius: 16px;
+}
+
+.ds-obj[data-obj="textiel"] :is(.knop, button, .filterchip, .chip) {
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.28) 0 2px, transparent 2px 4px),
+    #6c8166 !important;
+  border: 1px dashed #e9dfc9 !important;
+  color: #fbf7ec !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 0 0 3px rgb(44 58 42 / 0.25), 0 2px 4px rgb(30 42 30 / 0.3);
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.25);
+}
+
+.ds-obj[data-obj="textiel"] :is(input, select, textarea, .invoer, .select) {
+  background: #faf4e8 !important;
+  border: 1px dashed #8b8b74 !important;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6);
+}
+
+.ds-obj[data-obj="textiel"] .kaart {
+  border: 2px dashed #b9ad95 !important;
+  background: #f6efe1 !important;
+}
+
+/* Geglazuurd keramiek */
+.ds-obj[data-obj="keramiek"] {
+  --obj-radius: 10px 10px 18px 18px;
+  background:
+    radial-gradient(120% 80% at 22% 0%, rgb(255 255 255 / 0.9) 0%, transparent 42%),
+    radial-gradient(circle at 78% 72%, rgb(120 70 30 / 0.12) 0 2px, transparent 3px),
+    radial-gradient(circle at 24% 62%, rgb(120 70 30 / 0.1) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 62% 30%, rgb(120 70 30 / 0.09) 0 2px, transparent 3px),
+    linear-gradient(160deg, #4f7f86 0%, #356a72 45%, #5b8c92 100%);
+  border: 1px solid #2c585f;
+  box-shadow:
+    inset 0 3px 0 rgb(255 255 255 / 0.35),
+    inset 0 -8px 18px rgb(10 40 44 / 0.45),
+    0 24px 44px -28px rgb(16 44 48 / 0.7);
+}
+
+.ds-obj[data-obj="keramiek"] .ds-obj__vak {
+  background:
+    radial-gradient(120% 100% at 15% 0%, #ffffff 0%, transparent 45%),
+    linear-gradient(180deg, #f7f4e9 0%, #ebe6d7 100%);
+  border: 5px solid rgb(255 255 255 / 0.55);
+  box-shadow:
+    inset 0 0 0 1px rgb(44 88 95 / 0.25),
+    inset 0 6px 16px rgb(44 88 95 / 0.12),
+    0 4px 10px rgb(10 40 44 / 0.3);
+  border-radius: 6px 6px 12px 12px;
+}
+
+.ds-obj[data-obj="keramiek"] .ds-obj__plaat {
+  background: linear-gradient(180deg, #fbf8ef, #e6dfcd);
+  border: 1px solid #9db7b9;
+  color: #2c4c50;
+  box-shadow: inset 0 1px 0 #fff, 0 2px 3px rgb(16 44 48 / 0.25);
+}
+
+.ds-obj[data-obj="keramiek"] {
+  --surface: #eee9da;
+  --surface-lowest: #f9f6ec;
+  --surface-low: #e5dfcd;
+  --surface-container: #d9d2bd;
+  --on-surface: #23383b;
+  --on-surface-variant: #55686a;
+  --outline: #6f8b8e;
+  --outline-variant: #c3ceca;
+  --primary: #2f6870;
+  --on-primary: #f3fbfa;
+  --primary-container: #3f7f87;
+  --knop-radius: 8px;
+  --d-radius: 12px;
+}
+
+.ds-obj[data-obj="keramiek"] :is(.knop, button, .filterchip, .chip) {
+  background: linear-gradient(180deg, #fbfaf4 0%, #e2ddce 100%) !important;
+  border: 1px solid #8aa5a7 !important;
+  color: #27494d !important;
+  border-radius: 8px !important;
+  box-shadow:
+    inset 0 2px 0 #fff,
+    inset 0 -2px 5px rgb(44 88 95 / 0.2),
+    0 3px 6px rgb(16 44 48 / 0.22);
+}
+
+.ds-obj[data-obj="keramiek"] :is(input, select, textarea, .invoer, .select) {
+  background: #f7f4e9 !important;
+  border: 1px solid #9db7b9 !important;
+  box-shadow: inset 0 3px 7px rgb(44 88 95 / 0.16);
+}
+
+.ds-obj :is(.knop, button, input, select, textarea) {
+  transition: box-shadow 140ms ease, transform 140ms ease, background-color 140ms ease;
+}
+
+/* ---------- Kleine schermen ---------- */
+@media (max-width: 520px) {
+  .ds-lab {
+    padding-inline: 10px;
+  }
+
+  .ds-kop {
+    gap: 10px;
+  }
+
+  .ds-kop__acties {
+    width: 100%;
+  }
+
+  .ds-pil {
+    min-height: 40px;
+  }
+
+  .ds-varianten {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-kaart__vak {
+    overflow-x: auto;
+  }
+
+  .ds-kaart__vak {
+    min-height: 180px;
+    padding: 10px;
+  }
+
+  .ds-neu,
+  .ds-obj {
+    padding: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-obj[data-obj="papier"] {
+    transform: none;
+  }
+
+  .ds-obj :is(.knop, button, input, select, textarea) {
+    transition: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Het lab blijft licht: neumorfisme is een licht-donker spel. */
+  .ds-body {
+    color-scheme: light;
+  }
+}

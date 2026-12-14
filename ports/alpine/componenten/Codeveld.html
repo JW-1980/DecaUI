@@ -1,0 +1,15 @@
+<!-- Gegenereerd door ports/tools/bouw-poorten.mjs uit ports/spec/componenten/codeveld.json. -->
+<div
+  class="port-component"
+  data-deca="codeveld"
+  data-naam="Codeveld"
+  data-categorie="Formulieren en invoer"
+  x-data
+  x-init="window.DecaGedrag.initialiseer('codeveld', $el)"
+>
+  <div class="veld" style="width:100%;max-width:16rem">
+  <label class="veld__label" for="cv-code">Boekingscode</label>
+  <input class="invoer codeveld" id="cv-code" maxlength="8" placeholder="AB12CD34" autocomplete="off">
+  <div class="veld__hulp">Acht tekens, hoofdletters en cijfers.</div>
+  </div>
+</div>

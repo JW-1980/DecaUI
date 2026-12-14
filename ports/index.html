@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DecaUI-poorten — 88 componenten, 11 implementaties</title>
+<meta name="description" content="Alle 88 gestandaardiseerde DecaUI-componenten in vanille JS/CSS, React, Vue, Angular, Svelte, Solid, Preact, Lit, Alpine, jQuery en Ember. Plus 880 DeepSeek-varianten.">
+<link rel="stylesheet" href="css/deca.css">
+<link rel="stylesheet" href="css/port.css">
+<style>
+  .hub-body {
+    background:
+      radial-gradient(900px 600px at 12% -10%, #fffaf0 0%, transparent 55%),
+      radial-gradient(800px 500px at 100% 0%, #eef0ff 0%, transparent 50%),
+      var(--surface);
+  }
+  .hub-hero {
+    padding: clamp(26px, 6vw, 60px) 0 clamp(18px, 4vw, 34px);
+    border-bottom: 1px solid var(--outline-variant);
+  }
+  .hub-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 12px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--outline-variant);
+    background: var(--surface-lowest);
+    color: var(--on-surface-variant);
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hub-hero h1 {
+    margin: 0;
+    max-width: 16ch;
+    font-size: clamp(2.4rem, 9vw, 4.6rem);
+    line-height: 0.94;
+    letter-spacing: -0.05em;
+  }
+  .hub-hero h1 em { font-style: normal; color: var(--primary); }
+  .hub-lead {
+    margin: 16px 0 0;
+    max-width: 62ch;
+    color: var(--on-surface-variant);
+    font-size: clamp(0.9rem, 2.4vw, 1rem);
+    line-height: 1.6;
+  }
+  .hub-cijfers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1px;
+    margin: 26px 0 0;
+    border: 1px solid var(--outline-variant);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--outline-variant);
+    max-width: 640px;
+  }
+  .hub-cijfer {
+    padding: 14px 16px;
+    background: var(--surface-lowest);
+  }
+  .hub-cijfer b {
+    display: block;
+    font-size: clamp(1.35rem, 4vw, 1.8rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .hub-cijfer span {
+    display: block;
+    margin-top: 4px;
+    color: var(--on-surface-variant);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .hub-sectie { padding: 30px 0 0; }
+  .hub-sectie h2 {
+    margin: 0 0 4px;
+    font-size: clamp(1.2rem, 4vw, 1.55rem);
+    letter-spacing: -0.02em;
+  }
+  .hub-sectie > p {
+    margin: 0 0 16px;
+    color: var(--on-surface-variant);
+    font-size: 0.84rem;
+  }
+  .hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 12px;
+  }
+  .hub-kaart {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid var(--outline-variant);
+    border-radius: 13px;
+    background: var(--surface-lowest);
+    text-decoration: none;
+    color: var(--on-surface);
+    min-width: 0;
+    transition: border-color 140ms var(--anim-uit), transform 140ms var(--anim-uit);
+  }
+  .hub-kaart:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+  }
+  .hub-kaart__kop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hub-kaart__naam {
+    margin: 0;
+    font-size: 1rem;
+    letter-spacing: -0.015em;
+  }
+  .hub-kaart__aantal {
+    color: var(--on-surface-variant);
+    font-size: 0.68rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .hub-kaart p {
+    margin: 0;
+    color: var(--on-surface-variant);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+  .hub-kaart__voet {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .hub-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    font-size: 0.62rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--surface-low);
+    color: var(--on-surface-variant);
+    border: 1px solid var(--outline-variant);
+  }
+  .hub-badge--live {
+    background: var(--succes-vlak);
+    color: var(--succes-tekst);
+    border-color: var(--succes-rand);
+  }
+  .hub-badge--deep {
+    background: var(--info-vlak);
+    color: var(--info-tekst);
+    border-color: var(--info-rand);
+  }
+  .hub-uitleg {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .hub-stap {
+    padding: 14px;
+    border-left: 2px solid var(--primary);
+    background: var(--surface-low);
+    border-radius: 0 9px 9px 0;
+  }
+  .hub-stap b { display: block; font-size: 0.82rem; }
+  .hub-stap span { display: block; margin-top: 3px; color: var(--on-surface-variant); font-size: 0.75rem; line-height: 1.5; }
+  .hub-voet {
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid var(--outline-variant);
+    color: var(--on-surface-variant);
+    font-size: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    align-items: center;
+  }
+  .hub-voet a { color: var(--primary); }
+  .hub-code {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--surface-container);
+    font-family: var(--d-mono);
+    font-size: 0.72em;
+  }
+</style>
+</head>
+<body class="port-body hub-body">
+<div class="port-app">
+  <section class="hub-hero">
+    <p class="hub-eyebrow"><span aria-hidden="true">◆</span> DecaUI · poortenlab</p>
+    <h1>Eén bibliotheek, <em>elf keer</em> opnieuw.</h1>
+    <p class="hub-lead">
+      Alle 88 gestandaardiseerde componenten zijn opnieuw gebouwd in platte
+      JavaScript en CSS, en in tien van de meest gebruikte frontendbibliotheken.
+      Dezelfde markup, dezelfde klassen, hetzelfde gedrag — per framework in zijn
+      eigen taal. De originele showcase is niet aangeraakt.
+    </p>
+    <div class="hub-cijfers">
+      <div class="hub-cijfer"><b>88</b><span>componenten</span></div>
+      <div class="hub-cijfer"><b>11</b><span>implementaties</span></div>
+      <div class="hub-cijfer"><b>968</b><span>poortbestanden</span></div>
+      <div class="hub-cijfer"><b>880</b><span>DeepSeek-varianten</span></div>
+      <div class="hub-cijfer"><b>1056</b><span>reviewcellen</span></div>
+    </div>
+  </section>
+
+  <section class="hub-sectie">
+    <h2>Begin hier</h2>
+    <p>De vanille-poort is de referentie; het DeepSeek-lab toont de varianten.</p>
+    <div class="hub-grid">
+      <a class="hub-kaart" href="vanille/index.html">
+        <div class="hub-kaart__kop"><h3 class="hub-kaart__naam">Vanille JS &amp; CSS</h3><span class="hub-kaart__aantal">88</span></div>
+        <p>De referentiepoort: één bestand per component, geen framework, een doorzoekbare galerij met code en herstartknop.</p>
+        <div class="hub-kaart__voet"><span class="hub-badge hub-badge--live">Live demo</span><span class="hub-badge">0 dependencies</span></div>
+      </a>
+      <a class="hub-kaart" href="deepseek/index.html">
+        <div class="hub-kaart__kop"><h3 class="hub-kaart__naam">DeepSeek-variantenlab</h3><span class="hub-kaart__aantal">880</span></div>
+        <p>Vijf Sun-Neumorphism-behandelingen en vijf echte voorwerpen per component. Kies een component en wissel van familie.</p>
+        <div class="hub-kaart__voet"><span class="hub-badge hub-badge--live">Live demo</span><span class="hub-badge hub-badge--deep">Nieuw</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="hub-sectie">
+    <h2>Tien frameworks</h2>
+    <p>Bron-poorten met dezelfde componenten; React, Lit, Alpine en jQuery hebben daarnaast een werkende demopagina.</p>
+    <div class="hub-grid">
+      <a class="hub-kaart" href="react/demo/index.html">
+        <div class="hub-kaart__kop"><h3 class="hub-kaart__naam">React</h3><span class="hub-kaart__aantal">88</span></div>
+        <p>Functiecomponenten met hooks en een StrictMode-guard. Inclusief gebundelde demo.</p>
+        <div class="hub-kaart__voet"><span class="hub-badge hub-badge--live">Live demo</span><span class="hub-badge">JSX</span></div>
+      </a>
+      <a class="hub-kaart" href="vue/README.md">
+        <div class="hub-kaart__kop"><h3 class="hub-kaart__naam">Vue 3</h3><span class="hub-kaart__aantal">88</span></div>
+        <p>Single-file components met <span class="hub-code">&lt;script setup&gt;</span>, <span class="hub-code">defineProps</span> en levenscyclus-hooks.</p>
+        <div class="hub-kaart__voet"><span class="hub-badge">SFC</span></div>
+      </a>
+      <a class="hub-kaart" href="angular/README.md">
+        <div class="hub-kaart__kop"><h3 class="hub-kaart__naam">Angular</h3><span class="hub-kaart__aantal">88</span></div>
+        <p>Standalone components met inline template, <span class="hub-code">@Input</span> en <span class="hub-code">ViewEncapsulation.None</span>.</p>
+        <div class="hub-kaart__voet"><span class="hub-badge">TS</span></div>
+      </a>
+      <a class="hub-kaart" href="svelte/README.md">
+        <div class="hub-kaart__kop"><h3 class="hub-kaart__naam">Svelte 5</h3><span class="hub-kaart__aantal">88</span></div>
+        <p>Runes met <span class="hub-code">$props()</span>, <span class="hub-code">onMount</span> en een module-context voor metadata.</p>
+        <div class="hub-kaart__voet"><span class="hub-badge">Runes</span></div>
+      </a>
+      <a class="hub-kaart" href="solid/README.md">
+        <div class="hub-kaart__kop"><h3 class="hub-kaart__naam">SolidJS</h3><span class="hub-kaart__aantal">88</span></div>
+        <p>Fijne reactiviteit met <span class="hub-code">splitProps</span>, <span class="hub-code">onMount</span> en native JSX.</p>
+        <div class="hub-kaart__voet"><span class="hub-badge">JSX</span></div>
+      </a>
+      <a class="hub-kaart" href="preact/README.md">
+        <div class="hub-kaart__kop"><h3 class="hub-kaart__naam">Preact</h3><span class="hub-kaart__aantal">88</span></div>
+        <p>Dezelfde hooks-aanpak als React, met <span class="hub-code">preact/hooks</span> en een kleine runtime.</p>
+        <div class="hub-kaart__voet"><span class="hub-badge">3 kB</span></div>
+      </a>
+      <a class="hub-kaart" href="lit/demo/index.html">
+        <div class="hub-kaart__kop"><h3 class="hub-kaart__naam">Lit</h3><span class="hub-kaart__aantal">88</span></div>
+        <p>LitElement met licht DOM zodat de gedeelde stylesheet blijft werken. Inclusief gebundelde demo.</p>
+        <div class="hub-kaart__voet"><span class="hub-badge hub-badge--live">Live demo</span><span class="hub-badge">Web components</span></div>
+      </a>
+      <a class="hub-kaart" href="alpine/index.html">
+        <div class="hub-kaart__kop"><h3 class="hub-kaart__naam">Alpine.js</h3><span class="hub-kaart__aantal">88</span></div>
+        <p>HTML-fragmenten met <span class="hub-code">x-data</span> en <span class="hub-code">x-init</span>; geen buildstap nodig.</p>
+        <div class="hub-kaart__voet"><span class="hub-badge hub-badge--live">Live demo</span><span class="hub-badge">HTML</span></div>
+      </a>
+      <a class="hub-kaart" href="jquery/index.html">
+        <div class="hub-kaart__kop"><h3 class="hub-kaart__naam">jQuery</h3><span class="hub-kaart__aantal">88</span></div>
+        <p>Eén plug-in per component (<span class="hub-code">.decaKnop()</span>) met een gedeelde bundel.</p>
+        <div class="hub-kaart__voet"><span class="hub-badge hub-badge--live">Live demo</span><span class="hub-badge">Plug-in</span></div>
+      </a>
+      <a class="hub-kaart" href="ember/README.md">
+        <div class="hub-kaart__kop"><h3 class="hub-kaart__naam">Ember Octane</h3><span class="hub-kaart__aantal">88</span></div>
+        <p>Glimmer-components in <span class="hub-code">.gjs</span> met een eigen <span class="hub-code">ember-modifier</span> voor de levenscyclus.</p>
+        <div class="hub-kaart__voet"><span class="hub-badge">Glimmer</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="hub-sectie">
+    <h2>Hoe het gemaakt is</h2>
+    <p>Eén canonieke spec, drie generatoren, elf doelen. Geen handwerk dat uit elkaar kan lopen.</p>
+    <div class="hub-uitleg">
+      <div class="hub-stap"><b>1. Spec</b><span>De 88 demo's uit de showcase worden uitgelezen tot markup, gedrag en metadata. De showcase blijft alleen-lezen.</span></div>
+      <div class="hub-stap"><b>2. Generatoren</b><span>Vanille, tien frameworks en DeepSeek krijgen elk hun eigen generator. De HTML wordt per framework omgezet (JSX, SFC, template, plug-in).</span></div>
+      <div class="hub-stap"><b>3. Controle</b><span>880 bestanden parsen met echte compilers; 1056 reviewcellen worden automatisch gecontroleerd en daarna door reviewagents beoordeeld.</span></div>
+    </div>
+  </section>
+
+  <footer class="hub-voet">
+    <span>Bron ongewijzigd: <a href="spec/bron-hashes.json">225 SHA-256-hashes</a></span>
+    <a href="README.md">Leesmij</a>
+    <a href="BUGS.md">Gevonden bugs</a>
+    <a href="review/matrix.md">Reviewmatrix</a>
+    <a href="spec/index.json">Spec</a>
+  </footer>
+</div>
+</body>
+</html>

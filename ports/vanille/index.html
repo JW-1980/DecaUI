@@ -1,0 +1,1913 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanille JS/CSS — DecaUI-poorten</title>
+<meta name="description" content="Alle 88 gestandaardiseerde DecaUI-componenten in platte JavaScript en CSS, met live demonstratie en bron.">
+<link rel="stylesheet" href="../css/deca.css">
+<link rel="stylesheet" href="../css/port.css">
+</head>
+<body class="port-body">
+<div class="port-app">
+  <header class="port-kop">
+    <div>
+      <a class="port-kop__merk" href="../index.html"><span aria-hidden="true">◆</span>DecaUI-poorten</a>
+      <h1 class="port-kop__titel">Vanille JS &amp; CSS</h1>
+      <p class="port-kop__onder">
+        Alle 88 gestandaardiseerde componenten, één bestand per component.
+        Dezelfde markup, dezelfde klassen, dezelfde bediening als de showcase.
+      </p>
+    </div>
+    <div class="port-kop__acties">
+      <a class="port-knop" href="../deepseek/index.html">DeepSeek-varianten</a>
+      <button class="port-thema" type="button" data-thema>Donker</button>
+    </div>
+  </header>
+
+  <div class="port-balk">
+    <label class="port-alleen" for="port-zoek">Zoeken</label>
+    <input class="port-zoek" id="port-zoek" type="search" placeholder="Zoek op naam, categorie of beschrijving…" autocomplete="off">
+    <div class="port-chips" role="group" aria-label="Filter op categorie">
+      <button class="port-chip" type="button" data-cat="" aria-pressed="true">Alles</button>
+      <button class="port-chip" type="button" data-cat="Weergave van getallen" aria-pressed="false">Weergave van getallen</button>
+      <button class="port-chip" type="button" data-cat="Vensters en context" aria-pressed="false">Vensters en context</button>
+      <button class="port-chip" type="button" data-cat="Formulieren en invoer" aria-pressed="false">Formulieren en invoer</button>
+      <button class="port-chip" type="button" data-cat="Formulier- en weergavebouwstenen" aria-pressed="false">Formulier- en weergavebouwstenen</button>
+      <button class="port-chip" type="button" data-cat="Meerstapsformulieren" aria-pressed="false">Meerstapsformulieren</button>
+      <button class="port-chip" type="button" data-cat="AI en begeleiding" aria-pressed="false">AI en begeleiding</button>
+      <button class="port-chip" type="button" data-cat="Statusbalkonderdelen" aria-pressed="false">Statusbalkonderdelen</button>
+      <button class="port-chip" type="button" data-cat="Documenten en rapporten" aria-pressed="false">Documenten en rapporten</button>
+      <button class="port-chip" type="button" data-cat="Register van handelingen: revisie, ongedaan maken en terugdraaien" aria-pressed="false">Register van handelingen: revisie, ongedaan maken en terugdraaien</button>
+      <button class="port-chip" type="button" data-cat="Lijsten, tabellen en paginering" aria-pressed="false">Lijsten, tabellen en paginering</button>
+      <button class="port-chip" type="button" data-cat="Basisbediening" aria-pressed="false">Basisbediening</button>
+      <button class="port-chip" type="button" data-cat="Visualisatie en indeling" aria-pressed="false">Visualisatie en indeling</button>
+      <button class="port-chip" type="button" data-cat="Status, meldingen en toestanden" aria-pressed="false">Status, meldingen en toestanden</button>
+      <button class="port-chip" type="button" data-cat="Revisiehistorie" aria-pressed="false">Revisiehistorie</button>
+    </div>
+    <span class="port-telling" data-telling aria-live="polite"></span>
+  </div>
+
+  <main class="port-grid" id="port-grid">
+        <article class="port-kaart" data-component="aantal" data-cat="Weergave van getallen" data-zoek="aantal weergave van getallen aantal in nl-notatie met duizendtallen; rondt nooit af.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Aantal</h2>
+          <p class="port-kaart__categorie">Weergave van getallen</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Aantal in NL-notatie met duizendtallen; rondt nooit af.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="aantal"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="aantal" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="aantal">Opnieuw</button>
+        <span class="port-telling">Immersief: Plus één</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="aantal"></pre>
+    </article>
+    <article class="port-kaart" data-component="actiedialoog" data-cat="Vensters en context" data-zoek="actiedialoog vensters en context dialoog voor één handeling (bevestigen of bewaren) op dialoog: annuleren en een primaire of gevaar-knop; tijdens bezig knoppen uit en niet te sluiten; fout als melding (kritiek, of aandacht bij een weigering). een promise uit onbevestig laat de dialoog zelf bezig en fout beheren (component-standaard-1, 30-11-2026). tests: packages/ui/src/componenten/actiedialoog.test.tsx.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Actiedialoog</h2>
+          <p class="port-kaart__categorie">Vensters en context</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Dialoog voor één handeling (bevestigen of bewaren) op Dialoog: Annuleren en een primaire of gevaar-knop; tijdens bezig knoppen uit en niet te sluiten; fout als Melding (kritiek, of aandacht bij een weigering). Een promise uit onBevestig laat de dialoog zelf bezig en fout beheren (COMPONENT-STANDAARD-1, 30-11-2026). Tests: packages/ui/src/componenten/Actiedialoog.test.tsx.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="actiedialoog"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="actiedialoog" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="actiedialoog">Opnieuw</button>
+        <span class="port-telling">Immersief: Venster uit zijn knop</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="actiedialoog"></pre>
+    </article>
+    <article class="port-kaart" data-component="adresveld" data-cat="Formulieren en invoer" data-zoek="adresveld formulieren en invoer samengestelde invoer voor een nederlands adres: postcode, huisnummer, toevoeging, straat en plaats. geen eigen postcodevalidatie en geen buitenlandse adreslogica; fouten per deel of voor de groep.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Adresveld</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Samengestelde invoer voor een Nederlands adres: postcode, huisnummer, toevoeging, straat en plaats. Geen eigen postcodevalidatie en geen buitenlandse adreslogica; fouten per deel of voor de groep.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="adresveld"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="adresveld" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="adresveld">Opnieuw</button>
+        <span class="port-telling">Immersief: Live envelopvoorbeeld</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="adresveld"></pre>
+    </article>
+    <article class="port-kaart" data-component="afbeelding" data-cat="Formulier- en weergavebouwstenen" data-zoek="afbeelding formulier- en weergavebouwstenen vast kader met verhouding en object-fit; verplichte alt of expliciet decoratief; terugval met opnieuw proberen; met bijschrift een figure.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Afbeelding</h2>
+          <p class="port-kaart__categorie">Formulier- en weergavebouwstenen</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Vast kader met verhouding en object-fit; verplichte alt of expliciet decoratief; terugval met Opnieuw proberen; met bijschrift een figure.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="afbeelding"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="afbeelding" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="afbeelding">Opnieuw</button>
+        <span class="port-telling">Immersief: Terugval met herstel</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="afbeelding"></pre>
+    </article>
+    <article class="port-kaart" data-component="aftelling" data-cat="Meerstapsformulieren" data-zoek="aftelling meerstapsformulieren telt zelf af tot een eindtijd: nog mm:ss geldig met een aflopende balk (voortgangsbalk). rekent op de klok, stopt na verlopen en bij verwijderen, roept onverlopen één keer aan en meldt zich bij een schermlezer alleen bij nog één minuut en bij verlopen (aria-live=&quot;polite&quot;).">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Aftelling</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Telt zelf af tot een eindtijd: Nog mm:ss geldig met een aflopende balk (Voortgangsbalk). Rekent op de klok, stopt na verlopen en bij verwijderen, roept onVerlopen één keer aan en meldt zich bij een schermlezer alleen bij nog één minuut en bij verlopen (aria-live="polite").</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="aftelling"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="aftelling" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="aftelling">Opnieuw</button>
+        <span class="port-telling">Immersief: Laatste minuut in aandacht</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="aftelling"></pre>
+    </article>
+    <article class="port-kaart" data-component="ai-knoppen" data-cat="AI en begeleiding" data-zoek="aiknop ai en begeleiding algemene ai-knop met popover, reden en lokale terugval.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">AiKnop</h2>
+          <p class="port-kaart__categorie">AI en begeleiding</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Algemene AI-knop met popover, reden en lokale terugval.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="ai-knoppen"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="ai-knoppen" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="ai-knoppen">Opnieuw</button>
+        <span class="port-telling">Immersief: Glinsterend pictogram</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="ai-knoppen"></pre>
+    </article>
+    <article class="port-kaart" data-component="ai-statusitem" data-cat="Statusbalkonderdelen" data-zoek="aistatusitem statusbalkonderdelen de ai-samenvatting als koppeling en de voortgangschip met vulling tijdens het installeren (vullende chip).">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">AiStatusitem</h2>
+          <p class="port-kaart__categorie">Statusbalkonderdelen</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">De AI-samenvatting als koppeling en de voortgangschip met vulling tijdens het installeren (Vullende chip).</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="ai-statusitem"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="ai-statusitem" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="ai-statusitem">Opnieuw</button>
+        <span class="port-telling">Immersief: Vullende chip</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="ai-statusitem"></pre>
+    </article>
+    <article class="port-kaart" data-component="bannerkaart" data-cat="AI en begeleiding" data-zoek="bannerkaart ai en begeleiding advertentiekaart met plaatshouderbeeld, actie en uitleg.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">BannerKaart</h2>
+          <p class="port-kaart__categorie">AI en begeleiding</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Advertentiekaart met plaatshouderbeeld, actie en uitleg.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="bannerkaart"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="bannerkaart" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="bannerkaart">Opnieuw</button>
+        <span class="port-telling">Immersief: Uitleg die openvouwt</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="bannerkaart"></pre>
+    </article>
+    <article class="port-kaart" data-component="bedrag" data-cat="Weergave van getallen" data-zoek="bedrag weergave van getallen exacte bedragweergave die nooit afbreekt; eur of vreemde valuta, drie typografieën.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Bedrag</h2>
+          <p class="port-kaart__categorie">Weergave van getallen</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Exacte bedragweergave die nooit afbreekt; EUR of vreemde valuta, drie typografieën.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="bedrag"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="bedrag" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="bedrag">Opnieuw</button>
+        <span class="port-telling">Immersief: Oplichten bij wijziging</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="bedrag"></pre>
+    </article>
+    <article class="port-kaart" data-component="bedragveld" data-cat="Formulieren en invoer" data-zoek="bedragveld formulieren en invoer bedrag in nl-notatie met niet-bewerkbaar €; normaliseert een ondubbelzinnige punt bij blur.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Bedragveld</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Bedrag in NL-notatie met niet-bewerkbaar €; normaliseert een ondubbelzinnige punt bij blur.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="bedragveld"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="bedragveld" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="bedragveld">Opnieuw</button>
+        <span class="port-telling">Immersief: Duizendtallen tijdens typen</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="bedragveld"></pre>
+    </article>
+    <article class="port-kaart" data-component="bestandskiezer" data-cat="Formulieren en invoer" data-zoek="bestandskiezer formulieren en invoer een knop die een verborgen bestandsveld opent (component-standaard-1, 30-11-2026): alleen de knop is focusbaar, het veld zit buiten de tabvolgorde en wordt na elke keuze geleegd, zodat hetzelfde bestand opnieuw gekozen kan worden. alle knop-props gelden. controle op type en grootte blijft bij de aanroeper; sleepgebied en lijst met gekozen bestanden zijn nog kandidaat.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Bestandskiezer</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Een Knop die een verborgen bestandsveld opent (COMPONENT-STANDAARD-1, 30-11-2026): alleen de knop is focusbaar, het veld zit buiten de tabvolgorde en wordt na elke keuze geleegd, zodat hetzelfde bestand opnieuw gekozen kan worden. Alle Knop-props gelden. Controle op type en grootte blijft bij de aanroeper; sleepgebied en lijst met gekozen bestanden zijn nog kandidaat.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="bestandskiezer"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="bestandskiezer" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="bestandskiezer">Opnieuw</button>
+        <span class="port-telling">Immersief: Voortgangsring om het bestandsicoon</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="bestandskiezer"></pre>
+    </article>
+    <article class="port-kaart" data-component="bewaarstatus" data-cat="Statusbalkonderdelen" data-zoek="bewaarstatus statusbalkonderdelen automatisch bewaren met de lade bewaargeschiedenis; alleen een mislukte opslag is een live-regio.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Bewaarstatus</h2>
+          <p class="port-kaart__categorie">Statusbalkonderdelen</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Automatisch bewaren met de lade Bewaargeschiedenis; alleen een mislukte opslag is een live-regio.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="bewaarstatus"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="bewaarstatus" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="bewaarstatus">Opnieuw</button>
+        <span class="port-telling">Immersief: Stand vloeit over</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="bewaarstatus"></pre>
+    </article>
+    <article class="port-kaart" data-component="briefdocument" data-cat="Documenten en rapporten" data-zoek="briefdocument documenten en rapporten brief of memo met afzender, geadresseerde, datum en body.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">BriefDocument</h2>
+          <p class="port-kaart__categorie">Documenten en rapporten</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Brief of memo met afzender, geadresseerde, datum en body.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="briefdocument"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="briefdocument" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="briefdocument">Opnieuw</button>
+        <span class="port-telling">Immersief: Verzenden vraagt bevestiging</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="briefdocument"></pre>
+    </article>
+    <article class="port-kaart" data-component="bronfilter" data-cat="Register van handelingen: revisie, ongedaan maken en terugdraaien" data-zoek="bronfilter register van handelingen: revisie, ongedaan maken en terugdraaien tabs (pil) per bron met teller, boven het register (standaard markering glijdt naar de bron).">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Bronfilter</h2>
+          <p class="port-kaart__categorie">Register van handelingen: revisie, ongedaan maken en terugdraaien</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Tabs (pil) per bron met teller, boven het register (standaard Markering glijdt naar de bron).</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="bronfilter"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="bronfilter" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="bronfilter">Opnieuw</button>
+        <span class="port-telling">Immersief: Markering glijdt naar de bron</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="bronfilter"></pre>
+    </article>
+    <article class="port-kaart" data-component="codeblok" data-cat="Meerstapsformulieren" data-zoek="codeblok meerstapsformulieren één code in vaste-breedteletter met een kopieerknop, voor een waarde die de gebruiker moet bewaren of overtikken (herstelcode). selecteerbaar met één klik; kopieert altijd de exacte code; meldt eerlijk gekopieerd of kopiëren mislukt in de knop en via een statusregio. toont en kopieert alleen.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Codeblok</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Één code in vaste-breedteletter met een kopieerknop, voor een waarde die de gebruiker moet bewaren of overtikken (herstelcode). Selecteerbaar met één klik; kopieert altijd de exacte code; meldt eerlijk Gekopieerd of Kopiëren mislukt in de knop en via een statusregio. Toont en kopieert alleen.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="codeblok"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="codeblok" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="codeblok">Opnieuw</button>
+        <span class="port-telling">Immersief: Rustig met focusrand</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="codeblok"></pre>
+    </article>
+    <article class="port-kaart" data-component="codeveld" data-cat="Formulieren en invoer" data-zoek="codeveld formulieren en invoer invoer voor een code (tweede factor, verse code, herstelsleutel). standaard één cijferveld met cijfertoetsenbord en one-time-code; met tekenset=&quot;crockford&quot; cijfers en letters (hoofdletterongevoelig; o telt als 0 en i en l als 1 zoals crockford-base32 en de lezer van de herstelsleutel, u valt weg, 01-12-2026); met tekenset=&quot;koppelcode&quot; de uitnodigingscode: a–z zonder i en o en 2–9, in groepen={{ aantal: 3, grootte: 4 }} (ontwerp-cijferveld-b); met tekenset=&quot;hex&quot; cijfers en a–f (hoofdletterongevoelig, 02-12-2026, voor de werkomgevingscode in 16 groepen van 4, vier per regel); met groepen een rooster van vakjes per groep met een controlegroep (hele code plakken verdeelt hem, een vol vakje geeft de focus door, backspace gaat terug). de foutstand van de groepen is alleen rode rand en aria-invalid, zonder eigen tekst.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Codeveld</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Invoer voor een code (tweede factor, verse code, herstelsleutel). Standaard één cijferveld met cijfertoetsenbord en one-time-code; met tekenset="crockford" cijfers en letters (hoofdletterongevoelig; O telt als 0 en I en L als 1 zoals Crockford-base32 en de lezer van de herstelsleutel, U valt weg, 01-12-2026); met tekenset="koppelcode" de uitnodigingscode: A–Z zonder I en O en 2–9, in groepen={{ aantal: 3, grootte: 4 }} (ONTWERP-CIJFERVELD-B); met tekenset="hex" cijfers en A–F (hoofdletterongevoelig, 02-12-2026, voor de werkomgevingscode in 16 groepen van 4, vier per regel); met groepen een rooster van vakjes per groep met een controlegroep (hele code plakken verdeelt hem, een vol vakje geeft de focus door, Backspace gaat terug). De foutstand van de groepen is alleen rode rand en aria-invalid, zonder eigen tekst.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="codeveld"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="codeveld" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="codeveld">Opnieuw</button>
+        <span class="port-telling">Immersief: Controle met status</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="codeveld"></pre>
+    </article>
+    <article class="port-kaart" data-component="datatabel" data-cat="Lijsten, tabellen en paginering" data-zoek="datatabel lijsten, tabellen en paginering volledig geconfigureerde rapporttabel: kolomkeuze, sorteren, filters, paginering, zebra.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">DataTabel</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Volledig geconfigureerde rapporttabel: kolomkeuze, sorteren, filters, paginering, zebra.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="datatabel"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="datatabel" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="datatabel">Opnieuw</button>
+        <span class="port-telling">Immersief: Selectie met lopende som</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="datatabel"></pre>
+    </article>
+    <article class="port-kaart" data-component="datumbereik" data-cat="Formulieren en invoer" data-zoek="datumbereik formulieren en invoer twee vrije datums (van en tot en met) met één controle dat de einddatum niet vóór de begindatum ligt; de fout staat bij het tweede veld. voorinstellingen komen als volledige { van, tot }-paren van de aanroeper.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Datumbereik</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Twee vrije datums (van en tot en met) met één controle dat de einddatum niet vóór de begindatum ligt; de fout staat bij het tweede veld. Voorinstellingen komen als volledige { van, tot }-paren van de aanroeper.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="datumbereik"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="datumbereik" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="datumbereik">Opnieuw</button>
+        <span class="port-telling">Immersief: Dagenteller met periode in woorden</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="datumbereik"></pre>
+    </article>
+    <article class="port-kaart" data-component="datumveld" data-cat="Formulieren en invoer" data-zoek="datumveld formulieren en invoer datum in dd-mm-jjjj met masker, controle bij verlaten en (besluit keuze-1-c8) een kalenderknop die een datumkiezer-dialoog opent; escape en annuleren sluiten zonder wijziging.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Datumveld</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Datum in dd-mm-jjjj met masker, controle bij verlaten en (besluit KEUZE-1-C8) een kalenderknop die een datumkiezer-dialoog opent; Escape en Annuleren sluiten zonder wijziging.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="datumveld"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="datumveld" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="datumveld">Opnieuw</button>
+        <span class="port-telling">Immersief: Lezing in gewone taal</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="datumveld"></pre>
+    </article>
+    <article class="port-kaart" data-component="dialoog" data-cat="Vensters en context" data-zoek="dialoog vensters en context modaal venster op radix met focusval, esc en focusherstel; variant kiest venster, zijpaneel of de lade die van onderen omhoog schuift.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Dialoog</h2>
+          <p class="port-kaart__categorie">Vensters en context</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Modaal venster op Radix met focusval, Esc en focusherstel; variant kiest venster, zijpaneel of de lade die van onderen omhoog schuift.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="dialoog"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="dialoog" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="dialoog">Opnieuw</button>
+        <span class="port-telling">Immersief: Schalen vanuit de knop</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="dialoog"></pre>
+    </article>
+    <article class="port-kaart" data-component="documentviewer" data-cat="Documenten en rapporten" data-zoek="documentviewer documenten en rapporten toont een afbeelding of pdf met uitzoomen, percentage, inzoomen en draaien (knop alleenicoon; toetsen + - 0 r in het documentvlak), laden en fout, en optioneel markeringen (vervolg-30-11-2). gebruikt voor het scanbeeld in inkoopscanpagina. markeringen: { x, y, breedte, hoogte, soort: 'gevonden' | 'hulp', label }[] in relatieve coördinaten 0–1 van de pagina (oorsprong linksboven), begrensd tot de pagina, schalen mee met zoom en draaien; zonder prop niets. de posities komen van de ocr (woordposities), nooit van een taalmodel; de viewer rekent en leest niets.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Documentviewer</h2>
+          <p class="port-kaart__categorie">Documenten en rapporten</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Toont een afbeelding of pdf met uitzoomen, percentage, inzoomen en draaien (Knop alleenIcoon; toetsen + - 0 r in het documentvlak), laden en fout, en optioneel markeringen (VERVOLG-30-11-2). Gebruikt voor het scanbeeld in InkoopScanPagina. markeringen: { x, y, breedte, hoogte, soort: 'gevonden' | 'hulp', label }[] in relatieve coördinaten 0–1 van de pagina (oorsprong linksboven), begrensd tot de pagina, schalen mee met zoom en draaien; zonder prop niets. De posities komen van de OCR (woordposities), nooit van een taalmodel; de viewer rekent en leest niets.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="documentviewer"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="documentviewer" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="documentviewer">Opnieuw</button>
+        <span class="port-telling">Immersief: Herkomst van de velden</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="documentviewer"></pre>
+    </article>
+    <article class="port-kaart" data-component="formuliervoet" data-cat="Basisbediening" data-zoek="formuliervoet basisbediening vaste actiebalk: links secundair, rechts primair.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">FormulierVoet</h2>
+          <p class="port-kaart__categorie">Basisbediening</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Vaste actiebalk: links secundair, rechts primair.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="formuliervoet"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="formuliervoet" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="formuliervoet">Opnieuw</button>
+        <span class="port-telling">Immersief: Opslaan wordt bevestiging</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="formuliervoet"></pre>
+    </article>
+    <article class="port-kaart" data-component="formulierwerkvlak" data-cat="Basisbediening" data-zoek="formulierwerkvlak / formuliersectie basisbediening werkvlak van een gewoon invoerformulier (geen wizard, geen venster): wit vlak met rand, accentbalk links, getinte kopband met icoontegel, secties in twee kolommen en een vaste actiebalk. de sectie met focus krijgt een lichte tint.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Formulierwerkvlak / FormulierSectie</h2>
+          <p class="port-kaart__categorie">Basisbediening</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Werkvlak van een gewoon invoerformulier (geen wizard, geen venster): wit vlak met rand, accentbalk links, getinte kopband met icoontegel, secties in twee kolommen en een vaste actiebalk. De sectie met focus krijgt een lichte tint.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="formulierwerkvlak"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="formulierwerkvlak" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="formulierwerkvlak">Opnieuw</button>
+        <span class="port-telling">Immersief: Sectie met focus tint zacht</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="formulierwerkvlak"></pre>
+    </article>
+    <article class="port-kaart" data-component="gegevenslijst" data-cat="Lijsten, tabellen en paginering" data-zoek="gegevenslijst lijsten, tabellen en paginering sleutel-waardelijst met echte dl/dt/dd; per regel optioneel een statuslabel en een actie; lege waarde als streepje met spraaktekst (vervolg-30-11-2). gebruikt in wat de app las (web en mobiel).">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Gegevenslijst</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Sleutel-waardelijst met echte dl/dt/dd; per regel optioneel een Statuslabel en een actie; lege waarde als streepje met spraaktekst (VERVOLG-30-11-2). Gebruikt in Wat de app las (web en mobiel).</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="gegevenslijst"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="gegevenslijst" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="gegevenslijst">Opnieuw</button>
+        <span class="port-telling">Immersief: Meer tonen</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="gegevenslijst"></pre>
+    </article>
+    <article class="port-kaart" data-component="getalveld" data-cat="Formulieren en invoer" data-zoek="getalveld formulieren en invoer getal zonder valuta, met dezelfde normalisatie; voor percentages, aantallen, uren en koersen.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Getalveld</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Getal zonder valuta, met dezelfde normalisatie; voor percentages, aantallen, uren en koersen.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="getalveld"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="getalveld" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="getalveld">Opnieuw</button>
+        <span class="port-telling">Immersief: Pijltoetsen met tik</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="getalveld"></pre>
+    </article>
+    <article class="port-kaart" data-component="grafiek" data-cat="Visualisatie en indeling" data-zoek="grafiek visualisatie en indeling staaf-, lijn-, taart- of metergrafiek met tekstalternatief.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Grafiek</h2>
+          <p class="port-kaart__categorie">Visualisatie en indeling</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Staaf-, lijn-, taart- of metergrafiek met tekstalternatief.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="grafiek"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="grafiek" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="grafiek">Opnieuw</button>
+        <span class="port-telling">Immersief: Groeiende staven</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="grafiek"></pre>
+    </article>
+    <article class="port-kaart" data-component="handelingregel" data-cat="Register van handelingen: revisie, ongedaan maken en terugdraaien" data-zoek="handelingregel register van handelingen: revisie, ongedaan maken en terugdraaien eén handeling: bron, wat, wanneer, status, terugdraaiklasse, hangt af van, ongedaan maken/compenseren/opnieuw doen; op een grens geen knop maar de route; revisie-diff via revisiehistorie (standaard regel die openklapt, accent compensatie schuift onder de handeling).">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Handelingregel</h2>
+          <p class="port-kaart__categorie">Register van handelingen: revisie, ongedaan maken en terugdraaien</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Eén handeling: bron, wat, wanneer, status, terugdraaiklasse, hangt af van, Ongedaan maken/Compenseren/Opnieuw doen; op een grens geen knop maar de route; revisie-diff via Revisiehistorie (standaard Regel die openklapt, accent Compensatie schuift onder de handeling).</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="handelingregel"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="handelingregel" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="handelingregel">Opnieuw</button>
+        <span class="port-telling">Immersief: Regel die openklapt</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="handelingregel"></pre>
+    </article>
+    <article class="port-kaart" data-component="herkomstlabel" data-cat="Register van handelingen: revisie, ongedaan maken en terugdraaien" data-zoek="herkomstlabel register van handelingen: revisie, ongedaan maken en terugdraaien de bron van een handeling met vast pictogram; ai, mcp-server en mcp-client met gestippelde paarse rand; klapt de herkomst uit (standaard herkomst die uitklapt).">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Herkomstlabel</h2>
+          <p class="port-kaart__categorie">Register van handelingen: revisie, ongedaan maken en terugdraaien</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">De bron van een handeling met vast pictogram; AI, MCP-server en MCP-client met gestippelde paarse rand; klapt de herkomst uit (standaard Herkomst die uitklapt).</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="herkomstlabel"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="herkomstlabel" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="herkomstlabel">Opnieuw</button>
+        <span class="port-telling">Immersief: Herkomst die uitklapt</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="herkomstlabel"></pre>
+    </article>
+    <article class="port-kaart" data-component="herstelsleutel" data-cat="Meerstapsformulieren" data-zoek="herstelsleutelblok meerstapsformulieren de herstelsleutel van een werkomgeving op het herstelblad: acht genummerde groepen van vier tekens en een gemarkeerde controlegroep, drie per regel (vingerafdruk-1j). toont alleen; met herstelsleutelgroepen. gebruikt in het venster herstelblad bewaren van apparaten en versleuteling.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">HerstelsleutelBlok</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">De herstelsleutel van een werkomgeving op het herstelblad: acht genummerde groepen van vier tekens en een gemarkeerde controlegroep, drie per regel (VINGERAFDRUK-1j). Toont alleen; met herstelsleutelGroepen. Gebruikt in het venster Herstelblad bewaren van Apparaten en versleuteling.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="herstelsleutel"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="herstelsleutel" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="herstelsleutel">Opnieuw</button>
+        <span class="port-telling">Immersief: Rustig met focusrand</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="herstelsleutel"></pre>
+    </article>
+    <article class="port-kaart" data-component="hulp" data-cat="Vensters en context" data-zoek="hulppaneel vensters en context niet-modaal zijpaneel met korte uitleg en uitklapbare lange uitleg; onderaan versie en status van de tekst, hoogstens drie gerelateerde pagina's en was deze uitleg nuttig? (hulp-8).">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">HulpPaneel</h2>
+          <p class="port-kaart__categorie">Vensters en context</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Niet-modaal zijpaneel met korte uitleg en uitklapbare lange uitleg; onderaan versie en status van de tekst, hoogstens drie gerelateerde pagina's en Was deze uitleg nuttig? (HULP-8).</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="hulp"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="hulp" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="hulp">Opnieuw</button>
+        <span class="port-telling">Immersief: Paneel dat inschuift</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="hulp"></pre>
+    </article>
+    <article class="port-kaart" data-component="hulpknop" data-cat="Vensters en context" data-zoek="hulpknop vensters en context het standaard help-icoon met label; opent het hulppaneel en geeft de focus terug. zonder hulpid kiest de app de uitleg van de huidige route uit de gebruikershandleiding.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">HulpKnop</h2>
+          <p class="port-kaart__categorie">Vensters en context</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Het standaard help-icoon met label; opent het hulppaneel en geeft de focus terug. Zonder hulpId kiest de app de uitleg van de huidige route uit de gebruikershandleiding.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="hulpknop"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="hulpknop" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="hulpknop">Opnieuw</button>
+        <span class="port-telling">Immersief: Vraagteken wordt sluitkruis</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="hulpknop"></pre>
+    </article>
+    <article class="port-kaart" data-component="ibanveld" data-cat="Formulieren en invoer" data-zoek="ibanveld / ibanweergave formulieren en invoer iban-invoer die spaties en kleine letters toestaat en bij het verlaten in groepen van vier zet; het veld toont zelf geen fout, de aanroeper geeft ibanfout(waarde) als fout (nederlandse tekst per reden uit iban_foutteksten, of eigen teksten). alleen een voorcontrole: de kern controleert opnieuw. ibanweergave toont een iban in groepen die niet afbreken (component-standaard-1, 30-11-2026). tests: packages/ui/src/componenten/ibanveld.test.tsx.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">IbanVeld / IbanWeergave</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">IBAN-invoer die spaties en kleine letters toestaat en bij het verlaten in groepen van vier zet; het veld toont zelf geen fout, de aanroeper geeft ibanFout(waarde) als fout (Nederlandse tekst per reden uit IBAN_FOUTTEKSTEN, of eigen teksten). Alleen een voorcontrole: de kern controleert opnieuw. IbanWeergave toont een IBAN in groepen die niet afbreken (COMPONENT-STANDAARD-1, 30-11-2026). Tests: packages/ui/src/componenten/IbanVeld.test.tsx.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="ibanveld"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="ibanveld" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="ibanveld">Opnieuw</button>
+        <span class="port-telling">Immersief: Plakken en opschonen</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="ibanveld"></pre>
+    </article>
+    <article class="port-kaart" data-component="invoerraster" data-cat="Formulieren en invoer" data-zoek="invoerraster formulieren en invoer bewerkbare regels in de bestaande tabel: kolomdefinities kiezen tekst, aantal, bedrag, keuze of alleen tonen. met toevoegen, verwijderen, fout per cel, lege toestand, laden, fout, alleen-lezen en de kaartvariant op 320 px. rekent niets zelf; de totaalregel komt uit de rekenkern.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Invoerraster</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Bewerkbare regels in de bestaande Tabel: kolomdefinities kiezen tekst, aantal, bedrag, keuze of alleen tonen. Met toevoegen, verwijderen, fout per cel, lege toestand, laden, fout, alleen-lezen en de kaartvariant op 320 px. Rekent niets zelf; de totaalregel komt uit de rekenkern.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="invoerraster"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="invoerraster" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="invoerraster">Opnieuw</button>
+        <span class="port-telling">Immersief: Focusrij en kolomlicht</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="invoerraster"></pre>
+    </article>
+    <article class="port-kaart" data-component="invoerveld" data-cat="Formulieren en invoer" data-zoek="invoerveld formulieren en invoer tekstveld met label, hulptekst, fout en invoergroep voor voor-/achtervoegsel.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Invoerveld</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Tekstveld met label, hulptekst, fout en invoergroep voor voor-/achtervoegsel.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="invoerveld"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="invoerveld" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="invoerveld">Opnieuw</button>
+        <span class="port-telling">Immersief: Groeiende onderlijn</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="invoerveld"></pre>
+    </article>
+    <article class="port-kaart" data-component="kaart" data-cat="Basisbediening" data-zoek="kaart basisbediening container met kop, icoon, acties en instelbare padding; diepte via tint en rand.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Kaart</h2>
+          <p class="port-kaart__categorie">Basisbediening</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Container met kop, icoon, acties en instelbare padding; diepte via tint en rand.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="kaart"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="kaart" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="kaart">Opnieuw</button>
+        <span class="port-telling">Immersief: Hoogteniveaus</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="kaart"></pre>
+    </article>
+    <article class="port-kaart" data-component="kalender" data-cat="Formulieren en invoer" data-zoek="kalender formulieren en invoer maandraster met roosternavigatie (pijltjes, home/end, page up/down, shift voor een jaar), één tabstop, aria-selected, aria-current=&quot;date&quot;, grenzen met aria-disabled, termijnen in de toegankelijke naam. variant gekozen dag groeit in.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Kalender</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Maandraster met roosternavigatie (pijltjes, Home/End, Page Up/Down, Shift voor een jaar), één tabstop, aria-selected, aria-current="date", grenzen met aria-disabled, termijnen in de toegankelijke naam. Variant Gekozen dag groeit in.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="kalender"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="kalender" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="kalender">Opnieuw</button>
+        <span class="port-telling">Immersief: Gekozen dag groeit in</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="kalender"></pre>
+    </article>
+    <article class="port-kaart" data-component="kbd" data-cat="Basisbediening" data-zoek="kbd basisbediening toets of sneltoets als semantisch <kbd> (kbd-1, 30-11-2026); voor het commandopalet, het overzicht van sneltoetsen, de bovenbalk en het menu bestand. tests: packages/ui/src/componenten/kbd.test.tsx.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Kbd</h2>
+          <p class="port-kaart__categorie">Basisbediening</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Toets of sneltoets als semantisch &lt;kbd> (KBD-1, 30-11-2026); voor het commandopalet, het overzicht van sneltoetsen, de bovenbalk en het menu Bestand. Tests: packages/ui/src/componenten/Kbd.test.tsx.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="kbd"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="kbd" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="kbd">Opnieuw</button>
+        <span class="port-telling">Immersief: Rustige toets</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="kbd"></pre>
+    </article>
+    <article class="port-kaart" data-component="kerncijfer" data-cat="Meerstapsformulieren" data-zoek="kerncijfer / kerncijfers meerstapsformulieren eén getal dat telt, met label, verandering en een korte lijn; een rij van vier voor het dashboard en de bovenkant van lijsten. rekent niets uit: het getal komt van de rekenkern.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Kerncijfer / Kerncijfers</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Eén getal dat telt, met label, verandering en een korte lijn; een rij van vier voor het dashboard en de bovenkant van lijsten. Rekent niets uit: het getal komt van de rekenkern.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="kerncijfer"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="kerncijfer" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="kerncijfer">Opnieuw</button>
+        <span class="port-telling">Immersief: Tegels die optillen</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="kerncijfer"></pre>
+    </article>
+    <article class="port-kaart" data-component="keuzekaarten" data-cat="Formulieren en invoer" data-zoek="keuzekaarten formulieren en invoer radiogroep als kaarten, met fieldset/legend en native radio's.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Keuzekaarten</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Radiogroep als kaarten, met fieldset/legend en native radio's.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="keuzekaarten"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="keuzekaarten" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="keuzekaarten">Opnieuw</button>
+        <span class="port-telling">Immersief: Vinkje dat zich tekent</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="keuzekaarten"></pre>
+    </article>
+    <article class="port-kaart" data-component="keuzelijst" data-cat="Formulieren en invoer" data-zoek="keuzelijst formulieren en invoer native select met label, hulp, fout en optgroups.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Keuzelijst</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Native select met label, hulp, fout en optgroups.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="keuzelijst"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="keuzelijst" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="keuzelijst">Opnieuw</button>
+        <span class="port-telling">Immersief: Draaiende pijl</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="keuzelijst"></pre>
+    </article>
+    <article class="port-kaart" data-component="kleurkiezer" data-cat="Visualisatie en indeling" data-zoek="kleurkiezer visualisatie en indeling kleur per reeks of segment, met contrastmeting en eerlijke waarschuwing.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">KleurKiezer</h2>
+          <p class="port-kaart__categorie">Visualisatie en indeling</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Kleur per reeks of segment, met contrastmeting en eerlijke waarschuwing.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="kleurkiezer"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="kleurkiezer" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="kleurkiezer">Opnieuw</button>
+        <span class="port-telling">Immersief: Contrast dat meerekent</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="kleurkiezer"></pre>
+    </article>
+    <article class="port-kaart" data-component="kleurveld" data-cat="Formulieren en invoer" data-zoek="kleurveld formulieren en invoer kleurcode als tekst met de systeemkleurkiezer ervoor; alleen een geldige #rrggbb gaat naar de aanroeper (ronde 4, §12e).">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Kleurveld</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Kleurcode als tekst met de systeemkleurkiezer ervoor; alleen een geldige #rrggbb gaat naar de aanroeper (ronde 4, §12e).</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="kleurveld"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="kleurveld" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="kleurveld">Opnieuw</button>
+        <span class="port-telling">Immersief: Rustig kiezer en code</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="kleurveld"></pre>
+    </article>
+    <article class="port-kaart" data-component="knop" data-cat="Basisbediening" data-zoek="knop basisbediening commandoknop met vier varianten, optioneel icoon en 44 px-minimum. de hoekafronding volgt het token --knop-radius (standaard 0.5rem; pil in het thema loop, loop-pil-1).">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Knop</h2>
+          <p class="port-kaart__categorie">Basisbediening</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Commandoknop met vier varianten, optioneel icoon en 44 px-minimum. De hoekafronding volgt het token --knop-radius (standaard 0.5rem; pil in het thema Loop, LOOP-PIL-1).</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="knop"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="knop" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="knop">Opnieuw</button>
+        <span class="port-telling">Immersief: Fysieke druk</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="knop"></pre>
+    </article>
+    <article class="port-kaart" data-component="knoppengroep" data-cat="Formulier- en weergavebouwstenen" data-zoek="knoppengroep / knoppenrij formulier- en weergavebouwstenen segmentknop: één keuze (role=&quot;radiogroup&quot;, één tabstop, pijltoetsen, home/end) of meerdere (aria-pressed); knoppenrij is een benoemde groep losse knoppen.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Knoppengroep / Knoppenrij</h2>
+          <p class="port-kaart__categorie">Formulier- en weergavebouwstenen</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Segmentknop: één keuze (role="radiogroup", één tabstop, pijltoetsen, Home/End) of meerdere (aria-pressed); Knoppenrij is een benoemde groep losse knoppen.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="knoppengroep"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="knoppengroep" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="knoppengroep">Opnieuw</button>
+        <span class="port-telling">Immersief: Glijdende pil</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="knoppengroep"></pre>
+    </article>
+    <article class="port-kaart" data-component="laadindicator" data-cat="Formulier- en weergavebouwstenen" data-zoek="laadindicator formulier- en weergavebouwstenen ring met role=&quot;status&quot; en label; verschijnt na 400 ms; stil bij prefers-reduced-motion en html.animaties-uit.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Laadindicator</h2>
+          <p class="port-kaart__categorie">Formulier- en weergavebouwstenen</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Ring met role="status" en label; verschijnt na 400 ms; stil bij prefers-reduced-motion en html.animaties-uit.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="laadindicator"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="laadindicator" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="laadindicator">Opnieuw</button>
+        <span class="port-telling">Immersief: Zachte staart</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="laadindicator"></pre>
+    </article>
+    <article class="port-kaart" data-component="lijstregel" data-cat="Formulieren en invoer" data-zoek="lijstregel formulieren en invoer eén regel in een kaartlijst: label (met optionele subtekst) links, statuslabel of getal rechts, scheidingslijn tussen regels en optioneel een voortgangsbalk. voor de werkomgevingsdashboards (ontwerp-cijferveld-b). rekent niets.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Lijstregel</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Eén regel in een kaartlijst: label (met optionele subtekst) links, statuslabel of getal rechts, scheidingslijn tussen regels en optioneel een voortgangsbalk. Voor de werkomgevingsdashboards (ONTWERP-CIJFERVELD-B). Rekent niets.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="lijstregel"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="lijstregel" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="lijstregel">Opnieuw</button>
+        <span class="port-telling">Geen standaardvariant</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="lijstregel"></pre>
+    </article>
+    <article class="port-kaart" data-component="maskerveld" data-cat="Formulier- en weergavebouwstenen" data-zoek="maskerveld formulier- en weergavebouwstenen nummerveld met vaste notatie voor btw-id (nl), kvk en bsn; regels en bronnen in nummer-notatie.ts (keuze-1-c6 in besluiten-fiscaal.md); vies alleen via de aanroeper.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Maskerveld</h2>
+          <p class="port-kaart__categorie">Formulier- en weergavebouwstenen</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Nummerveld met vaste notatie voor btw-id (NL), KvK en BSN; regels en bronnen in nummer-notatie.ts (KEUZE-1-C6 in BESLUITEN-FISCAAL.md); VIES alleen via de aanroeper.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="maskerveld"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="maskerveld" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="maskerveld">Opnieuw</button>
+        <span class="port-telling">Immersief: Spookmasker met resterende tekens</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="maskerveld"></pre>
+    </article>
+    <article class="port-kaart" data-component="meer-uitleg" data-cat="Basisbediening" data-zoek="meeruitleg basisbediening eén korte zin met de link ‘meer…’ (knop variant=&quot;link&quot;) die de rest ter plaatse uitklapt; ‘minder’ klapt in; aria-expanded/aria-controls (claude.md §4.14; component-standaard-1, 30-11-2026). tests: packages/ui/src/componenten/meeruitleg.test.tsx.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">MeerUitleg</h2>
+          <p class="port-kaart__categorie">Basisbediening</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Eén korte zin met de link ‘meer…’ (Knop variant="link") die de rest ter plaatse uitklapt; ‘minder’ klapt in; aria-expanded/aria-controls (CLAUDE.md §4.14; COMPONENT-STANDAARD-1, 30-11-2026). Tests: packages/ui/src/componenten/MeerUitleg.test.tsx.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="meer-uitleg"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="meer-uitleg" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="meer-uitleg">Opnieuw</button>
+        <span class="port-telling">Immersief: Pijltje dat meedraait</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="meer-uitleg"></pre>
+    </article>
+    <article class="port-kaart" data-component="melding" data-cat="Status, meldingen en toestanden" data-zoek="melding status, meldingen en toestanden banner voor succes, aandacht, kritiek of info, met uitleg en acties.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Melding</h2>
+          <p class="port-kaart__categorie">Status, meldingen en toestanden</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Banner voor succes, aandacht, kritiek of info, met uitleg en acties.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="melding"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="melding" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="melding">Opnieuw</button>
+        <span class="port-telling">Immersief: Stil bijwerkend</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="melding"></pre>
+    </article>
+    <article class="port-kaart" data-component="paginakop" data-cat="Basisbediening" data-zoek="paginakop basisbediening paginakop met één titel, korte intro, acties en optionele hulp.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Paginakop</h2>
+          <p class="port-kaart__categorie">Basisbediening</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Paginakop met één titel, korte intro, acties en optionele hulp.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="paginakop"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="paginakop" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="paginakop">Opnieuw</button>
+        <span class="port-telling">Immersief: Kop die bij scrollen loskomt</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="paginakop"></pre>
+    </article>
+    <article class="port-kaart" data-component="paginering" data-cat="Lijsten, tabellen en paginering" data-zoek="paginering lijsten, tabellen en paginering eén pagineringsbalk: vorige, teller, volgende, optioneel pagina-grootte.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Paginering</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Eén pagineringsbalk: Vorige, teller, Volgende, optioneel pagina-grootte.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="paginering"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="paginering" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="paginering">Opnieuw</button>
+        <span class="port-telling">Immersief: Verschuivende pil</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="paginering"></pre>
+    </article>
+    <article class="port-kaart" data-component="percentage" data-cat="Weergave van getallen" data-zoek="percentage weergave van getallen percentage met komma, duizendtallen en procentteken; verwijdert eindnullen.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Percentage</h2>
+          <p class="port-kaart__categorie">Weergave van getallen</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Percentage met komma, duizendtallen en procentteken; verwijdert eindnullen.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="percentage"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="percentage" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="percentage">Opnieuw</button>
+        <span class="port-telling">Immersief: Met minibalk</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="percentage"></pre>
+    </article>
+    <article class="port-kaart" data-component="periodekiezer" data-cat="Formulieren en invoer" data-zoek="periodekiezer formulieren en invoer kiest een boekjaar, maand of btw-tijdvak uit de jaren die de aanroeper aanlevert; toont de stand van het jaar (lopend, open, afgesloten) als tekst en pictogram. rekent geen boekjaren of tijdvakken uit.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Periodekiezer</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Kiest een boekjaar, maand of btw-tijdvak uit de jaren die de aanroeper aanlevert; toont de stand van het jaar (lopend, open, afgesloten) als tekst en pictogram. Rekent geen boekjaren of tijdvakken uit.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="periodekiezer"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="periodekiezer" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="periodekiezer">Opnieuw</button>
+        <span class="port-telling">Immersief: Stapper met glijdend jaartal</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="periodekiezer"></pre>
+    </article>
+    <article class="port-kaart" data-component="qr-code" data-cat="Meerstapsformulieren" data-zoek="qrcode meerstapsformulieren een echte qr-code als svg uit een tekst (qrcode-generator, in de browser gemaakt), altijd zwart op wit met een witte stille zone van vier modules, ook in het donkere thema. beschrijvende naam voor een schermlezer; past de tekst niet (meer dan 2.331 bytes), dan staat er een melding. gebouwd voor het sleutelscherm (ontwerp-regie-1, 30-11-2026).">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">QrCode</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Een echte QR-code als SVG uit een tekst (qrcode-generator, in de browser gemaakt), altijd zwart op wit met een witte stille zone van vier modules, ook in het donkere thema. Beschrijvende naam voor een schermlezer; past de tekst niet (meer dan 2.331 bytes), dan staat er een melding. Gebouwd voor het sleutelscherm (ONTWERP-REGIE-1, 30-11-2026).</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="qr-code"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="qr-code" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="qr-code">Opnieuw</button>
+        <span class="port-telling">Immersief: Koppelverloop met stappen</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="qr-code"></pre>
+    </article>
+    <article class="port-kaart" data-component="rapportcontainer" data-cat="Documenten en rapporten" data-zoek="rapportcontainer documenten en rapporten a4-achtige container voor rapporten en afdrukbare overzichten.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">RapportContainer</h2>
+          <p class="port-kaart__categorie">Documenten en rapporten</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">A4-achtige container voor rapporten en afdrukbare overzichten.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="rapportcontainer"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="rapportcontainer" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="rapportcontainer">Opnieuw</button>
+        <span class="port-telling">Immersief: Leesliniaal</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="rapportcontainer"></pre>
+    </article>
+    <article class="port-kaart" data-component="reactiedraad" data-cat="Lijsten, tabellen en paginering" data-zoek="reactiedraad lijsten, tabellen en paginering gesprek als boom van reacties (feature reactiedraad-1, docs/bronnenforum-fo.md §5): type en status als pil met pictogram en woord, herkomstlabel, hoogstens drie niveaus inspringing en daarna plat met antwoord op …, verwijderd door de schrijver, schrijfveld met soort bijdrage. toestanden leeg (met nieuw gesprek), laden, fout (opnieuw proberen), alleen-lezen (slot met inloggen en account maken) en schrijven (tekst blijft staan bij een fout, alles uit tijdens het plaatsen). haalt niets op. varianten antwoordveld klapt uit (standaard) en telefoon: draad als volgend scherm (volgendscherm).">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Reactiedraad</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Gesprek als boom van reacties (feature REACTIEDRAAD-1, docs/BRONNENFORUM-FO.md §5): type en status als pil met pictogram en woord, herkomstlabel, hoogstens drie niveaus inspringing en daarna plat met Antwoord op …, verwijderd door de schrijver, schrijfveld met soort bijdrage. Toestanden leeg (met Nieuw gesprek), laden, fout (Opnieuw proberen), alleen-lezen (slot met Inloggen en Account maken) en schrijven (tekst blijft staan bij een fout, alles uit tijdens het plaatsen). Haalt niets op. Varianten Antwoordveld klapt uit (standaard) en Telefoon: draad als volgend scherm (volgendScherm).</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="reactiedraad"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="reactiedraad" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="reactiedraad">Opnieuw</button>
+        <span class="port-telling">Immersief: Antwoordveld klapt uit</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="reactiedraad"></pre>
+    </article>
+    <article class="port-kaart" data-component="regeltabel" data-cat="Lijsten, tabellen en paginering" data-zoek="regeltabel / regellabel lijsten, tabellen en paginering tabel waaraan de gebruiker regels toevoegt: kolomkoppen één keer bovenaan als zichtbaar label, velden zonder zichtbaar label maar met een unieke verborgen naam (omschrijving, regel 4), regelnummer één keer in een smalle kolom #, verwijderknop met tooltip, gestippelde toevoegregel, optionele totaalregel en op een telefoon kaarten met de kop regel 4. een kolom met uitleg (zes-b10) krijgt één i-icoon bij de kolomkop (op een telefoon bij de kolomnaam van de eerste regel); de naam van de kolomkop blijft de kop zelf.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Regeltabel / regelLabel</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Tabel waaraan de gebruiker regels toevoegt: kolomkoppen één keer bovenaan als zichtbaar label, velden zonder zichtbaar label maar met een unieke verborgen naam (Omschrijving, regel 4), regelnummer één keer in een smalle kolom #, verwijderknop met tooltip, gestippelde toevoegregel, optionele totaalregel en op een telefoon kaarten met de kop Regel 4. Een kolom met uitleg (ZES-B10) krijgt één i-icoon bij de kolomkop (op een telefoon bij de kolomnaam van de eerste regel); de naam van de kolomkop blijft de kop zelf.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="regeltabel"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="regeltabel" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="regeltabel">Opnieuw</button>
+        <span class="port-telling">Immersief: Nieuwe regel schuift in</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="regeltabel"></pre>
+    </article>
+    <article class="port-kaart" data-component="revisiehistorie" data-cat="Revisiehistorie" data-zoek="revisiehistorie revisiehistorie bewaarde versies met wie, wanneer, diff en herstelknop; herstellen schrijft een nieuwe versie.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Revisiehistorie</h2>
+          <p class="port-kaart__categorie">Revisiehistorie</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Bewaarde versies met wie, wanneer, diff en herstelknop; herstellen schrijft een nieuwe versie.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="revisiehistorie"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="revisiehistorie" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="revisiehistorie">Opnieuw</button>
+        <span class="port-telling">Immersief: Tijdlijn met uitklapbare versies</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="revisiehistorie"></pre>
+    </article>
+    <article class="port-kaart" data-component="schakelaar" data-cat="Formulieren en invoer" data-zoek="schakelaar formulieren en invoer <button role=&quot;switch&quot;> met aria-checked; de hele rij is de knop (44px), stand ook als tekst aan/uit. variant standtekst die meeschuift.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Schakelaar</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">&lt;button role="switch"> met aria-checked; de hele rij is de knop (44px), stand ook als tekst Aan/Uit. Variant Standtekst die meeschuift.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="schakelaar"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="schakelaar" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="schakelaar">Opnieuw</button>
+        <span class="port-telling">Immersief: Standtekst die meeschuift</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="schakelaar"></pre>
+    </article>
+    <article class="port-kaart" data-component="sectiekop-met-acties" data-cat="Basisbediening" data-zoek="sectiekop basisbediening kop van een sectie binnen een pagina: titel in een echt kopniveau links, acties of status rechts; op een smal scherm lopen de acties door en breekt een lange titel af (component-standaard-1, 30-11-2026). tests: packages/ui/src/componenten/meeruitleg.test.tsx (samen met meeruitleg).">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Sectiekop</h2>
+          <p class="port-kaart__categorie">Basisbediening</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Kop van een sectie binnen een pagina: titel in een echt kopniveau links, acties of status rechts; op een smal scherm lopen de acties door en breekt een lange titel af (COMPONENT-STANDAARD-1, 30-11-2026). Tests: packages/ui/src/componenten/MeerUitleg.test.tsx (samen met MeerUitleg).</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="sectiekop-met-acties"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="sectiekop-met-acties" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="sectiekop-met-acties">Opnieuw</button>
+        <span class="port-telling">Immersief: Inklapbare sectie</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="sectiekop-met-acties"></pre>
+    </article>
+    <article class="port-kaart" data-component="selectievakje" data-cat="Formulieren en invoer" data-zoek="selectievakje formulieren en invoer echt <input type=&quot;checkbox&quot;> met label als 44px-klikzone, hulptekst, fout en onbepaalde stand; selectievakjegroep met alles selecteren en telling. variant tekenend vinkje.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Selectievakje</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Echt &lt;input type="checkbox"> met label als 44px-klikzone, hulptekst, fout en onbepaalde stand; SelectievakjeGroep met Alles selecteren en telling. Variant Tekenend vinkje.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="selectievakje"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="selectievakje" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="selectievakje">Opnieuw</button>
+        <span class="port-telling">Immersief: Tekenend vinkje</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="selectievakje"></pre>
+    </article>
+    <article class="port-kaart" data-component="sleepzones" data-cat="Visualisatie en indeling" data-zoek="sleepzones visualisatie en indeling twee sleepgebieden met maxima en een toetsenbordalternatief.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">SleepZones</h2>
+          <p class="port-kaart__categorie">Visualisatie en indeling</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Twee sleepgebieden met maxima en een toetsenbordalternatief.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="sleepzones"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="sleepzones" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="sleepzones">Opnieuw</button>
+        <span class="port-telling">Immersief: Oppakken en verzinken</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="sleepzones"></pre>
+    </article>
+    <article class="port-kaart" data-component="sorteerbaar" data-cat="Lijsten, tabellen en paginering" data-zoek="sorteerbaar lijsten, tabellen en paginering hangt sortering en een optioneel zoekfilter aan één tabel; zonder zoek geen werkbalk.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Sorteerbaar</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Hangt sortering en een optioneel zoekfilter aan één tabel; zonder zoek geen werkbalk.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="sorteerbaar"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="sorteerbaar" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="sorteerbaar">Opnieuw</button>
+        <span class="port-telling">Immersief: FLIP-sortering</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="sorteerbaar"></pre>
+    </article>
+    <article class="port-kaart" data-component="stapper" data-cat="Meerstapsformulieren" data-zoek="stapper meerstapsformulieren stapnavigatie met aria-current, vinkjes en drie varianten.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Stapper</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Stapnavigatie met aria-current, vinkjes en drie varianten.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="stapper"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="stapper" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="stapper">Opnieuw</button>
+        <span class="port-telling">Immersief: Vloeiende verbindingslijn</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="stapper"></pre>
+    </article>
+    <article class="port-kaart" data-component="statusitem" data-cat="Statusbalkonderdelen" data-zoek="statusitem statusbalkonderdelen eén item in de statusbalk: pictogram en korte tekst in de kleur van de toon; span, knop (onclick, met aria-haspopup=&quot;dialog&quot;) of koppeling (href).">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Statusitem</h2>
+          <p class="port-kaart__categorie">Statusbalkonderdelen</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Eén item in de statusbalk: pictogram en korte tekst in de kleur van de toon; span, knop (onClick, met aria-haspopup="dialog") of koppeling (href).</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="statusitem"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="statusitem" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="statusitem">Opnieuw</button>
+        <span class="port-telling">Immersief: Toestand vloeit over</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="statusitem"></pre>
+    </article>
+    <article class="port-kaart" data-component="statuslabel" data-cat="Status, meldingen en toestanden" data-zoek="statuslabel status, meldingen en toestanden label met pictogram, tekst en kleur; kleur is nooit de enige drager. met onklik is het hele label een knop met pijltje (aanraakdoel 44 px) die iets opent, zoals de uitleg van de vertrouwensscore (ontwerp design/ontwerp-vertrouwensscore/, besluit operator 02-12-2026); niet samen met verwijderbaar.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Statuslabel</h2>
+          <p class="port-kaart__categorie">Status, meldingen en toestanden</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Label met pictogram, tekst en kleur; kleur is nooit de enige drager. Met onKlik is het hele label een knop met pijltje (aanraakdoel 44 px) die iets opent, zoals de uitleg van de vertrouwensscore (ontwerp design/ontwerp-vertrouwensscore/, besluit operator 02-12-2026); niet samen met verwijderbaar.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="statuslabel"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="statuslabel" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="statuslabel">Opnieuw</button>
+        <span class="port-telling">Immersief: Statuswissel</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="statuslabel"></pre>
+    </article>
+    <article class="port-kaart" data-component="syncstatus" data-cat="Statusbalkonderdelen" data-zoek="syncstatus statusbalkonderdelen de stand van de sync uit syncstatus (uit, wacht, verstuurd, geweigerd, conflict) als koppeling; alleen als component, niet in de balk van het product (c7).">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Syncstatus</h2>
+          <p class="port-kaart__categorie">Statusbalkonderdelen</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">De stand van de sync uit SyncStatus (uit, wacht, verstuurd, geweigerd, conflict) als koppeling; alleen als component, niet in de balk van het product (C7).</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="syncstatus"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="syncstatus" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="syncstatus">Opnieuw</button>
+        <span class="port-telling">Immersief: Stand vloeit over</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="syncstatus"></pre>
+    </article>
+    <article class="port-kaart" data-component="tabel" data-cat="Lijsten, tabellen en paginering" data-zoek="tabel / tabelkop / tabelrij / tabelcel / tabelscroller / tabelskelet lijsten, tabellen en paginering standaard voor handgebouwde tabellen: caption, semantische koppen, zebra, scrollgebied en skeletregels.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Tabel / TabelKop / TabelRij / TabelCel / TabelScroller / TabelSkelet</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Standaard voor handgebouwde tabellen: caption, semantische koppen, zebra, scrollgebied en skeletregels.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="tabel"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="tabel" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="tabel">Opnieuw</button>
+        <span class="port-telling">Immersief: Rij en kolom lichten op</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="tabel"></pre>
+    </article>
+    <article class="port-kaart" data-component="tabelhulp" data-cat="Lijsten, tabellen en paginering" data-zoek="sorteerkop / tabelwerkbalk / tabelgeenresultaat lijsten, tabellen en paginering sorteerbare kop met aria-sort, filterpaneel en afdrukken, lege filtertoestand.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">SorteerKop / TabelWerkbalk / TabelGeenResultaat</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Sorteerbare kop met aria-sort, filterpaneel en afdrukken, lege filtertoestand.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="tabelhulp"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="tabelhulp" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="tabelhulp">Opnieuw</button>
+        <span class="port-telling">Immersief: Sorteerkop in drie standen</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="tabelhulp"></pre>
+    </article>
+    <article class="port-kaart" data-component="takenlijst" data-cat="Lijsten, tabellen en paginering" data-zoek="takenlijst / taak lijsten, tabellen en paginering to-do of checklist met selectievakje, titel, status, uitleg en actie.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Takenlijst / Taak</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">To-do of checklist met selectievakje, titel, status, uitleg en actie.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="takenlijst"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="takenlijst" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="takenlijst">Opnieuw</button>
+        <span class="port-telling">Immersief: Afvinken met getekend vinkje</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="takenlijst"></pre>
+    </article>
+    <article class="port-kaart" data-component="terugdraaidialoog" data-cat="Register van handelingen: revisie, ongedaan maken en terugdraaien" data-zoek="terugdraaidialoog register van handelingen: revisie, ongedaan maken en terugdraaien terugdraaien per handeling, sessie, bron of alles sinds datum, alles of niets: toont vooraf wat teruggaat en wat een grens raakt, met route; afhankelijke handelingen van anderen alleen na aanvinken en een verplichte reden (1–500 tekens), onbevestig(ids, { reden, afhankelijk }); ids in uitvoervolgorde (afhankelijke handeling vóór haar basis, verder nieuwste eerst); allehandelingen verplicht. termen: terugdraaien op een handeling, ongedaan maken alleen in de toast direct na een handeling (minstens 10 s, f6 naar de melding) (standaard bevestiging noemt elke handeling). terugdraaiplan rekent de blokkades (grens, onomkeerbaar, afhankelijke handeling buiten het bereik).">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Terugdraaidialoog</h2>
+          <p class="port-kaart__categorie">Register van handelingen: revisie, ongedaan maken en terugdraaien</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Terugdraaien per handeling, sessie, bron of alles sinds datum, alles of niets: toont vooraf wat teruggaat en wat een grens raakt, met route; afhankelijke handelingen van anderen alleen na aanvinken en een verplichte reden (1–500 tekens), onBevestig(ids, { reden, afhankelijk }); ids in uitvoervolgorde (afhankelijke handeling vóór haar basis, verder nieuwste eerst); alleHandelingen verplicht. Termen: Terugdraaien op een handeling, Ongedaan maken alleen in de toast direct na een handeling (minstens 10 s, F6 naar de melding) (standaard Bevestiging noemt elke handeling). terugdraaiPlan rekent de blokkades (grens, onomkeerbaar, afhankelijke handeling buiten het bereik).</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="terugdraaidialoog"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="terugdraaidialoog" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="terugdraaidialoog">Opnieuw</button>
+        <span class="port-telling">Immersief: Bevestiging noemt elke handeling</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="terugdraaidialoog"></pre>
+    </article>
+    <article class="port-kaart" data-component="tijdlijn" data-cat="Register van handelingen: revisie, ongedaan maken en terugdraaien" data-zoek="tijdlijn register van handelingen: revisie, ongedaan maken en terugdraaien gebeurtenissen in tijdsvolgorde met uitklapbare details (standaard uitklapbare details).">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Tijdlijn</h2>
+          <p class="port-kaart__categorie">Register van handelingen: revisie, ongedaan maken en terugdraaien</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Gebeurtenissen in tijdsvolgorde met uitklapbare details (standaard Uitklapbare details).</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="tijdlijn"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="tijdlijn" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="tijdlijn">Opnieuw</button>
+        <span class="port-telling">Immersief: Uitklapbare details</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="tijdlijn"></pre>
+    </article>
+    <article class="port-kaart" data-component="tijdveld" data-cat="Formulier- en weergavebouwstenen" data-zoek="tijdveld formulier- en weergavebouwstenen uu:mm in 24-uursnotatie met masker, normaliseren bij verlaten, min/max en stappen met pijltoetsen; hulpbron tijd-invoer.ts.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Tijdveld</h2>
+          <p class="port-kaart__categorie">Formulier- en weergavebouwstenen</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">uu:mm in 24-uursnotatie met masker, normaliseren bij verlaten, min/max en stappen met pijltoetsen; hulpbron tijd-invoer.ts.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="tijdveld"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="tijdveld" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="tijdveld">Opnieuw</button>
+        <span class="port-telling">Immersief: Uitgesproken tijd</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="tijdveld"></pre>
+    </article>
+    <article class="port-kaart" data-component="tipprompt" data-cat="AI en begeleiding" data-zoek="tippromptkaart ai en begeleiding onopvallende tip-/partnerkaart met actie en uitklapbare uitleg.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">TipPromptKaart</h2>
+          <p class="port-kaart__categorie">AI en begeleiding</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Onopvallende tip-/partnerkaart met actie en uitklapbare uitleg.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="tipprompt"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="tipprompt" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="tipprompt">Opnieuw</button>
+        <span class="port-telling">Immersief: Waarom zie ik dit, vloeiend</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="tipprompt"></pre>
+    </article>
+    <article class="port-kaart" data-component="toestanden" data-cat="Status, meldingen en toestanden" data-zoek="legetoestand / skelet / laden / laadskelet status, meldingen en toestanden de vaste schermtoestanden: leeg met actie, laden met skelet, live-regio en een kant-en-klare laadtoestand.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">LegeToestand / Skelet / Laden / LaadSkelet</h2>
+          <p class="port-kaart__categorie">Status, meldingen en toestanden</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">De vaste schermtoestanden: leeg met actie, laden met skelet, live-regio en een kant-en-klare laadtoestand.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="toestanden"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="toestanden" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="toestanden">Opnieuw</button>
+        <span class="port-telling">Immersief: Skelet naar inhoud</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="toestanden"></pre>
+    </article>
+    <article class="port-kaart" data-component="trendlijn" data-cat="Meerstapsformulieren" data-zoek="trendlijn meerstapsformulieren het verloop van één cijfer als zachte lijn met verloop en eindpunt, zonder assen; een tabel voor schermlezers. rekent niets uit en toont niets bij minder dan twee geldige punten.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Trendlijn</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Het verloop van één cijfer als zachte lijn met verloop en eindpunt, zonder assen; een tabel voor schermlezers. Rekent niets uit en toont niets bij minder dan twee geldige punten.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="trendlijn"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="trendlijn" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="trendlijn">Opnieuw</button>
+        <span class="port-telling">Immersief: Rustig met focusrand</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="trendlijn"></pre>
+    </article>
+    <article class="port-kaart" data-component="uitklapper" data-cat="Basisbediening" data-zoek="uitklapper basisbediening uitklapkop met het paneel eronder, gecontroleerd (open, onopenchange) of ongecontroleerd (standaardopen), optioneel als kaart; een dicht paneel staat niet in de pagina (component-standaard-1, 30-11-2026). tests: packages/ui/src/componenten/uitklapper.test.tsx.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Uitklapper</h2>
+          <p class="port-kaart__categorie">Basisbediening</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Uitklapkop met het paneel eronder, gecontroleerd (open, onOpenChange) of ongecontroleerd (standaardOpen), optioneel als Kaart; een dicht paneel staat niet in de pagina (COMPONENT-STANDAARD-1, 30-11-2026). Tests: packages/ui/src/componenten/Uitklapper.test.tsx.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="uitklapper"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="uitklapper" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="uitklapper">Opnieuw</button>
+        <span class="port-telling">Immersief: Zachte hoogte</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="uitklapper"></pre>
+    </article>
+    <article class="port-kaart" data-component="veldfout" data-cat="Formulieren en invoer" data-zoek="veldfout formulieren en invoer gedeelde foutweergave: badge ongeldige invoer, inline melding (role=&quot;alert&quot;) met foutpictogram en uitleg-popover met hover, focus, klik en escape.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">VeldFout</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Gedeelde foutweergave: badge Ongeldige invoer, inline melding (role="alert") met foutpictogram en uitleg-popover met hover, focus, klik en Escape.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="veldfout"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="veldfout" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="veldfout">Opnieuw</button>
+        <span class="port-telling">Immersief: Rustig controleren</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="veldfout"></pre>
+    </article>
+    <article class="port-kaart" data-component="veldgroep" data-cat="Formulier- en weergavebouwstenen" data-zoek="veldgroep formulier- en weergavebouwstenen fieldset met legend, hulptekst en groepsfout (veldfout), beide via aria-describedby; kolommen per containerbreedte.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Veldgroep</h2>
+          <p class="port-kaart__categorie">Formulier- en weergavebouwstenen</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">fieldset met legend, hulptekst en groepsfout (VeldFout), beide via aria-describedby; kolommen per containerbreedte.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="veldgroep"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="veldgroep" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="veldgroep">Opnieuw</button>
+        <span class="port-telling">Immersief: Inklapbare groep</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="veldgroep"></pre>
+    </article>
+    <article class="port-kaart" data-component="velduitleg" data-cat="Vensters en context" data-zoek="velduitleg vensters en context het i-icoon naast een veldlabel (hulp-3): korte uitleg in een niet-modale popover, meer uitleg opent het hulppaneel bij de alinea van het veld. elk standaardveld krijgt het met de prop uitleg; de app bouwt die prop met velduitleg(route, element) uit apps/web/src/hulp/veldhulp.ts. ontwerp zes-b9 (operator-opdracht, zonder stitch): design/verkenning-premium/hulp-herkomst.html — pictogram 16 px in een rond vlak van 28 px (aanraakdoel 44 px), indigo bij aanwijzen en open, popover dekkend met dunne rand en zachte schaduw. in een keuzerondjegroep staat het icoon buiten de legend, zodat de groepsnaam alleen het label is.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">VeldUitleg</h2>
+          <p class="port-kaart__categorie">Vensters en context</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Het i-icoon naast een veldlabel (HULP-3): korte uitleg in een niet-modale popover, Meer uitleg opent het hulppaneel bij de alinea van het veld. Elk standaardveld krijgt het met de prop uitleg; de app bouwt die prop met veldUitleg(route, element) uit apps/web/src/hulp/veldhulp.ts. Ontwerp ZES-B9 (operator-opdracht, zonder Stitch): design/verkenning-premium/hulp-herkomst.html — pictogram 16 px in een rond vlak van 28 px (aanraakdoel 44 px), indigo bij aanwijzen en open, popover dekkend met dunne rand en zachte schaduw. In een Keuzerondjegroep staat het icoon buiten de legend, zodat de groepsnaam alleen het label is.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="velduitleg"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="velduitleg" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="velduitleg">Opnieuw</button>
+        <span class="port-telling">Immersief: Rustig met focusrand</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="velduitleg"></pre>
+    </article>
+    <article class="port-kaart" data-component="verbindingsstatus" data-cat="Statusbalkonderdelen" data-zoek="verbindingsstatus statusbalkonderdelen online of offline (netwerkmelding van de browser) en de vier standen van de hub-verbinding.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Verbindingsstatus</h2>
+          <p class="port-kaart__categorie">Statusbalkonderdelen</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Online of offline (netwerkmelding van de browser) en de vier standen van de Hub-verbinding.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="verbindingsstatus"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="verbindingsstatus" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="verbindingsstatus">Opnieuw</button>
+        <span class="port-telling">Immersief: Toestand vloeit over</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="verbindingsstatus"></pre>
+    </article>
+    <article class="port-kaart" data-component="vergelijkcode" data-cat="Meerstapsformulieren" data-zoek="vergelijkcode meerstapsformulieren een code die twee schermen met elkaar vergelijken, in groepen in een raster: breed drie rijen van vier, smal zes rijen van twee, gewone lettertype met tabelcijfers. voor een schermlezer één tekst met spaties tussen de groepen; het raster zelf is verborgen. toont alleen.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Vergelijkcode</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Een code die twee schermen met elkaar vergelijken, in groepen in een raster: breed drie rijen van vier, smal zes rijen van twee, gewone lettertype met tabelcijfers. Voor een schermlezer één tekst met spaties tussen de groepen; het raster zelf is verborgen. Toont alleen.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="vergelijkcode"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="vergelijkcode" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="vergelijkcode">Opnieuw</button>
+        <span class="port-telling">Immersief: Rustig raster</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="vergelijkcode"></pre>
+    </article>
+    <article class="port-kaart" data-component="vingerafdruk" data-cat="Meerstapsformulieren" data-zoek="vingerafdrukblok meerstapsformulieren de vingerafdruk van een publieke sleutel om op twee schermen te vergelijken: 64 hextekens in 16 groepen van vier, breed twee regels van acht en op een smal scherm vier regels van vier (vingerafdruk-1). toont alleen; met vingerafdrukgroepen, vingerafdrukregels, vingerafdrukeenregel en base64urlnaarhex. gebruikt in het medewerkerportaal en bij apparaten en versleuteling.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">VingerafdrukBlok</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">De vingerafdruk van een publieke sleutel om op twee schermen te vergelijken: 64 hextekens in 16 groepen van vier, breed twee regels van acht en op een smal scherm vier regels van vier (VINGERAFDRUK-1). Toont alleen; met vingerafdrukGroepen, vingerafdrukRegels, vingerafdrukEenRegel en base64urlNaarHex. Gebruikt in het medewerkerportaal en bij Apparaten en versleuteling.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="vingerafdruk"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="vingerafdruk" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="vingerafdruk">Opnieuw</button>
+        <span class="port-telling">Immersief: Rustig met focusrand</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="vingerafdruk"></pre>
+    </article>
+    <article class="port-kaart" data-component="voortgangsbalk" data-cat="Meerstapsformulieren" data-zoek="voortgangsbalk meerstapsformulieren voortgang met role=progressbar; onbepaald zonder totaal.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Voortgangsbalk</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Voortgang met role=progressbar; onbepaald zonder totaal.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="voortgangsbalk"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="voortgangsbalk" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="voortgangsbalk">Opnieuw</button>
+        <span class="port-telling">Immersief: Aandacht bij bijna vol</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="voortgangsbalk"></pre>
+    </article>
+    <article class="port-kaart" data-component="watermerk" data-cat="Documenten en rapporten" data-zoek="watermerk documenten en rapporten diagonaal watermerk over een document of scherm.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Watermerk</h2>
+          <p class="port-kaart__categorie">Documenten en rapporten</p>
+        </div>
+        
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Diagonaal watermerk over een document of scherm.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="watermerk"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="watermerk" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="watermerk">Opnieuw</button>
+        <span class="port-telling">Immersief: Conceptwatermerk</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="watermerk"></pre>
+    </article>
+    <article class="port-kaart" data-component="wizard" data-cat="Meerstapsformulieren" data-zoek="wizard meerstapsformulieren omhulsel voor een meerstapsformulier: stapper, voortgang, inhoud en voet. opent standaard als modaal venster (wizardvenster); weergave=&quot;ingebed&quot; alleen voor een gedocumenteerde uitzondering.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Wizard</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Omhulsel voor een meerstapsformulier: stapper, voortgang, inhoud en voet. Opent standaard als modaal venster (WizardVenster); weergave="ingebed" alleen voor een gedocumenteerde uitzondering.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="wizard"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="wizard" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="wizard">Opnieuw</button>
+        <span class="port-telling">Immersief: Panelen schuiven met de richting</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="wizard"></pre>
+    </article>
+    <article class="port-kaart" data-component="zoekkeuze" data-cat="Formulieren en invoer" data-zoek="zoekkeuze formulieren en invoer combobox met zoeken: typen filtert, pijltjes kiezen, enter bevestigt, esc sluit.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Zoekkeuze</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">Combobox met zoeken: typen filtert, pijltjes kiezen, Enter bevestigt, Esc sluit.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="zoekkeuze"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="zoekkeuze" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="zoekkeuze">Opnieuw</button>
+        <span class="port-telling">Immersief: Zwevende lijst met contactschaduw</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="zoekkeuze"></pre>
+    </article>
+    <article class="port-kaart" data-component="zoekveld" data-cat="Formulieren en invoer" data-zoek="zoekveld formulieren en invoer <input type=&quot;search&quot;> in role=&quot;search&quot;, wisknop, escape wist, optionele sneltoets, wachttijd voor onzoek, aantal in een statusregel en als pil. variant aantal als pil in het veld.">
+      <header class="port-kaart__kop">
+        <div>
+          <h2 class="port-kaart__naam">Zoekveld</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p>
+        </div>
+        <span class="chip">interactief</span>
+      </header>
+      <div class="port-kaart__vak">
+        <p class="port-kaart__wat">&lt;input type="search"> in role="search", wisknop, Escape wist, optionele sneltoets, wachttijd voor onZoek, aantal in een statusregel en als pil. Variant Aantal als pil in het veld.</p>
+        <div class="port-podium">
+          <div class="port-component" data-mount="zoekveld"></div>
+        </div>
+      </div>
+      <footer class="port-kaart__voet">
+        <button class="port-knop" type="button" data-code="zoekveld" aria-expanded="false">Markup</button>
+        <button class="port-knop" type="button" data-herstart="zoekveld">Opnieuw</button>
+        <span class="port-telling">Immersief: Aantal als pil in het veld</span>
+      </footer>
+      <pre class="port-code" hidden data-codevak="zoekveld"></pre>
+    </article>
+  </main>
+  <p class="port-leeg" data-leeg hidden>Geen component gevonden met deze filter.</p>
+
+  <footer class="port-kop" style="margin-top:28px;border-bottom:0;border-top:1px solid var(--outline-variant);padding-top:16px">
+    <p class="port-telling">Gegenereerd uit <code>ports/spec/</code>. De showcase is niet gewijzigd. Zie <a href="../BUGS.md">BUGS.md</a> voor gevonden fouten.</p>
+  </footer>
+</div>
+<script src="../js/helpers.js" defer></script>
+<script src="../js/gedrag.js" defer></script>
+<script src="index.js" defer></script>
+<script src="componenten.bundel.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

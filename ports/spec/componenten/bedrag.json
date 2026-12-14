@@ -1,0 +1,94 @@
+{
+  "id": "bedrag",
+  "naam": "Bedrag",
+  "categorie": "Weergave van getallen",
+  "wat": "Exacte bedragweergave die nooit afbreekt; EUR of vreemde valuta, drie typografieën.",
+  "props": "waarde, teken, variant, valuta",
+  "immersief": {
+    "standaard": "Oplichten bij wijziging",
+    "accent": null,
+    "familie": "getal",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Oplichten bij wijziging",
+      "familie": "getal",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Optellen",
+        "familie": "getal",
+        "rol": "ondersteunend",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Glans",
+        "familie": "sfeer",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Met trendpijl",
+        "familie": "getal",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Negatief teken",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Rollende cijfers",
+        "familie": "getal",
+        "rol": "ondersteunend",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Kopieerbaar",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Vreemde valuta",
+        "familie": "overlay",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Oplichten bij wijziging",
+        "familie": "getal",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\">\n      <div class=\"bedrag bedrag--groot\">€ 12.480,50</div>\n      <div class=\"demo__rij\">\n        <span class=\"bedrag\">€ 84,50</span>\n        <span class=\"bedrag bedrag--negatief\">− € 1.250,00</span>\n        <span class=\"bedrag\"><span class=\"bedrag__valuta\">EUR</span>312,40</span>\n      </div>\n      <div class=\"veld__hulp\">Bedragen staan met tabelcijfers, nooit in monospace.</div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-b.js"
+  },
+  "aantallen": {
+    "htmlBytes": 432,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

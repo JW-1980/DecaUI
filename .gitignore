@@ -1,5 +1,9 @@
 node_modules/
 dist/
 coverage/
+.harness/
+.worktrees/
+ports/.tools/
+showcase/
 *.log
 .DS_Store

@@ -1,0 +1,94 @@
+{
+  "id": "periodekiezer",
+  "naam": "Periodekiezer",
+  "categorie": "Formulieren en invoer",
+  "wat": "Kiest een boekjaar, maand of btw-tijdvak uit de jaren die de aanroeper aanlevert; toont de stand van het jaar (lopend, open, afgesloten) als tekst en pictogram. Rekent geen boekjaren of tijdvakken uit.",
+  "props": "soort, waarde, onWijzig, jaren, label, hulptekst, fout, uitgeschakeld, toonStatus, tijdvakSoorten",
+  "immersief": {
+    "standaard": "Stapper met glijdend jaartal",
+    "accent": null,
+    "familie": "actieve-plek",
+    "rol": "ondersteunend",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Stapper met glijdend jaartal",
+      "familie": "actieve-plek",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Stapper met glijdend jaartal",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Jaarstrook",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Maandraster",
+        "familie": "selecteren",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Kwartaalspoor",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Uitklappaneel",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Telefoon: onderlade",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Telefoon: maandstrook",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Slot bij afgesloten jaar",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div style=\"display:grid;gap:.5rem;width:100%\">\n      <div class=\"periodekiezer\" role=\"group\" aria-label=\"Periode\">\n        <button type=\"button\" aria-pressed=\"false\">Q1</button>\n        <button type=\"button\" aria-pressed=\"true\">Q2</button>\n        <button type=\"button\" aria-pressed=\"false\">Q3</button>\n        <button type=\"button\" aria-pressed=\"false\">Q4</button>\n      </div>\n      <div class=\"veld__hulp\">1 april – 30 juni 2026 · 128 mutaties</div>\n    </div>",
+    "init": "root.querySelectorAll('.periodekiezer button').forEach((b) => {\n        b.addEventListener('click', () => {\n          root.querySelectorAll('.periodekiezer button').forEach((x) => x.setAttribute('aria-pressed', 'false'));\n          b.setAttribute('aria-pressed', 'true');\n        });\n      });",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 467,
+    "initBytes": 293,
+    "varianten": 8
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "kleurveld",
+  "naam": "Kleurveld",
+  "categorie": "Formulieren en invoer",
+  "wat": "Kleurcode als tekst met de systeemkleurkiezer ervoor; alleen een geldige #rrggbb gaat naar de aanroeper (ronde 4, §12e).",
+  "props": "label, waarde, onWijzig, hulptekst, fout, uitleg, disabled, required",
+  "immersief": {
+    "standaard": "Rustig kiezer en code",
+    "accent": "Met vaste keuzes",
+    "familie": "focus",
+    "rol": "functioneel",
+    "sterkte": "geen",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Rustig kiezer en code",
+      "familie": "focus",
+      "rol": "functioneel",
+      "sterkte": "geen",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": {
+      "naam": "Met vaste keuzes",
+      "familie": "invoerhulp",
+      "rol": "functioneel",
+      "sterkte": "geen",
+      "let_op": null,
+      "standaard": false,
+      "accent": true
+    },
+    "varianten": [
+      {
+        "naam": "Rustig kiezer en code",
+        "familie": "focus",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Met staal",
+        "familie": "invoerhulp",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Met tekstvoorbeeld",
+        "familie": "invoerhulp",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Met vaste keuzes",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Leeg met hint",
+        "familie": "lege-toestand",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Ongeldige code",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Aanwijzen op de kiezer",
+        "familie": "aanwijzen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Uitgeschakeld",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\">\n      <div class=\"kleurveld\">\n        <label class=\"kleurveld__vak\" style=\"background:#2b3bc4\">\n          <input type=\"color\" value=\"#2b3bc4\" aria-label=\"Kies een kleur\">\n        </label>\n        <span class=\"kleurveld__waarde\" data-waarde>#2B3BC4</span>\n      </div>\n      <div class=\"kleurstaal\" data-stalen>\n        <button type=\"button\" style=\"background:#2b3bc4\" aria-label=\"Kleur #2b3bc4\" aria-pressed=\"true\"></button><button type=\"button\" style=\"background:#0f766e\" aria-label=\"Kleur #0f766e\" aria-pressed=\"false\"></button><button type=\"button\" style=\"background:#b45309\" aria-label=\"Kleur #b45309\" aria-pressed=\"false\"></button><button type=\"button\" style=\"background:#b91c1c\" aria-label=\"Kleur #b91c1c\" aria-pressed=\"false\"></button><button type=\"button\" style=\"background:#6b4fc4\" aria-label=\"Kleur #6b4fc4\" aria-pressed=\"false\"></button><button type=\"button\" style=\"background:#3d4056\" aria-label=\"Kleur #3d4056\" aria-pressed=\"false\"></button>\n      </div>\n    </div>",
+    "init": "const input = root.querySelector('input[type=\"color\"]');\n      const waarde = root.querySelector('[data-waarde]');\n      const vak = root.querySelector('.kleurveld__vak');\n      if (!input) return;\n      const zet = (kleur) => {\n        input.value = kleur;\n        waarde.textContent = kleur.toUpperCase();\n        vak.style.background = kleur;\n        root.querySelectorAll('.kleurstaal button').forEach((b) => b.setAttribute('aria-pressed', String(b.style.background === hexNaarRgb(kleur))));\n      };\n      const hexNaarRgb = (hex) => {\n        const n = parseInt(hex.slice(1), 16);\n        return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;\n      };\n      input.addEventListener('input', () => zet(input.value));\n      root.querySelectorAll('.kleurstaal button').forEach((b) => {\n        b.addEventListener('click', () => zet(b.style.background.startsWith('#') ? b.style.background : rgbNaarHex(b.style.background)));\n      });\n      function rgbNaarHex(rgb) {\n        const m = rgb.match(/\\d+/g);\n        return m ? '#' + m.slice(0, 3).map((x) => Number(x).toString(16).padStart(2, '0')).join('') : '#2b3bc4';\n      }",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 1007,
+    "initBytes": 1137,
+    "varianten": 8
+  }
+}

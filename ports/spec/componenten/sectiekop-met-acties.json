@@ -1,0 +1,94 @@
+{
+  "id": "sectiekop-met-acties",
+  "naam": "Sectiekop",
+  "categorie": "Basisbediening",
+  "wat": "Kop van een sectie binnen een pagina: titel in een echt kopniveau links, acties of status rechts; op een smal scherm lopen de acties door en breekt een lange titel af (COMPONENT-STANDAARD-1, 30-11-2026). Tests: packages/ui/src/componenten/MeerUitleg.test.tsx (samen met MeerUitleg).",
+  "props": "titel, kopNiveau (2, 3, 4), acties, id",
+  "immersief": {
+    "standaard": "Inklapbare sectie",
+    "accent": null,
+    "familie": "uitklappen",
+    "rol": "ondersteunend",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Inklapbare sectie",
+      "familie": "uitklappen",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Onderlijn die zich tekent",
+        "familie": "inhoud-verschijnt",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Levende status",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Inklapbare sectie",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Telling met voortgang",
+        "familie": "getal",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Lichtvlek bij aanwijzen",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Plakkende kop",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Acties schuiven uit",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Weergave wisselen in de kop",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"sectiekop\" style=\"width:100%\">\n      <div class=\"sectiekop__titel\">Recente boekingen <span class=\"statuslabel statuslabel--neutraal\">24</span></div>\n      <div class=\"sectiekop__acties\">\n        <button class=\"knop knop--tekst\" style=\"font-size:.78rem\">Alles bekijken <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>\n      </div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": null
+  },
+  "aantallen": {
+    "htmlBytes": 496,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

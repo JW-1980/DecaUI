@@ -1,0 +1,102 @@
+{
+  "id": "watermerk",
+  "naam": "Watermerk",
+  "categorie": "Documenten en rapporten",
+  "wat": "Diagonaal watermerk over een document of scherm.",
+  "props": "tekst, toon, grootte, dekking",
+  "immersief": {
+    "standaard": "Conceptwatermerk",
+    "accent": "Van concept naar vastgesteld",
+    "familie": "toestand",
+    "rol": "functioneel",
+    "sterkte": "geen",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Conceptwatermerk",
+      "familie": "toestand",
+      "rol": "functioneel",
+      "sterkte": "geen",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": {
+      "naam": "Van concept naar vastgesteld",
+      "familie": "geslaagd",
+      "rol": "functioneel",
+      "sterkte": "duidelijk",
+      "let_op": null,
+      "standaard": false,
+      "accent": true
+    },
+    "varianten": [
+      {
+        "naam": "Conceptwatermerk",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Stempel definitief",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Zachte merkgolf",
+        "familie": "sfeer",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Vertrouwelijk als patroon",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Watermerk dat wijkt bij lezen",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Klein hoeklint",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Van concept naar vastgesteld",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Groot merk met lichtstreep",
+        "familie": "sfeer",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"watermerk\" style=\"width:100%\">\n      <span class=\"watermerk__tekst\">CONCEPT</span>\n      <div style=\"position:absolute;left:.7rem;top:.6rem;font-family:var(--d-mono);font-size:.55rem;color:var(--on-surface-variant);text-transform:uppercase;letter-spacing:.06em\">Nog niet verstuurd</div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 309,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "tipprompt",
+  "naam": "TipPromptKaart",
+  "categorie": "AI en begeleiding",
+  "wat": "Onopvallende tip-/partnerkaart met actie en uitklapbare uitleg.",
+  "props": "id, label, titel, beschrijving, actie*, uitleg, onDismiss",
+  "immersief": {
+    "standaard": "Waarom zie ik dit, vloeiend",
+    "accent": null,
+    "familie": "uitklappen",
+    "rol": "ondersteunend",
+    "sterkte": "subtiel",
+    "aantal": 10,
+    "standaardFiguur": {
+      "naam": "Waarom zie ik dit, vloeiend",
+      "familie": "uitklappen",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Zwevende tip",
+        "familie": "aandacht",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Tip met pijl",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Typende tip",
+        "familie": "sfeer",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Accentrand die groeit",
+        "familie": "aanwijzen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Waarom zie ik dit, vloeiend",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Sluiten met ongedaan maken",
+        "familie": "ordenen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Partner niet meer tonen",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Spotlicht met externe link",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Tip met verzonken uitleg",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Stapel tips",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"tipprompt\" style=\"width:100%\" data-tip>\n      <div class=\"tipprompt__kop\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.8Z\"/></svg>Tip · van uw eigen gegevens</div>\n      <div class=\"tipprompt__tekst\">Vijf mutaties van deze maand lijken op vorige maand. Wilt u dezelfde regels toepassen?</div>\n      <div class=\"demo__rij\">\n        <button class=\"knop knop--primair\" style=\"min-height:2.2rem;font-size:.75rem\" data-toe>Toepassen</button>\n        <button class=\"knop knop--tekst\" style=\"min-height:2.2rem;font-size:.75rem\" data-weg>Niet meer tonen</button>\n      </div>\n    </div>",
+    "init": "const tip = root.querySelector('[data-tip]');\n      root.querySelector('[data-toe]')?.addEventListener('click', () => {\n        tip.innerHTML = `<div class=\"tipprompt__kop\">${i('vinkCirkel')}Toegepast</div><div class=\"tipprompt__tekst\">Vijf regels zijn ingevuld. Controleer ze voordat u boekt.</div>`;\n      });\n      root.querySelector('[data-weg]')?.addEventListener('click', () => tip.remove());",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 765,
+    "initBytes": 398,
+    "varianten": 10
+  }
+}

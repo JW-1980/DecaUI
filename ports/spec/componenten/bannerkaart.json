@@ -1,0 +1,108 @@
+{
+  "id": "bannerkaart",
+  "naam": "BannerKaart",
+  "categorie": "AI en begeleiding",
+  "wat": "Advertentiekaart met plaatshouderbeeld, actie en uitleg.",
+  "props": "id, label, titel, afbeelding, actie*, uitleg, onDismiss",
+  "immersief": {
+    "standaard": "Uitleg die openvouwt",
+    "accent": null,
+    "familie": "uitklappen",
+    "rol": "ondersteunend",
+    "sterkte": "subtiel",
+    "aantal": 10,
+    "standaardFiguur": {
+      "naam": "Uitleg die openvouwt",
+      "familie": "uitklappen",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Glansbanner",
+        "familie": "sfeer",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Lichte banner met spotlicht",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Banner met teller",
+        "familie": "getal",
+        "rol": "ondersteunend",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Beeld met diepte",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Beeld dat langzaam inzoomt",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Uitleg die openvouwt",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Sluiten met ongedaan maken",
+        "familie": "ordenen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Eén glans bij aanwijzen",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Zwevende banner",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Uitleg als onderblad",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"bannerkaart\" style=\"width:100%\">\n      <span class=\"chip d-chip d-chip--merk\" style=\"align-self:start\">Nieuw</span>\n      <div class=\"bannerkaart__titel\">Btw-aangifte in één keer</div>\n      <div class=\"bannerkaart__tekst\">DecaUI vult de aangifte voor uit uw boekingen en laat zien waar het bedrag vandaan komt.</div>\n      <div><button class=\"knop knop--primair\" style=\"min-height:2.3rem;font-size:.76rem\">Zo werkt het</button></div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 459,
+    "initBytes": 0,
+    "varianten": 10
+  }
+}

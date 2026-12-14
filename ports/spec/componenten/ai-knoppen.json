@@ -1,0 +1,102 @@
+{
+  "id": "ai-knoppen",
+  "naam": "AiKnop",
+  "categorie": "AI en begeleiding",
+  "wat": "Algemene AI-knop met popover, reden en lokale terugval.",
+  "props": "label, uitleg, beschikbaar, redenUit, instellenHref, bezig, lokaal",
+  "immersief": {
+    "standaard": "Glinsterend pictogram",
+    "accent": "Voorstel klaar met teller",
+    "familie": "ai-voorstel",
+    "rol": "ondersteunend",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Glinsterend pictogram",
+      "familie": "ai-voorstel",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": {
+      "naam": "Voorstel klaar met teller",
+      "familie": "ai-voorstel",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": false,
+      "accent": true
+    },
+    "varianten": [
+      {
+        "naam": "Aura met vonken",
+        "familie": "ai-voorstel",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Bezig met denken",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Voorstel ter beoordeling",
+        "familie": "ai-voorstel",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Glinsterend pictogram",
+        "familie": "ai-voorstel",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Verlooprand bij aanwijzen",
+        "familie": "ai-voorstel",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Voorstel klaar met teller",
+        "familie": "ai-voorstel",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Uit met reden",
+        "familie": "ai-voorstel",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Bezig met lopende rand",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\">\n      <div class=\"demo__rij\">\n        <button class=\"ai-knop\" data-ai><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18\"/></svg>Vraag AI</button>\n        <button class=\"ai-knop ai-knop--tover\" data-tover><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.8Z\"/></svg>Tover</button>\n      </div>\n      <div class=\"veld__hulp\" data-uit>De AI stelt voor, u beslist. Nooit andersom.</div>\n    </div>",
+    "init": "const uit = root.querySelector('[data-uit]');\n      root.querySelector('[data-tover]')?.addEventListener('click', () => {\n        uit.innerHTML = `<strong style=\"color:var(--tertiary)\">Voorstel:</strong> boek deze mutatie op 4700 · Inkopen kantoor, niet op 4400.`;\n      });\n      root.querySelector('[data-ai]')?.addEventListener('click', () => {\n        uit.textContent = 'Vraag: “Wat is de tegenrekening bij deze leverancier?”';\n      });",
+    "heeftGedrag": true,
+    "bron": null
+  },
+  "aantallen": {
+    "htmlBytes": 781,
+    "initBytes": 446,
+    "varianten": 8
+  }
+}

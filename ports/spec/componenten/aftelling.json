@@ -1,0 +1,94 @@
+{
+  "id": "aftelling",
+  "naam": "Aftelling",
+  "categorie": "Meerstapsformulieren",
+  "wat": "Telt zelf af tot een eindtijd: Nog mm:ss geldig met een aflopende balk (Voortgangsbalk). Rekent op de klok, stopt na verlopen en bij verwijderen, roept onVerlopen één keer aan en meldt zich bij een schermlezer alleen bij nog één minuut en bij verlopen (aria-live=\"polite\").",
+  "props": "tot (Date), onVerlopen, label, duur, className; hulpfunctie formatAftelling",
+  "immersief": {
+    "standaard": "Laatste minuut in aandacht",
+    "accent": null,
+    "familie": "aandacht",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Laatste minuut in aandacht",
+      "familie": "aandacht",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Balk en tijd",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Laatste minuut in aandacht",
+        "familie": "aandacht",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Alleen tekst",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "In een kop",
+        "familie": "vulling",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Ring",
+        "familie": "vulling",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Verlopen met statuslabel",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Gedempt bij verlopen",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Rustig verschijnen",
+        "familie": "inhoud-verschijnt",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\">\n      <div class=\"aftelling\" data-aftelling>\n        <span class=\"aftelling__deel\"><span class=\"aftelling__getal\" data-deel=\"u\">00</span><span class=\"aftelling__label\">uur</span></span>\n        <span class=\"aftelling__scheiding\">:</span>\n        <span class=\"aftelling__deel\"><span class=\"aftelling__getal\" data-deel=\"m\">15</span><span class=\"aftelling__label\">min</span></span>\n        <span class=\"aftelling__scheiding\">:</span>\n        <span class=\"aftelling__deel\"><span class=\"aftelling__getal\" data-deel=\"s\">00</span><span class=\"aftelling__label\">sec</span></span>\n      </div>\n      <div class=\"demo__rij\">\n        <button class=\"knop knop--secundair\" style=\"font-size:.72rem;min-height:2.2rem\" data-start><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>Start 15 seconden</button>\n        <span class=\"veld__hulp\">Daarna stopt de beweging.</span>\n      </div>\n    </div>",
+    "init": "const vak = root.querySelector('[data-aftelling]');\n      const start = root.querySelector('[data-start]');\n      if (!vak || !start) return;\n      let rest = 15;\n      let timer = null;\n      const teken = () => {\n        const m = String(Math.floor(rest / 60)).padStart(2, '0');\n        const s = String(rest % 60).padStart(2, '0');\n        vak.querySelector('[data-deel=\"u\"]').textContent = '00';\n        vak.querySelector('[data-deel=\"m\"]').textContent = m;\n        vak.querySelector('[data-deel=\"s\"]').textContent = s;\n      };\n      start.addEventListener('click', () => {\n        if (timer) clearInterval(timer);\n        rest = 15;\n        teken();\n        timer = setInterval(() => {\n          rest--;\n          teken();\n          if (rest <= 0) {\n            clearInterval(timer);\n            timer = null;\n          }\n        }, 1000);\n      });",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-b.js"
+  },
+  "aantallen": {
+    "htmlBytes": 1063,
+    "initBytes": 855,
+    "varianten": 8
+  }
+}

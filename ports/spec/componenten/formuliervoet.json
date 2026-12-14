@@ -1,0 +1,94 @@
+{
+  "id": "formuliervoet",
+  "naam": "FormulierVoet",
+  "categorie": "Basisbediening",
+  "wat": "Vaste actiebalk: links secundair, rechts primair.",
+  "props": "links, rechts, className",
+  "immersief": {
+    "standaard": "Opslaan wordt bevestiging",
+    "accent": null,
+    "familie": "geslaagd",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Opslaan wordt bevestiging",
+      "familie": "geslaagd",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Glazen voet met status",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Opslaan wordt bevestiging",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Foutschud",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Bezig schakelt alles uit",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Uitleg boven de knoppen",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Verwijderen door vast te houden",
+        "familie": "zware-handeling",
+        "rol": "functioneel",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Plakkende voet met schaduw",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Volgende noemt de stap",
+        "familie": "actieve-plek",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"werkvlak\" style=\"width:100%\">\n      <div class=\"veld__hulp\">Wijzigingen worden pas bewaard als u opslaat.</div>\n      <div class=\"werkvlak__voet\">\n        <button class=\"knop knop--tekst\">Annuleren</button>\n        <button class=\"knop knop--secundair\">Concept bewaren</button>\n        <button class=\"knop knop--primair\">Opslaan</button>\n      </div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 372,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

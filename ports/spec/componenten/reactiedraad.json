@@ -1,0 +1,102 @@
+{
+  "id": "reactiedraad",
+  "naam": "Reactiedraad",
+  "categorie": "Lijsten, tabellen en paginering",
+  "wat": "Gesprek als boom van reacties (feature REACTIEDRAAD-1, docs/BRONNENFORUM-FO.md §5): type en status als pil met pictogram en woord, herkomstlabel, hoogstens drie niveaus inspringing en daarna plat met Antwoord op …, verwijderd door de schrijver, schrijfveld met soort bijdrage. Toestanden leeg (met Nieuw gesprek), laden, fout (Opnieuw proberen), alleen-lezen (slot met Inloggen en Account maken) en schrijven (tekst blijft staan bij een fout, alles uit tijdens het plaatsen). Haalt niets op. Varianten Antwoordveld klapt uit (standaard) en Telefoon: draad als volgend scherm (volgendScherm).",
+  "props": "reacties (id, ouderId, auteur, op, tekst, type, status, label, verwijderd), laden, fout, onOpnieuw, alleenLezen, alleenLezenSlot, onPlaatsen, onBeantwoorden, onOplossen, onMelden, onMarkeerAlsAntwoord, onNieuwGesprek, volgendScherm",
+  "immersief": {
+    "standaard": "Antwoordveld klapt uit",
+    "accent": "Telefoon: draad als volgend scherm",
+    "familie": "uitklappen",
+    "rol": "ondersteunend",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Antwoordveld klapt uit",
+      "familie": "uitklappen",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": {
+      "naam": "Telefoon: draad als volgend scherm",
+      "familie": "overlay",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": false,
+      "accent": true
+    },
+    "varianten": [
+      {
+        "naam": "Antwoord glijdt in",
+        "familie": "ordenen",
+        "rol": "functioneel",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Antwoordveld klapt uit",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Takken inklappen",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Draadlijn licht op",
+        "familie": "aanwijzen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Uitgever uitgelicht",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Telefoon: draad als volgend scherm",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Melden met reden",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Verwijderd vloeit over",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"reactiedraad\" style=\"width:100%\">\n      <div class=\"reactie\">\n        <span class=\"reactie__bol\">AH</span>\n        <div class=\"reactie__vlak\">\n          <div class=\"reactie__kop\"><b>Anna</b><span>14:02</span></div>\n          <span>De factuur van Studio Noord hoort bij project Mercurius.</span>\n        </div>\n      </div>\n      <div class=\"reactie reactie--eigen\">\n        <span class=\"reactie__bol\">JW</span>\n        <div class=\"reactie__vlak\">\n          <div class=\"reactie__kop\"><b>Jan Willem</b><span>14:05</span></div>\n          <span>Aangepast. De kostenplaats staat nu goed.</span>\n        </div>\n      </div>\n      <div class=\"reactie__invoer\">\n        <input class=\"invoer\" data-invoer placeholder=\"Schrijf een reactie…\" aria-label=\"Reactie\">\n        <button class=\"knop knop--primair\" data-stuur aria-label=\"Verstuur\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>\n      </div>\n      <div class=\"veld__hulp\">Enter verstuurt; de tekst blijft in de thread.</div>\n    </div>",
+    "init": "const invoer = root.querySelector('[data-invoer]');\n      const knop = root.querySelector('[data-stuur]');\n      const draad = root.querySelector('.reactiedraad');\n      if (!invoer || !draad) return;\n      const stuur = () => {\n        const tekst = invoer.value.trim();\n        if (!tekst) return;\n        const div = document.createElement('div');\n        div.className = 'reactie reactie--eigen';\n        div.innerHTML = `<span class=\"reactie__bol\">JW</span><div class=\"reactie__vlak\"><div class=\"reactie__kop\"><b>Jan Willem</b><span>nu</span></div><span>${e(tekst)}</span></div>`;\n        draad.insertBefore(div, invoer.parentElement);\n        invoer.value = '';\n      };\n      knop?.addEventListener('click', stuur);\n      invoer.addEventListener('keydown', (ev) => {\n        if (ev.key === 'Enter') stuur();\n      });",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-b.js"
+  },
+  "aantallen": {
+    "htmlBytes": 1142,
+    "initBytes": 824,
+    "varianten": 8
+  }
+}

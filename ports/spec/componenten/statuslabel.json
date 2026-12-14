@@ -1,0 +1,94 @@
+{
+  "id": "statuslabel",
+  "naam": "Statuslabel",
+  "categorie": "Status, meldingen en toestanden",
+  "wat": "Label met pictogram, tekst en kleur; kleur is nooit de enige drager. Met onKlik is het hele label een knop met pijltje (aanraakdoel 44 px) die iets opent, zoals de uitleg van de vertrouwensscore (ontwerp design/ontwerp-vertrouwensscore/, besluit operator 02-12-2026); niet samen met verwijderbaar.",
+  "props": "toon, icoon, afbreken, live, onKlik, klikLabel, opent",
+  "immersief": {
+    "standaard": "Statuswissel",
+    "accent": null,
+    "familie": "toestand",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Statuswissel",
+      "familie": "toestand",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Ademende stip",
+        "familie": "aandacht",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Zwevende chips",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Bezig-glans",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Statuswissel",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Teller in het label",
+        "familie": "getal",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Verwijderbaar",
+        "familie": "ordenen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Voortgang in het label",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Pictogram tekent zich",
+        "familie": "inhoud-verschijnt",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\">\n      <div class=\"demo__rij\">\n        <span class=\"statuslabel statuslabel--succes\"><span class=\"statuslabel__stip\"></span>Betaald</span>\n        <span class=\"statuslabel statuslabel--aandacht\"><span class=\"statuslabel__stip\"></span>Te beoordelen</span>\n        <span class=\"statuslabel statuslabel--kritiek\"><span class=\"statuslabel__stip\"></span>Achterstallig</span>\n      </div>\n      <div class=\"demo__rij\">\n        <span class=\"statuslabel statuslabel--info\"><span class=\"statuslabel__stip\"></span>In behandeling<span class=\"statuslabel__teller\">3</span></span>\n        <span class=\"statuslabel statuslabel--neutraal\"><span class=\"statuslabel__stip\"></span>Concept</span>\n      </div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-b.js"
+  },
+  "aantallen": {
+    "htmlBytes": 729,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

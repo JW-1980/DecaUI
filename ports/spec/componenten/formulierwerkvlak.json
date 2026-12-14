@@ -1,0 +1,94 @@
+{
+  "id": "formulierwerkvlak",
+  "naam": "Formulierwerkvlak / FormulierSectie",
+  "categorie": "Basisbediening",
+  "wat": "Werkvlak van een gewoon invoerformulier (geen wizard, geen venster): wit vlak met rand, accentbalk links, getinte kopband met icoontegel, secties in twee kolommen en een vaste actiebalk. De sectie met focus krijgt een lichte tint.",
+  "props": "titel, omschrijving, icoon, kopActies, onSubmit, noValidate, links, rechts, uitleg, bezig; sectie: titel, uitleg, kolommen",
+  "immersief": {
+    "standaard": "Sectie met focus tint zacht",
+    "accent": null,
+    "familie": "focus",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Sectie met focus tint zacht",
+      "familie": "focus",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Sectie met focus tint zacht",
+        "familie": "focus",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Opslaan wordt bevestiging",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Fout na verlaten van het veld",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Voortgang verplichte velden",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Plakkende actiebalk met schaduw",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Wijzigingen niet bewaard",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Secties inklappen",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Bezig schakelt alles uit",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"werkvlak\" style=\"width:100%\">\n      <div class=\"werkvlak__kop\"><div class=\"werkvlak__titel\">Nieuwe relatie</div><div class=\"veld__hulp\">Twee velden zijn verplicht.</div></div>\n      <div class=\"veld\">\n        <label class=\"veld__label veld__label--verplicht\" for=\"fw-naam\">Naam</label>\n        <input class=\"invoer\" id=\"fw-naam\" placeholder=\"Bijv. Studio Noord\">\n      </div>\n      <div class=\"veld\">\n        <label class=\"veld__label\" for=\"fw-mail\">E-mail</label>\n        <input class=\"invoer\" id=\"fw-mail\" type=\"email\" placeholder=\"naam@voorbeeld.nl\">\n      </div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 589,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

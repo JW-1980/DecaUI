@@ -1,0 +1,102 @@
+{
+  "id": "ai-statusitem",
+  "naam": "AiStatusitem",
+  "categorie": "Statusbalkonderdelen",
+  "wat": "De AI-samenvatting als koppeling en de voortgangschip met vulling tijdens het installeren (Vullende chip).",
+  "props": "samenvatting, voortgang",
+  "immersief": {
+    "standaard": "Vullende chip",
+    "accent": "Klaar-moment",
+    "familie": "vulling",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Vullende chip",
+      "familie": "vulling",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": {
+      "naam": "Klaar-moment",
+      "familie": "geslaagd",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": false,
+      "accent": true
+    },
+    "varianten": [
+      {
+        "naam": "Vullende chip",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Stand wisselt zacht",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Voortgangsring",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Lade met details",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Telefoon: pictogramstip met lade",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Aandacht bij gestopt",
+        "familie": "aandacht",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Klaar-moment",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Glazen dok met glans",
+        "familie": "sfeer",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"statusbalk\" style=\"border-radius:8px;width:100%\">\n      <span class=\"ai-statusitem\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.8Z\"/></svg>AI leest 3 facturen</span>\n      <span class=\"statusitem\" style=\"margin-left:auto\">u kunt doorwerken</span>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": null
+  },
+  "aantallen": {
+    "htmlBytes": 444,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

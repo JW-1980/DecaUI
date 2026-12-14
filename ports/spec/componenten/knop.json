@@ -1,0 +1,116 @@
+{
+  "id": "knop",
+  "naam": "Knop",
+  "categorie": "Basisbediening",
+  "wat": "Commandoknop met vier varianten, optioneel icoon en 44 px-minimum. De hoekafronding volgt het token --knop-radius (standaard 0.5rem; pil in het thema Loop, LOOP-PIL-1).",
+  "props": "variant, icoon, breed, native knopattributen; als link: KnopLink (href, extern, §12e)",
+  "immersief": {
+    "standaard": "Fysieke druk",
+    "accent": "Zwevende primaire actie",
+    "familie": "aanwijzen",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 10,
+    "standaardFiguur": {
+      "naam": "Fysieke druk",
+      "familie": "aanwijzen",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": {
+      "naam": "Zwevende primaire actie",
+      "familie": "optillen",
+      "rol": "ondersteunend",
+      "sterkte": "duidelijk",
+      "let_op": null,
+      "standaard": false,
+      "accent": true
+    },
+    "varianten": [
+      {
+        "naam": "Spotlight en magneet",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": "een effect dat de aanwijzer volgt is in de animatie-inventaris afgewezen (ANIMATIES-FO §7.1 #25)"
+      },
+      {
+        "naam": "Draaiende verlooprand",
+        "familie": "aandacht",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Glansveeg",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Bevestiging met vinkje",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Bezig en opgeslagen",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Veerkrachtig indrukken",
+        "familie": "aanwijzen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Vasthouden om te verwijderen",
+        "familie": "zware-handeling",
+        "rol": "functioneel",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Tekstknop met pijl",
+        "familie": "aanwijzen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Fysieke druk",
+        "familie": "aanwijzen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Zwevende primaire actie",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "duidelijk",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "\n      <div class=\"demo demo--vol\">\n        <div class=\"demo__rij\">\n          <button class=\"knop knop--primair\" data-boek>Boeken</button>\n          <button class=\"knop knop--secundair\">Annuleren</button>\n          <button class=\"knop knop--tekst\">Meer <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button>\n        </div>\n        <div class=\"demo__rij\">\n          <button class=\"knop knop--gevaar\">Verwijderen</button>\n          <button class=\"knop knop--secundair\" disabled>Uit</button>\n          <button class=\"knop knop--secundair\" aria-label=\"Download\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M12 15V3M7 10l5 5 5-5\"/></svg></button>\n        </div>\n      </div>",
+    "init": "const b = root.querySelector('[data-boek]');\n      if (!b) return;\n      b.addEventListener('click', () => {\n        if (b.dataset.bezig) return;\n        b.dataset.bezig = 'ja';\n        b.disabled = true;\n        b.innerHTML = `<span class=\"knop__spinner\"></span>Boeken`;\n        setTimeout(() => {\n          b.innerHTML = `${i('vink')}Geboekt`;\n          b.classList.remove('knop--primair');\n          b.classList.add('knop--secundair');\n          setTimeout(() => {\n            b.innerHTML = 'Boeken';\n            b.classList.add('knop--primair');\n            b.classList.remove('knop--secundair');\n            b.disabled = false;\n            delete b.dataset.bezig;\n          }, 1600);\n        }, 1100);\n      });",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 948,
+    "initBytes": 716,
+    "varianten": 10
+  }
+}

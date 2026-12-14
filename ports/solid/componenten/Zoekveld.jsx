@@ -1,0 +1,39 @@
+/* Gegenereerd door ports/tools/bouw-poorten.mjs uit ports/spec/componenten/zoekveld.json. */
+import { onMount, splitProps } from "solid-js";
+import { initialiseer } from "../../js/index.mjs";
+
+export const meta = {
+  "id": "zoekveld",
+  "naam": "Zoekveld",
+  "categorie": "Formulieren en invoer",
+  "wat": "<input type=\"search\"> in role=\"search\", wisknop, Escape wist, optionele sneltoets, wachttijd voor onZoek, aantal in een statusregel en als pil. Variant Aantal als pil in het veld.",
+  "props": "label, waarde, onWijzig, onZoek, vertraging, bezig, aantalResultaten, sneltoets, als",
+  "standaard": "Aantal als pil in het veld",
+  "accent": null,
+  "heeftGedrag": true
+};
+
+/** Zoekveld — Formulieren en invoer. */
+export default function Zoekveld(props) {
+  const [lokaal, rest] = splitProps(props, ["className"]);
+  let root;
+
+  onMount(() => initialiseer("zoekveld", root));
+
+  return (
+    <div
+      ref={root}
+      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      data-deca="zoekveld"
+      {...rest}
+    >
+      <div class="veld" style={{ width: "100%", maxWidth: "20rem" }}>
+      <label class="veld__label" for="zv-in">Zoeken in mutaties</label>
+      <div class="veld__omhulsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg><input class="invoer invoer--met-icoon" id="zv-in" type="search" placeholder="Naam, bedrag of nummer" style={{ paddingRight: "2.4rem" }} /><button class="sluitknop" data-wis aria-label="Wissen" style={{ position: "absolute", right: ".3rem", width: "2rem", height: "2rem", display: "none" }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button></div>
+      <div class="veld__hulp" data-telling>24 mutaties</div>
+      </div>
+    </div>
+  );
+}
+
+Zoekveld.meta = meta;

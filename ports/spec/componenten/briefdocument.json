@@ -1,0 +1,108 @@
+{
+  "id": "briefdocument",
+  "naam": "BriefDocument",
+  "categorie": "Documenten en rapporten",
+  "wat": "Brief of memo met afzender, geadresseerde, datum en body.",
+  "props": "afzender, geadresseerde, datum, onderwerp, logo, voet",
+  "immersief": {
+    "standaard": "Verzenden vraagt bevestiging",
+    "accent": null,
+    "familie": "zware-handeling",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 10,
+    "standaardFiguur": {
+      "naam": "Verzenden vraagt bevestiging",
+      "familie": "zware-handeling",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Brief vouwt open",
+        "familie": "uitklappen",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Uit de envelop",
+        "familie": "uitklappen",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Memo openen",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Briefhoofd dat zich opbouwt",
+        "familie": "sfeer",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Pagina omslaan",
+        "familie": "actieve-plek",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Samenvoegvelden markeren",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Verzenden vraagt bevestiging",
+        "familie": "zware-handeling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Adres ontbreekt",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Vel op het bureau",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Bijlage over de brief",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"document\" style=\"width:100%\">\n      <div class=\"document__watermerk\">CONCEPT</div>\n      <div class=\"document__kop\">\n        <div>\n          <div class=\"document__afzender\">Studio Noord</div>\n          <div style=\"font-size:.62rem;color:#6a6c7c\">Oude Boteringestraat 42 · Groningen</div>\n        </div>\n        <div class=\"document__meta\">14-03-2026<br>2026-0412</div>\n      </div>\n      <div class=\"document__titel\">Aanmaning openstaande factuur</div>\n      <p class=\"document__alinea\">Beste heer De Vries,</p>\n      <p class=\"document__alinea\">Op 28 februari is factuur 2026-0398 vervallen. Wij verzoeken u het bedrag van € 84,50 binnen veertien dagen te voldoen.</p>\n      <p class=\"document__alinea\">Met vriendelijke groet,<br>Studio Noord</p>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 774,
+    "initBytes": 0,
+    "varianten": 10
+  }
+}

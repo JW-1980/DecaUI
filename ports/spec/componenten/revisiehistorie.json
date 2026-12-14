@@ -1,0 +1,94 @@
+{
+  "id": "revisiehistorie",
+  "naam": "Revisiehistorie",
+  "categorie": "Revisiehistorie",
+  "wat": "Bewaarde versies met wie, wanneer, diff en herstelknop; herstellen schrijft een nieuwe versie.",
+  "props": "revisies, veldLabels, magHerstellen, onHerstel, onOpnieuw, fout",
+  "immersief": {
+    "standaard": "Tijdlijn met uitklapbare versies",
+    "accent": null,
+    "familie": "uitklappen",
+    "rol": "ondersteunend",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Tijdlijn met uitklapbare versies",
+      "familie": "uitklappen",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Tijdlijn die zich tekent",
+        "familie": "inhoud-verschijnt",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Onthullend verschil",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Versieschuif",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Naast elkaar vergelijken",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Herstellen voegt een versie toe",
+        "familie": "ordenen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Filter op gebruiker",
+        "familie": "ordenen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Laden naar inhoud",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Tijdlijn met uitklapbare versies",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"revisiehistorie\" style=\"width:100%\">\n      <div class=\"revisie revisie--nu\">\n        <span class=\"revisie__stip\"></span>\n        <div>\n          <div class=\"revisie__kop\"><b>Vandaag 14:05</b><span>Jan Willem</span><span class=\"herkomstlabel\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/></svg>handmatig</span></div>\n          <div class=\"revisie__diff\"><del>Kostenplaats: 4700</del><ins>Kostenplaats: Marketing</ins></div>\n        </div>\n      </div>\n      <div class=\"revisie\">\n        <span class=\"revisie__stip\"></span>\n        <div>\n          <div class=\"revisie__kop\"><b>13 maart 09:12</b><span>Anna</span></div>\n          <div class=\"revisie__diff\"><ins>Factuur gekoppeld aan 2026-0412</ins></div>\n        </div>\n      </div>\n      <div class=\"revisie\">\n        <span class=\"revisie__stip\"></span>\n        <div>\n          <div class=\"revisie__kop\"><b>12 maart 16:40</b><span>Systeem</span></div>\n          <div class=\"revisie__diff\"><del>Bedrag: € 85,00</del><ins>Bedrag: € 84,50</ins></div>\n        </div>\n      </div>\n      <button class=\"knop knop--tekst\" style=\"font-size:.72rem;justify-self:start\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9 9 0 0 0-6.4 2.6L3 8\"/><path d=\"M3 3v5h5\"/></svg>Deze versie herstellen</button>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 1553,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

@@ -1,0 +1,24 @@
+<!-- Gegenereerd door ports/tools/bouw-poorten.mjs uit ports/spec/componenten/schakelaar.json. -->
+<div
+  class="port-component"
+  data-deca="schakelaar"
+  data-naam="Schakelaar"
+  data-categorie="Formulieren en invoer"
+  x-data
+  x-init="window.DecaGedrag.initialiseer('schakelaar', $el)"
+>
+  <div style="display:grid;gap:.2rem;width:100%">
+  <label class="schakelaar">
+  <input type="checkbox" checked>
+  <span class="schakelaar__spoor"><span class="schakelaar__knop"></span></span>
+  <span>Meldingen bij een nieuwe mutatie</span>
+  <span class="schakelaar__stand" data-stand>Aan</span>
+  </label>
+  <label class="schakelaar">
+  <input type="checkbox">
+  <span class="schakelaar__spoor"><span class="schakelaar__knop"></span></span>
+  <span>Automatisch boeken</span>
+  <span class="schakelaar__stand" data-stand>Uit</span>
+  </label>
+  </div>
+</div>

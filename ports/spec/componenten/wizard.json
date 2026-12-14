@@ -1,0 +1,116 @@
+{
+  "id": "wizard",
+  "naam": "Wizard",
+  "categorie": "Meerstapsformulieren",
+  "wat": "Omhulsel voor een meerstapsformulier: stapper, voortgang, inhoud en voet. Opent standaard als modaal venster (WizardVenster); weergave=\"ingebed\" alleen voor een gedocumenteerde uitzondering.",
+  "props": "stappen, huidig, onKies, vrijKiesbaar, afgerond, variatie, voortgang, voet, weergave, titel, ondertitel, icoon, onSluiten, breedte",
+  "immersief": {
+    "standaard": "Panelen schuiven met de richting",
+    "accent": "Voltooien met bevestiging",
+    "familie": "actieve-plek",
+    "rol": "ondersteunend",
+    "sterkte": "subtiel",
+    "aantal": 10,
+    "standaardFiguur": {
+      "naam": "Panelen schuiven met de richting",
+      "familie": "actieve-plek",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": {
+      "naam": "Voltooien met bevestiging",
+      "familie": "geslaagd",
+      "rol": "functioneel",
+      "sterkte": "duidelijk",
+      "let_op": null,
+      "standaard": false,
+      "accent": true
+    },
+    "varianten": [
+      {
+        "naam": "Wizard met reizend licht",
+        "familie": "sfeer",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Verticale wizard",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Validatie houdt Volgende tegen",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Concept bewaren in de voet",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Voortgang met waardetekst",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Chips die meescrollen",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Panelen schuiven met de richting",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Voltooien met bevestiging",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Stapelkaarten",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Verzonken stapbaan",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"wizard\" style=\"width:100%\" data-wizard>\n      <ol class=\"stapper\" data-stapper>\n        <li class=\"stapper__stap stapper__stap--actief\"><span class=\"stapper__bol\">1</span>Gegevens</li>\n        <li class=\"stapper__lijn\"></li>\n        <li class=\"stapper__stap\"><span class=\"stapper__bol\">2</span>Bedrag</li>\n        <li class=\"stapper__lijn\"></li>\n        <li class=\"stapper__stap\"><span class=\"stapper__bol\">3</span>Klaar</li>\n      </ol>\n      <div class=\"wizard__vlak\" data-vlak>Stap 1 van 3 · Wie ontvangt de factuur?</div>\n      <div class=\"wizard__voet\">\n        <button class=\"knop knop--tekst\" data-terug disabled><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 12H5M11 18l-6-6 6-6\"/></svg>Terug</button>\n        <button class=\"knop knop--primair\" data-verder>Volgende<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>\n      </div>\n    </div>",
+    "init": "const wizard = root.querySelector('[data-wizard]');\n      if (!wizard) return;\n      const stappen = [...wizard.querySelectorAll('.stapper__stap')];\n      const vlak = wizard.querySelector('[data-vlak]');\n      const terug = wizard.querySelector('[data-terug]');\n      const verder = wizard.querySelector('[data-verder]');\n      const teksten = [\n        'Stap 1 van 3 · Wie ontvangt de factuur?',\n        `Stap 2 van 3 · Welk bedrag? <strong style=\"display:block;margin-top:.3rem\">${euro(1250)}</strong>`,\n        'Stap 3 van 3 · Klaar om te boeken.',\n      ];\n      let nu = 0;\n      const teken = () => {\n        stappen.forEach((s, n) => {\n          s.classList.toggle('stapper__stap--klaar', n < nu);\n          s.classList.toggle('stapper__stap--actief', n === nu);\n          s.querySelector('.stapper__bol').innerHTML = n < nu ? i('vink') : String(n + 1);\n        });\n        vlak.innerHTML = nu === 2 ? `<div class=\"melding melding--succes\"><span class=\"melding__icoon\">${i('vinkCirkel')}</span><span class=\"melding__tekst\"><b>Alles ingevuld</b>U kunt de boeking nu afronden.</span></div>` : teksten[nu];\n        terug.disabled = nu === 0;\n        verder.innerHTML = nu === 2 ? `${i('vink')}Boeken` : `Volgende${i('pijlRechts')}`;\n      };\n      terug.addEventListener('click', () => { nu = Math.max(0, nu - 1); teken(); });\n      verder.addEventListener('click', () => {\n        if (nu === 2) {\n          verder.innerHTML = `${i('vink')}Geboekt`;\n          verder.disabled = true;\n          return;\n        }\n        nu++;\n        teken();\n      });\n      teken();",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-b.js"
+  },
+  "aantallen": {
+    "htmlBytes": 1112,
+    "initBytes": 1575,
+    "varianten": 10
+  }
+}
