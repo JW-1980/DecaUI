@@ -53,7 +53,7 @@ export default function Reactiedraad({ className = "", ...rest }) {
       </div>
       <div className="reactie__invoer">
       <input className="invoer" data-invoer="" placeholder="Schrijf een reactie…" aria-label="Reactie" />
-      <button className="knop knop--primair" data-stuur="" aria-label="Verstuur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+      <button className="knop knop--primair" data-stuur="" aria-label="Verstuur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
       </div>
       <div className="veld__hulp">Enter verstuurt; de tekst blijft in de thread.</div>
       </div>
