@@ -1,0 +1,16 @@
+/*
+ * knop + knop-varianten · "Fysieke druk" · family aanwijzen
+ *
+ * Hook: `.im-druk` on a button or a link that looks like one. A pressed control sinks 1px, and for the time it is
+ * held the press is the only thing that moves. The press takes at most 120 ms (the "gelijktrekken" of the standard
+ * in keuze.json); a host that shortens --immersie-duur-reactie shortens it too.
+ * The catalogue variant also draws a short inset contact shadow on press; it is left out on purpose: it would be a
+ * second effect on the same action (budget rule 1), and a host with flat or gradient buttons has no plane for it.
+ * A control that is disabled, natively or with aria-disabled="true", does not move.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .im-druk:active:not(:disabled):not([aria-disabled='true']) {
+        transform: translateY(1px);
+        transition: transform min(var(--immersie-duur-reactie), 120ms) var(--immersie-verloop);
+    }
+}

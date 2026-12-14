@@ -7,6 +7,7 @@
   "workspaces": [
     "packages/ui",
     "packages/ui-blade",
+    "packages/ui-vue",
     "packages/weergave"
   ],
   "engines": {

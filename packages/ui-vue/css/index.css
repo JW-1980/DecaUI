@@ -1,0 +1,27 @@
+/*
+ * All immersive sheets of @boekhouder/ui-vue in one import. A host that only needs a few components imports
+ * tokens.css, gedeeld.css and those sheets instead. Load the host's own token mapping (see README, "Tokencontract")
+ * after this file. The class names do not collide with @boekhouder/ui-blade, so both packages can share one page;
+ * `.im-sr-only` is in both with the same rule.
+ */
+@import './tokens.css';
+@import './gedeeld.css';
+@import './invoerveld.css';
+@import './knop.css';
+@import './kaart.css';
+@import './voortgangsbalk.css';
+@import './tabbladen.css';
+@import './menu.css';
+@import './dialoog.css';
+@import './reactiedraad.css';
+@import './wizard.css';
+@import './selectievakje.css';
+@import './keuzerondje.css';
+@import './kopieerknop.css';
+@import './schakelaar.css';
+@import './paginering.css';
+@import './teller.css';
+@import './kerncijfer.css';
+@import './toestanden.css';
+@import './broodkruimels.css';
+@import './uitklapper.css';

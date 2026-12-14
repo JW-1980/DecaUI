@@ -1,0 +1,162 @@
+/*
+ * schakelaar · "Standtekst die meeschuift" · family selecteren
+ *
+ * Schakelaar.vue renders a `<button role="switch" aria-checked>` with a track `.im-schakel-baan` and a knob
+ * `.im-schakel-bol`, and beside it the state in words: `.im-stand`, an `aria-hidden` box holding two spans,
+ * `.im-stand__uit` and `.im-stand__aan`, with `data-im-aan="true|false"`. The word for the current state slides in
+ * over 6px while the other leaves, so the state never hangs on colour alone. The knob slides with a transform (the
+ * "gelijktrekken" of the standard) and the track colour comes up through opacity. The switch keeps
+ * `role="switch"` and `aria-checked`; the words are not read twice.
+ */
+.im-schakel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: 3.25rem;
+}
+
+.im-schakel--los {
+    display: inline-flex;
+    min-block-size: 0;
+}
+
+.im-schakel-label {
+    color: var(--immersie-tekst);
+    font-weight: 600;
+}
+
+.im-schakel-uitleg {
+    margin-block-start: 0.125rem;
+    color: var(--immersie-tekst-zacht);
+    font-size: 0.8125rem;
+}
+
+.im-schakel-knop {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.im-schakel-knop:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.im-schakel-knop:focus-visible {
+    outline: none;
+}
+
+.im-schakel-knop:focus-visible > .im-schakel-baan {
+    outline: 2px solid var(--immersie-focus);
+    outline-offset: 2px;
+}
+
+.im-schakel-baan {
+    position: relative;
+    display: block;
+    width: 2.75rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    background: var(--immersie-rand-vorm);
+}
+
+.im-schakel-baan::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--immersie-accent-1);
+    opacity: 0;
+}
+
+.im-schakel-bol {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: var(--immersie-schakelaar-knop, var(--immersie-vlak));
+    box-shadow: var(--immersie-niveau-1);
+}
+
+.im-schakel-knop[aria-checked='true'] .im-schakel-baan::before {
+    opacity: 1;
+}
+
+.im-schakel-knop[aria-checked='true'] .im-schakel-bol {
+    transform: translateX(1.25rem);
+}
+
+[dir='rtl'] .im-schakel-bol {
+    left: auto;
+    right: 2px;
+}
+
+[dir='rtl'] .im-schakel-knop[aria-checked='true'] .im-schakel-bol {
+    transform: translateX(-1.25rem);
+}
+
+.im-stand {
+    display: inline-grid;
+    margin-inline-start: auto;
+    overflow: hidden;
+    color: var(--immersie-tekst-zacht);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.im-stand > span {
+    grid-area: 1 / 1;
+    transition: opacity var(--immersie-duur-reactie) var(--immersie-verloop);
+}
+
+.im-stand[data-im-aan='false'] > .im-stand__aan,
+.im-stand[data-im-aan='true'] > .im-stand__uit {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-schakel-bol {
+        transition: transform var(--immersie-duur-reactie) var(--immersie-verloop);
+    }
+
+    .im-schakel-baan::before {
+        transition: opacity var(--immersie-duur-reactie) var(--immersie-verloop);
+    }
+
+    .im-stand > span {
+        transition: opacity var(--immersie-duur-reactie) var(--immersie-verloop),
+            transform var(--immersie-duur-reactie) var(--immersie-verloop);
+    }
+
+    .im-stand[data-im-aan='false'] > .im-stand__aan {
+        transform: translateY(6px);
+    }
+
+    .im-stand[data-im-aan='true'] > .im-stand__uit {
+        transform: translateY(-6px);
+    }
+}
+
+@media (forced-colors: active) {
+    .im-schakel-baan {
+        border: 1px solid CanvasText;
+    }
+
+    .im-schakel-knop[aria-checked='true'] .im-schakel-baan::before {
+        background: Highlight;
+    }
+
+    .im-schakel-bol {
+        background: CanvasText;
+    }
+}

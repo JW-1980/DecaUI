@@ -1,0 +1,151 @@
+/*
+ * wizard · "Panelen schuiven met de richting" · family actieve-plek
+ *
+ * Hook: `.im-paneel` on the step panel, re-created per step (a `key`), with `data-im-richting="vooruit"` or
+ * `"terug"` set from the step index. The new panel fades in; with motion allowed it also settles 12px from the side
+ * the reader is heading to. Without the attribute (the first panel) nothing happens.
+ * The rest of this file is the plain frame of Wizard.vue (eyebrow, step list, footer); it does not move.
+ */
+.im-paneel[data-im-richting] {
+    animation: im-paneel-zicht var(--immersie-duur-overlay) var(--immersie-verloop) both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-paneel[data-im-richting] {
+        animation-name: im-paneel-in;
+    }
+}
+
+.im-paneel[data-im-richting='vooruit'] {
+    --im-paneel-van: 12px;
+}
+
+.im-paneel[data-im-richting='terug'] {
+    --im-paneel-van: -12px;
+}
+
+[dir='rtl'] .im-paneel[data-im-richting='vooruit'] {
+    --im-paneel-van: -12px;
+}
+
+[dir='rtl'] .im-paneel[data-im-richting='terug'] {
+    --im-paneel-van: 12px;
+}
+
+@keyframes im-paneel-zicht {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes im-paneel-in {
+    from {
+        opacity: 0;
+        transform: translateX(var(--im-paneel-van, 0));
+    }
+}
+
+.im-wizard-kop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    margin: 0;
+}
+
+.im-wizard-naam {
+    color: var(--immersie-tekst-zacht);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.im-wizard-stand {
+    color: var(--immersie-tekst-zacht);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.im-wizard-stappen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem 1rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8125rem;
+}
+
+.im-wizard-stap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-block-size: 2rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--immersie-tekst-zacht);
+    font: inherit;
+}
+
+button.im-wizard-stap {
+    cursor: pointer;
+}
+
+button.im-wizard-stap:hover {
+    color: var(--immersie-tekst);
+    text-decoration: underline;
+}
+
+.im-wizard-stap:focus-visible {
+    outline: 2px solid var(--immersie-focus);
+    outline-offset: 2px;
+}
+
+[aria-current='step'] > .im-wizard-stap {
+    color: var(--immersie-tekst);
+    font-weight: 700;
+}
+
+[data-im-stap='fout'] > .im-wizard-stap {
+    color: var(--immersie-fout);
+    font-weight: 700;
+}
+
+.im-wizard-titel {
+    margin: 1.5rem 0 0;
+    color: var(--immersie-tekst);
+}
+
+.im-wizard-titel:focus {
+    outline: none;
+}
+
+.im-wizard-titel:focus-visible {
+    outline: 2px solid var(--immersie-focus);
+    outline-offset: 2px;
+}
+
+.im-wizard-uitleg {
+    margin: 0.5rem 0 0;
+    color: var(--immersie-tekst-zacht);
+}
+
+.im-wizard-voet {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-block-start: 1.75rem;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--immersie-lijn);
+}
+
+.im-wizard-acties {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}

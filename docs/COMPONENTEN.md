@@ -525,7 +525,24 @@ Gedekte catalogus-id's: `actiedialoog`, `dialoog`, `uitklapper`, `uitklapkop`, `
 `keuzerondjes`, `keuzekaarten`, `chip` en `tabel`. Elk id volgt de standaard in `keuze.json`; niet geport zijn
 alleen accenten (behalve *Succes met vonkjes* van `melding`) en de overige componenten, per id genoemd in de README.
 Het JavaScript koppelt één keer per wortel en geeft een opruimfunctie terug. Een eigen gedragscontrole staat in
-`packages/ui-blade/test/` (Playwright, geen onderdeel van CI). Een Vue-port (`packages/ui-vue`) volgt.
+`packages/ui-blade/test/` (Playwright, geen onderdeel van CI). De Vue-port staat in §12i.
+
+## 12i. Port naar Vue 3 (14-12-2026)
+
+Voor een Vue-toepassing staat een port van de immersieve standaardvarianten in
+[`packages/ui-vue`](../packages/ui-vue/README.md) (`@boekhouder/ui-vue`): vijftien Vue-componenten
+(`<script setup lang="ts">`, alleen `vue` ^3.5 als peer), gewone CSS per component en de composables voor de glijdende
+markering, de oorsprong van een venster en het optellen van een getal. Het tokencontract is dat van
+`@boekhouder/ui-blade` (§12h): één adapter van de host dient beide pakketten. `packages/ui` (React) blijft de bron van
+waarheid. De port volgt de componentcatalogus van boekhouderv3 op de stand van 14-12-2026 (besluit UI-PORT-1 daar);
+voor de gedekte id's is de standaard in `keuze.json` van deze repository gelijk.
+
+Gedekte catalogus-id's: `invoerveld`, `knop`, `knop-varianten`, `kaart`, `voortgangsbalk`, `tabbladen`, `tabs`,
+`paginering`, `menu`, `gebruikersmenu`, `dialoog`, `actiedialoog`, `meldingencentrum`, `teller`, `kerncijfer`,
+`toestanden`, `wizard`, `selectievakje`, `keuzerondjes`, `schakelaar`, `kopieerknop`, `reactiedraad`, `broodkruimels`
+en `uitklapper`. Elk id volgt de standaard in `keuze.json`; niet geport zijn de accenten, de lege toestand van
+`toestanden` en de overige componenten, per id genoemd in de README. Gedragstests staan in `packages/ui-vue/test/`
+(Vitest in jsdom, geen onderdeel van CI).
 
 ## 13. Wat de catalogus bewust niet doet
 

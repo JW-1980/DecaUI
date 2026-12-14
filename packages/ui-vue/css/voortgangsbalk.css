@@ -1,0 +1,68 @@
+/*
+ * voortgangsbalk · "Aandacht bij bijna vol" · family vulling
+ *
+ * Track: `.im-voortgang`, which clips. Fill: `.im-vulling` inside it.
+ * Contract: the value is the custom property `--im-waarde` on the fill, a percentage; it is clamped to 0..100 here.
+ * The fill is as wide as its track and is slid in from the inline start, so a change of value changes a transform;
+ * the bar has no entrance. A gradient the host paints on the fill is sized to the part that shows.
+ * The attention at nearly full is `.im-vulling--bijna-vol`, set above the caller's own threshold together with a
+ * written warning (never colour alone). It paints the fill flat in `--immersie-aandacht`, over any gradient.
+ * Voortgangsbalk.vue renders this markup; a host may also write it itself.
+ */
+.im-voortgang {
+    position: relative;
+    display: block;
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: var(--im-spoor, var(--immersie-vlak-verzonken));
+}
+
+.im-vulling {
+    --im-waarde-binnen: clamp(0%, var(--im-waarde, 0%), 100%);
+
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--immersie-vulling-primair);
+    transform: translateX(calc(var(--im-waarde-binnen) - 100%));
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: var(--im-waarde-binnen) 100%;
+}
+
+[dir='rtl'] .im-vulling {
+    transform: translateX(calc(100% - var(--im-waarde-binnen)));
+    background-position: left center;
+}
+
+/* Doubled so it outranks a host's own fill rule wherever that is declared. */
+.im-vulling.im-vulling--bijna-vol {
+    background-color: var(--immersie-aandacht);
+    background-image: none;
+}
+
+.im-voortgang-waarschuwing {
+    display: block;
+    margin-block-start: 0.25rem;
+    color: var(--immersie-aandacht);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-vulling {
+        transition: transform var(--immersie-duur-overlay) var(--immersie-verloop);
+    }
+}
+
+@media (forced-colors: active) {
+    .im-voortgang {
+        border: 1px solid CanvasText;
+    }
+
+    .im-vulling {
+        background-color: Highlight;
+    }
+}

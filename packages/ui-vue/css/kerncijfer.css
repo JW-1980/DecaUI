@@ -1,0 +1,133 @@
+/*
+ * kerncijfer · "Tegels die optillen" · family optillen, with the amount that counts up at its first showing
+ *
+ * Tile: `.im-cijfertegel` (Kerncijfer.vue). A tile that is a link or a button (`.im-cijfertegel--klikbaar`) lies on
+ * level 1 at rest; pointing at it or keyboard focus lifts it 3px with the level-2 shadow, which is drawn beforehand on
+ * ::after and only fades in; pressing sets it down. A tile that is not clickable does not lift. Only transform and
+ * opacity move. Under reduced motion it does not move; the shadow still shows where the pointer is.
+ * Count-up (the "gelijktrekken" of the standard): `.im-tel`, rendered only while a figure counts (useCountUp,
+ * src/immersief/countUp.ts), around two spans: `.im-tel__teller` with `aria-hidden="true"`, the counting figure, and
+ * `.im-tel__waarde`, the exact value. The value stays in the document and is what assistive technology reads; it is
+ * only taken out of sight while the count runs. No rule here moves the figure: the count is the script's.
+ */
+.im-cijfertegel {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-inline-size: 0;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--immersie-lijn);
+    border-radius: var(--immersie-straal);
+    background: var(--immersie-vlak);
+    color: var(--immersie-tekst);
+    box-shadow: var(--immersie-niveau-1);
+    text-align: start;
+    text-decoration: none;
+    font: inherit;
+}
+
+.im-cijfertegel__waarde {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.im-cijfertegel--klein .im-cijfertegel__waarde {
+    font-size: 1.125rem;
+}
+
+.im-cijfertegel__waarde--woorden {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.im-cijfertegel__label {
+    color: var(--immersie-tekst-zacht);
+    font-size: 0.875rem;
+}
+
+.im-cijfertegel__sub {
+    color: var(--immersie-tekst-zacht);
+    font-size: 0.75rem;
+}
+
+.im-cijfertegel--klikbaar {
+    min-block-size: 2.75rem;
+    cursor: pointer;
+}
+
+.im-cijfertegel--klikbaar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: var(--immersie-niveau-2);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.im-cijfertegel--klikbaar:focus-visible {
+    outline: 2px solid var(--immersie-focus);
+    outline-offset: 3px;
+}
+
+.im-cijfertegel--klikbaar:is(:hover, :focus-visible) {
+    border-color: var(--immersie-rand-vorm);
+}
+
+.im-cijfertegel--klikbaar:is(:hover, :focus-visible)::after {
+    opacity: 1;
+}
+
+.im-cijfertegel--klikbaar:active::after {
+    opacity: 0;
+}
+
+.im-cijfertegel--klikbaar:is([aria-current='true'], [aria-current='page']) {
+    border-color: var(--immersie-accent-1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-cijfertegel--klikbaar {
+        transition: transform var(--immersie-duur-overlay) var(--immersie-verloop);
+    }
+
+    .im-cijfertegel--klikbaar::after {
+        transition: opacity var(--immersie-duur-overlay) var(--immersie-verloop);
+    }
+
+    .im-cijfertegel--klikbaar:is(:hover, :focus-visible) {
+        transform: translateY(-3px);
+    }
+
+    .im-cijfertegel--klikbaar:active {
+        transform: translateY(1px);
+    }
+}
+
+@media (forced-colors: active) {
+    .im-cijfertegel {
+        border-color: CanvasText;
+    }
+
+    .im-cijfertegel--klikbaar::after {
+        display: none;
+    }
+}
+
+.im-tel {
+    position: relative;
+}
+
+.im-tel > .im-tel__waarde {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

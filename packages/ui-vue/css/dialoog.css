@@ -1,0 +1,132 @@
+/*
+ * dialoog · "Schalen vanuit de knop" and actiedialoog · "Venster uit zijn knop" · family overlay
+ *
+ * Dialoog.vue renders a native <dialog> (focus trap, Escape and an inert page come from the browser) holding a veil
+ * `.im-sluier` and a window `.im-venster`. The window lies on the highest level (4) and scales in from 95%; the
+ * origin of that scale is the control that opened it, set by scaleFromOpener (src/immersief/openerOrigin.ts) as an
+ * inline `transform-origin`. `transform-origin` is therefore never among the transitioned properties: the window
+ * lists what it transitions. Leaving takes the shorter --immersie-duur-reactie.
+ * Without motion the window and the veil only fade.
+ */
+.im-dialoog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    border: 0;
+    background: transparent;
+    color: inherit;
+}
+
+.im-dialoog::backdrop {
+    background: transparent;
+}
+
+.im-dialoog-houder {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 100%;
+    padding: 1.5rem 1rem;
+}
+
+.im-sluier {
+    position: fixed;
+    inset: 0;
+    background: var(--immersie-sluier);
+}
+
+.im-venster {
+    position: relative;
+    width: 100%;
+    max-width: var(--im-venster-breedte, 42rem);
+    margin-block-end: 1.5rem;
+    padding: 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--immersie-lijn);
+    border-radius: var(--immersie-straal);
+    background: var(--immersie-vlak);
+    color: var(--immersie-tekst);
+    box-shadow: var(--immersie-niveau-4);
+}
+
+.im-venster-sluit {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--immersie-vlak);
+    color: var(--immersie-tekst-zacht);
+    cursor: pointer;
+}
+
+.im-venster-sluit:focus-visible {
+    outline: 2px solid var(--immersie-focus);
+    outline-offset: 2px;
+}
+
+.im-sluier-enter-active {
+    transition: opacity var(--immersie-duur-overlay) var(--immersie-verloop);
+}
+
+.im-sluier-leave-active {
+    transition: opacity var(--immersie-duur-reactie) var(--immersie-verloop);
+}
+
+.im-sluier-enter-from,
+.im-sluier-leave-to {
+    opacity: 0;
+}
+
+.im-venster-enter-active {
+    transition: opacity var(--immersie-duur-overlay) var(--immersie-verloop);
+}
+
+.im-venster-leave-active {
+    transition: opacity var(--immersie-duur-reactie) var(--immersie-verloop);
+}
+
+.im-venster-enter-from,
+.im-venster-leave-to {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-venster-enter-active {
+        transition: opacity var(--immersie-duur-overlay) var(--immersie-verloop),
+            transform var(--immersie-duur-overlay) var(--immersie-verloop);
+    }
+
+    .im-venster-leave-active {
+        transition: opacity var(--immersie-duur-reactie) var(--immersie-verloop),
+            transform var(--immersie-duur-reactie) var(--immersie-verloop);
+    }
+
+    .im-venster-enter-from,
+    .im-venster-leave-to {
+        transform: scale(0.95);
+    }
+}
+
+@media (min-width: 640px) {
+    .im-dialoog-houder {
+        padding-block: 3rem;
+    }
+}
+
+@media (forced-colors: active) {
+    .im-venster {
+        border-color: CanvasText;
+    }
+}

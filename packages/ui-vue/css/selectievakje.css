@@ -1,0 +1,112 @@
+/*
+ * selectievakje · "Tekenend vinkje" · family selecteren
+ *
+ * Hook: `.im-vink`, an inline wrapper holding the native checkbox and, right after it, an `<svg aria-hidden="true">`
+ * with one `<path pathLength="1">` (Selectievakje.vue renders it). The native input keeps every state, name, form
+ * and keyboard behaviour; this file draws the box itself (the source port left that to its host) and replaces the
+ * painted tick with a stroke that draws itself, in at most 200 ms (the "gelijktrekken" of the standard).
+ * RECORDED EXCEPTION to "only transform, opacity and filter move" (budget rule 12): `stroke-dashoffset` is what the
+ * catalogue variant animates. Paint only, no layout, on a small figure, once per choice. Unticking does not move.
+ * Partly chosen (:indeterminate) shows a dash, without motion. In forced colours and in print the system draws its
+ * own box and the stroke is removed. Size and shape sit in the `components` layer, so a host's utilities win.
+ */
+@layer components {
+    .im-vink {
+        position: relative;
+        display: inline-grid;
+        flex: none;
+        vertical-align: middle;
+    }
+
+    .im-vink > input {
+        appearance: none;
+        display: block;
+        width: 1.125rem;
+        height: 1.125rem;
+        margin: 0;
+        border: 1.5px solid var(--immersie-rand-vorm);
+        border-radius: 5px;
+        background-color: var(--immersie-vlak);
+        background-repeat: no-repeat;
+        background-position: center;
+        cursor: pointer;
+    }
+}
+
+.im-vink > input:is(:checked, :indeterminate) {
+    border-color: var(--immersie-accent-1);
+    background-color: var(--immersie-accent-1);
+}
+
+.im-vink > input:indeterminate {
+    background-image: linear-gradient(var(--immersie-op-accent), var(--immersie-op-accent));
+    background-size: 56% 2px;
+}
+
+.im-vink > input:focus-visible {
+    outline: 2px solid var(--immersie-focus);
+    outline-offset: 2px;
+}
+
+.im-vink > input:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.im-vink > input[aria-invalid='true']:not(:checked) {
+    border-color: var(--immersie-fout);
+}
+
+.im-vink > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--immersie-op-accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+}
+
+.im-vink > input:checked:not(:indeterminate) + svg {
+    stroke-dashoffset: 0;
+    opacity: 1;
+}
+
+.im-vink > input:checked:not(:indeterminate):disabled + svg,
+.im-vink > input:checked:not(:indeterminate)[aria-disabled='true'] + svg {
+    opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-vink > input:checked:not(:indeterminate) + svg {
+        transition: stroke-dashoffset min(var(--immersie-duur-overlay), 200ms) var(--immersie-verloop);
+    }
+}
+
+@media (forced-colors: active) {
+    .im-vink > input {
+        appearance: auto;
+    }
+
+    .im-vink > svg {
+        display: none;
+    }
+}
+
+@media print {
+    .im-vink > input {
+        appearance: auto;
+        background: none;
+        border: 0;
+    }
+
+    .im-vink > svg {
+        display: none;
+    }
+}

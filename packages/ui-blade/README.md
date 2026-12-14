@@ -388,4 +388,6 @@ kruispunt in de tabel; de keuzetegels. Het script stopt met exitcode 1 als één
   `IMMERSIEF-BEELDTAAL.md`, omdat ze uit de catalogus zelf komen.
 - Een contrastmeting van de voorbeeldadapter in licht en donker.
 - De gedragscontrole in een testrun van de operator draaien, ook in Firefox en Safari.
-- Een Vue-port (`packages/ui-vue`, status `ONTWERP`).
+- De Vue-port staat in [`packages/ui-vue`](../ui-vue/README.md) en deelt het tokencontract van dit pakket. Zij opent
+  het antwoordveld van `reactiedraad` met hoogte en doorzichtigheid, zoals de standaard; dit pakket doet dat met
+  `transform`. Aanbeveling: gelijktrekken, of de operator besluit dat de variant met `transform` volstaat.

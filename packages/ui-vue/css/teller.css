@@ -1,0 +1,74 @@
+/*
+ * teller + meldingencentrum · "Rollend getal" / "Rollende teller" · family getal
+ *
+ * Hook: `.im-rol` with `data-im-richting="omhoog|omlaag"`, rendered by RollendGetal.vue: a clipped box in which the
+ * new figure rolls in from below when the number rose and from above when it fell, while the old one leaves the
+ * other way. The first value is placed without movement. Without motion the figures only cross-fade.
+ * `.im-telbadge` is the count badge of Teller.vue (an unread count on a bell or a menu row); it does not move
+ * itself. The transparent border keeps its outline visible in forced colours.
+ */
+.im-rol {
+    display: inline-grid;
+    overflow: hidden;
+}
+
+.im-rol > span {
+    grid-area: 1 / 1;
+}
+
+.im-rol-enter-active,
+.im-rol-leave-active {
+    transition: opacity var(--immersie-duur-overlay) var(--immersie-verloop);
+}
+
+.im-rol-enter-from,
+.im-rol-leave-to {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-rol-enter-active,
+    .im-rol-leave-active {
+        transition: opacity var(--immersie-duur-overlay) var(--immersie-verloop),
+            transform var(--immersie-duur-overlay) var(--immersie-verloop);
+    }
+
+    .im-rol-enter-from,
+    .im-rol[data-im-richting='omlaag'] > .im-rol-leave-to {
+        transform: translateY(100%);
+    }
+
+    .im-rol-leave-to,
+    .im-rol[data-im-richting='omlaag'] > .im-rol-enter-from {
+        transform: translateY(-100%);
+    }
+}
+
+.im-telbadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 1.25rem;
+    block-size: 1.25rem;
+    padding: 0 0.25rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--immersie-accent-1);
+    color: var(--immersie-op-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.im-telbadge--hoek {
+    position: absolute;
+    inset-block-start: 0.25rem;
+    inset-inline-end: 0.25rem;
+}
+
+.im-telbadge--buiten {
+    position: absolute;
+    inset-block-start: -0.375rem;
+    inset-inline-end: -0.375rem;
+}

@@ -1,0 +1,41 @@
+/*
+ * toestanden · "Skelet naar inhoud" · family bezig
+ *
+ * Hook: `.im-skelet-wissel`, a one-cell grid holding the skeleton and, once it is there, the content, so the swap
+ * does not move the page (SkeletWissel.vue). The skeleton leaves through `<Transition name="im-skelet">`; the
+ * content carries `.im-skelet-wissel__inhoud` and fades in once. Called `.im-wissel` in the source port; renamed
+ * because @boekhouder/ui-blade uses `.im-wissel` for the cross-fade of its bewaarstatus.
+ */
+.im-skelet-wissel {
+    position: relative;
+    display: grid;
+}
+
+.im-skelet-wissel > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+}
+
+/* The leaving skeleton lies over the content for the length of the fade: it must not take the pointer from what is
+   already there, and it is taken out of the cell so the cell has the content's height from the first frame. */
+.im-skelet-leave-active {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    transition: opacity var(--immersie-duur-overlay) var(--immersie-verloop);
+}
+
+.im-skelet-leave-to {
+    opacity: 0;
+}
+
+.im-skelet-wissel__inhoud {
+    animation: im-inhoud-in var(--immersie-duur-overlay) var(--immersie-verloop) both;
+}
+
+@keyframes im-inhoud-in {
+    from {
+        opacity: 0;
+    }
+}

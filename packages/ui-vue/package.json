@@ -1,0 +1,26 @@
+{
+  "name": "@boekhouder/ui-vue",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "*.vue"
+  ],
+  "description": "Port van de immersieve standaardcomponenten naar Vue 3 (UI-PORT-1), als broncode, zonder runtime-afhankelijkheden naast vue",
+  "exports": {
+    ".": "./src/index.ts",
+    "./src/*": "./src/*",
+    "./css": "./css/index.css",
+    "./css/*": "./css/*"
+  },
+  "files": [
+    "css",
+    "src",
+    "tools",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  }
+}

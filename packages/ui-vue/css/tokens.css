@@ -1,0 +1,88 @@
+/*
+ * Immersive layer: the theming contract (boekhouderv3 docs/THEMA-IMMERSIEF-FO.md §3), shared with
+ * @boekhouder/ui-blade.
+ *
+ * The token names and their default values are those of packages/ui-blade/css/tokens.css (read on 14-12-2026),
+ * on purpose: a host that uses both packages writes ONE adapter that maps these tokens onto its own semantic
+ * colours (see ui-blade's voorbeeld/adapter.css) and loads it after this file. Change a name or a default here only
+ * together with ui-blade. The contrast of these defaults is measured in the README of ui-blade.
+ *
+ * The defaults sit in :where(:root), which has zero specificity: a host's own value on :root, on a themed scope
+ * or on a component always wins, whatever the order of the stylesheets. On a page that also loads @boekhouder/ui,
+ * whose stylesheet sets --immersie-accent-1 and --immersie-op-accent per theme on `:root, [data-immersief]`, those
+ * values win.
+ *
+ * Tokens of the source port that are not here, and what this package reads instead (README, "Het tokencontract"):
+ *   --immersie-accent        -> --immersie-accent-1
+ *   --immersie-markering     -> --immersie-accent-1
+ *   --immersie-waarschuwing  -> --immersie-aandacht
+ *   --immersie-hoogte-1..4   -> --immersie-niveau-1..4
+ *   --immersie-ease-in, -ease-beweeg, -ease-uit -> --immersie-verloop
+ *   --immersie-duur-druk     -> min(--immersie-duur-reactie, 120ms)
+ *   --immersie-duur-uit      -> --immersie-duur-reactie
+ *   --immersie-streep-dikte  -> a fixed 3px, as in ui-blade
+ *   --immersie-dekking-uit   -> a fixed 0.5, as in ui-blade
+ */
+:where(:root) {
+    /* Colour roles */
+    --immersie-accent-1: #2b3bc4;
+    --immersie-op-accent: #ffffff;
+    --immersie-accent-zacht: #eef0ff;
+    --immersie-pagina: #f6f2ec;
+    --immersie-vlak: #fffefb;
+    --immersie-vlak-verzonken: #ebe8f4;
+    --immersie-tekst: #14162b;
+    --immersie-tekst-zacht: #3d4056;
+    /* Neutral line (dialog edge, stepper track). Called --immersie-rand in the source port; renamed because
+       @boekhouder/ui uses --immersie-rand for a decorative accent edge (THEMA-IMMERSIEF-FO §3.2). */
+    --immersie-lijn: #ddd9e3;
+    --immersie-rand-sterk: #757684;
+    /* Edge of a control that has to reach 3:1 against the surface around it (WCAG 1.4.11). */
+    --immersie-rand-vorm: #757684;
+    /* The switch knob on its track; a dark theme usually needs the page colour here instead of the surface. */
+    --immersie-schakelaar-knop: #fffefb;
+    /* Fills of bars on a recessed track (the tones of the voortgangsbalk Blade component). */
+    --immersie-vulling-primair: #2b3bc4;
+    --immersie-vulling-succes: #047857;
+    --immersie-vulling-goud: #aa4e09;
+    --immersie-vulling-accent: #3f51e0;
+    --immersie-vulling-citrus: #6b4fc4;
+    --immersie-succes: #047857;
+    --immersie-succes-zacht: #ecfdf5;
+    --immersie-fout: #ba1a1a;
+    --immersie-fout-zacht: #ffdad6;
+    --immersie-aandacht: #aa4e09;
+    --immersie-aandacht-zacht: #fffbeb;
+    --immersie-focus: #3f51e0;
+    --immersie-toast-vlak: #1f2340;
+    --immersie-toast-tekst: #eceeff;
+    --immersie-tabel-tint: color-mix(in srgb, var(--immersie-vlak-verzonken) 45%, transparent);
+    --immersie-sluier: color-mix(in srgb, var(--immersie-tekst) 60%, transparent);
+
+    /* Shape */
+    --immersie-straal: 0.75rem;
+    --immersie-straal-klein: 0.5rem;
+
+    /* Elevation, fixed once for every card and overlay (IMMERSIEF-BEELDTAAL §8, beslispunt 10):
+       1 rest · 2 lifted · 3 floating (menu, toast) · 4 window (dialog). */
+    --immersie-niveau-1: 0 1px 2px rgb(11 28 48 / 0.06), 0 1px 3px rgb(11 28 48 / 0.08);
+    --immersie-niveau-2: 0 1px 2px rgb(11 28 48 / 0.06), 0 8px 24px -12px rgb(11 28 48 / 0.18);
+    --immersie-niveau-3: 0 10px 24px -14px rgb(11 28 48 / 0.3), 0 36px 90px -40px rgb(11 28 48 / 0.5);
+    --immersie-niveau-4: 0 14px 32px -16px rgb(11 28 48 / 0.34), 0 48px 120px -36px rgb(11 28 48 / 0.6);
+
+    /* Time: reactions 100-200 ms, overlays and expanding 200-300 ms, content together at most 600 ms
+       (budget rule 6). A host may shorten these, never lengthen them past the budget. */
+    --immersie-duur-reactie: 140ms;
+    --immersie-duur-overlay: 240ms;
+    --immersie-duur-inhoud: 600ms;
+    --immersie-verloop: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (forced-colors: active) {
+    :where(:root) {
+        --immersie-niveau-1: none;
+        --immersie-niveau-2: none;
+        --immersie-niveau-3: none;
+        --immersie-niveau-4: none;
+    }
+}

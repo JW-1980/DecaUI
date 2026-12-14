@@ -1,0 +1,47 @@
+/*
+ * broodkruimels · "Groeiende lijn" · family aanwijzen
+ *
+ * Hook: `.im-kruimel` on a link of the trail. A line grows under the level on hover and on keyboard focus. The
+ * link's own resting underline stays: the trail must read as links without colour. The current page is plain text
+ * and takes no hook.
+ */
+.im-kruimel {
+    position: relative;
+}
+
+.im-kruimel::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--immersie-accent-1);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-kruimel::after {
+        transition: transform var(--immersie-duur-reactie) var(--immersie-verloop);
+    }
+}
+
+[dir='rtl'] .im-kruimel::after {
+    transform-origin: 100% 50%;
+}
+
+.im-kruimel:focus-visible::after {
+    transform: scaleX(1);
+}
+
+@media (hover: hover) {
+    .im-kruimel:hover::after {
+        transform: scaleX(1);
+    }
+}
+
+@media (forced-colors: active) {
+    .im-kruimel::after {
+        background-color: LinkText;
+    }
+}

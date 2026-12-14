@@ -1,0 +1,7 @@
+{
+    ".im-veld": [".invoer", ".zoekveld"],
+    ".im-druk": [".knop-primair", ".knop-secundair"],
+    ".im-kaart-til": ["a.kaart"],
+    ".im-vulling": [".balk-vulling"],
+    ".im-vulling--bijna-vol": [".balk-vulling--vol"]
+}

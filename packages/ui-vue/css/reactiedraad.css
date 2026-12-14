@@ -1,0 +1,43 @@
+/*
+ * reactiedraad · "Antwoordveld klapt uit" · family uitklappen
+ *
+ * Hook: `.im-antwoord` on a reply form that is inserted under the comment it answers, when the reader asks for it.
+ * The catalogue variant opens it with height and opacity in one movement (250 ms; here --immersie-duur-overlay):
+ * where the browser can interpolate to `auto` (interpolate-size) and has @starting-style, the form grows from no
+ * height while it fades in, clipped only while it moves, so a focus ring at its edge is whole once it is open.
+ * Everywhere else, and for a reader who asked for less motion, it only fades in, once.
+ * RECORDED EXCEPTION to "transform and opacity only" (budget rule 12): `height`, with `overflow` as a discrete
+ * switch at the end, as in uitklapper.css. A transform cannot open a form without squeezing its text; it runs once,
+ * on the reader's own action.
+ */
+.im-antwoord {
+    animation: im-antwoord-zicht var(--immersie-duur-overlay) var(--immersie-verloop) both;
+}
+
+@keyframes im-antwoord-zicht {
+    from {
+        opacity: 0;
+    }
+}
+
+@supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    @media (prefers-reduced-motion: no-preference) {
+        .im-antwoord {
+            interpolate-size: allow-keywords;
+            height: auto;
+            overflow: visible;
+            animation: none;
+            transition: height var(--immersie-duur-overlay) var(--immersie-verloop),
+                opacity var(--immersie-duur-overlay) var(--immersie-verloop),
+                overflow 0s var(--immersie-duur-overlay) allow-discrete;
+        }
+
+        @starting-style {
+            .im-antwoord {
+                height: 0;
+                opacity: 0;
+                overflow: clip;
+            }
+        }
+    }
+}

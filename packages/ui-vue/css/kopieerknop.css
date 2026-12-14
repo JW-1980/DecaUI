@@ -1,0 +1,95 @@
+/*
+ * kopieerknop · "Vinkje tekenen" · family geslaagd
+ *
+ * Hook: `.im-vinkje` on an `<svg aria-hidden="true">` with one `<path pathLength="1">`, inserted in the place of the
+ * copy icon only when the copy has succeeded (Kopieerknop.vue). The tick draws once; the words that say what
+ * succeeded are the button's status line, a polite live region that is in the page from the start.
+ * RECORDED EXCEPTION to "only transform, opacity and filter move" (budget rule 12): the tick is drawn with
+ * `stroke-dashoffset`, as the catalogue variant does. Paint only, no layout, at most 200 ms, once per success.
+ */
+.im-kopieer {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+}
+
+.im-kopieer-knop {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--immersie-rand-vorm);
+    border-radius: var(--immersie-straal-klein);
+    background: var(--immersie-vlak);
+    color: var(--immersie-tekst);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.im-kopieer-knop:focus-visible {
+    outline: 2px solid var(--immersie-focus);
+    outline-offset: 2px;
+}
+
+.im-kopieer-icoon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.im-kopieer-status {
+    color: var(--immersie-tekst-zacht);
+    font-size: 0.75rem;
+}
+
+/* An empty status stays in the accessibility tree (out of flow, so it adds no gap): a live region that was hidden
+   with display:none is not reliably announced when its words arrive. */
+.im-kopieer-status:empty {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.im-kopieer-veld {
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: 0 0.5rem;
+    border: 1px solid var(--immersie-rand-vorm);
+    border-radius: var(--immersie-straal-klein);
+    background: var(--immersie-vlak);
+    color: var(--immersie-tekst);
+    font: inherit;
+    font-size: 0.75rem;
+}
+
+.im-vinkje {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-vinkje {
+        animation: im-vinkje-teken min(var(--immersie-duur-overlay), 200ms) var(--immersie-verloop) both;
+    }
+}
+
+@keyframes im-vinkje-teken {
+    from {
+        stroke-dashoffset: 1;
+    }
+}

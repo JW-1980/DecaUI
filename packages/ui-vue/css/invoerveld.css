@@ -1,0 +1,42 @@
+/*
+ * invoerveld + tekstvak · "Groeiende onderlijn" · family focus
+ *
+ * Hook: `.im-veld` on the text-entry control itself, or on the box that wraps one. A 2px line in the accent colour
+ * stands under the field while focus is in it, beside the host's own focus outline and nothing else; with motion
+ * allowed it grows there from the inline start. A read-only or disabled field takes no line.
+ * RECORDED EXCEPTION to "transform and opacity only" (budget rule 12): the line is a background layer and its
+ * `background-size` is what grows. An <input> has no pseudo-element to transform. Paint only, no layout, in the
+ * reaction band, and it is an animation, so the host's own transition list is left alone.
+ */
+.im-veld:where(:not(select, [type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'])):not(:disabled, [readonly]) {
+    background-image: linear-gradient(var(--immersie-accent-1), var(--immersie-accent-1));
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 0 2px;
+}
+
+[dir='rtl'] .im-veld:where(:not(select, [type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'])):not(:disabled, [readonly]) {
+    background-position: right bottom;
+}
+
+.im-veld:where(:not(select, [type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'])):not(:disabled, [readonly]):focus-within {
+    background-size: 100% 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-veld:where(:not(select, [type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'])):not(:disabled, [readonly]):focus-within {
+        animation: im-veld-lijn var(--immersie-duur-reactie) var(--immersie-verloop);
+    }
+}
+
+@keyframes im-veld-lijn {
+    from {
+        background-size: 0 2px;
+    }
+}
+
+@media (forced-colors: active) {
+    .im-veld:where(:not(select, [type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'])):not(:disabled, [readonly]) {
+        background-image: none;
+    }
+}

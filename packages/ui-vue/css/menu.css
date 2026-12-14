@@ -1,0 +1,91 @@
+/*
+ * menu + gebruikersmenu · "Ontvouwen vanuit de knop" / "Ontvouwen vanuit de initiaal" · family overlay
+ *
+ * Hooks: the Vue transition classes `im-ontvouw-enter-*` / `im-ontvouw-leave-*` (`<Transition name="im-ontvouw">`)
+ * on a panel whose `transform-origin` is the corner under its trigger (Menu.vue sets it from `uitlijning`). The panel
+ * fades; with motion allowed it also grows from 97% about that corner. Arriving takes at most 200 ms (the
+ * "gelijktrekken" of the standard in keuze.json); leaving uses the shorter --immersie-duur-reactie: a menu the
+ * reader dismissed is gone sooner than it arrived. The items do not come in one by one: a menu is opened many
+ * times a day (budget rule 10). The panel floats on level 3.
+ */
+.im-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.im-menu-scherm {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+}
+
+.im-menu-paneel {
+    position: absolute;
+    z-index: 50;
+    inset-block-start: 100%;
+    margin-block-start: 0.25rem;
+    min-inline-size: 12rem;
+    max-inline-size: calc(100vw - 2rem);
+    max-block-size: calc(100vh - 5rem);
+    overflow-y: auto;
+    padding-block: 0.25rem;
+    border: 1px solid var(--immersie-lijn);
+    border-radius: var(--immersie-straal-klein);
+    background-color: var(--immersie-vlak);
+    color: var(--immersie-tekst);
+    box-shadow: var(--immersie-niveau-3);
+}
+
+.im-menu-paneel--eind {
+    inset-inline-end: 0;
+    transform-origin: top right;
+}
+
+.im-menu-paneel--begin {
+    inset-inline-start: 0;
+    transform-origin: top left;
+}
+
+[dir='rtl'] .im-menu-paneel--eind {
+    transform-origin: top left;
+}
+
+[dir='rtl'] .im-menu-paneel--begin {
+    transform-origin: top right;
+}
+
+.im-ontvouw-enter-active {
+    transition: opacity min(var(--immersie-duur-overlay), 200ms) var(--immersie-verloop);
+}
+
+.im-ontvouw-leave-active {
+    transition: opacity var(--immersie-duur-reactie) var(--immersie-verloop);
+}
+
+.im-ontvouw-enter-from,
+.im-ontvouw-leave-to {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-ontvouw-enter-active {
+        transition: opacity min(var(--immersie-duur-overlay), 200ms) var(--immersie-verloop),
+            transform min(var(--immersie-duur-overlay), 200ms) var(--immersie-verloop);
+    }
+
+    .im-ontvouw-leave-active {
+        transition: opacity var(--immersie-duur-reactie) var(--immersie-verloop),
+            transform var(--immersie-duur-reactie) var(--immersie-verloop);
+    }
+
+    .im-ontvouw-enter-from,
+    .im-ontvouw-leave-to {
+        transform: scale(0.97);
+    }
+}
+
+@media (forced-colors: active) {
+    .im-menu-paneel {
+        border-color: CanvasText;
+    }
+}

@@ -1,0 +1,37 @@
+/*
+ * uitklapper · "Zachte hoogte" · family uitklappen
+ *
+ * Hook: `.im-uitklap` on a `<details>`. Height and opacity open in one movement. Only where the browser can
+ * interpolate to `auto` and exposes the content box of a `<details>`; everywhere else the element opens at once.
+ * RECORDED EXCEPTION to "only transform, opacity and filter move" (budget rule 12): `height` is what the catalogue
+ * variant animates, with `content-visibility` and `overflow` as discrete switches. A transform cannot open a
+ * `<details>` without squeezing its text; it runs once per press, on the reader's own action. Never on a <details>
+ * that is used as a menu.
+ */
+@supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) and selector(::details-content) {
+    @media (prefers-reduced-motion: no-preference) {
+        .im-uitklap {
+            interpolate-size: allow-keywords;
+        }
+
+        .im-uitklap::details-content {
+            height: 0;
+            opacity: 0;
+            overflow: clip;
+            transition: height var(--immersie-duur-overlay) var(--immersie-verloop),
+                opacity var(--immersie-duur-overlay) var(--immersie-verloop),
+                content-visibility var(--immersie-duur-overlay) allow-discrete;
+        }
+
+        /* Clipped only while it moves: once open, a focus ring at the edge of the content is not cut off. */
+        .im-uitklap[open]::details-content {
+            height: auto;
+            opacity: 1;
+            overflow: visible;
+            transition: height var(--immersie-duur-overlay) var(--immersie-verloop),
+                opacity var(--immersie-duur-overlay) var(--immersie-verloop),
+                content-visibility var(--immersie-duur-overlay) allow-discrete,
+                overflow 0s var(--immersie-duur-overlay) allow-discrete;
+        }
+    }
+}

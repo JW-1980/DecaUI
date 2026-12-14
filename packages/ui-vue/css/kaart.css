@@ -1,0 +1,45 @@
+/*
+ * kaart · "Hoogteniveaus" · family optillen
+ *
+ * Hook: `.im-kaart-til` on a card that is itself the link or button. At rest the card lies on level 1 (the host
+ * draws that); pointing at it or focusing it shows level 2, which is drawn once on a pseudo-element so only its
+ * opacity changes. A card that is not clickable does not lift, and a card that already has another hover effect of
+ * the host does not get this one on top (budget rule 1).
+ */
+.im-kaart-til {
+    position: relative;
+    isolation: isolate;
+}
+
+.im-kaart-til::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: var(--immersie-niveau-2);
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .im-kaart-til::after {
+        transition: opacity var(--immersie-duur-reactie) var(--immersie-verloop);
+    }
+}
+
+@media (hover: hover) {
+    .im-kaart-til:hover::after {
+        opacity: 1;
+    }
+}
+
+.im-kaart-til:focus-visible::after {
+    opacity: 1;
+}
+
+@media (forced-colors: active) {
+    .im-kaart-til::after {
+        display: none;
+    }
+}
