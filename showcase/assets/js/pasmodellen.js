@@ -629,7 +629,7 @@
 
       case 'ing':
         return `<span class="pm-vlak pm-voor pas-ing-credit" aria-hidden="true">
-          ${logo('ing.png')}
+          <span class="pm-woordmerk pm-woordmerk--ing">ING</span>
           ${CHIP}
           ${CONTACT}
           ${netwerkHtml('mc', { credit: true })}
@@ -711,7 +711,7 @@
 
       case 'ing':
         return `<span class="pm-vlak pm-voor pas-ing" aria-hidden="true">
-          ${logo('ing.png', 'pm-logo--wit')}
+          <span class="pm-woordmerk pm-woordmerk--ing">ING</span>
           ${CONTACT}
           ${CHIP}
           ${netwerkHtml(net, { visaLicht: true })}
@@ -1492,7 +1492,7 @@
         let cssMetingen = css.replace(/([0-9]*\.?[0-9]+)cqw/g, (_, getal) => (parseFloat(getal) * k).toFixed(3) + 'px');
         if (fontData) cssMetingen = cssMetingen.replace(/url\((["']?)\.\.\/fonts\/caveat-latin\.woff2\1\)/g, `url("${fontData}")`);
         this.cssPx = cssMetingen;
-        const namen = ['abn.svg', 'abn-symbool.svg', 'ing.png', 'rabo-woordmerk.svg', 'knab.svg', 'asn.svg', 'asn-eekhoorn.svg', 'triodos.svg'];
+        const namen = ['abn.svg', 'abn-symbool.svg', 'rabo-woordmerk.svg', 'knab.svg', 'asn.svg', 'asn-eekhoorn.svg', 'triodos.svg'];
         const paren = await Promise.all(
           namen.map(async (naam) => {
             const antwoord = await fetch('assets/logos/' + naam);
@@ -1508,7 +1508,7 @@
           })
         );
         this.logoData = Object.fromEntries(paren);
-        const witte = ['abn.svg', 'ing.png', 'knab.svg', 'asn.svg', 'triodos.svg'];
+        const witte = ['abn.svg', 'knab.svg', 'asn.svg', 'triodos.svg'];
         await Promise.all(
           witte.map(async (naam) => {
             try {

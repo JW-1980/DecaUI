@@ -2442,6 +2442,19 @@
   display: none;
 }
 
+/* ING: tekstwoordmerk in plaats van een logobestand. Het eerdere ing.png was het logo
+   van een ander bedrijf (ING CATV, een Japans kabelbedrijf), niet van ING Bank. */
+.pm-woordmerk--ing {
+  left: 7.8cqw;
+  top: 6.2cqw;
+  font-size: 11.4cqw;
+  letter-spacing: -0.02em;
+}
+
+.pas-ing-credit .pm-woordmerk--ing {
+  color: #ff6200;
+}
+
 /* ---------- 9.3 ING betaalpas: nu liggend ---------- */
 .pas-ing .pm-logo {
   left: 7.6cqw;
