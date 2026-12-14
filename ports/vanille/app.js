@@ -33,6 +33,16 @@
   });
 
   /* ---------- Montage ---------- */
+  function toonFout(el) {
+    if (!el || el.dataset.decaGedrag !== 'fout') return;
+    const melding = document.createElement('p');
+    melding.className = 'port-fout';
+    melding.textContent =
+      'Het gedrag kon niet starten' +
+      (el.dataset.decaFout ? ': ' + el.dataset.decaFout : '.');
+    el.prepend(melding);
+  }
+
   function mount(el) {
     const id = el.dataset.mount;
     const component = componenten[id];
@@ -46,6 +56,7 @@
       console.error('[galerij] ' + id, fout);
       el.textContent = 'Deze component kon niet worden geplaatst.';
     }
+    toonFout(el);
   }
 
   function start() {
@@ -130,7 +141,7 @@
       const kaart = knop.closest('.port-kaart');
       const doel = kaart && $('[data-mount]', kaart);
       if (!doel || !componenten[id]) return;
-      componenten[id].maak(doel);
+      mount(doel);
       knop.textContent = 'Herstart';
       setTimeout(() => {
         knop.textContent = 'Opnieuw';

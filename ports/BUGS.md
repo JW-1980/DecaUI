@@ -1,13 +1,16 @@
 # Fouten en bugs in de bestaande showcase
 
 Deze lijst documenteert alleen. **Er is niets in `showcase/` gewijzigd.** De
-bevindingen zijn gedaan tijdens het bouwen van de poorten (inspectie van CSS,
-DOM-metingen in de WebView, en het mounten van alle 88 demo's in
-`ports/vanille/`). Ze zijn bedoeld voor een volgende AI-agent die de originele
-showcase mag repareren.
+bevindingen zijn gedaan tijdens het bouwen van de poorten en opnieuw gemeten in
+de review van december 2026. Die hermeting gebruikte Node, `postcss` (voor de
+CSS-regels) en `jsdom` (voor de DOM en computed styles); er was in die review
+geen echte browser beschikbaar, dus layoutmaten en pixelwaarden zijn niet
+opnieuw vast te stellen. Waar een oude WebView-meting niet reproduceerbaar
+bleek, staat dat erbij.
 
-De SHA-256 van elk bronbestand staat in [`spec/bron-hashes.json`](spec/bron-hashes.json);
-`node tools/controleer-bron.mjs` controleert of de bron nog steeds gelijk is.
+De SHA-256 van elk bronbestand staat in [`spec/bron-hashes.json`](spec/bron-hashes.json):
+225 hashes voor de 225 bestanden in `showcase/`. `node tools/controleer-bron.mjs`
+controleert of de bron nog steeds gelijk is.
 
 ---
 
@@ -20,12 +23,26 @@ De SHA-256 van elk bronbestand staat in [`spec/bron-hashes.json`](spec/bron-hash
 De takenlijst-demo gebruikt `<span class="alleen-lezer">Klaar</span>` naast elk
 selectievakje. De stylesheet definieert alleen `.d-alleen-lezer`; er is geen
 `.alleen-lezer`-regel. Het label "Klaar" staat daardoor gewoon in beeld.
+Dezelfde fout staat in de gegenereerde pagina's: `takenlijst.html:812`, `:844`,
+`:876` en `:1108`, en in `categorie/lijsten-tabellen-en-paginering.html:318`,
+`:346` en `:374` (4 respectievelijk 3 exemplaren). De juiste klasse
+`.d-alleen-lezer` bestaat wel, maar wordt in de hele showcase nergens gebruikt.
 
-Gemeten in de WebView op `showcase/componenten/takenlijst.html`:
+Gemeten met jsdom op `showcase/componenten/takenlijst.html` (alle vier de
+stylesheets geladen; jsdom doet geen layout, dus breedte en hoogte blijven
+`auto`):
 
 ```
-position: static; width: 29.87px; height: 17.55px; clip: auto; overflow: visible
+.alleen-lezer   position: static; width: auto; height: auto; margin: 0px;
+                padding: 0px; overflow: visible; clip: auto; display: block;
+                visibility: visible
+.d-alleen-lezer position: absolute; width: 1px; height: 1px; margin: -1px;
+                overflow: hidden; clip: rect(0 0 0 0)
 ```
+
+De eerdere WebView-meting (29,87 × 17,55 px) is hier niet te reproduceren; de
+kern blijft: geen absolute positie, geen clip en geen verberging, dus de tekst
+staat in de normale flow.
 
 **Reproductie:** open de takenlijstpagina; naast elke taak staat "Klaar".
 **Voorgestelde fix:** hernoem de klasse in de demo naar `d-alleen-lezer`, of
@@ -50,61 +67,83 @@ toegankelijkheid daar klopt.
 
 ---
 
-## BUG-002 — Catalogus-CSS is niet echt gescoped; regels lekken weg
+## BUG-002 — Catalogus-CSS is niet gescoped; generieke regels lekken weg
 
 **Ernst:** hoog (correctheid en onderhoudbaarheid)
-**Locatie:** `showcase/catalogus/*.json`, veld `css`
-**Voorbeeld:** `showcase/catalogus/knop.json`
+**Locatie:** `showcase/catalogus/*.json`, veld `css` (een kopie van de
+paginastijl); de bron staat in de inline `<style>` van
+`showcase/componenten/*.html`, bijvoorbeeld `aantal.html:389`
+(`.btn { … }`) en `invoerveld.html:257` (`.input { … }`)
 
-De scoping-pas zet `.im-podium` vóór een selectorset, maar voegt in veel
-gevallen een commentaarregel tussen de prefix en de selector in:
+De catalogus-CSS is **geen gescopete subset**. Van alle 87 bestanden is de
+`css`-waarde byte-voor-byte gelijk aan de `<style>` van de bijbehorende
+componentpagina (87/87 gemeten). Wat een pagina aan ongescopete regels heeft,
+staat dus ook in het catalogusbestand. Dat verklaart ook de omvang (BUG-003).
 
-```css
-.im-podium /* Knop: spotlight */
-.im-a-spot{ position: relative; overflow: hidden; ... }
-```
+Gemeten met postcss over de 87 bestanden:
 
-Daardoor is `.im-podium` een lege regel en blijft `.im-a-spot` **ongescoopt**.
-In de 86 catalogusbestanden samen:
+| Meting | Waarde |
+| --- | ---: |
+| selector-delen in alle regels | 77.929 |
+| topniveau met `.im-podium` aan het begin | 32.993 |
+| topniveau zonder `.im-podium` | 27.686 regels / 30.966 selector-delen |
+| waarvan met een algemene (niet-component)selector | 1.409 regels / 1.477 delen, 201 unieke, in 83 van 87 bestanden |
+| `.btn` | 402 selector-delen |
+| `.input` | 204 |
+| `.group` | 80 |
+| `.banner` | 71 |
 
-- 35.396 regels beginnen met een selector die niet met `.im-podium` begint;
-- 1.614 regels beginnen met `.im-podium /* ... */`;
-- 815 verschillende algemene selectors lekken, waaronder `.btn` (462 regels),
-  `.input` (102), `.group` (74) en `.banner` (69).
+Voorbeelden van de algemene lekken: `.btn`, `.btn:disabled`, `.banner .btn`,
+`.input`, `.group .input`, `.pager-size .input`, `.label`, `.badge`. De overige
+29.489 ongescopete selector-delen gebruiken componentgebonden prefixen
+(`.im-x-*`, `.nw-*`) en botsen minder snel, maar staan ook buiten `.im-podium`
+en gelden dus op elke pagina die het bestand inleest.
 
-De figuren werken op een pagina met één component meestal nog, maar de cascade
-is onbetrouwbaar: een `.btn`-regel uit het ene componentbestand kan een figuur
-van een ander component overschrijven. Op een pagina met meerdere
-catalogusfiguren (zoals de poortgalerij) is dat direct zichtbaar.
+**Wat géén bug is:** de 1.628 regels die met `.im-podium /* … */` beginnen.
+CSS behandelt commentaar als witruimte; `.im-podium /* Knop: spotlight */`
+gevolgd door een newline en `.im-a-spot` is één descendant-selector
+`.im-podium .im-a-spot`. In jsdom toegepast en gemeten: de regel matcht en de
+stijl komt door. De oude bewering dat `.im-a-spot` ongescopet blijft, is
+onjuist. (Wel fout zijn de 70 commentaarregels die door een at-rule worden
+gevolgd; zie BUG-008.)
 
-**Voorgestelde fix:** scope op regel-niveau, niet met tekstprefixen:
+De oude tellingen (35.396 regels, 815 algemene selectors, `.btn` 462,
+`.input` 102, `.group` 74, `.banner` 69) zijn met deze methode niet
+reproduceerbaar; de tabel hierboven is de hermeting.
 
-1. Splits de CSS in regels (selector + declaraties), niet in losse regels tekst.
-2. Prefix **elke** selector in de selectorlijst met `.im-podium`.
-3. Voeg commentaar alleen vóór de regel toe, nooit tussen prefix en selector.
-4. Laat een test elke selector in `catalogus/*.json` controleren: elke selector
-   moet met `.im-podium` beginnen (behalve `:root`/`@`-regels).
+**Voorgestelde fix:** scope elke selector in elke regel, inclusief de
+basisregels, en doe dat op regel-/selectorniveau (niet met tekstprefixen).
+Splits selectorlijsten op topniveau (let op komma's in `:is()` en `:not()`),
+prefix elk deel en voeg commentaar alleen vóór de regel toe. Laat een test elke
+selector in `catalogus/*.json` controleren: elk deel moet met `.im-podium`
+beginnen, behalve `:root`, `@keyframes` en at-rules. Bouw de catalogus-CSS
+daarna opnieuw uit de pagina's in plaats van de paginastijl te kopiëren.
 
 ---
 
-## BUG-003 — Cataloguspayload is sterk gedupliceerd (12 MB voor 87 componenten)
+## BUG-003 — Cataloguspayload is sterk gedupliceerd (7,4 MB CSS voor 87 componenten)
 
 **Ernst:** middel (performance)
-**Locatie:** `showcase/catalogus/` (12 MB), `showcase/componenten/` (14 MB),
-totale site 27 MB
+**Locatie:** `showcase/catalogus/` (11.788.359 bytes), `showcase/componenten/`
+(14.061.644 bytes), totale site 27.372.434 bytes
 
-Elk catalogusbestand bevat de volledige CSS en JS van alle figuren van dat
-component, inclusief alle basisregels. Gemeten over de 86 bestanden:
+Elk catalogusbestand bevat de volledige `<style>` van zijn pagina (87/87
+identiek, zie BUG-002), inclusief alle basisregels en alle `.im-x-*`-regels die
+de pagina noemt. Gemeten over de 87 bestanden:
 
 | Meting | Waarde |
-| --- | --- |
-| CSS in alle bestanden samen | 7.300.225 bytes |
-| Unieke CSS-regelblokken | 2.173.170 bytes (14.336 blokken) |
-| JS in alle bestanden samen | 2.823.936 bytes |
-| Unieke JS-chunks | 240.933 bytes (52 chunks) |
+| --- | ---: |
+| CSS in alle bestanden samen | 7.361.443 bytes |
+| Unieke CSS-regelblokken (gesplitst op `}`) | 2.152.033 bytes in 14.381 blokken |
+| JS in alle bestanden samen (scripts, zonder JSON-omhulsel) | 2.851.772 bytes |
+| Unieke JS-chunks | 241.109 bytes (52 van 527 chunks) |
 
-De gemiddelde componentpagina is ~143 kB; de dialoogpagina is ~410 kB. De
-catalogus-CSS wordt per pagina opnieuw gedownload en geparsed.
+Dat is 29% unieke CSS en 8,5% unieke JS: ruim 70% respectievelijk 90% wordt
+per pagina opnieuw gedownload en geparsed. De gemiddelde componentpagina is
+159.791 bytes (156 KiB); de dialoogpagina is 442.550 bytes (432 KiB). De oude
+getallen (143 kB gemiddeld, 410 kB dialoog, 7.300.225 CSS, 2.173.170 unieke
+CSS, 2.823.936 JS, 240.933 unieke JS) zijn niet reproduceerbaar; de tabel is de
+hermeting. De oude tekst sprak ook van 86 bestanden; het zijn er 87.
 
 **Voorgestelde fix:** één gedeelde CSS-bundel (gededupliceerd) plus
 per-component overrides; hetzelfde voor de scripts. De poorten doen dat al:
@@ -112,20 +151,28 @@ per-component overrides; hetzelfde voor de scripts. De poorten doen dat al:
 
 ---
 
-## BUG-004 — `lijstregel` heeft geen catalogus-/immersive-variant
+## BUG-004 — `lijstregel` heeft geen catalogusbestand (en geen immersive variant)
 
-**Ernst:** middel (volledigheid)
+**Ernst:** laag (volledigheid)
 **Locatie:** `showcase/componenten/lijstregel.html`; ontbrekend
 `showcase/catalogus/lijstregel.json`
 
 Van de 88 gestandaardiseerde componenten hebben er 87 een catalogusbestand.
-`lijstregel` ontbreekt. De pagina mist daardoor sectie 02 (immersieve
-varianten) en de "familie"-link; de teller en de bewering "alle varianten"
-kloppen niet voor dit component.
+Alleen `lijstregel` ontbreekt; `aantal.json` is een echt component (het staat in
+`spec/index.json` en heeft een eigen pagina), dus dat is geen metadata.
 
-**Voorgestelde fix:** voeg een `im-blok` voor lijstregel toe aan de bron en
-genereer `catalogus/lijstregel.json`, of markeer het component expliciet als
-"geen immersive variant" in de data en de pagina.
+**Correctie op de eerdere bewering:** de pagina mist géén sectie 02. Sectie 02
+staat er wel (`lijstregel.html:179`) met de kop "Nog geen variant vastgelegd."
+(regel 180) en de uitleg dat er voor dit component geen standaard of variant in
+`keuze.json` staat. De familie-regel in de samenvatting toont "—" (regel 229),
+zonder link. De catalogusbouwer slaat componenten zonder figuren over
+(`showcase/tools/bouw-catalogus.mjs`, `if (!figuren.length) continue`), dus dit
+is een bewuste lege variant, geen kapotte pagina. De catalogus is met 87 van 88
+wel onvolledig als hij "alle componenten" heet te dekken.
+
+**Voorgestelde fix:** voeg een catalogusfiguur voor lijstregel toe als er een
+immersieve variant komt, of markeer in de data expliciet "geen immersive
+variant" (de pagina doet dat al).
 
 ---
 
@@ -133,11 +180,17 @@ genereer `catalogus/lijstregel.json`, of markeer het component expliciet als
 
 **Ernst:** laag (consistentie)
 **Locatie:** `showcase/assets/js/demos-c.js:162`
-(`class="chip d-chip d-chip--merk"`)
+(`class="chip d-chip d-chip--merk"`), `showcase/assets/css/deca.css:679`
+(`.d-chip`)
 
-`.chip` bestaat niet in de stylesheets; de zichtbare styling komt volledig van
-`.d-chip` en `.d-chip--merk` (`deca.css:679`). De extra klasse suggereert een
-publieke API die er niet is en breekt zodra iemand alleen `chip` gebruikt.
+`.chip` bestaat niet in de stylesheets en ook niet in de inline `<style>` van
+de pagina's; de zichtbare styling komt volledig van `.d-chip` en
+`.d-chip--merk` (`deca.css:679` en `:694`). Dezelfde klasse staat drie keer in
+`showcase/componenten/bannerkaart.html`. De extra klasse suggereert een publieke
+API die er niet is en breekt zodra iemand alleen `chip` gebruikt. (De
+poortschil definieert `.chip` wel, in `ports/css/port.css:20`, maar alleen voor
+de badge "interactief" in de galerij; dat maakt de showcaseklasse niet
+gedefinieerd.)
 
 **Voorgestelde fix:** verwijder `chip` uit de demo, of definieer het als alias
 van `.d-chip` en documenteer welke klasse de publieke is.
@@ -147,12 +200,14 @@ van `.d-chip` en documenteer welke klasse de publieke is.
 ## BUG-006 — Demo-links met `href="#"` verliezen de plaats op de pagina
 
 **Ernst:** laag (demonstratie)
-**Locatie:** `showcase/assets/js/demos-b.js` (paginakop, "terug"-link) en
-`demos-c.js` (hulp, "Meer uitleg")
+**Locatie:** `showcase/assets/js/demos-a.js:73` (paginakop, "terug"-link) en
+`showcase/assets/js/demos-c.js:48` (hulp, "Meer uitleg"); daarnaast
+`showcase/assets/js/varianten.js:368` (dezelfde paginakop in de variantenspeler)
 
-Twee demo's gebruiken `href="#"`. Een klik springt naar de bovenkant van de
-pagina in plaats van een echte route te openen; in een SPA gaat de
-scrollpositie verloren.
+Twee demo's gebruiken `href="#"` (en de variantenspeler een derde keer). Een
+klik springt naar de bovenkant van de pagina in plaats van een echte route te
+openen; in een SPA gaat de scrollpositie verloren. De eerdere verwijzing naar
+`demos-b.js` is fout: de paginakop staat in `demos-a.js`.
 
 **Voorgestelde fix:** gebruik een echte URL, of een `<button>` als het een
 actie is. In de poorten is de markup één-op-één overgenomen; dit is dus een
@@ -163,26 +218,68 @@ bronprobleem, geen poortprobleem.
 ## BUG-007 — `kbd` gebruikt een `span` in plaats van het `kbd`-element
 
 **Ernst:** laag (semantiek)
-**Locatie:** `showcase/assets/js/demos-a.js` (`D.kbd`)
+**Locatie:** `showcase/assets/js/demos-a.js:49` (`D.kbd`), markup op regel 51;
+CSS `.kbd` op `showcase/assets/css/componenten.css:171`
 
-De demo rendert `<span class="kbd">⌘</span>`. Voor toetsenbordinvoer is
-`<kbd>` het semantische element; schermlezers en zoekmachines herkennen dat.
-De klasse heet al `kbd`, dus de wijziging is klein.
+De demo rendert `<span class="kbd">⌘</span>` (regel 51). Voor
+toetsenbordinvoer is `<kbd>` het semantische element; schermlezers en
+zoekmachines herkennen dat. De klasse heet al `kbd`, dus de wijziging is klein.
 
 **Voorgestelde fix:** gebruik `<kbd class="kbd">` in de demo (en behoud de
 bestaande styling).
 
 ---
 
+## BUG-008 — Scoping zet `.im-podium` vóór at-rules; 1.591 blokken zijn ongeldige CSS
+
+**Ernst:** hoog (correctheid: responsive- en reduced-motion-regels verdwijnen)
+**Locatie:** de inline `<style>` van `showcase/componenten/*.html` (86 van de 88
+pagina's), bijvoorbeeld `knop.html:152` en `:156`; overgenomen in
+`showcase/catalogus/*.json`.
+
+De scoping-pas plakt `.im-podium` ook vóór at-rules:
+
+```css
+.im-podium @media (prefers-reduced-motion: reduce){ … }
+.im-podium @container (max-width: 270px){ … }
+```
+
+Dat is geen geldige selector (een at-keyword kan niet in een selector staan).
+Een browser laat de hele regel vallen. Gemeten in jsdom:
+
+| Invoer | Regels in de stylesheet | Toegepast |
+| --- | ---: | --- |
+| `.podium @media (min-width:1px){ .x { color: … } }` | 0 | nee (zwart) |
+| `@media (min-width:1px){ .podium .x { color: … } }` | 1 | ja |
+
+Tellingen: 1.521 directe `.im-podium @…`-regels in 86 pagina's (768 `@media`,
+751 `@container`, 1 `@layer`, 1 `@supports`), plus 70 gevallen waarin eerst een
+commentaar tussen `.im-podium ` en de at-rule staat (zoals `knop.html:227-228`);
+samen 1.591 blokken. De 1.558 commentaarprefixen die door een selector worden
+gevolgd zijn geen bug (zie BUG-002).
+
+**Voorgestelde fix:** prefix nooit de at-rule zelf. Schrijf
+`@media (...) { .im-podium .x { … } }` of gebruik echte CSS-nesting
+(`.im-podium { @media (...) { … } }`) en test dat elke `@media`/`@container`
+buiten een selector blijft.
+
+---
+
 ## Wat geen bug bleek
 
-- **Alle 88 demo's initialiseren zonder fout.** In de vanille-poort zijn 88
-  exemplaren gemount, 44 met gedrag, 0 met `data-deca-gedrag="fout"`.
-- **Geen dubbele id's, `for`-verwijzingen of `aria-labelledby`-doelen** binnen
-  de canonieke demo's. De vaste id's botsen pas als je dezelfde demo twee keer
-  op één pagina zet; de poorten lossen dat op met een prefix per instantie.
-- **Thema's**: `data-theme="donker"` en `"contrast"` hebben bijbehorende
-  tokenblokken; de themawissel gebruikt dezelfde waarden.
+- **Alle 88 voorbeelden mounten; 44 hebben gedrag.** In de vanille-poort zijn
+  88 root-elementen gemount, 44 met `data-deca-gedrag="ja"`, 44 met `"geen"`
+  (geen init-functie) en 0 met `"fout"`; alle 88 root-elementen hebben inhoud.
+  Gemeten in jsdom op `ports/vanille/index.html`.
+- **Geen dubbele id's of kapotte verwijzingen in de canonieke demo's.** De 88
+  spec-demo's bevatten samen 32 id-elementen; 0 dubbele id's binnen een demo,
+  0 `for`/`aria-*`/`href="#…"`-verwijzingen naar een ontbrekend doel, en geen
+  id dat in meer dan één component voorkomt. De vaste id's botsen dus pas als je
+  dezelfde demo twee keer op één pagina zet; de poorten geven elke instantie een
+  prefix.
+- **Thema's**: `:root[data-theme="donker"]` (`deca.css:89`) en
+  `:root[data-theme="contrast"]` (`deca.css:148`) hebben bijbehorende
+  tokenblokken; de themawissel in de poort gebruikt dezelfde waarden.
 
 ---
 
@@ -196,5 +293,10 @@ showcase wordt gerepareerd:
 3. Genereer opnieuw: `node ports/tools/bouw-gedrag.mjs`,
    `node ports/tools/bouw-vanille.mjs`, `node ports/tools/bouw-poorten.mjs`,
    `node ports/tools/bouw-deepseek.mjs`.
-4. Draai `node ports/tools/controleer-syntax.mjs` en
+4. Let op: `ports/js/gedrag.js` is in de review van december 2026 handmatig
+   herzien (prefix-normalisatie, naamgeving van componenten zonder gedrag,
+   luisteraaropruiming en foutdetail). Neem die wijziging eerst over in
+   `ports/tools/bouw-gedrag.mjs`; anders maakt stap 3 de fix ongedaan. Zie
+   `ports/review/kern.md`.
+5. Draai `node ports/tools/controleer-syntax.mjs` en
    `node ports/tools/controleer-poorten.mjs`.

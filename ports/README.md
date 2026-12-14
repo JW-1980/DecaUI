@@ -5,8 +5,9 @@ JavaScript en CSS en in **tien frontendbibliotheken**. Daarnaast een
 DeepSeek-lab met **5 Sun-Neumorphism-varianten** en **5 echte-voorwerpvarianten
 per component** (880 varianten).
 
-De originele showcase in `showcase/` is **niet gewijzigd**. Van elk bestand is
-een SHA-256 vastgelegd; `node tools/controleer-bron.mjs` bewijst dat.
+De originele showcase in `showcase/` is **niet gewijzigd**. Van alle 225
+bronbestanden is een SHA-256 vastgelegd; `node tools/controleer-bron.mjs`
+bewijst dat.
 
 ## Snel kijken
 
@@ -21,22 +22,27 @@ python3 -m http.server 8777
 
 ## Wat er ligt
 
-| Doel | Bestanden | Vorm | Status |
+| Doel | Componenten | Vorm | Status |
 | --- | ---: | --- | --- |
-| Vanille JS/CSS | 88 | één script per component + galerij | live getest, 88/88 gemount, 44 met gedrag, 0 fouten |
-| React 19 | 88 | functiecomponenten + hooks | live getest in StrictMode, 88/88 |
+| Vanille JS/CSS | 88 | één script per component + galerij | in jsdom gemount: 88/88, 44 met gedrag, 0 fouten |
+| React 19 | 88 | functiecomponenten + hooks | in jsdom gemount (StrictMode): 88/88 |
 | Preact | 88 | hooks via `preact/hooks` | syntax geparseerd |
 | SolidJS | 88 | `splitProps` + `onMount` | syntax geparseerd |
 | Vue 3 | 88 | SFC met `<script setup>` | SFC gecompileerd |
 | Angular | 88 | standalone component, inline template | TS + Angular-template gecompileerd |
 | Svelte 5 | 88 | runes + `onMount` | Svelte-compiler |
-| Lit | 88 | `LitElement`, licht DOM | live getest, 88/88 |
-| Alpine.js | 88 | HTML-fragmenten met `x-init` | live getest, 88/88 |
-| jQuery | 88 | plug-in per component + bundel | live getest, 88/88 |
+| Lit | 88 | `LitElement`, licht DOM | in jsdom gemount: 88/88 |
+| Alpine.js | 88 | HTML-fragmenten met `x-init` | in jsdom gemount: 88/88 |
+| jQuery | 88 | plug-in per component + bundel | in jsdom gemount: 88/88 |
 | Ember Octane | 88 | `.gjs` + `ember-modifier` | JS + Glimmer-template gecompileerd |
-| DeepSeek | 880 | 5 neumorfismen + 5 voorwerpen per component | live getest, 88 × 10 |
+| DeepSeek | 880 varianten | 5 neumorfismen + 5 voorwerpen per component | in jsdom: 5 + 5 voor de geteste component; 88 × 10 in de data |
 
 Samen: **968 poortbestanden** (88 × 11) en **880 varianten**.
+
+De runtime-controle hierboven is gedaan in **jsdom**, niet in een echte browser
+(die was in de reviewomgeving niet beschikbaar). Daarmee zijn mount, aantal
+geïnitialiseerde componenten en consolefouten meetbaar; layout, animaties en
+visuele gelijkheid zijn dat niet.
 
 ## Hoe het werkt
 
@@ -54,8 +60,9 @@ ports/deepseek/            ← 880 varianten
   uit de showcase en schrijft `spec/componenten/<id>.json`. De demo-markup is
   de canonieke presentatie; de init-functie is het gedrag.
 - **Gedragskern** — `tools/bouw-gedrag.mjs` zet de 44 init-functies om naar
-  `js/gedrag.js`. De kern geeft id's, `for`-verwijzingen en formuliernamen per
-  instantie een prefix, zodat meerdere exemplaren op één pagina kunnen staan.
+  `js/gedrag.js`. De kern geeft elk component een prefix voor id's,
+  `for`/`aria`-verwijzingen en formuliernamen — ook de 44 componenten zonder
+  init-functie — zodat meerdere exemplaren op één pagina kunnen staan.
 - **Poorten** — `tools/bouw-poorten.mjs` genereert per framework een eigen
   component: JSX met hooks, een Vue-SFC, een Angular-standalone component, een
   Svelte 5-component, een LitElement, een Alpine-fragment, een jQuery-plug-in of
@@ -79,6 +86,14 @@ node tools/bouw-deepseek.mjs    # variantenlab
 node tools/bouw-demos.mjs       # React- en Lit-demo's bundelen
 ```
 
+**Let op:** `js/gedrag.js` is in de review van december 2026 handmatig herzien
+(prefix-normalisatie, naamgeving van componenten zonder gedrag,
+luisteraaropruiming en foutdetail). Die wijziging staat nog niet in
+`tools/bouw-gedrag.mjs`; neem haar eerst over, anders maakt `bouw-gedrag.mjs`
+de fix ongedaan. Zie `review/kern.md`. Dezelfde kern zit ook gebundeld in
+`react/demo/bundel.js` en `lit/demo/bundel.js`; die bundels moeten opnieuw
+worden gemaakt voordat ze de fix bevatten.
+
 ## Controleren
 
 ```sh
@@ -86,6 +101,11 @@ node tools/controleer-bron.mjs      # showcase nog steeds ongewijzigd
 node tools/controleer-syntax.mjs    # 880 bestanden met echte parsers
 node tools/controleer-poorten.mjs   # 1056 reviewcellen → review/matrix.md
 ```
+
+Draai je dit vanuit een worktree, zet dan `PORTS_ROOT` op de **ports-map**,
+bijvoorbeeld `PORTS_ROOT="$PWD/ports" node /pad/naar/ports/tools/controleer-syntax.mjs`.
+Zonder die variabele kijken de controles naar de ports-map van de hoofdwerkmap;
+met `PORTS_ROOT="$PWD"` (de repo-root) vinden ze `spec/` niet.
 
 `controleer-syntax.mjs` gebruikt esbuild, `@vue/compiler-sfc`, de
 Svelte-compiler, `@angular/compiler`, `@glimmer/syntax` en parse5. De
@@ -116,8 +136,10 @@ De varianten zijn nieuwe skins; markup en gedrag blijven die van de poort.
   andere frameworks starten in hun eigen mount-hook. Dit is bewust gekozen
   boven 880 keer handmatig state-management, en staat per bestand uitgelegd.
 - De frameworks met een compiler (Vue, Angular, Svelte, Solid, Preact, Ember)
-  zijn **syntax-gecontroleerd met de echte compiler**, maar niet allemaal in een
-  browser gedraaid. React, Lit, Alpine, jQuery en vanille zijn dat wel.
+  zijn **syntax-gecontroleerd met de echte compiler**. React, Lit, Alpine,
+  jQuery en vanille zijn daarnaast in jsdom gemount (88/88, 0 consolefouten);
+  een echte browser is in deze review niet gebruikt, dus visueel gedrag,
+  layout en animaties blijven onverifieerd.
 - De showcase is de bron van waarheid. Zie `BUGS.md` voor fouten die daar zijn
   gevonden; de poorten lossen sommige daarvan lokaal op (bijvoorbeeld
   `.alleen-lezer` en id-namespacing), zonder de bron te wijzigen.
@@ -126,4 +148,6 @@ De varianten zijn nieuwe skins; markup en gedrag blijven die van de poort.
 
 `review/matrix.md` bevat alle 88 × 12 cellen met de automatische controles.
 Daarnaast schrijven reviewagents per doel een `review/<lib>.md` met hun oordeel
-en de resterende punten. Zie `review/README.md`.
+en de resterende punten. Zie `review/README.md`; de review van de kern, de
+vanille-referentie en het bugrapport staat in `review/kern.md`,
+`review/vanille.md` en `review/bugs.md`.
