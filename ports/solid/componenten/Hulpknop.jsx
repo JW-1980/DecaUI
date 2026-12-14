@@ -29,7 +29,7 @@ export default function Hulpknop(props) {
     >
       <div class="demo">
       <div class="demo__rij">
-      <span style={{ fontSize: ".8125rem" }}>Periode vergrendelen</span>
+      <span style={{ "font-size": ".8125rem" }}>Periode vergrendelen</span>
       <button class="hulpknop" data-hulp aria-expanded="false" aria-label="Uitleg over vergrendelen">?</button>
       </div>
       <div class="hulp" data-paneel hidden>

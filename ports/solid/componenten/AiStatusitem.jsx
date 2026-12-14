@@ -27,9 +27,9 @@ export default function AiStatusitem(props) {
       data-deca="ai-statusitem"
       {...rest}
     >
-      <div class="statusbalk" style={{ borderRadius: "8px", width: "100%" }}>
-      <span class="ai-statusitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.8Z" /></svg>AI leest 3 facturen</span>
-      <span class="statusitem" style={{ marginLeft: "auto" }}>u kunt doorwerken</span>
+      <div class="statusbalk" style={{ "border-radius": "8px", width: "100%" }}>
+      <span class="ai-statusitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.8Z" /></svg>AI leest 3 facturen</span>
+      <span class="statusitem" style={{ "margin-left": "auto" }}>u kunt doorwerken</span>
       </div>
     </div>
   );

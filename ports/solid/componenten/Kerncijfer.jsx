@@ -33,9 +33,9 @@ export default function Kerncijfer(props) {
       <span class="kerncijfer__waarde">€ 52.480,50</span>
       <span class="kerncijfer__rij"><span class="percentage percentage--op">+12,4%</span> t.o.v. vorig kwartaal</span>
       </div>
-      <div class="kerncijfers" style={{ marginTop: ".4rem" }}>
-      <div class="kerncijfer"><span class="kerncijfer__label">Openstaand</span><span class="kerncijfer__waarde" style={{ fontSize: "1.2rem" }}>€ 8.240,00</span></div>
-      <div class="kerncijfer"><span class="kerncijfer__label">Mutaties</span><span class="kerncijfer__waarde" style={{ fontSize: "1.2rem" }}>128</span></div>
+      <div class="kerncijfers" style={{ "margin-top": ".4rem" }}>
+      <div class="kerncijfer"><span class="kerncijfer__label">Openstaand</span><span class="kerncijfer__waarde" style={{ "font-size": "1.2rem" }}>€ 8.240,00</span></div>
+      <div class="kerncijfer"><span class="kerncijfer__label">Mutaties</span><span class="kerncijfer__waarde" style={{ "font-size": "1.2rem" }}>128</span></div>
       </div>
       </div>
     </div>

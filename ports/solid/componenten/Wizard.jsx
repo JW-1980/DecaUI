@@ -37,8 +37,8 @@ export default function Wizard(props) {
       </ol>
       <div class="wizard__vlak" data-vlak>Stap 1 van 3 · Wie ontvangt de factuur?</div>
       <div class="wizard__voet">
-      <button class="knop knop--tekst" data-terug disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>Terug</button>
-      <button class="knop knop--primair" data-verder>Volgende<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+      <button class="knop knop--tekst" data-terug disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>Terug</button>
+      <button class="knop knop--primair" data-verder>Volgende<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
       </div>
       </div>
     </div>

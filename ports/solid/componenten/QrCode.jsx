@@ -30,7 +30,7 @@ export default function QrCode(props) {
       <div class="demo__rij" style={{ gap: ".75rem" }}>
       <div data-qr></div>
       <div style={{ display: "grid", gap: ".15rem" }}>
-      <span style={{ fontSize: ".78rem", fontWeight: "600" }}>Scan met de app</span>
+      <span style={{ "font-size": ".78rem", "font-weight": "600" }}>Scan met de app</span>
       <span class="veld__hulp">De code bevat alleen een sleutel, geen gegevens.</span>
       </div>
       </div>

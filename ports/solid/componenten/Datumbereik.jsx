@@ -34,9 +34,9 @@ export default function Datumbereik(props) {
       <input class="invoer" type="text" placeholder="31-03-2026" value="31-03-2026" aria-label="Tot en met" />
       </div>
       <div class="demo__rij">
-      <button class="knop knop--tekst" style={{ fontSize: ".72rem" }}>Deze maand</button>
-      <button class="knop knop--tekst" style={{ fontSize: ".72rem" }}>Dit kwartaal</button>
-      <button class="knop knop--tekst" style={{ fontSize: ".72rem" }}>Dit jaar</button>
+      <button class="knop knop--tekst" style={{ "font-size": ".72rem" }}>Deze maand</button>
+      <button class="knop knop--tekst" style={{ "font-size": ".72rem" }}>Dit kwartaal</button>
+      <button class="knop knop--tekst" style={{ "font-size": ".72rem" }}>Dit jaar</button>
       </div>
       </div>
     </div>

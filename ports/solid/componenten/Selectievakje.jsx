@@ -29,7 +29,7 @@ export default function Selectievakje(props) {
     >
       <div style={{ display: "grid", gap: ".45rem", width: "100%" }}>
       <label class="selectievakje"><input type="checkbox" data-alles checked /><span class="selectievakje__tekst"><b>Alle mutaties</b><small>3 van 3 geselecteerd</small></span></label>
-      <div style={{ display: "grid", gap: ".35rem", paddingLeft: "1.6rem" }}>
+      <div style={{ display: "grid", gap: ".35rem", "padding-left": "1.6rem" }}>
       <label class="selectievakje"><input type="checkbox" data-kind checked />2026-0412 · Bakkerij De Vries</label>
       <label class="selectievakje"><input type="checkbox" data-kind checked />2026-0413 · Studio Noord</label>
       <label class="selectievakje"><input type="checkbox" data-kind checked />2026-0414 · Kantoor van Zant</label>

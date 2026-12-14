@@ -30,7 +30,7 @@ export default function SectiekopMetActies(props) {
       <div class="sectiekop" style={{ width: "100%" }}>
       <div class="sectiekop__titel">Recente boekingen <span class="statuslabel statuslabel--neutraal">24</span></div>
       <div class="sectiekop__acties">
-      <button class="knop knop--tekst" style={{ fontSize: ".78rem" }}>Alles bekijken <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+      <button class="knop knop--tekst" style={{ "font-size": ".78rem" }}>Alles bekijken <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
       </div>
       </div>
     </div>

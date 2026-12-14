@@ -27,7 +27,7 @@ export default function Invoerveld(props) {
       data-deca="invoerveld"
       {...rest}
     >
-      <div class="demo demo--vol" style={{ maxWidth: "20rem" }}>
+      <div class="demo demo--vol" style={{ "max-width": "20rem" }}>
       <div class="veld">
       <label class="veld__label" for="iv-rel">Relatienummer</label>
       <input class="invoer" id="iv-rel" value="REL-2026-0184" />
@@ -35,7 +35,7 @@ export default function Invoerveld(props) {
       </div>
       <div class="veld">
       <label class="veld__label" for="iv-zoek">Zoeken</label>
-      <div class="veld__omhulsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg><input class="invoer invoer--met-icoon" id="iv-zoek" placeholder="Naam of nummer" /></div>
+      <div class="veld__omhulsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg><input class="invoer invoer--met-icoon" id="iv-zoek" placeholder="Naam of nummer" /></div>
       </div>
       </div>
     </div>

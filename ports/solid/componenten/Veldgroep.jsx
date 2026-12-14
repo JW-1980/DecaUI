@@ -28,7 +28,7 @@ export default function Veldgroep(props) {
       {...rest}
     >
       <fieldset class="veldgroep veldgroep--2" style={{ width: "100%", border: "0", padding: "0", margin: "0" }}>
-      <legend class="veld__label" style={{ marginBottom: ".4rem", fontSize: ".8125rem", fontWeight: "600" }}>Periode</legend>
+      <legend class="veld__label" style={{ "margin-bottom": ".4rem", "font-size": ".8125rem", "font-weight": "600" }}>Periode</legend>
       <div class="veld"><label class="veld__label" for="vg-1">Van</label><input class="invoer" id="vg-1" value="01-01-2026" /></div>
       <div class="veld"><label class="veld__label" for="vg-2">Tot en met</label><input class="invoer" id="vg-2" value="31-03-2026" /></div>
       </fieldset>

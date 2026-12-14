@@ -30,7 +30,7 @@ export default function Takenlijst(props) {
       <div class="demo demo--vol">
       <ul class="takenlijst" data-taken>
       <li class="taak" data-klaar="nee">
-      <span class="taak__greep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="1" /><circle cx="15" cy="7" r="1" /><circle cx="9" cy="12" r="1" /><circle cx="15" cy="12" r="1" /><circle cx="9" cy="17" r="1" /><circle cx="15" cy="17" r="1" /></svg></span>
+      <span class="taak__greep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="1" /><circle cx="15" cy="7" r="1" /><circle cx="9" cy="12" r="1" /><circle cx="15" cy="12" r="1" /><circle cx="9" cy="17" r="1" /><circle cx="15" cy="17" r="1" /></svg></span>
       <span class="taak__tekst">
       <span class="taak__titel">Btw-aangifte Q1 controleren</span>
       <span class="taak__meta"><span class="taak__prioriteit taak__prioriteit--hoog">Hoog</span> · vandaag</span>
@@ -38,7 +38,7 @@ export default function Takenlijst(props) {
       <label class="selectievakje"><input type="checkbox" aria-label="Btw-aangifte Q1 controleren" /><span class="alleen-lezer">Klaar</span></label>
       </li>
       <li class="taak" data-klaar="nee">
-      <span class="taak__greep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="1" /><circle cx="15" cy="7" r="1" /><circle cx="9" cy="12" r="1" /><circle cx="15" cy="12" r="1" /><circle cx="9" cy="17" r="1" /><circle cx="15" cy="17" r="1" /></svg></span>
+      <span class="taak__greep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="1" /><circle cx="15" cy="7" r="1" /><circle cx="9" cy="12" r="1" /><circle cx="15" cy="12" r="1" /><circle cx="9" cy="17" r="1" /><circle cx="15" cy="17" r="1" /></svg></span>
       <span class="taak__tekst">
       <span class="taak__titel">Bankmutaties van maart afletteren</span>
       <span class="taak__meta"><span class="taak__prioriteit">Normaal</span> · deze week</span>
@@ -46,7 +46,7 @@ export default function Takenlijst(props) {
       <label class="selectievakje"><input type="checkbox" aria-label="Bankmutaties afletteren" /></label>
       </li>
       <li class="taak taak--klaar" data-klaar="ja">
-      <span class="taak__greep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="1" /><circle cx="15" cy="7" r="1" /><circle cx="9" cy="12" r="1" /><circle cx="15" cy="12" r="1" /><circle cx="9" cy="17" r="1" /><circle cx="15" cy="17" r="1" /></svg></span>
+      <span class="taak__greep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="1" /><circle cx="15" cy="7" r="1" /><circle cx="9" cy="12" r="1" /><circle cx="15" cy="12" r="1" /><circle cx="9" cy="17" r="1" /><circle cx="15" cy="17" r="1" /></svg></span>
       <span class="taak__tekst">
       <span class="taak__titel">Jaarrekening 2025 vastgesteld</span>
       <span class="taak__meta"><span class="taak__prioriteit">Normaal</span> · klaar</span>

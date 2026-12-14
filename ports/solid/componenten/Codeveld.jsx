@@ -27,7 +27,7 @@ export default function Codeveld(props) {
       data-deca="codeveld"
       {...rest}
     >
-      <div class="veld" style={{ width: "100%", maxWidth: "16rem" }}>
+      <div class="veld" style={{ width: "100%", "max-width": "16rem" }}>
       <label class="veld__label" for="cv-code">Boekingscode</label>
       <input class="invoer codeveld" id="cv-code" maxLength="8" placeholder="AB12CD34" autoComplete="off" />
       <div class="veld__hulp">Acht tekens, hoofdletters en cijfers.</div>

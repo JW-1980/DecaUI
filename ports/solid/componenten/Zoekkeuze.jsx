@@ -27,7 +27,7 @@ export default function Zoekkeuze(props) {
       data-deca="zoekkeuze"
       {...rest}
     >
-      <div class="veld zoekkeuze" style={{ width: "100%", maxWidth: "18rem" }}>
+      <div class="veld zoekkeuze" style={{ width: "100%", "max-width": "18rem" }}>
       <label class="veld__label" for="zk-in">Relatie</label>
       <input class="invoer" id="zk-in" role="combobox" aria-expanded="false" aria-controls="zk-lijst" aria-autocomplete="list" placeholder="Typ een naam…" autoComplete="off" />
       <ul class="zoekkeuze__lijst" id="zk-lijst" role="listbox" hidden></ul>

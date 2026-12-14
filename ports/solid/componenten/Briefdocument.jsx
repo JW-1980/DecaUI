@@ -32,7 +32,7 @@ export default function Briefdocument(props) {
       <div class="document__kop">
       <div>
       <div class="document__afzender">Studio Noord</div>
-      <div style={{ fontSize: ".62rem", color: "#6a6c7c" }}>Oude Boteringestraat 42 · Groningen</div>
+      <div style={{ "font-size": ".62rem", color: "#6a6c7c" }}>Oude Boteringestraat 42 · Groningen</div>
       </div>
       <div class="document__meta">14-03-2026<br />2026-0412</div>
       </div>

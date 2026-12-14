@@ -28,10 +28,10 @@ export default function Bannerkaart(props) {
       {...rest}
     >
       <div class="bannerkaart" style={{ width: "100%" }}>
-      <span class="chip d-chip d-chip--merk" style={{ alignSelf: "start" }}>Nieuw</span>
+      <span class="chip d-chip d-chip--merk" style={{ "align-self": "start" }}>Nieuw</span>
       <div class="bannerkaart__titel">Btw-aangifte in één keer</div>
       <div class="bannerkaart__tekst">DecaUI vult de aangifte voor uit uw boekingen en laat zien waar het bedrag vandaan komt.</div>
-      <div><button class="knop knop--primair" style={{ minHeight: "2.3rem", fontSize: ".76rem" }}>Zo werkt het</button></div>
+      <div><button class="knop knop--primair" style={{ "min-height": "2.3rem", "font-size": ".76rem" }}>Zo werkt het</button></div>
       </div>
     </div>
   );

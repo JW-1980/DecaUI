@@ -28,9 +28,9 @@ export default function Verbindingsstatus(props) {
       {...rest}
     >
       <div class="demo demo--vol">
-      <div class="statusbalk" style={{ borderRadius: "8px", width: "100%" }}>
+      <div class="statusbalk" style={{ "border-radius": "8px", width: "100%" }}>
       <span class="statusitem" data-verbinding><span class="statusitem__stip"></span><span data-tekst>Online</span></span>
-      <button class="knop knop--tekst" style={{ fontSize: ".68rem", minHeight: "1.8rem" }} data-wissel>Simuleer offline</button>
+      <button class="knop knop--tekst" style={{ "font-size": ".68rem", "min-height": "1.8rem" }} data-wissel>Simuleer offline</button>
       </div>
       <div class="veld__hulp">Offline verandert de status, niet de inhoud: u kunt blijven werken.</div>
       </div>

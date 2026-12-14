@@ -30,14 +30,14 @@ export default function Codeblok(props) {
       <div class="codeblok">
       <div class="codeblok__kop"><span>voorbeeld.tsx</span><span>TypeScript</span></div>
       <pre><span class="codeblok__rij"><span class="codeblok__nr">1</span><span><span class="tok-sleutel">import</span> {'{'} Knop, Kaart {'}'} <span class="tok-sleutel">from</span> <span class="tok-tekenreeks">"@deca/ui"</span>;</span></span>
-      <span class="codeblok__rij"><span class="codeblok__nr">2</span><span></span></span>
-      <span class="codeblok__rij"><span class="codeblok__nr">3</span><span><span class="tok-sleutel">export function</span> <span class="tok-functie">Boeking</span>() {'{'}</span></span>
-      <span class="codeblok__rij"><span class="codeblok__nr">4</span><span>  <span class="tok-sleutel">return</span> (</span></span>
-      <span class="codeblok__rij"><span class="codeblok__nr">5</span><span>    &lt;<span class="tok-functie">Kaart</span> titel=<span class="tok-tekenreeks">"Mutatie 2026-0412"</span>&gt;</span></span>
-      <span class="codeblok__rij"><span class="codeblok__nr">6</span><span>      &lt;<span class="tok-functie">Knop</span> variant=<span class="tok-tekenreeks">"primair"</span>&gt;Boeken&lt;/<span class="tok-functie">Knop</span>&gt;</span></span>
-      <span class="codeblok__rij"><span class="codeblok__nr">7</span><span>    &lt;/<span class="tok-functie">Kaart</span>&gt;</span></span>
-      <span class="codeblok__rij"><span class="codeblok__nr">8</span><span>  );</span></span>
-      <span class="codeblok__rij"><span class="codeblok__nr">9</span><span>{'}'}</span></span></pre>
+<span class="codeblok__rij"><span class="codeblok__nr">2</span><span></span></span>
+<span class="codeblok__rij"><span class="codeblok__nr">3</span><span><span class="tok-sleutel">export function</span> <span class="tok-functie">Boeking</span>() {'{'}</span></span>
+<span class="codeblok__rij"><span class="codeblok__nr">4</span><span>  <span class="tok-sleutel">return</span> (</span></span>
+<span class="codeblok__rij"><span class="codeblok__nr">5</span><span>    &lt;<span class="tok-functie">Kaart</span> titel=<span class="tok-tekenreeks">"Mutatie 2026-0412"</span>&gt;</span></span>
+<span class="codeblok__rij"><span class="codeblok__nr">6</span><span>      &lt;<span class="tok-functie">Knop</span> variant=<span class="tok-tekenreeks">"primair"</span>&gt;Boeken&lt;/<span class="tok-functie">Knop</span>&gt;</span></span>
+<span class="codeblok__rij"><span class="codeblok__nr">7</span><span>    &lt;/<span class="tok-functie">Kaart</span>&gt;</span></span>
+<span class="codeblok__rij"><span class="codeblok__nr">8</span><span>  );</span></span>
+<span class="codeblok__rij"><span class="codeblok__nr">9</span><span>{'}'}</span></span></pre>
       </div>
     </div>
   );

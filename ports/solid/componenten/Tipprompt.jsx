@@ -28,11 +28,11 @@ export default function Tipprompt(props) {
       {...rest}
     >
       <div class="tipprompt" style={{ width: "100%" }} data-tip>
-      <div class="tipprompt__kop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.8Z" /></svg>Tip · van uw eigen gegevens</div>
+      <div class="tipprompt__kop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.8Z" /></svg>Tip · van uw eigen gegevens</div>
       <div class="tipprompt__tekst">Vijf mutaties van deze maand lijken op vorige maand. Wilt u dezelfde regels toepassen?</div>
       <div class="demo__rij">
-      <button class="knop knop--primair" style={{ minHeight: "2.2rem", fontSize: ".75rem" }} data-toe>Toepassen</button>
-      <button class="knop knop--tekst" style={{ minHeight: "2.2rem", fontSize: ".75rem" }} data-weg>Niet meer tonen</button>
+      <button class="knop knop--primair" style={{ "min-height": "2.2rem", "font-size": ".75rem" }} data-toe>Toepassen</button>
+      <button class="knop knop--tekst" style={{ "min-height": "2.2rem", "font-size": ".75rem" }} data-weg>Niet meer tonen</button>
       </div>
       </div>
     </div>

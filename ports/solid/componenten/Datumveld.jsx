@@ -27,7 +27,7 @@ export default function Datumveld(props) {
       data-deca="datumveld"
       {...rest}
     >
-      <div class="veld" style={{ width: "100%", maxWidth: "13rem" }}>
+      <div class="veld" style={{ width: "100%", "max-width": "13rem" }}>
       <label class="veld__label" for="dv-datum">Factuurdatum</label>
       <input class="invoer invoer--datum" id="dv-datum" inputMode="numeric" placeholder="dd-mm-jjjj" value="14-03-2026" aria-describedby="dv-hulp" />
       <div class="veld__hulp" id="dv-hulp">Vorm: 14-03-2026.</div>

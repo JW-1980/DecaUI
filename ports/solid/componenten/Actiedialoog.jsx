@@ -28,12 +28,12 @@ export default function Actiedialoog(props) {
       {...rest}
     >
       <div class="demo demo--vol">
-      <button class="knop knop--gevaar" data-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>Mutatie verwijderen</button>
+      <button class="knop knop--gevaar" data-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>Mutatie verwijderen</button>
       <dialog class="dialoog" data-dlg aria-labelledby="ad-titel">
       <div class="dialoog__vlak actiedialoog__vlak">
       <div class="dialoog__kop">
       <div class="dialoog__titel" id="ad-titel">Mutatie 2026-0412 verwijderen?</div>
-      <button class="sluitknop" data-sluit aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
+      <button class="sluitknop" data-sluit aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
       </div>
       <ul class="actiedialoog__lijst">
       <li>De boeking verdwijnt uit grootboek 4400.</li>

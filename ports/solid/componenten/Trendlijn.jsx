@@ -33,7 +33,7 @@ export default function Trendlijn(props) {
       <path class="lijn" d="M0.0,56.0 L26.7,46.1 L53.3,51.0 L80.0,36.2 L106.7,41.1 L133.3,26.3 L160.0,18.9 L186.7,23.8 L213.3,11.4 L240.0,4.0"></path>
       <circle cx="240" cy="4" r="3"></circle>
       </svg>
-      <div class="demo__rij" style={{ justifyContent: "space-between" }}><span class="veld__hulp">jan</span><span class="veld__hulp">mrt</span><span class="veld__hulp">mei</span><span class="veld__hulp">jul</span></div>
+      <div class="demo__rij" style={{ "justify-content": "space-between" }}><span class="veld__hulp">jan</span><span class="veld__hulp">mrt</span><span class="veld__hulp">mei</span><span class="veld__hulp">jul</span></div>
       </div>
     </div>
   );

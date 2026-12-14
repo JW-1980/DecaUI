@@ -27,7 +27,7 @@ export default function Keuzelijst(props) {
       data-deca="keuzelijst"
       {...rest}
     >
-      <div class="veld" style={{ width: "100%", maxWidth: "20rem" }}>
+      <div class="veld" style={{ width: "100%", "max-width": "20rem" }}>
       <label class="veld__label" for="kl-gb">Grootboekrekening</label>
       <select class="select" id="kl-gb">
       <option>4400 · Crediteuren</option>
