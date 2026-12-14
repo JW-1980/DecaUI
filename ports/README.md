@@ -24,16 +24,16 @@ python3 -m http.server 8777
 
 | Doel | Componenten | Vorm | Status na de review |
 | --- | ---: | --- | --- |
-| Vanille JS/CSS | 88 | één script per component + galerij | jsdom 31.3.0: 88/88 gemount, 44 met gedrag, 0 fouten |
-| React 19 | 88 | functiecomponenten + hooks | linkedom: 88/88 gemount (StrictMode), één initialisatie per instantie |
+| Vanille JS/CSS | 88 | één script per component + galerij | jsdom + browser: 88/88, 44 met gedrag, 0 fouten |
+| React 19 | 88 | functiecomponenten + hooks | linkedom + browser: 88/88 (StrictMode), één initialisatie per instantie |
 | Preact | 88 | hooks via `preact/hooks` | linkedom: 88/88 gemount; SSR-markup gelijk op de data-attributen na |
 | SolidJS | 88 | `splitProps` + `onMount` | JSX geparseerd; markup in de WebView vergeleken (8 componenten); Solid-runtime niet gedraaid |
 | Vue 3 | 88 | SFC met `<script setup>` | SFC gecompileerd; render met een stub-runtime vergeleken |
 | Angular | 88 | standalone component, inline template | TS + Angular-template gecompileerd en als AST vergeleken; geen runtime |
 | Svelte 5 | 88 | runes + `onMount` | gecompileerd en server-side gerenderd: 88/88; `onMount` niet gedraaid |
-| Lit | 88 | `LitElement`, licht DOM | in een WebView-testpagina gemount: 88/88, 44 met gedrag bediend |
-| Alpine.js | 88 | HTML-fragmenten met `x-init` | parse5 + structuurcontrole; geen runtime-mount in de review |
-| jQuery | 88 | plug-in per component + bundel | esbuild + bytecontrole van de bundel; geen runtime-mount in de review |
+| Lit | 88 | `LitElement`, licht DOM | WebView-testpagina + browser: 88/88, 44 met gedrag |
+| Alpine.js | 88 | HTML-fragmenten met `x-init` | parse5 + browser: 88/88, 44 met gedrag, 0 fouten |
+| jQuery | 88 | plug-in per component + bundel | esbuild + browser: 88/88, 44 met gedrag, 0 fouten |
 | Ember Octane | 88 | `.gjs` + `ember-modifier` | JS + Glimmer-template gecompileerd; geen Ember-runtime |
 | DeepSeek | 880 varianten | 5 neumorfismen + 5 voorwerpen per component | in de browser: 880/880 varianten gerenderd en gemeten |
 
@@ -41,14 +41,14 @@ Samen: **968 componentbestanden** (88 × 11) en **880 varianten**. De
 reviewmatrix telt twaalf doelen — de elf poorten plus DeepSeek — en dus
 **1056 cellen** (88 × 12).
 
-De omgeving verschilt per doel: jsdom (vanille), linkedom (React en Preact),
-een WebView-testpagina (Lit; Solid en Svelte zijn daar met 8 componenten
-vergeleken) en de browser (DeepSeek). Vue, Angular, Svelte, Solid en Ember zijn
-gecompileerd; alleen Svelte is daarnaast server-side gerenderd, en Vue is
-bovendien met een stub-runtime gerenderd. Van geen enkel doel zijn screenshots
-of pixelvergelijkingen gemaakt, dus layout, animaties en visuele gelijkheid
-blijven onverifieerd. De runtimecijfers komen uit de review van ronde 1; de
-automatische controles zijn in ronde 2 opnieuw gedraaid met dezelfde uitslag.
+De omgeving verschilt per doel: jsdom (vanille), linkedom (React, Preact en
+Solid), een WebView-testpagina (Lit; Svelte met 8 componenten) en de browser
+(DeepSeek). In de tweede reviewronde zijn vanille, React, Lit, Alpine en jQuery
+opnieuw in een echte browser gemeten: per poort 88 roots, 44 met gedrag, 44
+zonder, 0 fouten (zie `review/ronde2-kern.md`). Vue, Angular, Svelte, Solid en
+Ember zijn gecompileerd; Svelte is daarnaast server-side gerenderd en Vue met
+een stub-runtime. Van geen enkel doel zijn screenshots of pixelvergelijkingen
+gemaakt, dus layout, animaties en visuele gelijkheid blijven onverifieerd.
 
 ## Hoe het werkt
 
@@ -164,13 +164,13 @@ De varianten zijn nieuwe skins; markup en gedrag blijven die van de poort.
   bestand uitgelegd.
 - Alle tien frameworkpoorten zijn met echte parsers of compilers gecontroleerd:
   esbuild (JSX/TS), `@vue/compiler-sfc`, de Svelte-compiler,
-  `@angular/compiler`, `@glimmer/syntax` en parse5. Daarnaast zijn vanille
-  (jsdom), React en Preact (linkedom), Lit (WebView-testpagina) en DeepSeek
-  (browser) runtime gemount; Solid en Svelte zijn in de WebView met 8
-  componenten vergeleken. Alpine en jQuery zijn alleen statisch gecontroleerd.
-  Van geen enkel doel zijn screenshots of pixelvergelijkingen gemaakt, dus
-  visueel gedrag, layout en animaties blijven onverifieerd.
-- De showcase is de bron van waarheid. Zie `BUGS.md` voor fouten die daar zijn
+  `@angular/compiler`, `@glimmer/syntax` en parse5. Daarnaast zijn vanille,
+  React, Lit, Alpine en jQuery in de tweede reviewronde in een echte browser
+  gemeten (per poort 88 roots, 44 met gedrag, 44 zonder, 0 fouten), zijn React
+  en Preact in linkedom gemount en is DeepSeek in de browser gemeten. Svelte is
+  server-side gerenderd. Van geen enkel doel zijn screenshots of
+  pixelvergelijkingen gemaakt, dus visueel gedrag, layout en animaties blijven
+  onverifieerd.- De showcase is de bron van waarheid. Zie `BUGS.md` voor fouten die daar zijn
   gevonden; de poorten lossen sommige daarvan lokaal op (bijvoorbeeld
   `.alleen-lezer` en id-namespacing), zonder de bron te wijzigen.
 

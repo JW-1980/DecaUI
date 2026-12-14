@@ -65,7 +65,11 @@
 
   /* ---------- Filteren ---------- */
   const zoek = $('#port-zoek');
-  const chips = $$('[data-cat]');
+  /* Alleen de chips in de filterbalk. De kaarten dragen ook `data-cat`; met
+     `$$('[data-cat]')` kreeg elke kaart een eigen filterhandler, zodat één klik
+     in een kaart de hele galerij op die categorie filterde en alle 88 artikelen
+     ook nog `aria-pressed` kregen. */
+  const chips = $$('.port-chip[data-cat]');
   const kaarten = $$('.port-kaart');
   const telling = $('[data-telling]');
   const leeg = $('[data-leeg]');
