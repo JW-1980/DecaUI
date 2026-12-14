@@ -135,8 +135,8 @@ window.DEEPSEEK_VARIANTEN = {
       "objecten": {
         "hardware": "Schakelpaneel",
         "papier": "Ordnerrug",
-        "hout": "Lade",
-        "textiel": "Gordijnroede",
+        "hout": "Houten balk",
+        "textiel": "Titelband",
         "keramiek": "Tegelrand"
       }
     },
@@ -149,8 +149,8 @@ window.DEEPSEEK_VARIANTEN = {
       "objecten": {
         "hardware": "Handleiding",
         "papier": "Voetnoot",
-        "hout": "Boomstamring",
-        "textiel": "Label",
+        "hout": "Houten kaart",
+        "textiel": "Stofetiket",
         "keramiek": "Glazuurrand"
       }
     },
@@ -273,11 +273,11 @@ window.DEEPSEEK_VARIANTEN = {
       "wat": "Combobox met zoeken: typen filtert, pijltjes kiezen, Enter bevestigt, Esc sluit.",
       "standaard": "Zwevende lijst met contactschaduw",
       "objecten": {
-        "hardware": "Zoekmodule",
+        "hardware": "Toetsenpaneel",
         "papier": "Kaartenbak",
         "hout": "Duivenhok",
-        "textiel": "Weefsel",
-        "keramiek": "Theeblad"
+        "textiel": "Stofmonster",
+        "keramiek": "Letterbak"
       }
     },
     {
@@ -331,7 +331,7 @@ window.DEEPSEEK_VARIANTEN = {
       "objecten": {
         "hardware": "Schakelaar",
         "papier": "Aanvinkvakje",
-        "hout": "Houtnerf",
+        "hout": "Houten vinkje",
         "textiel": "Stikselkruisje",
         "keramiek": "Glazuurvink"
       }
@@ -373,7 +373,7 @@ window.DEEPSEEK_VARIANTEN = {
       "objecten": {
         "hardware": "Zoeksleuf",
         "papier": "Kaartcatalogus",
-        "hout": "Speurhout",
+        "hout": "Houten loep",
         "textiel": "Vergrootglas",
         "keramiek": "Zeef"
       }
@@ -443,7 +443,7 @@ window.DEEPSEEK_VARIANTEN = {
       "objecten": {
         "hardware": "Tijdbalk",
         "papier": "Datumstrook",
-        "hout": "Houtnerf",
+        "hout": "Datumlat",
         "textiel": "Stiklijn",
         "keramiek": "Fresco"
       }
@@ -612,7 +612,7 @@ window.DEEPSEEK_VARIANTEN = {
         "hardware": "Sorteerpaneel",
         "papier": "Filterstrook",
         "hout": "Sorteerlade",
-        "textiel": "Ritssluiting",
+        "textiel": "Labelstrook",
         "keramiek": "Zeef"
       }
     },
@@ -681,7 +681,7 @@ window.DEEPSEEK_VARIANTEN = {
       "objecten": {
         "hardware": "Antwoordapparaat",
         "papier": "Briefwisseling",
-        "hout": "Houtnerf",
+        "hout": "Brievenstandaard",
         "textiel": "Gesprek",
         "keramiek": "Schrijfplank"
       }
@@ -779,8 +779,8 @@ window.DEEPSEEK_VARIANTEN = {
       "objecten": {
         "hardware": "Scanner",
         "papier": "Inktkaart",
-        "hout": "Houtnerf",
-        "textiel": "Stempel",
+        "hout": "Houten stempel",
+        "textiel": "Stofafdruk",
         "keramiek": "Glazuurafdruk"
       }
     },
@@ -1032,7 +1032,7 @@ window.DEEPSEEK_VARIANTEN = {
         "hardware": "Meetklok",
         "papier": "Grafiekpapier",
         "hout": "Weerstation",
-        "textiel": "Tapijt",
+        "textiel": "Borduurkaart",
         "keramiek": "Mozaïek"
       }
     },
@@ -1284,7 +1284,7 @@ window.DEEPSEEK_VARIANTEN = {
         "hardware": "Filterpaneel",
         "papier": "Register",
         "hout": "Houtzeef",
-        "textiel": "Zeef",
+        "textiel": "Filterdoek",
         "keramiek": "Filtertegel"
       }
     },
@@ -1295,9 +1295,9 @@ window.DEEPSEEK_VARIANTEN = {
       "wat": "Gebeurtenissen in tijdsvolgorde met uitklapbare details (standaard Uitklapbare details).",
       "standaard": "Uitklapbare details",
       "objecten": {
-        "hardware": "Tijdlijn",
-        "papier": "Archief",
-        "hout": "Houtbalk",
+        "hardware": "Filmstrook",
+        "papier": "Archiefmap",
+        "hout": "Jaarring",
         "textiel": "Lint",
         "keramiek": "Mozaïek"
       }
