@@ -1,0 +1,1208 @@
+{
+  "versie": 1,
+  "intervalMaanden": 3,
+  "laatsteControle": "2026-12-14T17:32:09.348Z",
+  "volgendeControle": "2027-03-14T17:32:09.348Z",
+  "items": {
+    "abn:debit": {
+      "bank": "ABN AMRO",
+      "soort": "debit",
+      "label": "ABN AMRO — Debit Mastercard (betaalpas)",
+      "model": "pas-abn",
+      "paginas": {
+        "https://www.abnamro.nl/nl/prive/betalen/betaalpas/mastercard/index.html": {
+          "ok": true,
+          "status": 200,
+          "hash": "c4e3207cd1d799bbfc218027101f8c08fb4b78819f94a4f9b5e21b90e18efe23",
+          "tekstHash": "c170279b1307ce0e1b3231318f2982d36333cb9eaa9cf44cd07d44371bd78e5a",
+          "titel": "Je nieuwe betaalpas - ABN AMRO",
+          "omschrijving": "Je nieuwe betaalpas heeft nieuwe functies. Lees meer over het maken van reserveringen en het instellen van terugkerende betalingen.",
+          "signalen": [
+            "https://assets.abnamro.com/api/public/content/betaalpas-overzicht-original.png",
+            "https://assets.abnamro.com/api/public/content/business-meeting-payment-776-dmc-landscape-16x9.jpg"
+          ],
+          "kernzinnen": [
+            "Uiteraard ontvang je deze nieuwe betaalpas gratis.",
+            "Zo ziet je nieuwe betaalpas eruit Je herkent de nieuwe betaalpas aan het rood-gele logo en de uitsparing aan de korte zijde van de pas.",
+            "Waarom krijg ik een nieuwe betaalpas terwijl mijn huidige pas nog geldig is?",
+            "Wij willen graag dat alle klanten gebruik kunnen maken de vernieuwde opties die de Mastercard betaalpas biedt.",
+            "Wanneer stopt mijn oude betaalpas met werken?",
+            "Uiterlijk drie maanden nadat je de vernieuwde betaalpas hebt ontvangen zal de oude pas niet meer werken.",
+            "Ja, jouw vervangende betaalpas heeft dezelfde pincode als je huidige betaalpas.",
+            "Kan ik de nieuwe betaalpas weigeren?",
+            "Al onze klanten ontvangen een nieuwe betaalpas, omdat het merk Maestro vervalt.",
+            "Waarom staan er meer gegevens op mijn nieuwe betaalpas?",
+            "Er staan inderdaad meer gegevens op de nieuwe betaalpas.",
+            "Met jouw nieuwe betaalpas kun je alles doen wat je ook met je betaalpas van Maestro kon doen.",
+            "De online betaalmogelijkheden, zoals betalen met je kaartnummer en CVC, betalen met je gekoppelde betaalpas, zijn alleen mogelijk als je de ABN AMRO app gebruikt.",
+            "Is mijn betaalpas automatisch geldig in het buitenland?",
+            "Binnen Europa kun je overal met je nieuwe betaalpas betalen.",
+            "Als je op de transactie klikt, zie je de laatste 4 cijfers staan van het 16-cijferige kaartnummer van de betaalpas waarmee de transactie is gedaan.",
+            "Bekijk de handleiding online betalen (PDF, 9 MB) Reserveringen doen Online boodschappen betalen, een hotelovernachting of huurauto reserveren doe je met je nieuwe betaalpas.",
+            "Zo werkt reserveringen Betalen met je gekoppelde betaalpas Bezoek je vaak dezelfde webwinkel, zoals de supermarkt?",
+            "Koppel je betaalpas in de ABN AMRO app dan aan deze webwinkel.",
+            "Koppel je betaalpas Uw browser ondersteunt geen HTML video.",
+            "Alles over terugkerende betalingen Verschillen tussen je nieuwe betaalpas en een creditcard Op je nieuwe betaalpas staan meer gegevens.",
+            "Maar het is een 'gewone' betaalpas.",
+            "Je betaalt dus niet achteraf, zoals bij een creditcard.",
+            "Bekijk alle verschillen Veilig betalen met je nieuwe betaalpas Shoppen en online betalen met je nieuwe betaalpas is veilig."
+          ],
+          "url": "https://www.abnamro.nl/nl/prive/betalen/betaalpas/mastercard/index.html",
+          "label": "ABN AMRO — Je nieuwe betaalpas"
+        },
+        "https://www.abnamro.com/nl/nieuws/abn-amro-bank-introduceert-in-nederland-de-nieuwe-debit-mastercard-betaalpas": {
+          "ok": true,
+          "status": 200,
+          "hash": "3656dc2a49321675f95ee1031144581a756952b26cf05382f8da21bd90947d91",
+          "tekstHash": "0311cc89e2ce23d3c809d1d92abb55bf94c0b9baf98afe592c1e4ca63626fbfe",
+          "titel": "ABN AMRO Bank introduceert de nieuwe Debit Mastercard-betaalpas | ABN AMRO",
+          "omschrijving": "Wereldwijd veilig, eenvoudig en online betalen.",
+          "signalen": [
+            "https://images.ctfassets.net/1u811bvgvthc/9EDnDv4uUJz3oHJLJkDkN/d2d28264811dcc435044531e81facb0a/debit_card_2025.jpg"
+          ],
+          "kernzinnen": [
+            "Met de introductie van deze vernieuwde betaalpas zet ABN AMRO een belangrijke stap richting een toekomstbestendige betaaloplossing die aansluit bij de behoeften van de huidige digitale wereld.",
+            "Met Debit Mastercard kunnen mensen wereldwijd snel, eenvoudig en veilig betalen, zowel in fysieke winkels als online.",
+            "Eenvoudig en veilig betalen, online, in winkels en wereldwijd met één betaalpas Klanten hebben met Debit Mastercard de zekerheid dat ze ook bij online winkels veilig kunnen afrekenen.",
+            "Alle informatie is ook te vinden op Je nieuwe betaalpas - ABN AMRO Martijn Kistemaker, Product Owner Debit Cards & Credit Cards bij ABN AMRO Bank: “We zijn blij dat we onze klanten deze betere betaalervaring kunnen bieden.",
+            "Maestro-betaalpassen van particuliere en zakelijke klanten worden geleidelijk vervangen.",
+            "Maestro-betaalpassen blijven tot de vervaldatum gewoon werken."
+          ],
+          "url": "https://www.abnamro.com/nl/nieuws/abn-amro-bank-introduceert-in-nederland-de-nieuwe-debit-mastercard-betaalpas",
+          "label": "ABN AMRO — persbericht Debit Mastercard (2025)"
+        }
+      },
+      "afbeeldingen": {
+        "https://assets.abnamro.com/api/public/content/betaalpas-overzicht-original.png": {
+          "ok": true,
+          "status": 200,
+          "hash": "a9da0b1a7932c9d6379466a0f0545dbae00888c6af8ecd5286422dd1faa922cf",
+          "bytes": 348431,
+          "type": "png",
+          "breedte": 1294,
+          "hoogte": 1012,
+          "url": "https://assets.abnamro.com/api/public/content/betaalpas-overzicht-original.png",
+          "referentie": "abn-debit.png",
+          "label": "ABN AMRO betaalpas (productbeeld)"
+        }
+      }
+    },
+    "abn:credit": {
+      "bank": "ABN AMRO",
+      "soort": "credit",
+      "label": "ABN AMRO — Credit Card / Gold Card",
+      "model": "pas-abn-credit",
+      "paginas": {
+        "https://www.abnamro.nl/nl/prive/betalen/creditcards/credit-card/index.html": {
+          "ok": true,
+          "status": 200,
+          "hash": "ab249508f3d5db533384d5141f011b2ae8adc9be4705d249bea71d8c42303e25",
+          "tekstHash": "3fb80f842ec6f6ec62be097ac93ecfb09c3118181b93588a4ef0c16ba399f22e",
+          "titel": "ABN AMRO Credit Card | Nu €25 cashback - ABN AMRO",
+          "omschrijving": "Ontdek de voordelen van de ABN AMRO Credit Card: aankoopverzekering van 180 dagen, aflevergarantie, limiet tot € 5.000 en meer.",
+          "signalen": [
+            "https://assets.abnamro.com/api/public/content/bv-wonen-betalen-reizen-dag1-1331-drv-creditcard-landscape-16x9.jpg",
+            "https://assets.abnamro.com/api/public/content/bv-wonen-betalen-reizen-dag1-1331-drv-creditcard-landscape-3x2.jpg",
+            "https://assets.abnamro.com/api/public/content/bv-wonen-betalen-reizen-dag1-1331-drv-creditcard-landscape-4x1.jpg",
+            "https://assets.abnamro.com/api/public/content/winter-shopping-creditcard-landscape-3x2.jpg",
+            "https://assets.abnamro.com/api/public/content/winter-shopping-creditcard-square-1x1.jpg"
+          ],
+          "kernzinnen": [
+            "Als je met je creditcard betaalt, heb je 21 dagen de tijd om het openstaand saldo op je creditcard terug te betalen.",
+            "Dat kan handig zijn, zeker als je bedenkt dat een betaling met je betaalpas direct van je rekening wordt afgeschreven.",
+            "Lees de voorwaarden van de creditcard € 25 cashback bij een nieuwe ABN AMRO Credit Card Vraag nu een nieuwe ABN AMRO Credit Card aan en ontvang tijdelijk € 25 cashback.",
+            "Bekijk de actie Voordelen van je creditcard Aankoopverzekering Bijna al je aankopen met een creditcard zijn 180 dagen verzekerd tegen: Diefstal Beschadiging Verlies Makkelijk borg betalen Vraagt je hotel of autoverhuurder om borg?",
+            "Dit reserveer je heel makkelijk met je creditcard.",
+            "Handig, want met je betaalpas wordt de borg direct van je betaalrekening afgeschreven.",
+            "Dan krijg je een vergoeding als je de reis met je creditcard hebt betaald.",
+            "Je betaalpas biedt deze extra verzekeringen niet.",
+            "Boek een hotel bij Expedia, dan ontvang je 8% korting als je met je creditcard betaalt.",
+            "Bekijk de aanbiedingen Wie kan een ABN AMRO Credit Card aanvragen?",
+            "18 jaar of ouder Voor het aanvragen van de creditcard moet je 18 jaar of ouder zijn.",
+            "Wonend in Nederland Om de creditcard aan te kunnen vragen, moet je in Nederland wonen.",
+            "Nu aanvragen In 3 stappen je ABN AMRO Credit Card aanvragen Kies je creditcard en start de aanvraag Kies uit de verschillende creditcards van ABN AMRO.",
+            "ABN AMRO Credit Card aanvragen ICS controleert je aanvraag We sturen je aanvraag door naar onze parter ICS (International Card Services).",
+            "Je ontvangt je creditcard binnen 5-10 werkdagen Is alles in orde en heb je je pincode ingesteld?",
+            "Dan stuurt ICS je nieuwe creditcard binnen 5 tot 10 werkdagen.",
+            "Veelgestelde vragen over de ABN AMRO Credit Card Kan ik de ABN AMRO Credit Card aanvragen?",
+            "Kan ik de ABN AMRO Credit Card aanvragen?",
+            "Je kunt een ABN AMRO Credit Card aanvragen als je: 18 jaar of ouder bent; in Nederland woont; een netto maandelijks inkomen van minimaal € 1.500 hebt; geen negatieve registratie of coderingen bij het Bureau Krediet Registratie (BKR) hebt.",
+            "Onze partner ICS (International Card Services) regelt de uitgifte van jouw ABN AMRO Credit Card.",
+            "Na je aanvraag checkt ICS altijd of de creditcard past bij jouw financiële situatie.",
+            "Hoelang duurt het om een ABN AMRO Credit Card te krijgen?",
+            "Je hoort binnen ongeveer 10 werkdagen van onze creditcardpartner ICS (International Card Services) of je aanvraag is goedgekeurd.",
+            "Wat kost de ABN AMRO Credit Card?"
+          ],
+          "url": "https://www.abnamro.nl/nl/prive/betalen/creditcards/credit-card/index.html",
+          "label": "ABN AMRO — Credit Card"
+        },
+        "https://www.creditcard.nl/aanvragen/abn-amro-creditcard": {
+          "ok": true,
+          "status": 200,
+          "hash": "31457b5d420c26350a0405f4f3f1077221280404534351599ca588036513298f",
+          "tekstHash": "ee50d228f768b28dc79907ecf4e69c581be0b53d0c2e47ea5e6b0edce825b6a7",
+          "titel": "Creditcard aanvragen? Dit zijn dé goedkoopste voor jou",
+          "omschrijving": "ABN AMRO Creditcard aanvragen? Met deze creditcard kunt u wereldwijd veilig en gemakkelijk betalen. Ook online. Aanvraag binnen 5 minuten.",
+          "signalen": [
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-1.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-2.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-3.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-4.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-5.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-6.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/hero/cards.webp",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/logo.svg",
+            "https://www.creditcard.nl/wp-content/uploads/abn-amro-creditcard-2026-bijgesneden.png"
+          ],
+          "kernzinnen": [
+            "En deze beide aspecten zijn bewaarheid met de creditcard.",
+            "Ook voor internationale betalingen werkt de creditcard heel handig.",
+            "Creditcard geblokkeerd en geen enkele nadelige gevolgend van ondervonden Reageren Reactie op FRED MELLINK Plaats reactie Annuleren L Langenberg 4 Geld lenen kost geld Reageren Reactie op Langenberg Plaats reactie Annuleren N Nando 10 Overal te gebruiken.",
+            "Reageren Reactie op bwegink Plaats reactie Annuleren H H Blok 10 De ABN AMRO creditcard krijg ik gratis bij mijn betaalpakket, dat is heel fijn.",
+            "Daarnaast kan ik mijn creditcard toevoegen aan de internetbankieren app.",
+            "Reageren Reactie op H Blok Plaats reactie Annuleren R Riky Foederer 10 zeer tevreden Reageren Reactie op Riky Foederer Plaats reactie Annuleren P Peter van Nieuwmegen 8 Waar je ook bent,veilig betalen met een Creditcard maakt het leven een stuk aangenamer.",
+            "Wat ook zo fijn is dat bijna alles wat je koopt met je Creditcard voor 180 dagen verzekerd.",
+            "Wil je het ook eens proberen, dan kan je kosteloos het eerste jaar je eigen Creditcard hebben.",
+            "Reageren Reactie op W Bakkum Plaats reactie Annuleren T Thea slaager 9 Ik vind het fijn als ik iets in een winkel koop met mijn creditcard dat het product dan is verzekerd.",
+            "Voornhout Deze creditcard is gekoppeld aan Visa wat voor mij een betrouwbare en wereldwijde creditcard is.",
+            "De voorwaarden van visa vind ik fijn en duidelijk.",
+            "Hitijahubessy 10 De creditcard voldoet aan al mijn verwachtingen.",
+            "Reageren Reactie op W Bakkum Plaats reactie Annuleren L Lodewiek Scheffer 10 ik kan het niet erg goed vergelijken met andere creditcards, omdat de enigste card is die ik heb.",
+            "Omdat de kosten van de onderzoeken nogal hoog waren en we toen nog niet precies wisten wat hem mankeerde was het toch heel handig en fijn om met creditcard te kunnen betalen zodat het niet meteen van je normale rekening afgeschreven word.",
+            "Als de wasmachine het begeeft en wij niet meteen genoeg geld voor handen hebben dan is het handig dat je de creditcard hebt en het in delen terug kunt betalen.",
+            "Reageren Reactie op C.M.Merlo Plaats reactie Annuleren K K.Gorter 6 Al mijn zaken gaan via de ABN dus ook mijn Creditcard.",
+            "Reageren Reactie op K.Gorter Plaats reactie Annuleren F Frank 10 Prima Creditcard en goede klantenservice.",
+            "Ik heb deze creditcard al jaren en ben zeer tevreden.",
+            "Schipper De Creditcard zit wel in het pakket, maar je moet hem wel zelf aanvragen zoals ook extra pasjes of internetbankieren.",
+            "Graag hoor ik van u en met vriendelijke groeten L.de Booij Reageren Reactie op Liane de Booij Plaats reactie Annuleren S Simon van den Boomgaard 10 af en toe krijg je ook prijsjes bij gebruik van de creditcard.",
+            "Reageren Reactie op Fred Plaats reactie Annuleren H HJ Rademaker 8 Plezierige creditcard met voor mij persoonlijk meer dan voldoende bestedingslimiet.",
+            "Reageren Reactie op HJ Rademaker Plaats reactie Annuleren L Louis 8 Gewoon degelijke creditcard voor de gewone man Reageren Reactie op Louis Plaats reactie Annuleren M Mw.",
+            "Reageren Reactie op Fred Plaats reactie Annuleren Welke creditcard past bij jou?",
+            "Op Creditcard.nl kun je verschillende creditcards vergelijken op basis van prijs, kenmerken en duizenden reviews."
+          ],
+          "url": "https://www.creditcard.nl/aanvragen/abn-amro-creditcard",
+          "label": "Creditcard.nl — ABN AMRO Creditcard"
+        }
+      },
+      "afbeeldingen": {
+        "https://www.creditcard.nl/wp-content/uploads/abn-amro-creditcard-2026-bijgesneden.png": {
+          "ok": true,
+          "status": 200,
+          "hash": "cdeccffeb0ea1a2d829d1f4eb54291af17608a6a7f30ca40963cfaccd4f15b0d",
+          "bytes": 56695,
+          "type": "png",
+          "breedte": 276,
+          "hoogte": 174,
+          "url": "https://www.creditcard.nl/wp-content/uploads/abn-amro-creditcard-2026-bijgesneden.png",
+          "referentie": "abn-credit.png",
+          "label": "ABN AMRO Creditcard (2026)"
+        }
+      }
+    },
+    "ing:debit": {
+      "bank": "ING",
+      "soort": "debit",
+      "label": "ING — Betaalpas (Debit Mastercard / Visa Debit)",
+      "model": "pas-ing",
+      "paginas": {
+        "https://www.ing.nl/particulier/betalen/passen/nieuwe-betaalpas": {
+          "ok": true,
+          "status": 200,
+          "hash": "b75266c1ebe07b1de6832511fa498c929cb864cbf34d238ebd2b98f8bf008192",
+          "tekstHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "titel": "De vernieuwde ING Betaalpas",
+          "omschrijving": "De nieuwe betaalpas komt eraan! En iedereen in Nederland krijgt er eentje. Ook jij! Deze vernieuwde pas (met VISA of Mastercard logo) ziet er iets anders uit en je kunt er net een beetje meer mee.",
+          "signalen": [
+            "https://assets.ing.com/m/7e290d114f52cc5c/original/11001797-ING-Debit-Card-Renewal-bumpercar-man-WT.jpg"
+          ],
+          "kernzinnen": [],
+          "url": "https://www.ing.nl/particulier/betalen/passen/nieuwe-betaalpas",
+          "label": "ING — De vernieuwde ING Betaalpas"
+        },
+        "https://nieuws.ing.nl/nl-NL/258006-ing-markeert-40-jaar-pinnen-in-nederland-met-introductie-vernieuwde-betaalpas/": {
+          "ok": true,
+          "status": 200,
+          "hash": "86140248afc8835b76e2457cd5f342a3d0f51aa6a0a117de7cde8499d76bafc5",
+          "tekstHash": "ab0321e8414268572d529f1650403858bf7868ace3441d06b92c452f445eb297",
+          "titel": "ING markeert 40 jaar pinnen in Nederland met introductie vernieuwde betaalpas | Newsroom ING",
+          "omschrijving": "Deze maand staat ING stil bij een bijzonder moment. Het is namelijk 40 jaar geleden dat pinnen zijn intrede deed in Nederland. In november 1985 ver...",
+          "signalen": [
+            "https://d21buns5ku92am.cloudfront.net/69197/images/627655-Netherlands_White_Business_Credit_Mastercard-491a0f-medium-1763474105.png",
+            "https://d21buns5ku92am.cloudfront.net/69197/images/627656-NL_Orange_Debit_Visa-889a6d-medium-1763474106.png",
+            "https://d21buns5ku92am.cloudfront.net/69197/images/627657-NL_Orange_Debit_Mastercard-163a26-medium-1763474106.png",
+            "https://d21buns5ku92am.cloudfront.net/69197/images/627667-Image-123e46-large-1763477477.png",
+            "https://d21buns5ku92am.cloudfront.net/69197/movies/2713-251119_anp_ing_nieuwebetaalpas_v2_ott-5d94d4-awsemc-mp4-720p.mp4",
+            "https://d21buns5ku92am.cloudfront.net/69197/movies/2713-251119_anp_ing_nieuwebetaalpas_v2_ott-5d94d4-awsemc-thumbnail.0000000.jpg",
+            "https://d21buns5ku92am.cloudfront.net/69197/movies/2713-251119_anp_ing_nieuwebetaalpas_v2_ott-5d94d4-awsemc-webm-720p.webm"
+          ],
+          "kernzinnen": [
+            "In november 1985 verrichtte toenmalig minister van Verkeer en Waterstaat Neelie Smit-Kroes de allereerste pinbetaling op een tankstation in Geldrop met een betaalpas van de Postgiro, een voorloper van ING.",
+            "ING markeert 40 jaar pinnen met de introductie van vernieuwde ING Betaalpas van Visa of Mastercard voor particuliere en zakelijke klanten.",
+            "De nieuwe ING betaalpas werkt precies hetzelfde als voorheen, maar met nieuwe mogelijkheden zoals: Een betere acceptatie buiten Europa, voor zowel de fysieke als de digitale betaalpas.",
+            "Online betalen met de betaalpasgegevens door simpelweg de kaartgegevens in te vullen.",
+            "Met de introductie van onze nieuwe pas maken we met bijna 10 miljoen betaalpassen onze klanten klaar voor de toekomst.",
+            "Hans Overeem, directeur Betalen bij ING Nederland “ Pinpassen zijn al 40 jaar een vertrouwd onderdeel van het dagelijks leven.",
+            "De betaalpas is wereldwijd bruikbaar, digitaal inzetbaar en net als onze huidige passen duurzaam geproduceerd doordat we gebruik maken van gerecycled plastic”, zegt Hans Overeem, directeur Betalen bij ING Nederland.",
+            "jpg jpg Nieuw en fris ontwerp De nieuwe betaalpas voor particuliere klanten blijft in de vertrouwde ING-oranje kleur.",
+            "De zakelijke pas is wit en daardoor goed te onderscheiden van de particuliere betaalpas voor klanten die in het bezit zijn van beide passen.",
+            "Daarnaast behoudt de betaalpas de inkeping, waardoor het voor klanten met een visuele beperking ook gemakkelijk blijft om de pas te herkennen.",
+            "De nieuwe betaalpas heeft een staand ontwerp met, naast het vertrouwde ING logo, nog een ander logo: het Mastercard of Visa logo.",
+            "Daarnaast staat op alle betaalpassen een 16-cijferig kaartnummer, daardoor lijkt hij op een creditcard, maar het is een betaalpas.",
+            "png png png Gefaseerde uitrol Alle nieuwe klanten ontvangen de nieuwe ING Betaalpas van het merk Visa of Mastercard en binnenkort begint ING ook met het vervangen van de bestaande betaalpassen.",
+            "Wel is het belangrijk dat het adres dat bij ING bekend is klopt, zodat de nieuwe betaalpas op het juiste adres wordt bezorgd.",
+            "Download video ING Markeert 40 jaar pinnen met uitgeven nieuwe betaalpas Meer informatie over de nieuwe betaalpas en de mogelijkheden?",
+            "4 maart 2024 Duurzaamheid ING en Mastercard introduceren een creditcard met unieke hoekige inkeping ING en Mastercard introduceren Touch Card: een creditcard met een nieuwe, hoekige inkeping."
+          ],
+          "url": "https://nieuws.ing.nl/nl-NL/258006-ing-markeert-40-jaar-pinnen-in-nederland-met-introductie-vernieuwde-betaalpas/",
+          "label": "ING — persbericht vernieuwde betaalpas (2025)"
+        }
+      },
+      "afbeeldingen": {
+        "https://d21buns5ku92am.cloudfront.net/69197/images/627657-NL_Orange_Debit_Mastercard-163a26-medium-1763474106.png": {
+          "ok": true,
+          "status": 200,
+          "hash": "e858e92ac5ea2299ce8fbc63a904452de555f274175f381f6adcb24ca0c21011",
+          "bytes": 69450,
+          "type": "png",
+          "breedte": 400,
+          "hoogte": 400,
+          "url": "https://d21buns5ku92am.cloudfront.net/69197/images/627657-NL_Orange_Debit_Mastercard-163a26-medium-1763474106.png",
+          "referentie": "ing-debit-mastercard.png",
+          "label": "ING oranje betaalpas (Mastercard)"
+        },
+        "https://d21buns5ku92am.cloudfront.net/69197/images/627656-NL_Orange_Debit_Visa-889a6d-medium-1763474106.png": {
+          "ok": true,
+          "status": 200,
+          "hash": "8f368543ac0ba9126e5eccc1132ea3591c67810834eb3fbdecd15e25663f03dd",
+          "bytes": 70494,
+          "type": "png",
+          "breedte": 400,
+          "hoogte": 400,
+          "url": "https://d21buns5ku92am.cloudfront.net/69197/images/627656-NL_Orange_Debit_Visa-889a6d-medium-1763474106.png",
+          "referentie": "ing-debit-visa.png",
+          "label": "ING oranje betaalpas (Visa Debit)"
+        }
+      }
+    },
+    "ing:credit": {
+      "bank": "ING",
+      "soort": "credit",
+      "label": "ING — Creditcard More",
+      "model": "pas-ing-credit",
+      "paginas": {
+        "https://www.ing.nl/particulier/betalen/creditcards/vernieuwde-creditcard": {
+          "ok": true,
+          "status": 200,
+          "hash": "d2f006a7f5c62e14fa8c5153c99286fafab23a9ede0df3fed5d65bd96e359819",
+          "tekstHash": "f50aa5841da7d71969a0c7d9bca608c9b3f2e23c3f8c51f1755d5d0760203ab5",
+          "titel": "Het nieuwe uiterlijk van je ING Creditcard",
+          "omschrijving": "Je ING Creditcard heet nu ING Creditcard More en de Platinumcard ING Creditcard Extra. Nieuw design in de ING App en wallet. Verder blijft alles hetzelfde.",
+          "signalen": [
+            "https://assets.ing.com/asset/c422cea8-3517-4e2f-a7ac-787df430185d/Lovely-little-girl-standing-on-tiptoe-peeking-into-the-freezer-curiously-in-the-supermarket.jpg"
+          ],
+          "kernzinnen": [
+            "Het nieuwe uiterlijk van je ING Creditcard"
+          ],
+          "url": "https://www.ing.nl/particulier/betalen/creditcards/vernieuwde-creditcard",
+          "label": "ING — Het nieuwe uiterlijk van je ING Creditcard"
+        },
+        "https://www.creditcard.nl/aanvragen/ing-creditcard": {
+          "ok": true,
+          "status": 200,
+          "hash": "d89fb7a7eeb15f681181a2f37afe63b1034470040ab16cfbad2bc8aefd70e901",
+          "tekstHash": "45728962154724d617a5894ef8186c30d45f738248bf80d56a38d9baacfa73d7",
+          "titel": "Creditcard aanvragen? Dit zijn dé goedkoopste voor jou",
+          "omschrijving": "ING Creditcard More aanvragen? Met deze creditcard kunt u wereldwijd veilig en gemakkelijk betalen. Ook online. Aanvraag binnen 5 minuten.",
+          "signalen": [
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-1.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-2.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-3.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-4.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-5.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-6.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/hero/cards.webp",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/logo.svg",
+            "https://www.creditcard.nl/wp-content/uploads/ING-Creditcard-1.png"
+          ],
+          "kernzinnen": [
+            "creditcard kost 17,40 per jaar + plus hoge rente + wisselkoers + veel kosten bij geldautomaten + dus of u nu een creditcard gebruikt of niet, kost het u geld?",
+            "Reageren Reactie op McRay Plaats reactie Annuleren M Mark 2 ING doet er drie werkdagen over om geld over te maken naar je credit card.",
+            "Gemak dient de mens, blij dat ik een creditcard heb.",
+            "Ik had de creditcard nodig om een hotel te boeken in Londen.",
+            "Klein limiet helaas Wat lastig is Voor borg van hotels en auto huur Reageren Reactie op Caressa Plaats reactie Annuleren W WILLY WAUMANS 10 Nog NOOIT problemen gehad met deze Creditcard en dit al VELE jaren !!!!",
+            "Nik 7 Ik ben erg tevreden met de mogelijkheid om met mijn creditcard te betalen en binnen een maand af te lossen zonder daar rente voor te hoeven betalen.",
+            "Ik vind het prettig dat online creditcardbetalingen met tancodes kunnen, dat is een extra veiligheidsstap waar ik me prettiger bij voel dan verplicht gebruik van de app.",
+            "Ik vind het jammer dat ik geen persoonlijke afbeelding op mijn creditcard kan plaatsen zoals op mijn bankkaart.",
+            "Voor ons dus ideaal omdat voor sommige uitgaven een credit card gewoon nodig is (bv.",
+            "Bakker-Hillenius 8 Ik gebruik de ING creditcard al jaren.",
+            "Reageren Reactie op Ton Plaats reactie Annuleren F Fokko 10 Af en toe wat extra credit geeft je weinig sores en niet al te veel debit..",
+            "Creditcard Ing geeft mij vertrouwen voor de toekomst… Reageren Reactie op Fokko Plaats reactie Annuleren T tvdb 10 zeer goed overal bruikbaar.",
+            "de Kleine 9 Zeer fijne creditcard.",
+            "ING zegt dat alle vragen over kosten, koers moet je bij Mastercard melden, ondanks dat jouw contract is tussen jou en ING en niet MasterCard !!!",
+            "Thoral 10 Het is een goede en goed bewaakte creditcard!",
+            "Thoral Plaats reactie Annuleren J jasper 8 Prima Creditcard.",
+            "Reageren Reactie op jasper Plaats reactie Annuleren A Alexander 8 Altijd handig om een mogelijkheid te hebben om iets online te kunnen bestellen uit het buitenland, zoals de Verenigde Staten of China, daar waar ik m’n creditcard vooral voor gebruik.",
+            "Reageren Reactie op Alexander Plaats reactie Annuleren A Alexander 8 Altijd handig om een mogelijkheid te hebben om iets online te kunnen bestellen uit het buitenland, zoals de Verenigde Staten of China, daar waar ik m’n creditcard vooral voor gebruik.",
+            "Reageren Reactie op AJH de Greef Plaats reactie Annuleren G Gerio 10 De ING creditcard is een aanvulling op mijn gewone ING betaalkaart.",
+            "Zeker in het buitenland is een creditcard een vereisten.",
+            "De (meer)kosten wegen niet op tegen de ellende die je hebt in het buitenland, als je geen creditcard bezit.",
+            "In mijn geval heb ik geen creditcard schuld.",
+            "Reageren Reactie op Frank Lewis Plaats reactie Annuleren V van den Berg 8 Voordeligste creditcard Reageren Reactie op van den Berg Plaats reactie Annuleren C chantal 8 Erg fijn om een creditcard te hebben voor online betalingen.",
+            "Kersbergen 10 prima creditcard, doet wat hij moet doen als je hem nodig hebt."
+          ],
+          "url": "https://www.creditcard.nl/aanvragen/ing-creditcard",
+          "label": "Creditcard.nl — ING Creditcard"
+        }
+      },
+      "afbeeldingen": {
+        "https://www.creditcard.nl/wp-content/uploads/ING-Creditcard-1.png": {
+          "ok": true,
+          "status": 200,
+          "hash": "f72e2364226be02ddb6f4f7bcad77e20ce8b1bc4c7310ff3e42d323b1678ae7a",
+          "bytes": 96638,
+          "type": "png",
+          "breedte": 543,
+          "hoogte": 342,
+          "url": "https://www.creditcard.nl/wp-content/uploads/ING-Creditcard-1.png",
+          "referentie": "ing-credit.png",
+          "label": "ING Creditcard (zilver)"
+        },
+        "https://d21buns5ku92am.cloudfront.net/69197/images/527921-Touch%20Card%20-52f56c-large-1709130107.jpg": {
+          "ok": true,
+          "status": 200,
+          "hash": "89cfdf00011b7c661912d4b583b3732fdb56e0b62df59b3a4ab119d84b63e4db",
+          "bytes": 34314,
+          "type": "jpeg",
+          "breedte": 1000,
+          "hoogte": 563,
+          "url": "https://d21buns5ku92am.cloudfront.net/69197/images/527921-Touch%20Card%20-52f56c-large-1709130107.jpg",
+          "referentie": "ing-credit-touchcard.jpg",
+          "label": "ING Touch Card (2024)"
+        }
+      }
+    },
+    "rabo:debit": {
+      "bank": "Rabobank",
+      "soort": "debit",
+      "label": "Rabobank — Betaalpas (Debit Mastercard / Visa Debit)",
+      "model": "pas-rabo",
+      "paginas": {
+        "https://www.rabobank.nl/particulieren/betalen/betaalpas/visa-debit-mastercard": {
+          "ok": true,
+          "status": 200,
+          "hash": "5bfb9afd0247aabec2aefa7921568c22371caa6a96673d99c6b91cc6405d8b3b",
+          "tekstHash": "1830c7cd50fcf0edcb676a7992b83908d4981dd8a2d0ae67ffd99edc648ad763",
+          "titel": "Visa Debit & Debit Mastercard betaalpassen - Rabobank",
+          "omschrijving": "We vernieuwen onze betaalpassen. Met de Mastercard en Visa betaalpas van Rabobank kun je niet alleen contactloos betalen en geld opnemen. Je kunt ook wereldwijd en online betalen. Lees hier meer.",
+          "signalen": [
+            "https://media.rabobank.com/m/1fe8c6b322cfc2ef/original/P00027261-mastercard-debit.jpg",
+            "https://media.rabobank.com/m/23e9ec18f1ff755a/original/Passen-PANDAV2.jpg",
+            "https://media.rabobank.com/m/43dbf2cee62ac388/original/Voorzijde-Rabobank-high.jpg",
+            "https://media.rabobank.com/m/73901cb55e18f839/original/Mastercard-Visa-Betaalpassen.mp4",
+            "https://media.rabobank.com/m/73901cb55e18f839/webimage-Mastercard-Visa-Betaalpassen.jpg"
+          ],
+          "kernzinnen": [
+            "Of dat er een nieuw logo opstaat van Mastercard of Visa.",
+            "Je leest hier alles over je nieuwe betaalpas.",
+            "Je krijgt je nieuwe betaalpas vanzelf in huis.",
+            "Dat gebeurt als je betaalpas de vervaldatum bereikt of als je een nieuwe pas aanvraagt.",
+            "Onze nieuwe betaalpassen van Mastercard & Visa Ontdek de voordelen van je nieuwe betaalpas Je kunt nu ook met je betaalpas online betalen.",
+            "Dit werkt zo: je vult online bij het betalen het kaartnummer van 16 cijfers, de vervaldatum en de veiligheidscode van je betaalpas in.",
+            "Controleer daarom altijd je app als je een online betaling doet met je Mastercard of Visa betaalpas.",
+            "Ontdek online betalen met je betaalpas Toon meer Je kunt nu op nog meer plaatsen wereldwijd betalen.",
+            "Overal waar je kunt betalen met Visa of Mastercard, kun je nu ook betalen met je nieuwe betaalpas.",
+            "Je kunt zien of je kunt betalen met je Visa of Mastercard door de getoonde logo's op de plek waar je wilt betalen.",
+            "Meer weten over het gebruik van je betaalpas in het buitenland?",
+            "Lees over betaalpas gebruiken in het buitenland Toon meer Je kunt nu zelf makkelijk je pincode veranderen.",
+            "Dit doe je door naar een Geldmaat te gaan en daar je betaalpas in te voeren.",
+            "Bekijk Locatiewijzer Geldmaat Toon meer Je gegevens staan nu op de achterkant van de betaalpas.",
+            "Toon meer De nieuwe passen zijn duurzamer.",
+            "Je kunt je betaalpas op dezelfde manier gebruiken als eerder.",
+            "Net als met de Maestro betaalpas, kun je contactloos betalen, Apple Pay activeren, je pas (tijdelijk) blokkeren, je limiet aanpassen, enzovoort.",
+            "Kijk dan op de servicepagina van de betaalpas.",
+            "Mastercard & Visa, zo zit het Een Debit Mastercard of Visa Debit?",
+            "Dit herken je aan het logo op je betaalpas linksonderin.",
+            "Tussen Visa en Mastercard zit verder voor jou geen verschil.",
+            "Het verschil tussen een creditcard en een betaalpas Zowel creditcards als de nieuwe betaalpassen met Visa of Mastercard logo hebben een 16-cijferige kaartnummer, vervaldatum, chip en CVC code.",
+            "Daarom maken we in het hele productie- en uitgifteproces van de nieuwe betaalpassen duurzamere keuzes.",
+            "De betaalpassen hebben een duurzaamheidskeurmerk van Mastercard."
+          ],
+          "url": "https://www.rabobank.nl/particulieren/betalen/betaalpas/visa-debit-mastercard",
+          "label": "Rabobank — Visa Debit & Debit Mastercard"
+        }
+      },
+      "afbeeldingen": {
+        "https://media.rabobank.com/m/360a4999060fc63f/original/Maestro-betaalpas-particulier.png": {
+          "ok": true,
+          "status": 200,
+          "hash": "e0039d0fe86c773e0bcefbe64abbfe4fc6d5264ead58d69d27cd6dae85c83965",
+          "bytes": 20972,
+          "type": "webp",
+          "breedte": 1080,
+          "hoogte": 681,
+          "url": "https://media.rabobank.com/m/360a4999060fc63f/original/Maestro-betaalpas-particulier.png",
+          "referentie": "rabo-debit.png",
+          "label": "Rabobank betaalpas (particulier)"
+        },
+        "https://media.rabobank.com/m/5a21cce57a06ad8e/original/nieuwe-passen-png.png": {
+          "ok": true,
+          "status": 200,
+          "hash": "a9491ae145e77cb0677f843b4c22e637e9973f81834ff0c21e1ab7bd0d0ccc7e",
+          "bytes": 13406,
+          "type": "webp",
+          "breedte": 984,
+          "hoogte": 300,
+          "url": "https://media.rabobank.com/m/5a21cce57a06ad8e/original/nieuwe-passen-png.png",
+          "referentie": "rabo-debit-passen.png",
+          "label": "Rabobank nieuwe passen"
+        }
+      }
+    },
+    "rabo:credit": {
+      "bank": "Rabobank",
+      "soort": "credit",
+      "label": "Rabobank — Rabo GoldCard",
+      "model": "pas-rabo-credit",
+      "paginas": {
+        "https://www.rabobank.nl/particulieren/betalen/creditcard/rabo-goldcard": {
+          "ok": true,
+          "status": 200,
+          "hash": "9d244042a02c234d4ec25ee3fd985b8e749c0d5d0da7b594fc55db2f53d47d4d",
+          "tekstHash": "5b9acf5a3bee7cb52b843ce5aa40c2691b62a84e252a55bac20548ce1df8337d",
+          "titel": "Rabo GoldCard - Rabobank",
+          "omschrijving": "De Rabo GoldCard is onze meest uitgebreide creditcard. Betaal veilig in binnen- en buitenland, met aankoopverzekering. Meer over de Rabo GoldCard.",
+          "signalen": [
+            "https://media.rabobank.com/m/2095ac5c714551d3/21x9-Header-Goldcard-dec24.jpg",
+            "https://media.rabobank.com/m/2095ac5c714551d3/3x4-Header-Goldcard-dec24.jpg",
+            "https://media.rabobank.com/m/6dc21566d4e97284/original/illustration-success.svg"
+          ],
+          "kernzinnen": [
+            "Je kunt deze creditcard makkelijk online aanvragen.",
+            "Betaal met je creditcard in webshops, winkels en restaurants.",
+            "Betaal veilig met je creditcard op de manier die jij wilt.",
+            "Regel het makkelijk in de Rabo App Je creditcard activeren of blokkeren wanneer je hem verliest?",
+            "Of ga je iets kopen dat duurder is dan wat je op dat moment nog kunt uitgeven met je creditcard?",
+            "Verzekerd met je creditcard Heb je betaald met je creditcard en is je aankoop gestolen, kapot of verloren?",
+            "Aankopen met je creditcard zijn 360 dagen verzekerd.",
+            "Lees meer over het wijzigen van je limiet Toon meer Wanneer je iets koopt met je creditcard zijn er vaak een aantal dingen verzekerd.",
+            "Lees meer over de verzekering Toon meer Met een Rabo GoldCard van Mastercard kun je gebruikmaken van aanbiedingen op Priceless.com .",
+            "Met een Rabo GoldCard van Visa kun je gebruikmaken van aanbiedingen uit het Visa Global Offers assortiment .",
+            "Toon meer Voor een creditcard geldt een inkomenseis.",
+            "Dat betekent dat er een minimaal inkomen moet worden bijgeschreven op de betaalrekening die aan je creditcard gekoppeld is.",
+            "Je kunt een creditcard aanvragen als je per maand minimaal € 1.000 op jouw rekening aan inkomen ontvangt.",
+            "Dan kan elke rekeninghouder een creditcard aanvragen.",
+            "Lees meer over een extra creditcard Hoe lang duurt het voor ik mijn creditcard in huis heb?",
+            "Binnen 3 tot 5 werkdagen ontvang je jouw creditcard per post.",
+            "Wanneer vindt de afschrijving van mijn creditcard plaats?",
+            "Tussen de 24e en 28e van de maand wordt het totaalbedrag van je creditcardtransacties in de vorige periode (van 1 maand) automatisch afgeschreven van je betaalrekening.",
+            "In de Rabo App en in Rabo Online Bankieren heb je direct inzicht in al je creditcarduitgaven en af te boeken bedragen.",
+            "Kan ik ook met mijn creditcard en Apple Pay betalen?",
+            "Bij Rabobank kun je ook met je creditcard en Apple Pay betalen.",
+            "Overal waar je contactloos kunt betalen, kun je ook betalen met je creditcard en Apple Pay.",
+            "Betalen met je creditcard en Apple Pay werkt hetzelfde als betalen met Apple Pay met je betaalpas.",
+            "Hiermee zet je jouw creditcard digitaal in de Apple Wallet."
+          ],
+          "url": "https://www.rabobank.nl/particulieren/betalen/creditcard/rabo-goldcard",
+          "label": "Rabobank — Rabo GoldCard"
+        },
+        "https://www.creditcard.nl/aanvragen/rabo-goldcard": {
+          "ok": true,
+          "status": 200,
+          "hash": "c8974cb18ec594b10b2b64104c1941b9a84dabef83201317b553d50c6f60b046",
+          "tekstHash": "adb80b96c44e88bd79de79204866e9c6c55a2f9ff76177d261ebcb80a54d8612",
+          "titel": "Creditcard aanvragen? Dit zijn dé goedkoopste voor jou",
+          "omschrijving": "Rabo GoldCard aanvragen? Met deze creditcard kunt u wereldwijd veilig en gemakkelijk betalen. Ook online. Aanvraag binnen 5 minuten.",
+          "signalen": [
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-1.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-2.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-3.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-4.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-5.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-6.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/hero/cards.webp",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/logo.svg",
+            "https://www.creditcard.nl/wp-content/uploads/Rabo-GoldCard.png"
+          ],
+          "kernzinnen": [
+            "Via deze creditcard valt dit er niet onder.",
+            "Maar hup de creditcard in de automaat en je hebt betaald.",
+            "van Wensen 8 Eerst had ik de RaboCard Creditcard maar het Bestedingslimiet van deze was voor mij te laag daarom nu voor deze kaart gekozen.",
+            "Ook kan ik nu kiezen voor een visa kaart welke een betere dekking heeft dan de mastcard en dat is mooi mee genomen.",
+            "van Wensen Plaats reactie Annuleren Welke creditcard past bij jou?",
+            "Op Creditcard.nl kun je verschillende creditcards vergelijken op basis van prijs, kenmerken en duizenden reviews.",
+            "Vergelijk alle creditcards 2/4/6/8/10 on /10 scale).",
+            "Bovendien verzamelt Creditcard.nl ook klantbeoordelingen en ervaringen van iedere uitgever/maatschappij.",
+            "Typ je zoekopdracht Veelgezocht Prepaid Gratis creditcard Visa Mastercard Zakelijk Zoek in alle pagina’s Zoek in alle pagina’s &rarr;"
+          ],
+          "url": "https://www.creditcard.nl/aanvragen/rabo-goldcard",
+          "label": "Creditcard.nl — Rabo GoldCard"
+        }
+      },
+      "afbeeldingen": {
+        "https://www.creditcard.nl/wp-content/uploads/Rabo-GoldCard.png": {
+          "ok": true,
+          "status": 200,
+          "hash": "2ad429235c6f472ceea89570d1c3f785df321c73d0b8b8a53f26a262c244beed",
+          "bytes": 186777,
+          "type": "png",
+          "breedte": 700,
+          "hoogte": 441,
+          "url": "https://www.creditcard.nl/wp-content/uploads/Rabo-GoldCard.png",
+          "referentie": "rabo-credit-goldcard.png",
+          "label": "Rabo GoldCard (goud)"
+        }
+      }
+    },
+    "bunq:debit": {
+      "bank": "bunq",
+      "soort": "debit",
+      "label": "bunq — Debit Card (regenboog)",
+      "model": "pas-bunq",
+      "paginas": {
+        "https://www.bunq.com/personal/cards": {
+          "ok": true,
+          "status": 200,
+          "hash": "2620c568e08c957e0dd439cee68a434d53a3d461770f7e5729e52868e2a10e04",
+          "tekstHash": "463d3fb71fc2b5828e235ea56bf1639a185a88b96fc17ace41788fd9a4eba512",
+          "titel": "Debit and credit cards for every way you pay | bunq",
+          "omschrijving": "Compare bunq Digital, Physical, Credit and Metal Cards. Pay with Apple Pay or Google Pay and control every card in the app.",
+          "signalen": [
+            "https://framerusercontent.com/images/3ZFwv8MyIiuecJA3dXhpAMjFE.png",
+            "https://framerusercontent.com/images/aphINyNxBj9wMUmK5qbCphyZRUQ.png",
+            "https://framerusercontent.com/images/pRjg10KDoP5lOwQtO0YXGzCLaTE.png",
+            "https://framerusercontent.com/images/x04GVBRe8lHs6O3uGzmJWhzWbBs.png"
+          ],
+          "kernzinnen": [
+            "Debit and credit cards for every way you pay | bunq You're on our global website.",
+            "Pay anywhere Mastercard is accepted.",
+            "Open your account Debit or credit?",
+            "Explore Credit Card * Limited availability.",
+            "Choose how you carry your card Go digital, add a Physical Card, or upgrade to a Metal Credit Card.",
+            "Included from bunq Core, as a Debit Card or a Credit Card.",
+            "Metal Card A stainless steel Credit Card with priority 24/7 support."
+          ],
+          "url": "https://www.bunq.com/personal/cards",
+          "label": "bunq — Cards"
+        }
+      },
+      "afbeeldingen": {
+        "https://framerusercontent.com/images/3ZFwv8MyIiuecJA3dXhpAMjFE.png?width=1060&height=848": {
+          "ok": true,
+          "status": 200,
+          "hash": "7b3b468c5cb190816248e44d483b907a072e6958f45b3eb1302a77b498cabb7e",
+          "bytes": 23862,
+          "type": "webp",
+          "breedte": 1060,
+          "hoogte": 848,
+          "url": "https://framerusercontent.com/images/3ZFwv8MyIiuecJA3dXhpAMjFE.png?width=1060&height=848",
+          "referentie": "bunq-debit.png",
+          "label": "bunq debit card (regenboog)"
+        }
+      }
+    },
+    "bunq:credit": {
+      "bank": "bunq",
+      "soort": "credit",
+      "label": "bunq — Metal Credit Card",
+      "model": "pas-bunq-credit",
+      "paginas": {
+        "https://help.bunq.com/articles/metal-credit-card-how-does-it-work-and-how-can-i-order": {
+          "ok": true,
+          "status": 200,
+          "hash": "ee0986b802f63862785af5a20d0522ef914d9b1b3e81240cd7059d04098db488",
+          "tekstHash": "ef7a59fa982484460ef9f22e150e478328be9f7e8f9eb2e1aaffdb398fd8a52c",
+          "titel": "Metal Credit Card: How does it work and how can I order? | bunq Help",
+          "omschrijving": "Order your stainless steel Metal Credit Card for €99 directly in the Cards tab to enjoy global acceptance and our premium design.",
+          "signalen": [
+            "https://framerusercontent.com/assets/IINzCzi0g21yXEna7a4oDyWUFNM.png"
+          ],
+          "kernzinnen": [
+            "Metal Credit Card: How does it work and how can I order?",
+            "| bunq Help Metal Credit Card: How does it work and how can I order?",
+            "Order your stainless steel Metal Credit Card for €99 directly in the Cards tab to enjoy global acceptance and our premium design.",
+            "In this ar t icle Hey bunqers 🌈, Pay in style wherever you go with the Metal Credit Card: 22 grams of heavy stainless steel, engraved with your preferred name.",
+            "The Metal Credit Card is available to bunq Pro and bunq Elite users, who can order it for €99.",
+            "How can I order a Metal Credit Card?",
+            "How does the new Metal Credit Card work?",
+            "The new Metal Credit Card is available to all verified bunq Pro and bunq Elite users.",
+            "Once you receive and activate your Metal Credit Card, you can use it right away.",
+            "Is the Metal Credit Card a real credit card?",
+            "The Metal Credit Card functions as a real credit card, allowing you to make purchases without the risk of going into debt.",
+            "As it is recognized as a credit card by merchants, it ensures optimal acceptance both online and globally.",
+            "From bunq Update 32 , we’re adding the possibility to add up to €5,000 in credit to your Credit card and repay it next month, interest-free.",
+            "When does my Metal Credit Card expire?",
+            "Metal Credit Cards expire in 4 years after the date of order (example: If you've ordered the card on September 27, 2024, the card will be active until September 27, 2028).",
+            "Can I replace my Metal Credit Card?",
+            "While we don't offer free replacements for Metal Credit Cards like we do with our regular cards, you can order a replacement Metal Credit Card for a fee of €99.",
+            "Please note that the Metal Credit Card is made from 100% stainless steel and features a black notch next to the chip, which acts as its antenna.",
+            "👎 👍 👍👍 Loading… In this ar t icle Hey bunqers 🌈, Pay in style wherever you go with the Metal Credit Card: 22 grams of heavy stainless steel, engraved with your preferred name.",
+            "What’s the difference between Credit, Debit and Metal Card?"
+          ],
+          "url": "https://help.bunq.com/articles/metal-credit-card-how-does-it-work-and-how-can-i-order",
+          "label": "bunq Help — Metal Credit Card"
+        },
+        "https://www.bunq.com/personal/cards": {
+          "ok": true,
+          "status": 200,
+          "hash": "2620c568e08c957e0dd439cee68a434d53a3d461770f7e5729e52868e2a10e04",
+          "tekstHash": "463d3fb71fc2b5828e235ea56bf1639a185a88b96fc17ace41788fd9a4eba512",
+          "titel": "Debit and credit cards for every way you pay | bunq",
+          "omschrijving": "Compare bunq Digital, Physical, Credit and Metal Cards. Pay with Apple Pay or Google Pay and control every card in the app.",
+          "signalen": [
+            "https://framerusercontent.com/images/3ZFwv8MyIiuecJA3dXhpAMjFE.png",
+            "https://framerusercontent.com/images/aphINyNxBj9wMUmK5qbCphyZRUQ.png",
+            "https://framerusercontent.com/images/pRjg10KDoP5lOwQtO0YXGzCLaTE.png",
+            "https://framerusercontent.com/images/x04GVBRe8lHs6O3uGzmJWhzWbBs.png"
+          ],
+          "kernzinnen": [
+            "Debit and credit cards for every way you pay | bunq You're on our global website.",
+            "Pay anywhere Mastercard is accepted.",
+            "Open your account Debit or credit?",
+            "Explore Credit Card * Limited availability.",
+            "Choose how you carry your card Go digital, add a Physical Card, or upgrade to a Metal Credit Card.",
+            "Included from bunq Core, as a Debit Card or a Credit Card.",
+            "Metal Card A stainless steel Credit Card with priority 24/7 support."
+          ],
+          "url": "https://www.bunq.com/personal/cards",
+          "label": "bunq — Cards"
+        }
+      },
+      "afbeeldingen": {
+        "https://framerusercontent.com/images/Q1RAEZOYg1Cn6aRCejg71hr2JFQ.png?width=1000&height=1000": {
+          "ok": true,
+          "status": 200,
+          "hash": "52bee55fcd27b877446eb28ea6c7f37391f6da4e87e6d9c47f6c85b3125322ab",
+          "bytes": 87922,
+          "type": "webp",
+          "breedte": 1000,
+          "hoogte": 1000,
+          "url": "https://framerusercontent.com/images/Q1RAEZOYg1Cn6aRCejg71hr2JFQ.png?width=1000&height=1000",
+          "referentie": "bunq-credit-metal.png",
+          "label": "bunq Metal Credit Card (zwart)"
+        }
+      }
+    },
+    "knab:debit": {
+      "bank": "Knab",
+      "soort": "debit",
+      "label": "Knab — Debit Mastercard (betaalpas)",
+      "model": "pas-knab",
+      "paginas": {
+        "https://www.knab.nl/particulier/betalen/betaalpas/debit-mastercard": {
+          "ok": true,
+          "status": 200,
+          "hash": "b0b9a5de78f8a1a524148216d010c563a2fd01c4f82cfc3b335b04418de86399",
+          "tekstHash": "1d3f77be2804888063eb3ce0c4d54addeeb7c7ab9f0f64d86af4ad06bcca3a25",
+          "titel": "Je betaalpas van Debit Mastercard | Knab.nl",
+          "omschrijving": "De Debit Mastercard is de betaalpas van Knab die veel mogelijkheden biedt. Ontdek de voordelen.",
+          "signalen": [
+            "https://www.knab.nl/_next/static/media/knab-logo.45613c04.svg"
+          ],
+          "kernzinnen": [
+            "De betaalpas van Knab met ontzettend veel mogelijkheden.",
+            "Ontdek de voordelen Je betaalpas van Debit Mastercard kan alles wat je van een betaalpas mag verwachten.",
+            "Overal ter wereld betalen Met de betaalpas van Debit Mastercard betaal je op meer dan 80 miljoen plekken ter wereld.",
+            "Met je betaalpas kan er tijdelijk een bedrag worden gereserveerd op je betaalrekening.",
+            "Online betalen met je betaalpas Hoe gaat het in z'n werk?",
+            "Online betalen met je Knab Betaalpas werkt hetzelfde als met een creditcard.",
+            "De grootste verschillen met de creditcard zijn dat het bedrag direct van je betaalrekening wordt afgeschreven en dat je je CVC in de Knab App vindt.",
+            "Klik op de drie stippen of streepjes rechtsonder in je scherm Ga naar ‘Betaalpassen’ Tik op ‘Algemene gegevens’ Je pas (de)blokkeren in de Knab App Is je nieuwe betaalpas kwijt of gestolen?",
+            "Zo (de)blokkeer je je pas Bescherming bij iedere transactie Veiligheid voorop Je Knab Betaalpas is voorzien van moderne beveiligingsopties, zoals een chip voor veilige betalingen en soms een extra stap bij online betalingen.",
+            "Ook kun je zelf maatregelen nemen om je betaalpas veilig te gebruiken.",
+            "Check hoe je je pas veilig gebruikt Veelgestelde vragen Wat is het verschil tussen een digitale betaalpas en een plastic betaalpas?",
+            "Met je digitale Knab Betaalpas kun je eenvoudig online betalen met je pasnummer en CVC (deze code vind je in je Knab App).",
+            "Met je plastic Knab Betaalpas kun je in Nederland meestal ook online betalen via iDEAL | Wero maar dan zijn er meer handelingen nodig.",
+            "Met de digitale betaalpas kun je dus eenvoudiger online betalen.",
+            "Dat kan alleen met de plastic betaalpas.",
+            "Hoe kan ik online in een webshop betalen met mijn betaalpas?",
+            "Met je betaalpas, de Debit Mastercard (met het geel-rode Mastercardlogo rechts onderaan), kun je in een webshop betalen.",
+            "Kies als betaalmethode het Mastercard logo Vul je je 16-cijferige pasnummer, de vervaldatum, de CVC en je naam in.",
+            "Open je Knab App Klik op de drie stippen of streepjes rechtsonder in je scherm Ga naar ‘Opdrachten’ om je betaling te bevestigen Wat is het verschil tussen de Debit Mastercard en de creditcard van Mastercard?",
+            "Bij je betaalpas van Debit Mastercard wordt elke aankoop die je doet direct van je betaalrekening afgeschreven.",
+            "Bij een creditcard koop je daarentegen op krediet.",
+            "De CVC staat veilig in je Knab App, niet op de betaalpas.",
+            "Open je Knab App Klik op de drie stippen of streepjes rechtsonder in je scherm Ga naar ‘Betaalpassen’ Tik op ‘Algemene gegevens’ Hier vind je de CVC van je betaalpas Hoe blokkeer ik mijn betaalpas?",
+            "Open je Knab App Klik op de drie stippen of streepjes rechtsonder in je scherm Ga naar ‘Betaalpassen’ en selecteer de betaalpas die je wil blokkeren Tik op 'Blokkeren' en 'Blokkeer betaalpas' Je kan je betaalpas ook weer makkelijk deblokkeren via de Knab App."
+          ],
+          "url": "https://www.knab.nl/particulier/betalen/betaalpas/debit-mastercard",
+          "label": "Knab — Je betaalpas van Debit Mastercard"
+        }
+      },
+      "afbeeldingen": {
+        "https://assets-eu-01.kc-usercontent.com/35355cb5-f8a5-0105-c237-9bab7d11ff84/d1e4eeff-5069-4034-9ba2-8e3b2590b256/DMC%20-%20PhoneEuro%20-%20particulier%20zakelijk.png": {
+          "ok": true,
+          "status": 200,
+          "hash": "d1bd1c6217ed79511fb11b403aac0bc6db6b2caae3f076493370522f77986cd2",
+          "bytes": 48813,
+          "type": "png",
+          "breedte": 433,
+          "hoogte": 440,
+          "url": "https://assets-eu-01.kc-usercontent.com/35355cb5-f8a5-0105-c237-9bab7d11ff84/d1e4eeff-5069-4034-9ba2-8e3b2590b256/DMC%20-%20PhoneEuro%20-%20particulier%20zakelijk.png",
+          "referentie": "knab-debit.png",
+          "label": "Knab Debit Mastercard (particulier/zakelijk)"
+        }
+      }
+    },
+    "knab:credit": {
+      "bank": "Knab",
+      "soort": "credit",
+      "label": "Knab — Creditcard (Mastercard)",
+      "model": "pas-knab-credit",
+      "paginas": {
+        "https://www.knab.nl/particulier/betalen/creditcard/knab-creditcard": {
+          "ok": true,
+          "status": 200,
+          "hash": "bcf8b8a5133c97f12e10883e3d3d08efbe88aa21d1e1a4bfdac5392f219647e1",
+          "tekstHash": "39cd836fa4a022027d61aee14f5a483f936b8b7eea82f013957d6ca4a5bb93ae",
+          "titel": "Knab Creditcard aanvragen | Knab.nl",
+          "omschrijving": "Vraag je Knab Creditcard eenvoudig aan bij je bankpakket. ✓ Wereldwijd veilig betalen ✓ Je aankopen 180 dagen verzekerd!",
+          "signalen": [
+            "https://www.knab.nl/_next/static/media/knab-logo.45613c04.svg"
+          ],
+          "kernzinnen": [
+            "Knab Creditcard aanvragen | Knab.nl Ga direct naar de inhoud Let op!",
+            "De Knab Creditcard De Knab Creditcard is een Mastercard en wordt uitgegeven door ICS.",
+            "Je creditcardbetalingen bekijk je eenvoudig online of in de ICS Creditcard App.",
+            "Gebruik je creditcard verstandig: betaal op tijd terug en voorkom onnodige kosten.",
+            "Deze verzekering is inbegrepen bij je creditcard.",
+            "Betaalgemak in het buitenland Met Mastercard betaal je op meer dan 27 miljoen plekken wereldwijd.",
+            "Betaal met Apple Pay Voeg je Knab Creditcard toe aan Apple Pay en betaal snel en veilig met je iPhone of Apple Watch.",
+            "Extra verzekerd op reis Betaal je je reis met je Knab Creditcard?",
+            "Kosten en voorwaarden Knab Creditcard € 31 per jaar Bestedingslimiet € 500 - € 5.000 Tarieven Creditcard € 31 per jaar Extra creditcard € 31 per jaar Bestedingslimiet € 500 - € 5.000 Contant geld opnemen 4% Vaak geld opnemen met je creditcard?",
+            "Als je een positief saldo op je creditcard hebt, dan betaal je 1% over het opgenomen bedrag, met een maximum van € 1,50.",
+            "Goed om te weten Wil je de Knab Creditcard aanvragen?",
+            "Een creditcard is vooral handig voor reizen, online aankopen of reserveringen.",
+            "Contant geld opnemen met je creditcard?",
+            "Een extraatje voor creditcardhouders.",
+            "Zo vraag je de Knab Creditcard aan Knab werkt samen met ICS.",
+            "Zij verzorgen de uitgifte, administratie en transactieverwerking van de Knab Creditcard.",
+            "Identificeer je veilig en gemakkelijk via de ICS Creditcard app en maak je aanvraag compleet.",
+            "Vraag direct aan Altijd inzicht in je uitgaven met Mijn ICS Heb je je Knab Creditcard ontvangen?",
+            "Dan regel je alles eenvoudig via Mijn ICS en de ICS Creditcard App.",
+            "In Mijn ICS zie je bijvoorbeeld je creditcardoverzicht, openstaand saldo en limiet.",
+            "In de ICS Creditcard App keur je betalingen goed en bekijk je je uitgaven, waar je ook bent.",
+            "Verschillen tussen de creditcard en de debit Mastercard Creditcard Je betaalt achteraf: dat doe je in één keer via automatische incasso of iDEAL.",
+            "Debit Mastercard Je betaalt direct: het bedrag wordt meteen van je betaalrekening afgeschreven.",
+            "Voor de Knab Creditcard heb je een betaalrekening nodig."
+          ],
+          "url": "https://www.knab.nl/particulier/betalen/creditcard/knab-creditcard",
+          "label": "Knab — Knab Creditcard"
+        },
+        "https://knab.icsbusiness.nl/": {
+          "ok": true,
+          "status": 200,
+          "hash": "d02fc627cc329383053fc52c4d005c1c633580536374cd3a6f999e085e0cee85",
+          "tekstHash": "8ec88f7b9f2526315568ec673aa731eb6ba107df3b374a75033bf105071c9dbb",
+          "titel": "Knab Creditcard Zakelijk",
+          "omschrijving": "Heeft u een ASN Creditcard Zakelijk? Log hier in voor uw actuele status of vind antwoord op uw vraag. Nog geen klant? Bekijk hier ons aanbod.",
+          "signalen": [
+            "https://knab.icsbusiness.nl/images/logos/logo.png",
+            "https://www.icsbusiness.nl/images/beelden-23/gebruik-card-optimaal-aankoopverzekering.jpg",
+            "https://www.icsbusiness.nl/images/beelden-23/gebruik-card-optimaal-checkverzekering.jpg",
+            "https://www.icsbusiness.nl/images/beelden-23/gebruik-card-optimaal-verliesdiefstal.jpg"
+          ],
+          "kernzinnen": [
+            "Haal nóg meer uit uw zakelijke creditcard met onze aantrekkelijke aanbiedingen.",
+            "Nu 10% korting op HP-producten met uw Knab Creditcard Zakelijk.",
+            "Boek en betaal met uw Knab Creditcard Zakelijk.",
+            "Met uw Knab Creditcard Zakelijk krijgt u tot 25% korting op Samsung-producten.",
+            "Zo geniet u optimaal van uw creditcard van ICS.",
+            "Aankoopverzekering Betaal waardevolle aankopen zoveel mogelijk met uw creditcard.",
+            "Check de verzekeringen Bij creditcards van ICS zitten standaard (hulp)diensten en verzekeringen inbegrepen.",
+            "Apple Pay is ook beschikbaar voor uw zakelijke creditcard!",
+            "Betaal nu nóg makkelijker zonder creditcard op zak.",
+            "Voeg uw zakelijke creditcard toe aan uw Apple Wallet in de ICS Business app.",
+            "Google Pay is beschikbaar voor uw zakelijke creditcard.",
+            "Voeg dan uw creditcard toe aan uw Google Wallet en gebruik uw smartphone of smartwatch als creditcard.",
+            "U heeft alle voordelen van uw creditcard.",
+            "U hoeft niet meer handmatig uw creditcardnummer, vervaldatum en CVV/CVC-code in te vullen als u online afrekent.",
+            "Click to Pay haalt uw creditcardgegevens op uit een beschermd profiel bij Visa of Mastercard, dat u eenmalig aanmaakt."
+          ],
+          "url": "https://knab.icsbusiness.nl/",
+          "label": "ICS Business — Knab Creditcard Zakelijk"
+        }
+      },
+      "afbeeldingen": {
+        "https://knab.icsbusiness.nl/img/global/cards/knab-zakelijke-card.png": {
+          "ok": true,
+          "status": 200,
+          "hash": "f5d9b0915698d527c0521386e033e9a31dd72ccaecae6ebe5e6f884ea18190d3",
+          "bytes": 87149,
+          "type": "png",
+          "breedte": 593,
+          "hoogte": 376,
+          "url": "https://knab.icsbusiness.nl/img/global/cards/knab-zakelijke-card.png",
+          "referentie": "knab-credit.png",
+          "label": "Knab Creditcard (turquoise)"
+        }
+      }
+    },
+    "revolut:debit": {
+      "bank": "Revolut",
+      "soort": "debit",
+      "label": "Revolut — Standard card",
+      "model": "pas-revolut",
+      "paginas": {
+        "https://cardfacedb.com/card/568?lang=en": {
+          "ok": true,
+          "status": 200,
+          "hash": "0da8fa1c292bea680e4fd5a1de24813869b0f402c0112eef21ef7bd7235a316b",
+          "tekstHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "titel": "Standard Card - Revolut | CardFaceDB",
+          "omschrijving": "CardFaceDB is a global database of credit card and debit card designs. Browse cards by bank, country, region and card type.",
+          "signalen": [
+            "https://cardfacedb.com/uploads/cards/previews/f325d0c435fab15400f1f646743626ed4ce38846800c92c11b2372133f34537a-480.webp"
+          ],
+          "kernzinnen": [],
+          "url": "https://cardfacedb.com/card/568?lang=en",
+          "label": "CardFaceDB — Revolut Standard Card"
+        }
+      },
+      "afbeeldingen": {
+        "https://cardfacedb.com/uploads/cards/previews/f325d0c435fab15400f1f646743626ed4ce38846800c92c11b2372133f34537a-960.webp": {
+          "ok": true,
+          "status": 200,
+          "hash": "f18e9a63390c3d1bd0cbc37121d55742159dca3c5eb44d01b14197fccaa9de01",
+          "bytes": 7028,
+          "type": "webp",
+          "breedte": 960,
+          "hoogte": 606,
+          "url": "https://cardfacedb.com/uploads/cards/previews/f325d0c435fab15400f1f646743626ed4ce38846800c92c11b2372133f34537a-960.webp",
+          "referentie": "revolut-debit.webp",
+          "label": "Revolut Standard card"
+        }
+      }
+    },
+    "revolut:credit": {
+      "bank": "Revolut",
+      "soort": "credit",
+      "label": "Revolut — Ultra (premium creditcardmodel)",
+      "model": "pas-revolut-credit",
+      "paginas": {
+        "https://cardfacedb.com/card/631?lang=en": {
+          "ok": true,
+          "status": 200,
+          "hash": "91d2a52fdc7f2fb8bce71668a56dae71677177dc59368380db9084d61166b663",
+          "tekstHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "titel": "Revolut Ultra - Revolut | CardFaceDB",
+          "omschrijving": "CardFaceDB is a global database of credit card and debit card designs. Browse cards by bank, country, region and card type.",
+          "signalen": [
+            "https://cardfacedb.com/uploads/cards/previews/f325d0c435fab15400f1f646743626ed4ce38846800c92c11b2372133f34537a-480.webp"
+          ],
+          "kernzinnen": [],
+          "url": "https://cardfacedb.com/card/631?lang=en",
+          "label": "CardFaceDB — Revolut Ultra"
+        }
+      },
+      "afbeeldingen": {
+        "https://cardfacedb.com/uploads/cards/previews/ede0c341098d13132920cc585f007d1abcdde9f1e3567a6bd0f33773ef622d6c-960.webp": {
+          "ok": true,
+          "status": 200,
+          "hash": "b20930e285010b47f115185741bf8eb83b6bb03a3d3adf5218f7b169d296f3c1",
+          "bytes": 15482,
+          "type": "webp",
+          "breedte": 960,
+          "hoogte": 606,
+          "url": "https://cardfacedb.com/uploads/cards/previews/ede0c341098d13132920cc585f007d1abcdde9f1e3567a6bd0f33773ef622d6c-960.webp",
+          "referentie": "revolut-credit-ultra.webp",
+          "label": "Revolut Ultra (platina)"
+        }
+      }
+    },
+    "asn:debit": {
+      "bank": "ASN Bank",
+      "soort": "debit",
+      "label": "ASN Bank — Betaalpas (Visa Debit)",
+      "model": "pas-asn",
+      "paginas": {
+        "https://www.asnbank.nl/bank-voor-de-toekomst/visa-debit-of-debit-mastercard-betaalpas.html": {
+          "ok": true,
+          "status": 200,
+          "hash": "7c7d345e6a4970d30c6ac8a8cee9463755cb32d2a363d4930da22aeee0ba767b",
+          "tekstHash": "f819848c0db07a3b886a6ed2d372dda30c946692e94fe827f3a16d4ea12f885b",
+          "titel": "Visa Debit of Debit Mastercard betaalpas - ASN Bank",
+          "omschrijving": "",
+          "signalen": [
+            "https://www.asnbank.nl/upload_mm/b/b/2/6888_fullimage_mastercard%20of%20visa%20pas.png"
+          ],
+          "kernzinnen": [
+            "Visa Debit of Debit Mastercard betaalpas - ASN Bank Overslaan en naar inhoud gaan Overslaan en naar menu gaan Blog Visa Debit of Debit Mastercard betaalpas Visa Debit of Debit Mastercard betaalpas Pas met Debit Mastercard of Visa Debit logo.",
+            "Bekijk Visa of Mastercard pas"
+          ],
+          "url": "https://www.asnbank.nl/bank-voor-de-toekomst/visa-debit-of-debit-mastercard-betaalpas.html",
+          "label": "ASN Bank — Visa Debit of Debit Mastercard"
+        }
+      },
+      "afbeeldingen": {
+        "https://www.asnbank.nl/upload_mm/b/b/2/6888_fullimage_mastercard%20of%20visa%20pas.png": {
+          "ok": true,
+          "status": 200,
+          "hash": "208bb9b0c624b05bbc567c88ffbfa3e3fdf809649826d4abcace8bab17c6dd95",
+          "bytes": 41984,
+          "type": "png",
+          "breedte": 400,
+          "hoogte": 312,
+          "url": "https://www.asnbank.nl/upload_mm/b/b/2/6888_fullimage_mastercard%20of%20visa%20pas.png",
+          "referentie": "asn-debit.png",
+          "label": "ASN Bank betaalpas (crème/geel)"
+        }
+      }
+    },
+    "asn:credit": {
+      "bank": "ASN Bank",
+      "soort": "credit",
+      "label": "ASN Bank — Creditcard (Visa)",
+      "model": "pas-asn-credit",
+      "paginas": {
+        "https://www.asnbank.nl/betalen/asn-creditcard.html": {
+          "ok": true,
+          "status": 200,
+          "hash": "727dfe60abf96ffed85adc47258d9d9b706e63e1df4bf11f71d792e079aca0f0",
+          "tekstHash": "8dc40cab0a24baf7b625879f4dd1191f3b93292a92cf3d30d260b961efa27960",
+          "titel": "ASN Creditcard aanvragen - ASN Bank",
+          "omschrijving": "Met de ASN Creditcard betaal je veilig en makkelijk in binnenland, buitenland en online. Lees meer en vraag de ASN Creditcard aan.",
+          "signalen": [
+            "https://www.asnbank.nl/upload_mm/0/3/0/256_fullimage_creditcard%20groot.png",
+            "https://www.asnbank.nl/upload_mm/4/e/a/257_fullimage_creditcard%20midden.png"
+          ],
+          "kernzinnen": [
+            "Vraag dan de ASN Creditcard voor studenten aan.",
+            "Dan wordt je ASN creditcard automatisch gekoppeld aan je betaalrekening bij SNS of Regiobank.",
+            "Wereldwijd betalen met de ASN Creditcard van ICS Met de ASN Creditcard (een Visa Card van International Card Services (ICS)) betaal je veilig en makkelijk in binnenland, buitenland en online.",
+            "Je kunt je ASN Creditcard alleen aan een betaalrekening van ASN Bank koppelen.",
+            "Voordelen van de ASN Creditcard Aflevergarantie: niets geleverd?",
+            "Met een ASN Creditcard heb je aflevergarantie: de bestelling wordt teruggedraaid en je hoeft niets te betalen.",
+            "Lees meer in de voorwaarden Aankopen verzekerd: tot 180 dagen verzekerd tegen verlies, diefstal en beschadiging Je aankopen, betaald met je ASN Creditcard, zijn tot 180 dagen verzekerd tegen verlies, diefstal en beschadiging.",
+            "Lees meer in de voorwaarden Aanvullende reisverzekering Betaal je een reis met je ASN Creditcard?",
+            "Lees meer Achteraf betalen: betaal je aankopen na uiterlijk 21 dagen terug Met de ASN Creditcard heb je 21 dagen de tijd om het openstaande saldo op je creditcard kosteloos terug te betalen.",
+            "Mijn ICS: inzicht en overzicht van je creditcarduitgaven Met ‘Mijn ICS’ regel je alle zaken voor je creditcard online.",
+            "Met de ICS-app zie je een actueel overzicht van je creditcarduitgaven.",
+            "Dan kun je een ASN Creditcard voor studenten aanvragen Hoe werkt betalen met een creditcard?",
+            "Met de ASN Creditcard kun je wereldwijd op veel plekken betalen en geldopnames doen.",
+            "In tegenstelling tot een gewone betaalpas, wordt het bedrag bij een creditcardbetaling niet meteen van je bankrekening afgeschreven.",
+            "Bij sommige betaalautomaten (zoals tol- of parkeerautomaten) wordt geen pincode gevraagd, maar stem je in met de betaling door je creditcard in de automaat te stoppen.",
+            "Bij een online aankoop regel je je betaling door het doorgeven van de gegevens van je creditcard en het toestaan van de betalingsopdracht.",
+            "Dan kun je de Creditcard voor studenten aanvragen .",
+            "Met de ASN Creditcard kun je ook betalen met Apple Pay .",
+            "Veelgestelde vragen over ASN Creditcard Waar kan ik mijn creditcardgegevens en -transacties inzien?",
+            "Je kunt de afschriften van je ASN Creditcard online bekijken.",
+            "Wat moet ik doen bij verlies of diefstal van mijn creditcard?",
+            "Ben je je creditcard verloren of is deze gestolen?",
+            "Je creditcard wordt dan meteen geblokkeerd.",
+            "Wat doe ik als mijn ASN Creditcard niet werkt?"
+          ],
+          "url": "https://www.asnbank.nl/betalen/asn-creditcard.html",
+          "label": "ASN Bank — Creditcard aanvragen"
+        },
+        "https://www.creditcard.nl/aanvragen/asn-bank-creditcard": {
+          "ok": true,
+          "status": 200,
+          "hash": "f49ac43b0a8bb5e3b4765c65cf63bd81f6d2510aacda18960e05451d7c7dc7ba",
+          "tekstHash": "c641a8bca658047b822414014267575771e55395d8886ea90e433751bcf7f85a",
+          "titel": "Creditcard aanvragen? Dit zijn dé goedkoopste voor jou",
+          "omschrijving": "ASN Bank Creditcard aanvragen? Met deze creditcard kunt u wereldwijd veilig en gemakkelijk betalen. Ook online. Aanvraag binnen 5 minuten.",
+          "signalen": [
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-1.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-2.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-3.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-4.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-5.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/compare-banner/card-6.png",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/hero/cards.webp",
+            "https://www.creditcard.nl/wp-content/themes/creditcard.nl/assets/logo.svg",
+            "https://www.creditcard.nl/wp-content/uploads/ASN-Bank-Creditcard.png"
+          ],
+          "kernzinnen": [
+            "Reageren Reactie op Luc v Bergen Plaats reactie Annuleren Welke creditcard past bij jou?",
+            "Op Creditcard.nl kun je verschillende creditcards vergelijken op basis van prijs, kenmerken en duizenden reviews.",
+            "Vergelijk alle creditcards 2/4/6/8/10 on /10 scale).",
+            "Bovendien verzamelt Creditcard.nl ook klantbeoordelingen en ervaringen van iedere uitgever/maatschappij.",
+            "Typ je zoekopdracht Veelgezocht Prepaid Gratis creditcard Visa Mastercard Zakelijk Zoek in alle pagina’s Zoek in alle pagina’s &rarr;"
+          ],
+          "url": "https://www.creditcard.nl/aanvragen/asn-bank-creditcard",
+          "label": "Creditcard.nl — ASN Bank Creditcard"
+        }
+      },
+      "afbeeldingen": {
+        "https://www.creditcard.nl/wp-content/uploads/ASN-Bank-Creditcard.png": {
+          "ok": true,
+          "status": 200,
+          "hash": "269593c302ec0f509bb1de835d58439d4eabde5ce15abfc2ee3ef74f9b5980f0",
+          "bytes": 37060,
+          "type": "png",
+          "breedte": 300,
+          "hoogte": 189,
+          "url": "https://www.creditcard.nl/wp-content/uploads/ASN-Bank-Creditcard.png",
+          "referentie": "asn-credit.png",
+          "label": "ASN Bank Creditcard (koraal/maroen)"
+        },
+        "https://www.asnbank.nl/upload_mm/0/3/0/256_fullimage_creditcard%20groot.png": {
+          "ok": true,
+          "status": 200,
+          "hash": "727449668edcb1afbd58a4714643c99e874dcfc3d873505aa6c747c2c88bfe5c",
+          "bytes": 30999,
+          "type": "png",
+          "breedte": 370,
+          "hoogte": 490,
+          "url": "https://www.asnbank.nl/upload_mm/0/3/0/256_fullimage_creditcard%20groot.png",
+          "referentie": "asn-credit-product.png",
+          "label": "ASN Bank Creditcard (productbeeld)"
+        }
+      }
+    },
+    "triodos:debit": {
+      "bank": "Triodos Bank",
+      "soort": "debit",
+      "label": "Triodos Bank — Betaalpas (Visa Debit)",
+      "model": "pas-triodos",
+      "paginas": {
+        "https://www.triodos.nl/service/particulieren/betalen/betaalpas": {
+          "ok": true,
+          "status": 200,
+          "hash": "8b7088bf4908e289250f83434db78bf22a5d6b58411f790fb8ab5f19a993270d",
+          "tekstHash": "aa6bcbe9996ec00d13f6e40ab4b913dcfe53713a369af8c9c3d002fcc89c9a4b",
+          "titel": "Je nieuwe Triodos Betaalpas | It's your ticket to positive change | Triodos Bank",
+          "omschrijving": "Overal ter wereld veilig en makkelijk (contactloos) betalen en geld opnemen met de nieuwe Visa Debit betaalpas van Triodos Bank.",
+          "signalen": [
+            "https://www.triodos.nl/binaries/content/gallery/tbnl/hero-images/overige/nieuwe-betaalkaart-triodos-bank-foto-jurre-rompa.jpg/nieuwe-betaalkaart-triodos-bank-foto-jurre-rompa.jpg/triodoshippo%3AheroImageFullWidthMobile",
+            "https://www.triodos.nl/binaries/content/gallery/tbnl/inline/overige/explainer-betaalpas-zakelijk-achter.jpg/explainer-betaalpas-zakelijk-achter.jpg/triodoshippo%3AinlineImage",
+            "https://www.triodos.nl/binaries/content/gallery/tbnl/inline/overige/explainer-triodos-betaalpas-particulieren-voor.jpg/explainer-triodos-betaalpas-particulieren-voor.jpg/triodoshippo%3AinlineImage",
+            "https://www.triodos.nl/binaries/content/gallery/tbnl/inline/overige/nieuwe-betaalpas-triodos-bank-bladeren-bloemen-foto-jurre-rompa.jpg/nieuwe-betaalpas-triodos-bank-bladeren-bloemen-foto-jurre-rompa.jpg/triodoshippo%3AinlineImage"
+          ],
+          "kernzinnen": [
+            "Veelgestelde vragen Je particuliere Triodos Betaalpas Met de Triodos Betaalpas van Visa kun je overal ter wereld veilig en eenvoudig geld opnemen en (contactloos) betalen.",
+            "Voor mensen met een visuele beperking heeft de betaalpas een inkeping.",
+            "Heb je een zakelijke Triodos Betaalpas?",
+            "Bekijk dan deze pagina over de zakelijke Triodos Betaalpas .",
+            "Ontdek Inzicht Voordat je de Triodos Betaalpas kunt gebruiken, moet je de betaalpas activeren .",
+            "Dat doe je door de nieuwe pas bij je eerste betaling in een betaal- of geldautomaat te steken en je pincode in te toetsen .",
+            "De pincode vind je in de Triodos app bij Betaalpassen .",
+            "Contactloos betalen, Apple Pay en Google Pay werken alleen nadat je je betaalpas hebt geactiveerd.",
+            "Apple Pay activeer je door de digitale Triodos Betaalpas toe te voegen aan de Apple Wallet.",
+            "Ga in de Triodos app naar Meer , Betaalpassen en tik op Toevoegen aan Apple Wallet .",
+            "Google Pay activeer je door de digitale Triodos Betaalpas toe te voegen aan de Google Wallet.",
+            "Ga in de Triodos app naar Meer , Betaalpassen en tik op Toevoegen aan Gpay .",
+            "Ga naar Meer, Betaalpassen , kies de betaalpas, tik op Click to Pay en kies Aan .",
+            "Met je Triodos Betaalpas kun je wereldwijd betalen.",
+            "We verwachten dat dit aantal de komende tijd verder stijgt omdat ook andere banken stoppen met het uitgeven van betaalpassen met het Maestro- en V-PAY logo.",
+            "Triodos Bank heeft gekozen voor de debitcard van Visa ( lees het persbericht van Visa over onze keuze).",
+            "Onze nieuwe betaalpassen zijn gemaakt van gerecycled PVC (rPVC).",
+            "Om Apple Pay te activeren, voeg je de digitale Triodos Betaalpas toe aan de Apple Wallet.",
+            "Ga in de Triodos Mobiel Bankieren app naar Meer , Betaalpassen en tik op Toevoegen aan Apple Wallet .",
+            "Om Google Pay te activeren, voeg je de digitale Triodos Betaalpas toe aan de Google Wallet.",
+            "Ga in de Triodos Mobiel Bankieren app naar Meer , Betaalpassen en tik op Toevoegen aan Gpay .",
+            "Let op : zet eerst contactloos betalen aan in de app en betaal een keer met je fysieke Triodos Betaalpas bij een betaalautomaat met je pincode.",
+            "Betalen in het openbaar vervoer (OVpay) Je kan in- en uitchecken met je Triodos Betaalpas in het openbaar vervoer.",
+            "Dit kan ook via Apple Pay en Google Pay met de digitale betaalpas op je telefoon of smartwatch."
+          ],
+          "url": "https://www.triodos.nl/service/particulieren/betalen/betaalpas",
+          "label": "Triodos Bank — Je nieuwe Triodos Betaalpas"
+        },
+        "https://www.triodos.co.uk/articles/2024/meet-your-new-triodos-debit-card": {
+          "ok": true,
+          "status": 200,
+          "hash": "e296d7794016a59d614f63dcf7dc91629d6f3d095ac69341e83582de6d08a402",
+          "tekstHash": "beab0d700592a18e17a927309b88ebbe82a885529fe95b328288918663bdcedd",
+          "titel": "Meet your new Triodos debit card",
+          "omschrijving": "We show you all the exciting features of the new Triodos Debit Card and talk you through the new design.",
+          "signalen": [
+            "https://www.triodos.co.uk/binaries/content/gallery/tbuk/hero-images/articles/2024/card-4.jpg/card-4.jpg/triodoshippo%3AheroImageFullWidthMobile",
+            "https://www.triodos.co.uk/binaries/content/gallery/tbuk/inline/articles/2024/card-7.jpg/card-7.jpg/triodoshippo%3AinlineImage"
+          ],
+          "kernzinnen": [
+            "If you are a Triodos Personal Current Account holder, you’ll get a new debit card soon (if you haven’t received it already).",
+            "Why have we decided to change our debit card?",
+            "The new design of the debit card When designing our new debit card we wanted to stand out from the crowd.",
+            "On the debit card, you see a close-up of a butterfly wing.",
+            "It is the perfect message to remind you that what you do with your debit card really matters.",
+            "With this debit card, you become part of a movement of more than 740,000 people in Europe who want to change the world for the better.",
+            "This notch will help our visually impaired customers to easily insert their debit card into a cash point (ATM).",
+            "Switching to Visa You may have noticed that we are now using Visa as our card payment provider.",
+            "The debit card offers the same functions that it did before: contactless payment, and chip and PIN.",
+            "Until that changes we will continue to automatically send our debit card to our customers .",
+            "How do you get hold of a Triodos debit card?",
+            "The debit card is included with our Triodos Personal Current Account."
+          ],
+          "url": "https://www.triodos.co.uk/articles/2024/meet-your-new-triodos-debit-card",
+          "label": "Triodos — Meet your new debit card"
+        }
+      },
+      "afbeeldingen": {
+        "https://www.triodos.co.uk/binaries/content/gallery/tbuk/hero-images/articles/2024/card-4.jpg/card-4.jpg/triodoshippo%3AheroImageFullWidthMobile": {
+          "ok": true,
+          "status": 200,
+          "hash": "3b506477e7110bcf2cd4536e4aec537545a76d18c4f2ad9d73ffc95bf35dbda1",
+          "bytes": 56675,
+          "type": "jpeg",
+          "breedte": 1244,
+          "hoogte": 1244,
+          "url": "https://www.triodos.co.uk/binaries/content/gallery/tbuk/hero-images/articles/2024/card-4.jpg/card-4.jpg/triodoshippo%3AheroImageFullWidthMobile",
+          "referentie": "triodos-debit-uk.jpg",
+          "label": "Triodos Bank debitcard (vlindervleugel, UK)"
+        },
+        "https://www.triodos.nl/binaries/content/gallery/tbnl/hero-images/overige/nieuwe-betaalkaart-triodos-bank-foto-jurre-rompa.jpg/nieuwe-betaalkaart-triodos-bank-foto-jurre-rompa.jpg/triodoshippo%3AheroImageFullWidthMobile": {
+          "ok": true,
+          "status": 200,
+          "hash": "22902109d43fcbcc74a8dc6461b17faf14fe802027943a19c63eecaf8447e6c8",
+          "bytes": 75645,
+          "type": "jpeg",
+          "breedte": 1244,
+          "hoogte": 1244,
+          "url": "https://www.triodos.nl/binaries/content/gallery/tbnl/hero-images/overige/nieuwe-betaalkaart-triodos-bank-foto-jurre-rompa.jpg/nieuwe-betaalkaart-triodos-bank-foto-jurre-rompa.jpg/triodoshippo%3AheroImageFullWidthMobile",
+          "referentie": "triodos-debit-hero.jpg",
+          "label": "Triodos Bank nieuwe betaalpas (foto)"
+        }
+      }
+    },
+    "triodos:credit": {
+      "bank": "Triodos Bank",
+      "soort": "credit",
+      "label": "Triodos Bank — monitor: geen creditcard",
+      "model": null,
+      "beschikbaar": false,
+      "paginas": {
+        "https://www.triodos.nl/veelgestelde-vragen/kan-ik-bij-triodos-bank-een-creditcard-aanvragen?id=f0af7a23f878": {
+          "ok": true,
+          "status": 200,
+          "hash": "f40bea52de5e7fa1450818f6e3531b4ae3e224c9d8c9d3644b4374e30ca5cc03",
+          "tekstHash": "9b13d83452ed26db4827d0c111a98bc6ba81f10eabcab28a6af98acf0d44eff6",
+          "titel": "Kan ik bij Triodos Bank een creditcard aanvragen? | Triodos Bank",
+          "omschrijving": "Triodos Bank biedt geen creditcards aan. Met je Triodos Betaalpas kun je wel online betalen via e-commercebetalingen. Een e-commerce betaling met je betaalpas k",
+          "signalen": [
+            "https://www.triodos.nl/webfiles/1796314479923/img/png/logo-triodos-bank.png"
+          ],
+          "kernzinnen": [
+            "Kan ik bij Triodos Bank een creditcard aanvragen?",
+            "Ben je de pincode van je Triodos Betaalpas vergeten?",
+            "Hoe bekijk ik de pincode van mijn Triodos Betaalpas?",
+            "Een kind met een Triodos Jongeren Rekening kan de pincode van de betaalpas zelf bekijken in de eigen Triodos app.",
+            "Ik ontving een nieuwe betaalpas.",
+            "Is de tijd gekomen voor een nieuwe betaalpas?",
+            "Kan ik mijn Triodos Betaalpas gebruiken in het openbaar vervoer?",
+            "Je kan in- en uitchecken met je betaalpas in het openbaar vervoer (OV).",
+            "Dit werkt nadat je de betaalpas eerst een keer gebruikt hebt met je pincode in een winkel.",
+            "Reizen met je Triodos Betaalpas werkt precies hetzelfde als met een OV-chipkaart.",
+            "Het is belangrijk dat je bij het in- en uitchecken dezelfde betaalpas gebruikt.",
+            "Waarom kan ik niet betalen met mijn nieuwe Triodos Betaalpas?",
+            "Lukt betalen niet met je nieuwe Triodos betaalpas?",
+            "De meest voorkomende oorzaken zijn dat je nieuwe Triodos Betaalpas nog niet is geactiveerd of dat er onvoldoende saldo op je rekening staat.",
+            "Ik heb mijn nieuwe betaalpas nog niet geactiveerd Gebruik je de betaalpas voor de eerste keer?",
+            "Steek de betaalpas dan in een betaalautomaat of geldautomaat en voer je pincode in.",
+            "Kijk daarvoor in je app bij Meer, Betaalpassen .",
+            "Met een Triodos Betaalpas kun je in Nederland maximaal € 500 per dag opnemen bij een geldautomaat.",
+            "Kan ik mijn geblokkeerde Triodos Betaalpas zelf deblokkeren?",
+            "Ja, je kunt een geblokkeerde Triodos Betaalpas zelf deblokkeren via de Triodos app.",
+            "Dit kan als je betaalpas is geblokkeerd omdat je drie keer een verkeerde pincode hebt ingetoetst of omdat je de betaalpas zelf hebt geblokkeerd in de app.",
+            "Wat heb je nodig om je betaalpas te deblokkeren?",
+            "Als je de blokkade ziet, kun je je betaalpas deblokkeren.",
+            "Na het deblokkeren kun je de betaalpas weer gebruiken."
+          ],
+          "letopGevonden": true,
+          "url": "https://www.triodos.nl/veelgestelde-vragen/kan-ik-bij-triodos-bank-een-creditcard-aanvragen?id=f0af7a23f878",
+          "label": "Triodos — Kan ik een creditcard aanvragen?"
+        }
+      },
+      "afbeeldingen": {}
+    }
+  }
+}

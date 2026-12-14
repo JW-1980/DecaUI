@@ -1,0 +1,3379 @@
+/* ==========================================================================
+   DecaUI — Pasmodellen
+   Acht Nederlandse betaalpassen als 3D-model, met open naam- en IBAN-velden.
+   Laag 2 naast deca.css. De kaarten gebruiken container-units (cqw), zodat
+   elke pas op elke maat klopt — van collectie-rail tot grote 3D-pas.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Paginakop
+   -------------------------------------------------------------------------- */
+.pm-kop {
+  display: grid;
+  gap: 1.6rem;
+  padding-block: clamp(2rem, 5vw, 3.4rem) clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.pm-kop__tekst {
+  display: grid;
+  gap: 0.95rem;
+  justify-items: start;
+}
+
+.pm-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--d-merk);
+  font-weight: 600;
+}
+
+.pm-stip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+  display: inline-block;
+  flex: none;
+}
+
+.pm-titel {
+  font-size: clamp(2.55rem, 7.6vw, 5rem);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  font-weight: 680;
+  text-wrap: balance;
+}
+
+.pm-titel span {
+  color: var(--d-merk);
+}
+
+.pm-kop__feiten {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-content: end;
+  margin: 0;
+}
+
+.pm-kop__feit {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--d-lijn);
+  display: grid;
+  gap: 0.2rem;
+}
+
+.pm-kop__feit b {
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+  letter-spacing: -0.03em;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.pm-kop__feit span {
+  font-size: 0.74rem;
+  color: var(--d-inkt-zacht);
+  line-height: 1.3;
+}
+
+@media (min-width: 920px) {
+  .pm-kop {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    align-items: end;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Studio: podium links, bediening rechts
+   -------------------------------------------------------------------------- */
+.pm-studio {
+  display: grid;
+  gap: clamp(1.1rem, 2.4vw, 1.75rem);
+  align-items: start;
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+  scroll-margin-top: 4.9rem;
+}
+
+.pm-podium-kolom {
+  min-width: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+@media (min-width: 980px) {
+  .pm-studio {
+    grid-template-columns: minmax(0, 1.12fr) minmax(330px, 0.88fr);
+  }
+
+  .pm-podium-kolom {
+    position: sticky;
+    top: 5.15rem;
+  }
+}
+
+/* ---------- Het donkere podium ---------- */
+.pm-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(430px, 56vh, 560px);
+  padding: 1.1rem 1.25rem 1.15rem;
+  border-radius: 26px;
+  color: #f5f7ff;
+  background: #0b0e1e;
+  background:
+    radial-gradient(60% 65% at 14% 8%, color-mix(in srgb, var(--pm-glow-1, #73beb6) 60%, transparent) 0%, transparent 68%),
+    radial-gradient(56% 62% at 90% 88%, color-mix(in srgb, var(--pm-glow-2, #0e847b) 56%, transparent) 0%, transparent 72%),
+    linear-gradient(158deg, #171b36 0%, #0b0e1e 60%, #070912 100%);
+  box-shadow: var(--d-schaduw-4);
+  transition: background 0.5s ease;
+}
+
+.pm-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.17) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  opacity: 0.42;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 72%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 72%);
+}
+
+.pm-stage > * {
+  position: relative;
+  z-index: 2;
+}
+
+.pm-stage__boven {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+}
+
+.pm-stage__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #e8ebff;
+}
+
+.pm-live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6ff0c4;
+  box-shadow: 0 0 0 4px rgba(111, 240, 196, 0.16);
+  flex: none;
+}
+
+.pm-stage__type {
+  margin-left: auto;
+  color: #b4bce0;
+  text-align: right;
+}
+
+.pm-stage__watermerk {
+  position: absolute;
+  left: clamp(1rem, 3vw, 2rem);
+  bottom: -0.12em;
+  z-index: 0;
+  max-width: 96%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(3.1rem, 8.6vw, 5.6rem);
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 1;
+  color: #ffffff;
+  opacity: 0.055;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- 3D-scène ---------- */
+.pm-scene {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  padding: 1.05rem 0 0.7rem;
+  perspective: 1500px;
+  perspective-origin: 50% 44%;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.pm-scene.is-sleep {
+  cursor: grabbing;
+}
+
+.pm-scene:focus-visible {
+  outline: 2px solid #b6c2ff;
+  outline-offset: 5px;
+  border-radius: 18px;
+}
+
+.pm-schaduw {
+  position: absolute;
+  left: 50%;
+  bottom: 0.6rem;
+  z-index: 0;
+  width: min(62%, 320px);
+  height: 30px;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.58), transparent 74%);
+  filter: blur(9px);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.pm-kaart {
+  --rx: 0;
+  --ry: -7;
+  --zweef-y: 0;
+  --zweef-rx: 0;
+  --zweef-ry: 0;
+  --dikte: 1.55px;
+  position: relative;
+  z-index: 1;
+  container-type: inline-size;
+  transform-style: preserve-3d;
+  transform:
+    translate3d(0, calc(var(--zweef-y, 0) * 1px), 0)
+    rotateX(calc((var(--rx, 0) + var(--zweef-rx, 0)) * 1deg))
+    rotateY(calc((var(--ry, 0) + var(--zweef-ry, 0)) * 1deg));
+  transition: none;
+  will-change: transform;
+}
+
+.pm-kaart.is-animeer {
+  transition: transform 0.62s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.pm-kaart[data-stand="liggend"] {
+  width: min(90%, 500px);
+  aspect-ratio: 856 / 540;
+  --pm-radius: 4.2% / 6.66%;
+}
+
+.pm-kaart[data-stand="staand"] {
+  width: min(62%, 300px);
+  aspect-ratio: 540 / 856;
+  --pm-radius: 5.6% / 3.53%;
+}
+
+.pm-kaart.is-sleep {
+  transition: none;
+}
+
+.pm-kaart.is-wissel.is-animeer {
+  transition-duration: 0.72s;
+}
+
+/* ---------- Zijvlakken, rand en dikte ---------- */
+.pm-vlak {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--pm-radius, 4.2% / 6.66%);
+  background: #101426;
+  color: #101426;
+  font-family: var(--d-sans);
+  line-height: 1.2;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.pm-voor {
+  transform: translateZ(calc(var(--dikte) * 1.25));
+}
+
+.pm-achter {
+  transform: rotateY(180deg) translateZ(calc(var(--dikte) * 1.25));
+}
+
+.pm-rand {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--rand-1, #dfe3ea) 0%, var(--rand-2, #8f97a6) 52%, var(--rand-1, #dfe3ea) 100%);
+  box-shadow: inset 0 0 0 0.2px rgba(0, 0, 0, 0.22);
+  transform: translateZ(calc(var(--dikte) * var(--z, 0)));
+}
+
+.pm-stage__voet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.pm-pijl {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.pm-pijl:hover {
+  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+.pm-pijl:active {
+  transform: scale(0.94);
+}
+
+.pm-pijl svg {
+  width: 18px;
+  height: 18px;
+}
+
+.pm-pijl:focus-visible {
+  outline-color: #ffffff;
+}
+
+.pm-stage__midden {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.pm-teller {
+  color: #eef0ff;
+  font-family: var(--d-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+}
+
+.pm-hint {
+  color: #b3bbdf;
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.pm-stage-acties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pm-actie {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding-inline: 0.8rem !important;
+  font-size: 0.8125rem !important;
+  box-shadow: none !important;
+}
+
+.pm-actie svg {
+  flex: none;
+}
+
+.pm-actie[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--d-merk) 42%, var(--d-lijn));
+  color: var(--d-merk);
+  background: color-mix(in srgb, var(--d-merk) 8%, var(--d-oppervlak));
+}
+
+.pm-actie:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pm-bankuitleg {
+  border-left: 2px solid var(--d-lijn-sterk);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--d-inkt-zacht);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.pm-bankuitleg b {
+  color: var(--d-inkt);
+  font-weight: 620;
+}
+
+/* --------------------------------------------------------------------------
+   3. Bedieningspaneel
+   -------------------------------------------------------------------------- */
+.pm-paneel {
+  min-width: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.pm-blok {
+  min-width: 0;
+  padding: 1.1rem 1.05rem 1.15rem;
+  border: 1px solid var(--d-lijn);
+  border-radius: 16px;
+  background: var(--d-oppervlak);
+  box-shadow: var(--d-schaduw-1);
+}
+
+.pm-blok[hidden] {
+  display: none;
+}
+
+.pm-blok__kop {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-bottom: 0.8rem;
+}
+
+.pm-blok__kop h2 {
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.pm-stap {
+  color: var(--d-merk);
+  font-weight: 600;
+  flex: none;
+}
+
+.pm-blok__meta {
+  margin-left: auto;
+  color: var(--d-inkt-zacht);
+  white-space: nowrap;
+}
+
+/* ---------- Bankkeuze ---------- */
+.pm-banken {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.pm-bank {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.4rem 0.6rem 0.4rem 0.5rem;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: var(--d-oppervlak-2);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+.pm-bank:hover {
+  border-color: var(--d-lijn-sterk);
+  background: color-mix(in srgb, var(--d-oppervlak) 72%, var(--d-oppervlak-2));
+}
+
+.pm-bank:active {
+  transform: scale(0.985);
+}
+
+.pm-bank[aria-pressed="true"] {
+  border-color: var(--d-merk);
+  background: color-mix(in srgb, var(--d-merk) 7%, var(--d-oppervlak));
+  box-shadow: inset 0 0 0 1px var(--d-merk);
+}
+
+.pm-bank[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  top: 0.48rem;
+  right: 0.48rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--d-merk);
+}
+
+.pm-bank__vlag {
+  flex: none;
+  width: 24px;
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--b1, #73beb6) 0%, var(--b2, #2f9b93) 55%, var(--b3, #075a53) 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.pm-bank__tekst {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.pm-bank__naam {
+  font-size: 0.86rem;
+  font-weight: 620;
+  letter-spacing: -0.008em;
+  white-space: nowrap;
+}
+
+.pm-bank__meta {
+  margin-top: 0.15rem;
+  font-family: var(--d-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: var(--d-inkt-zacht);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Invulvelden ---------- */
+.pm-velden {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.pm-veld {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.pm-veld__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--d-inkt);
+}
+
+.pm-veld input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.62rem 0.8rem;
+  border: 1px solid var(--d-lijn-sterk);
+  border-radius: 10px;
+  background: var(--d-pagina);
+  color: var(--d-inkt);
+  font-size: 1rem;
+  letter-spacing: 0.005em;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.pm-veld input[data-pm-invoer-iban] {
+  font-family: var(--d-mono);
+  font-size: 0.93rem;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+
+.pm-veld input::placeholder {
+  color: var(--d-inkt-zacht);
+  opacity: 0.55;
+}
+
+.pm-veld input:hover {
+  border-color: var(--d-inkt-zacht);
+}
+
+.pm-veld input:focus {
+  outline: none;
+  border-color: var(--d-merk);
+  background: var(--d-oppervlak);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--d-merk) 22%, transparent);
+}
+
+.pm-veld input[aria-invalid="true"] {
+  border-color: var(--kritiek-tekst);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--kritiek-tekst) 16%, transparent);
+}
+
+.pm-veld__hulp {
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--d-inkt-zacht);
+}
+
+.pm-veld__hulp[data-status="goed"] {
+  color: var(--succes-tekst);
+  font-weight: 550;
+}
+
+.pm-veld__hulp[data-status="fout"] {
+  color: var(--kritiek-tekst);
+  font-weight: 550;
+}
+
+.pm-velden-acties {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.85rem;
+}
+
+.pm-klein {
+  min-height: 44px;
+  padding-inline: 0.85rem !important;
+  font-size: 0.8125rem !important;
+}
+
+.pm-privacy {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--d-inkt-zacht);
+}
+
+.pm-privacy svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 0.1rem;
+  color: var(--teal);
+}
+
+/* ---------- Pasopties ---------- */
+.pm-opties {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.pm-optiegroep {
+  display: grid;
+  gap: 0.38rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pm-optiegroep legend {
+  padding: 0;
+  margin-bottom: 0.38rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--d-inkt-zacht);
+}
+
+.pm-keuzes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pm-keuze {
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--d-lijn);
+  border-radius: 999px;
+  background: var(--d-oppervlak-2);
+  color: var(--d-inkt);
+  font-size: 0.8125rem;
+  font-weight: 560;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.pm-keuze:hover {
+  border-color: var(--d-lijn-sterk);
+}
+
+.pm-keuze[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.pm-blok--info p[data-pm-info-tekst] {
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: var(--d-inkt-zacht);
+  text-wrap: pretty;
+}
+
+.pm-feiten {
+  display: grid;
+  gap: 0;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--d-lijn);
+}
+
+.pm-feiten li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--d-lijn);
+  font-size: 0.79rem;
+  line-height: 1.35;
+}
+
+.pm-feiten li span:first-child {
+  color: var(--d-inkt-zacht);
+}
+
+.pm-feiten li span:last-child {
+  text-align: right;
+  font-weight: 570;
+}
+
+.pm-bron {
+  margin-top: 0.8rem;
+  font-size: 0.8rem;
+}
+
+.pm-bron a {
+  color: var(--d-merk);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* --------------------------------------------------------------------------
+   4. Kaartbasis — alles in cqw (1cqw = 1% van de pasbreedte)
+   -------------------------------------------------------------------------- */
+.pm-kunst {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+
+.pm-logo {
+  position: absolute;
+  z-index: 4;
+  height: auto;
+  max-width: none;
+  width: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pm-logo--wit {
+  filter: brightness(0) invert(1);
+}
+
+.pm-woordmerk {
+  position: absolute;
+  z-index: 4;
+  margin: 0;
+  color: #fff;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.pm-chip {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  width: 10.8cqw;
+  height: 8cqw;
+  overflow: hidden;
+  border-radius: 1.35cqw;
+  background: linear-gradient(135deg, #f9ecbd 0%, #e1bc64 24%, #c08f38 46%, #f3dc98 61%, #c99c42 83%, #f0d38c 100%);
+  box-shadow:
+    inset 0 0 0 0.16cqw rgba(255, 255, 255, 0.36),
+    inset 0 -0.25cqw 0.5cqw rgba(90, 60, 10, 0.25),
+    0 0.15cqw 0.25cqw rgba(0, 0, 0, 0.22);
+}
+
+.pm-chip svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pm-chip path {
+  fill: none;
+  stroke: #866220;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.72;
+}
+
+.pm-contactloos {
+  position: absolute;
+  z-index: 4;
+  width: 6.2cqw;
+  height: 6.2cqw;
+  color: #fff;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.pm-net {
+  position: absolute;
+  z-index: 6;
+  display: block;
+  width: 20cqw;
+  margin: 0;
+  line-height: 0;
+  color: #fff;
+  pointer-events: none;
+}
+
+.pm-net svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pm-net--mc text {
+  fill: currentColor;
+  font-family: var(--d-sans);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.pm-mc-l {
+  fill: #eb001b;
+}
+
+.pm-mc-r {
+  fill: #f79e1b;
+}
+
+.pm-mc-m {
+  fill: #ff5f00;
+}
+
+.pm-net--mono {
+  color: #fff;
+}
+
+.pm-net--mono .pm-mc-l {
+  fill: currentColor;
+  opacity: 0.96;
+}
+
+.pm-net--mono .pm-mc-r {
+  fill: currentColor;
+  opacity: 0.72;
+}
+
+.pm-net--mono .pm-mc-m {
+  fill: currentColor;
+  opacity: 0.56;
+}
+
+.pm-net--visa {
+  color: #1a1f71;
+}
+
+.pm-net--visa.pm-net--licht {
+  color: #fff;
+}
+
+.pm-net--visa text {
+  fill: currentColor;
+  font-family: "Arial Black", "Helvetica Neue", Arial, var(--d-sans);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.pm-gegevens {
+  position: absolute;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05cqw;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.pm-gegevens--rechts {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.pm-fit {
+  display: block;
+  width: 100%;
+  margin: 0;
+  white-space: nowrap;
+  line-height: 1.08;
+}
+
+.pm-fit > [data-pm-naam],
+.pm-fit > [data-pm-iban],
+.pm-fit > [data-pm-nummer],
+.pm-fit > [data-pm-verval] {
+  display: inline-block;
+  max-width: none;
+  white-space: nowrap;
+  font-size: calc(1em * var(--fit, 1));
+}
+
+.pm-fit > .is-leeg {
+  opacity: 0.58;
+}
+
+.pm-fit--naam {
+  font-size: 4.2cqw;
+  font-weight: 640;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.pm-fit--iban {
+  font-family: var(--d-mono);
+  font-size: 3.35cqw;
+  font-weight: 500;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Achterkant (voor elke bank hetzelfde model, eigen kleuren) ---------- */
+.pm-achter {
+  display: flex;
+  flex-direction: column;
+  padding: 5.4cqw 7cqw 4.9cqw;
+  background: linear-gradient(142deg, var(--back-bg, #101426) 0%, var(--back-bg2, var(--back-bg, #101426)) 100%);
+  color: var(--back-ink, #fff);
+}
+
+.pm-achter > * {
+  position: relative;
+  z-index: 1;
+}
+
+.pm-achter::after {
+  content: "SPECIMEN";
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  z-index: 0;
+  transform: translate(-50%, -50%) rotate(-17deg);
+  color: var(--back-ink, #fff);
+  font-size: 10.5cqw;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.pm-achter__kop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+
+.pm-achter__merk {
+  font-size: 4.3cqw;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.pm-achter__type {
+  font-family: var(--d-mono);
+  font-size: 2.1cqw;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  white-space: nowrap;
+}
+
+.pm-magneet {
+  flex: none;
+  height: 11.8cqw;
+  margin: 4.2cqw -7cqw 0;
+  background: linear-gradient(180deg, #1a1c24 0%, #0b0c11 44%, #171921 100%);
+  box-shadow: inset 0 0.2cqw rgba(255, 255, 255, 0.08), 0 0.2cqw 0.3cqw rgba(0, 0, 0, 0.22);
+}
+
+.pm-achter__rij {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  gap: 2.2cqw;
+  margin-top: 4.2cqw;
+}
+
+.pm-handtekening {
+  flex: 1;
+  min-width: 0;
+  height: 10.8cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 0.85cqw 1.5cqw 0.95cqw;
+  border-radius: 1cqw;
+  background: #fff;
+  color: #1b1d26;
+  box-shadow: inset 0 0 0 0.12cqw rgba(0, 0, 0, 0.08);
+}
+
+.pm-handtekening__label {
+  font-family: var(--d-mono);
+  font-size: 1.6cqw;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  line-height: 1;
+}
+
+.pm-handtekening__naam {
+  font-family: "Segoe Script", "Bradley Hand", "Snell Roundhand", "Comic Sans MS", cursive;
+  font-size: 3.7cqw;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pm-cvc {
+  flex: none;
+  width: 21cqw;
+  height: 10.8cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15cqw;
+  border-radius: 1cqw;
+  background: #fff;
+  color: #1b1d26;
+  box-shadow: inset 0 0 0 0.12cqw rgba(0, 0, 0, 0.08);
+}
+
+.pm-cvc span {
+  font-family: var(--d-mono);
+  font-size: 1.65cqw;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  opacity: 0.6;
+}
+
+.pm-cvc b {
+  font-family: var(--d-mono);
+  font-size: 3.6cqw;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+
+.pm-achter__uitleg {
+  margin: auto 0 0;
+  padding-top: 3cqw;
+  max-width: 76cqw;
+  font-size: 2.25cqw;
+  line-height: 1.38;
+  opacity: 0.76;
+}
+
+.pm-achter__voet {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  margin-top: 2.3cqw;
+  font-family: var(--d-mono);
+  font-size: 1.95cqw;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  opacity: 0.84;
+}
+
+.pm-achter__voet > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pm-achter__net {
+  flex: none;
+  width: 16cqw;
+  line-height: 0;
+}
+
+.pm-achter__net .pm-net {
+  position: static;
+  width: 100%;
+}
+
+.pm-achter[data-licht="ja"] .pm-net--mc {
+  color: #1f2547;
+}
+
+.pm-achter[data-licht="ja"] .pm-net--visa {
+  color: #1a1f71;
+}
+
+.pm-achter--bunq::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 2.4cqw;
+  background: linear-gradient(90deg, #008145 0 8.33%, #2e9c47 0 16.66%, #61b54f 0 25%, #8acc54 0 33.33%, #3db8ad 0 41.66%, #3394d6 0 50%, #2973bd 0 58.33%, #1a59a3 0 66.66%, #ad084d 0 75%, #d91c3d 0 83.33%, #f05e26 0 91.66%, #faa330 0 100%);
+}
+
+.pm-kaart[data-stand="staand"] .pm-achter,
+.pm-achter[data-stand="staand"] {
+  padding: 11.5cqw 8.5cqw 9cqw;
+}
+
+.pm-kaart[data-stand="staand"] .pm-achter__merk,
+.pm-achter[data-stand="staand"] .pm-achter__merk {
+  font-size: 5.2cqw;
+}
+
+.pm-kaart[data-stand="staand"] .pm-achter__type,
+.pm-achter[data-stand="staand"] .pm-achter__type {
+  font-size: 2.35cqw;
+}
+
+.pm-kaart[data-stand="staand"] .pm-magneet,
+.pm-achter[data-stand="staand"] .pm-magneet {
+  height: 16cqw;
+  margin: 8cqw -8.5cqw 0;
+}
+
+.pm-kaart[data-stand="staand"] .pm-achter__rij,
+.pm-achter[data-stand="staand"] .pm-achter__rij {
+  margin-top: 8cqw;
+  gap: 2.6cqw;
+}
+
+.pm-kaart[data-stand="staand"] .pm-handtekening,
+.pm-kaart[data-stand="staand"] .pm-cvc,
+.pm-achter[data-stand="staand"] .pm-handtekening,
+.pm-achter[data-stand="staand"] .pm-cvc {
+  height: 15cqw;
+}
+
+.pm-kaart[data-stand="staand"] .pm-handtekening__naam,
+.pm-achter[data-stand="staand"] .pm-handtekening__naam {
+  font-size: 4.4cqw;
+}
+
+.pm-kaart[data-stand="staand"] .pm-achter__uitleg,
+.pm-achter[data-stand="staand"] .pm-achter__uitleg {
+  font-size: 2.7cqw;
+  line-height: 1.45;
+  padding-top: 6cqw;
+  max-width: 82cqw;
+}
+
+.pm-kaart[data-stand="staand"] .pm-achter__voet,
+.pm-achter[data-stand="staand"] .pm-achter__voet {
+  font-size: 2.15cqw;
+  margin-top: 5cqw;
+}
+
+.pm-kaart[data-stand="staand"] .pm-achter__net,
+.pm-achter[data-stand="staand"] .pm-achter__net {
+  width: 21cqw;
+}
+
+/* --------------------------------------------------------------------------
+   5. De acht passen — voorkant
+   -------------------------------------------------------------------------- */
+
+/* ---------- ABN AMRO · Debit Mastercard (2025) ---------- */
+.pas-abn {
+  background-color: #2b9b93;
+  background-image:
+    radial-gradient(56% 92% at 4% 4%, rgba(214, 246, 240, 0.84) 0%, rgba(154, 220, 211, 0.28) 42%, transparent 70%),
+    radial-gradient(48% 86% at 94% 102%, rgba(3, 54, 50, 0.82) 0%, transparent 68%),
+    linear-gradient(118deg, #96d4ca 0%, #70bfb7 24%, #3ea79f 52%, #167f78 78%, #0a625b 100%);
+  color: #fff;
+}
+
+.pas-abn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 58%, rgba(3, 46, 43, 0.36) 100%);
+}
+
+.pas-abn .pm-kunst {
+  opacity: 0.92;
+}
+
+.pas-abn .pm-logo {
+  left: 7.4cqw;
+  top: 6.5cqw;
+  width: 25.5cqw;
+}
+
+.pas-abn .pm-abn-symbool {
+  position: absolute;
+  right: 12.5cqw;
+  top: 19.4cqw;
+  z-index: 2;
+  width: 18.5cqw;
+  height: auto;
+  opacity: 0.86;
+  pointer-events: none;
+}
+
+.pas-abn .pm-chip {
+  left: 8.6cqw;
+  top: 21.6cqw;
+}
+
+.pas-abn .pm-contactloos {
+  left: 21.6cqw;
+  top: 23.8cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #ecfffb;
+}
+
+.pas-abn .pm-net {
+  right: 7.2cqw;
+  top: 7.1cqw;
+  width: 19.5cqw;
+}
+
+.pas-abn .pm-gegevens {
+  left: 7.4cqw;
+  bottom: 7.2cqw;
+  width: 66cqw;
+}
+
+.pas-abn .pm-fit--naam {
+  font-size: 4.25cqw;
+}
+
+.pas-abn .pm-fit--iban {
+  font-size: 3.3cqw;
+}
+
+.pas-abn .pm-fit > span {
+  text-shadow: 0 0.14cqw 0.28cqw rgba(1, 44, 41, 0.38);
+}
+
+/* ---------- ING · Debit Mastercard / Visa Debit (staand) ---------- */
+.pas-ing {
+  background-color: #ff6800;
+  background-image:
+    radial-gradient(95% 42% at 72% -4%, #ffa742 0%, #ff8320 42%, transparent 74%),
+    linear-gradient(180deg, transparent 56%, rgba(170, 58, 0, 0.24) 100%),
+    linear-gradient(168deg, #ff7d14 0%, #ff6800 52%, #f15a00 100%);
+  color: #fff7ed;
+}
+
+.pas-ing .pm-logo {
+  left: 8.4cqw;
+  top: 7cqw;
+  width: 57cqw;
+}
+
+.pas-ing .pm-contactloos {
+  right: 8cqw;
+  top: 9.4cqw;
+  width: 8.8cqw;
+  height: 8.8cqw;
+  opacity: 0.96;
+}
+
+.pas-ing .pm-chip {
+  left: 27.5cqw;
+  top: 121.5cqw;
+  width: 15.2cqw;
+  height: 11.4cqw;
+  border-radius: 2.1cqw;
+}
+
+.pas-ing .pm-chip path {
+  stroke-width: 1.45;
+}
+
+.pas-ing .pm-net {
+  right: 8.4cqw;
+  bottom: 13.4cqw;
+  top: auto;
+  width: 22cqw;
+}
+
+.pas-ing .pm-net--visa {
+  right: 8.8cqw;
+  bottom: 16.2cqw;
+  width: 18.5cqw;
+}
+
+.pas-ing .pm-gegevens {
+  left: 8.8cqw;
+  top: 74cqw;
+  width: 82cqw;
+  gap: 1.6cqw;
+}
+
+.pas-ing .pm-fit--naam {
+  font-size: 4.7cqw;
+  letter-spacing: 0.045em;
+}
+
+.pas-ing .pm-fit--iban {
+  font-size: 3.45cqw;
+  letter-spacing: 0.04em;
+}
+
+.pas-ing .pm-fit > span {
+  text-shadow: 0 0.16cqw 0.22cqw rgba(160, 58, 0, 0.35), 0 -0.08cqw 0 rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- Rabobank · Debit Mastercard / Visa Debit ---------- */
+.pas-rabo {
+  background-color: #f4f0ed;
+  background-image:
+    radial-gradient(75% 90% at 86% 8%, rgba(255, 255, 255, 0.92) 0%, transparent 62%),
+    linear-gradient(155deg, #fbf9f7 0%, #f3efec 55%, #ebe6e2 100%);
+  color: #293254;
+}
+
+.pas-rabo--particulier {
+  --rl1: #2f7df6;
+  --rl2: #a7c9fc;
+  --rl3: #1a4fbd;
+  --rl4: #d3e4ff;
+}
+
+.pas-rabo--samen {
+  --rl1: #f56a0c;
+  --rl2: #ffb37f;
+  --rl3: #e05600;
+  --rl4: #ffe0c7;
+}
+
+.pas-rabo--zakelijk {
+  --rl1: #1b2b9e;
+  --rl2: #7e8be0;
+  --rl3: #111c74;
+  --rl4: #c9cff5;
+}
+
+.pas-rabo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(115deg, rgba(44, 54, 150, 0.028) 0 1px, transparent 1px 7px);
+}
+
+.pas-rabo .rabo-lijnen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  color: #3856c8;
+  pointer-events: none;
+}
+
+.pas-rabo .pm-logo {
+  right: 20.2cqw;
+  top: 7.1cqw;
+  width: 26.5cqw;
+}
+
+.pas-rabo .rabo-strepen {
+  position: absolute;
+  right: 7.2cqw;
+  top: 7.4cqw;
+  z-index: 4;
+  width: 9.2cqw;
+  display: grid;
+  gap: 0.9cqw;
+}
+
+.pas-rabo .rabo-strepen i {
+  display: block;
+  height: 1.15cqw;
+  margin-left: auto;
+  border-radius: 1cqw;
+  background: var(--rl1);
+}
+
+.pas-rabo .rabo-strepen i:nth-child(1) {
+  width: 100%;
+}
+
+.pas-rabo .rabo-strepen i:nth-child(2) {
+  width: 70%;
+  background: var(--rl2);
+}
+
+.pas-rabo .rabo-strepen i:nth-child(3) {
+  width: 86%;
+  background: var(--rl3);
+}
+
+.pas-rabo .rabo-strepen i:nth-child(4) {
+  width: 56%;
+  background: var(--rl4);
+}
+
+.pas-rabo .pm-chip {
+  left: 9cqw;
+  top: 21.6cqw;
+}
+
+.pas-rabo .pm-contactloos {
+  left: 22.4cqw;
+  top: 23.8cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #2c3696;
+}
+
+.pas-rabo .pm-net {
+  left: 8cqw;
+  right: auto;
+  top: auto;
+  bottom: 8.2cqw;
+  width: 18cqw;
+  color: #1f2547;
+}
+
+.pas-rabo .pm-net--visa {
+  left: 8cqw;
+  bottom: 9.6cqw;
+  width: 16.4cqw;
+  color: #1a1f71;
+}
+
+.pas-rabo .pm-gegevens {
+  right: 8cqw;
+  bottom: 7.8cqw;
+  left: auto;
+  width: 57cqw;
+  gap: 0.9cqw;
+}
+
+.pas-rabo .pm-fit--naam {
+  font-size: 4.15cqw;
+  letter-spacing: 0.05em;
+  color: #283795;
+}
+
+.pas-rabo .pm-fit--iban {
+  font-size: 3.15cqw;
+  letter-spacing: 0.03em;
+  color: #48526c;
+}
+
+/* ---------- bunq · Debit Mastercard (regenboog) ---------- */
+.pas-bunq {
+  background-color: #008145;
+  background-image: linear-gradient(90deg, #008145 0 8.33%, #2e9c47 8.33% 16.66%, #61b54f 16.66% 25%, #8acc54 25% 33.33%, #3db8ad 33.33% 41.66%, #3394d6 41.66% 50%, #2973bd 50% 58.33%, #1a59a3 58.33% 66.66%, #ad084d 66.66% 75%, #d91c3d 75% 83.33%, #f05e26 83.33% 91.66%, #faa330 91.66% 100%);
+  color: #fff;
+}
+
+.pas-bunq::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, transparent 24%, transparent 52%, rgba(0, 0, 0, 0.46) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, transparent 22%, transparent 78%, rgba(0, 0, 0, 0.1) 100%);
+}
+
+.pas-bunq .pm-woordmerk {
+  left: 7cqw;
+  top: 5.6cqw;
+  font-size: 10.6cqw;
+  letter-spacing: -0.055em;
+  text-shadow: 0 0.35cqw 0.9cqw rgba(0, 0, 0, 0.3);
+}
+
+.pas-bunq .pm-contactloos {
+  right: 7.5cqw;
+  top: 7.6cqw;
+  width: 6.4cqw;
+  height: 6.4cqw;
+}
+
+.pas-bunq .pm-chip {
+  left: 7.2cqw;
+  top: 24.5cqw;
+}
+
+.pas-bunq .pm-net {
+  right: 7cqw;
+  bottom: 7.4cqw;
+  top: auto;
+  width: 20cqw;
+}
+
+.pas-bunq .pm-gegevens {
+  left: 7cqw;
+  bottom: 7.4cqw;
+  width: 64cqw;
+}
+
+.pas-bunq .pm-fit--naam {
+  font-size: 4.5cqw;
+}
+
+.pas-bunq .pm-fit--iban {
+  font-size: 3.35cqw;
+}
+
+.pas-bunq .pm-fit > span {
+  text-shadow: 0 0.18cqw 0.5cqw rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Knab · Debit Mastercard (staand) ---------- */
+.pas-knab {
+  background-color: #454d93;
+  background-image: linear-gradient(158deg, #5863af 0%, #474f96 46%, #393f80 100%);
+  color: #fff;
+}
+
+.pas-knab .pm-logo {
+  left: 9cqw;
+  top: 10.6cqw;
+  width: 25cqw;
+}
+
+.pas-knab .pm-contactloos {
+  right: 9cqw;
+  top: 12.6cqw;
+  width: 7.4cqw;
+  height: 7.4cqw;
+}
+
+.pas-knab .knab-paneel {
+  position: absolute;
+  inset: 35.5cqw 8.5cqw 22.5cqw;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 3.4cqw;
+  background: #f7fbfb;
+  box-shadow: inset 0 0 0 0.2cqw rgba(255, 255, 255, 0.55);
+}
+
+.pas-knab .knab-kunst {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pas-knab .knab-accent {
+  position: absolute;
+  left: 8.5cqw;
+  right: 8.5cqw;
+  top: 35.5cqw;
+  z-index: 3;
+  height: 1.05cqw;
+  border-radius: 1cqw 1cqw 0 0;
+  background: linear-gradient(90deg, #f7d60e 0%, #e97eac 48%, #59bec8 100%);
+}
+
+.pas-knab .pm-chip {
+  left: 13.4cqw;
+  top: 48.5cqw;
+  width: 14.5cqw;
+  height: 10.8cqw;
+  border-radius: 2cqw;
+}
+
+.pas-knab .pm-chip path {
+  stroke-width: 1.45;
+}
+
+.pas-knab .pm-gegevens {
+  left: 14.5cqw;
+  bottom: 31.5cqw;
+  width: 70cqw;
+  gap: 1.15cqw;
+}
+
+.pas-knab .pm-fit--naam {
+  font-size: 4.55cqw;
+  color: #37417f;
+}
+
+.pas-knab .pm-fit--iban {
+  font-size: 3.4cqw;
+  color: #333e6b;
+}
+
+.pas-knab .pm-net {
+  right: 9cqw;
+  bottom: 6.9cqw;
+  top: auto;
+  width: 20cqw;
+  color: #fff;
+}
+
+.pas-knab .knab-voet {
+  position: absolute;
+  left: 9cqw;
+  bottom: 8.6cqw;
+  z-index: 4;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-family: var(--d-mono);
+  font-size: 2.1cqw;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* ---------- Revolut · Standard Debit Mastercard ---------- */
+.pas-revolut {
+  background-color: #3a3d8a;
+  background-image:
+    linear-gradient(118deg, rgba(255, 255, 255, 0.15) 0 8%, transparent 8% 20%, rgba(255, 255, 255, 0.07) 20% 31%, transparent 31% 100%),
+    linear-gradient(180deg, transparent 60%, rgba(18, 14, 48, 0.32) 100%),
+    linear-gradient(118deg, #e1406f 0%, #c33176 17%, #8a347f 38%, #55408f 62%, #383f87 84%, #2d3478 100%);
+  color: #fff;
+}
+
+.pas-revolut .pm-woordmerk {
+  left: 7.5cqw;
+  top: 6.4cqw;
+  font-size: 8.4cqw;
+  letter-spacing: -0.038em;
+  text-shadow: 0 0.3cqw 0.8cqw rgba(20, 14, 60, 0.22);
+}
+
+.pas-revolut .pm-contactloos {
+  right: 8cqw;
+  top: 9.6cqw;
+  width: 6.2cqw;
+  height: 6.2cqw;
+}
+
+.pas-revolut .pm-chip {
+  left: 7.6cqw;
+  top: 22.8cqw;
+}
+
+.pas-revolut .pm-net {
+  right: 7.2cqw;
+  bottom: 7.4cqw;
+  top: auto;
+  width: 19.5cqw;
+}
+
+.pas-revolut .pm-gegevens {
+  left: 7.5cqw;
+  bottom: 7.6cqw;
+  width: 63cqw;
+}
+
+.pas-revolut .pm-fit--naam {
+  font-size: 4.4cqw;
+}
+
+.pas-revolut .pm-fit--iban {
+  font-size: 3.35cqw;
+}
+
+.pas-revolut .pm-fit > span {
+  text-shadow: 0 0.15cqw 0.35cqw rgba(16, 10, 50, 0.4);
+}
+
+/* ---------- ASN Bank · Visa Debit (crème of geel) ---------- */
+.pas-asn {
+  background-color: #f5f0df;
+  background-image:
+    radial-gradient(60% 80% at 86% 28%, rgba(255, 255, 255, 0.62) 0%, transparent 62%),
+    linear-gradient(155deg, #fbf8ef 0%, #f6f1e1 55%, #efe8d2 100%);
+  color: #4b4743;
+}
+
+.pas-asn--geel {
+  background-color: #f6d98c;
+  background-image:
+    radial-gradient(60% 80% at 86% 28%, rgba(255, 255, 255, 0.46) 0%, transparent 62%),
+    linear-gradient(155deg, #fbe9ae 0%, #f7da8f 55%, #f0c974 100%);
+}
+
+.pas-asn::before {
+  content: "";
+  position: absolute;
+  right: 6.4cqw;
+  top: 8cqw;
+  z-index: 1;
+  width: 44cqw;
+  height: 44cqw;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(240, 83, 61, 0.13) 0%, rgba(240, 83, 61, 0) 68%);
+}
+
+.pas-asn .pm-logo {
+  left: 7.6cqw;
+  top: 6.4cqw;
+  width: 29.5cqw;
+}
+
+.pas-asn .pm-contactloos {
+  right: 8cqw;
+  top: 8.2cqw;
+  width: 5.6cqw;
+  height: 5.6cqw;
+  color: #f0533d;
+}
+
+.pas-asn .asn-eekhoorn {
+  position: absolute;
+  right: 8.8cqw;
+  top: 11.4cqw;
+  z-index: 2;
+  width: auto;
+  height: 37cqw;
+  max-width: none;
+  opacity: 0.97;
+  pointer-events: none;
+}
+
+.pas-asn .pm-chip {
+  left: 8.6cqw;
+  top: 23cqw;
+}
+
+.pas-asn .pm-net {
+  right: 7.2cqw;
+  bottom: 7.4cqw;
+  top: auto;
+  width: 16.2cqw;
+  color: #1a1f71;
+}
+
+.pas-asn .pm-gegevens {
+  left: 8cqw;
+  bottom: 7.4cqw;
+  width: 58cqw;
+}
+
+.pas-asn .pm-fit--naam {
+  font-size: 4.25cqw;
+  color: #4a4541;
+}
+
+.pas-asn .pm-fit--iban {
+  font-size: 3.3cqw;
+  color: #575756;
+}
+
+/* ---------- Triodos Bank · Visa Debit (vlindervleugel) ---------- */
+.pas-triodos {
+  background-color: #06301c;
+  background-image: radial-gradient(120% 130% at 8% 8%, #0f5129 0%, #08351f 50%, #052515 100%);
+  color: #fff;
+}
+
+.pas-triodos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 50%, rgba(2, 22, 12, 0.68) 100%),
+    linear-gradient(90deg, rgba(2, 22, 12, 0.3) 0%, transparent 42%);
+}
+
+.pas-triodos .pm-kunst {
+  z-index: 1;
+}
+
+.pas-triodos .pm-logo {
+  left: 8cqw;
+  top: 7.2cqw;
+  width: 26.5cqw;
+}
+
+.pas-triodos .pm-contactloos {
+  right: 8cqw;
+  top: 9cqw;
+  width: 5.6cqw;
+  height: 5.6cqw;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.pas-triodos .pm-chip {
+  left: 8.2cqw;
+  top: 23cqw;
+}
+
+.pas-triodos .pm-net {
+  right: 7.4cqw;
+  bottom: 7.4cqw;
+  top: auto;
+  width: 16.2cqw;
+}
+
+.pas-triodos .pm-gegevens {
+  left: 8cqw;
+  bottom: 7.4cqw;
+  width: 62cqw;
+}
+
+.pas-triodos .pm-fit--naam {
+  font-size: 4.25cqw;
+}
+
+.pas-triodos .pm-fit--iban {
+  font-size: 3.3cqw;
+}
+
+.pas-triodos .pm-fit > span {
+  text-shadow: 0 0.15cqw 0.35cqw rgba(0, 20, 10, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   6. Collectie: alle acht op een rij
+   -------------------------------------------------------------------------- */
+.pm-collectie {
+  padding-bottom: clamp(2.4rem, 6vw, 4rem);
+}
+
+.pm-sectiekop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-bottom: 1.05rem;
+}
+
+.pm-sectiekop h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  font-weight: 650;
+}
+
+.pm-sectiekop p {
+  max-width: 56ch;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--d-inkt-zacht);
+  text-wrap: pretty;
+}
+
+.pm-rail {
+  --ms-l: 0.7926;
+  --ms-p: 0.3154;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  overflow-x: auto;
+  margin-inline: calc(var(--d-goot) * -1);
+  padding: 0.45rem var(--d-goot) 1.1rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pm-mini {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--d-inkt);
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+/* De miniatuur rendert op 300 px ontwerpbreedte en wordt daarna geschaald.
+   Zo blijven letters en verhoudingen kloppen, ook onder WebViews die een
+   minimale lettergrootte afdwingen. */
+.pm-mini__kaart {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--pm-radius);
+  background: #101426;
+  box-shadow: 0 12px 26px -16px rgba(8, 12, 32, 0.5), 0 2px 4px rgba(8, 12, 32, 0.12);
+  transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.22s ease;
+}
+
+.pm-mini__kaart[data-stand="liggend"] {
+  --ms: var(--ms-l, 0.7926);
+  width: calc(300px * var(--ms));
+  height: calc(189.25px * var(--ms));
+  --pm-radius: 4.2% / 6.66%;
+}
+
+.pm-mini__kaart[data-stand="staand"] {
+  --ms: var(--ms-p, 0.3154);
+  width: calc(300px * var(--ms));
+  height: calc(475.56px * var(--ms));
+  --pm-radius: 5.6% / 3.53%;
+}
+
+.pm-mini__vlak {
+  position: relative;
+  display: block;
+  width: 300px;
+  height: 189.25px;
+  container-type: inline-size;
+  transform: scale(var(--ms, 0.7926));
+  transform-origin: top left;
+}
+
+.pm-mini__vlak[data-stand="staand"] {
+  height: 475.56px;
+}
+
+.pm-mini__vlak .pm-voor {
+  transform: none;
+}
+
+.pm-mini__vlak .pm-gegevens {
+  overflow: hidden;
+}
+
+.pm-mini__kaart .knab-voet {
+  display: none;
+}
+
+.pm-mini:hover .pm-mini__kaart,
+.pm-mini:focus-visible .pm-mini__kaart {
+  transform: translateY(-4px) rotate(-1.2deg);
+  box-shadow: 0 18px 30px -16px rgba(8, 12, 32, 0.55), 0 3px 6px rgba(8, 12, 32, 0.14);
+}
+
+.pm-mini[aria-pressed="true"] .pm-mini__kaart {
+  outline: 2px solid var(--d-merk);
+  outline-offset: 4px;
+}
+
+.pm-mini__naam {
+  font-size: 0.86rem;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.pm-mini__type {
+  margin-top: -0.35rem;
+  color: var(--d-inkt-zacht);
+}
+
+/* --------------------------------------------------------------------------
+   7. Onder de studio: gebruik, bronnen, disclaimer
+   -------------------------------------------------------------------------- */
+.pm-onder {
+  display: grid;
+  gap: 1.4rem;
+  padding-bottom: clamp(2.6rem, 6vw, 4rem);
+}
+
+.pm-onder__blok {
+  display: grid;
+  gap: 0.65rem;
+  align-content: start;
+  padding-top: 1rem;
+  border-top: 1px solid var(--d-lijn);
+}
+
+.pm-onder__blok h2 {
+  color: var(--d-merk);
+}
+
+.pm-onder__blok p,
+.pm-onder__blok li {
+  font-size: 0.85rem;
+  line-height: 1.58;
+  color: var(--d-inkt-zacht);
+  text-wrap: pretty;
+}
+
+.pm-onder__blok ul {
+  display: grid;
+  gap: 0.3rem;
+  padding-left: 1.05rem;
+  list-style: disc;
+}
+
+.pm-onder__blok code {
+  font-family: var(--d-mono);
+  font-size: 0.82em;
+  padding: 0.08em 0.35em;
+  border-radius: 4px;
+  background: var(--d-oppervlak-2);
+  color: var(--d-inkt);
+}
+
+.pm-onder details {
+  border: 1px solid var(--d-lijn);
+  border-radius: 12px;
+  background: var(--d-oppervlak);
+  padding: 0.55rem 0.8rem;
+}
+
+.pm-onder summary {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 0.84rem;
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.pm-onder pre {
+  margin: 0.2rem 0 0.45rem;
+  padding: 0.7rem 0.8rem;
+  overflow-x: auto;
+  border: 1px solid var(--d-lijn);
+  border-radius: 8px;
+  background: var(--d-pagina);
+  color: var(--d-inkt);
+  font-family: var(--d-mono);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.pm-bronnen {
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+
+.pm-bronnen li {
+  padding-left: 0.85rem;
+  position: relative;
+}
+
+.pm-bronnen li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--d-lijn-sterk);
+}
+
+.pm-bronnen a {
+  color: var(--d-merk);
+  font-weight: 560;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+.pm-disclaimer {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--aandacht-rand);
+  border-radius: 10px;
+  background: var(--aandacht-vlak);
+  color: var(--aandacht-tekst) !important;
+  font-size: 0.8rem !important;
+  line-height: 1.5 !important;
+}
+
+.pm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7b. Three.js-weergave (WebGL-canvas over de CSS-kaart)
+   -------------------------------------------------------------------------- */
+.pm-webgl {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pm-stage.is-three .pm-webgl {
+  display: block;
+}
+
+.pm-stage.is-three .pm-scene {
+  perspective: none;
+}
+
+.pm-stage.is-three .pm-kaart {
+  visibility: hidden;
+}
+
+.pm-stage.is-three .pm-schaduw {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   8. Responsief, thema's en toegankelijkheid
+   -------------------------------------------------------------------------- */
+@media (min-width: 880px) {
+  .pm-onder {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .pm-stage {
+    margin-inline: calc(var(--d-goot) * -1);
+    min-height: 410px;
+    padding: 1rem var(--d-goot) 1.05rem;
+    border-radius: 0;
+    box-shadow: var(--d-schaduw-2);
+  }
+
+  .pm-stage__watermerk {
+    left: var(--d-goot);
+    font-size: 3.1rem;
+  }
+
+  .pm-scene {
+    padding-inline: 0;
+    padding-block: 0.9rem 0.6rem;
+  }
+
+  .pm-kaart[data-stand="liggend"] {
+    width: min(100%, 430px);
+  }
+
+  .pm-kaart[data-stand="staand"] {
+    width: min(72%, 270px);
+  }
+
+  .pm-stage-acties .pm-actie {
+    flex: 1 1 calc(50% - 0.45rem);
+  }
+
+  .pm-rail {
+    --ms-l: 0.6975;
+    --ms-p: 0.2776;
+  }
+}
+
+@media (max-width: 420px) {
+  .pm-kop__feiten {
+    gap: 0.5rem;
+  }
+
+  .pm-kop__feit span {
+    font-size: 0.7rem;
+  }
+
+  .pm-bank {
+    gap: 0.45rem;
+    padding-inline: 0.45rem;
+  }
+
+  .pm-bank__vlag {
+    width: 20px;
+    height: 14px;
+  }
+
+  .pm-bank__naam {
+    font-size: 0.82rem;
+  }
+
+  .pm-blok {
+    padding: 1rem 0.9rem 1.05rem;
+  }
+}
+
+/* Zes navigatie-items: houd de bovenbalk rustig op tussenliggende breedtes. */
+@media (min-width: 860px) and (max-width: 1120px) {
+  .d-balk .d-ijzer__label {
+    display: none;
+  }
+
+  .d-balk .d-nav {
+    gap: 0;
+  }
+
+  .d-balk .d-nav a {
+    padding-inline: 0.52rem;
+  }
+}
+
+/* Hoog contrast: het podium wordt strak zwart-wit. */
+:root[data-theme="contrast"] .pm-stage {
+  background: #000;
+  border: 2px solid #fff;
+}
+
+:root[data-theme="contrast"] .pm-stage::before {
+  display: none;
+}
+
+:root[data-theme="contrast"] .pm-bank[aria-pressed="true"],
+:root[data-theme="contrast"] .pm-keuze[aria-pressed="true"] {
+  border-width: 2px;
+  box-shadow: none;
+}
+
+:root[data-theme="contrast"] .pm-bank__vlag {
+  box-shadow: inset 0 0 0 1px #fff;
+}
+
+:root[data-theme="contrast"] .pm-disclaimer {
+  border-width: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-kaart,
+  .pm-kaart.is-animeer,
+  .pm-stage,
+  .pm-bank,
+  .pm-pijl,
+  .pm-mini__kaart {
+    transition: none;
+  }
+}
+
+:root.animaties-uit .pm-kaart {
+  transition-duration: 0.2s;
+}
+
+:root.animaties-uit .pm-mini:hover .pm-mini__kaart {
+  transform: none;
+}
+
+/* ==========================================================================
+   9. Uitbreiding: alle passen liggend, pasnummers en creditcards
+   ========================================================================== */
+
+/* ---------- 9.1 Gegevens op de pas: naam, IBAN, pasnummer, vervaldatum ---------- */
+.pm-gegevens {
+  gap: 0.8cqw;
+}
+
+.pm-fit--naam {
+  font-size: 4.15cqw;
+}
+
+.pm-fit--iban {
+  font-size: 3.18cqw;
+}
+
+.pm-fit--nummer {
+  font-family: var(--d-mono);
+  font-size: 3.08cqw;
+  font-weight: 500;
+  letter-spacing: 0.075em;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+
+.pm-fit--verval {
+  font-family: var(--d-mono);
+  font-size: 3.1cqw;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pm-verval {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1cqw;
+  max-width: 100%;
+  line-height: 1.08;
+  color: inherit;
+}
+
+.pm-verval__label {
+  flex: none;
+  font-family: var(--d-mono);
+  font-size: 2.15cqw;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  line-height: 1.08;
+  opacity: 0.78;
+  white-space: nowrap;
+}
+
+.pm-verval .pm-fit {
+  flex: none;
+  width: 19cqw;
+}
+
+.pm-gegevens--credit {
+  gap: 1cqw;
+}
+
+/* ---------- 9.2 Schakelaar betaalpas / creditcard ---------- */
+.pm-soort {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  padding: 0.28rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--d-lijn);
+  border-radius: 12px;
+  background: var(--d-oppervlak-2);
+}
+
+.pm-soort__knop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--d-inkt-zacht);
+  font-size: 0.84rem;
+  font-weight: 620;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pm-soort__knop:hover {
+  color: var(--d-inkt);
+}
+
+.pm-soort__knop[aria-pressed="true"] {
+  background: var(--d-oppervlak);
+  color: var(--d-inkt);
+  box-shadow: var(--d-schaduw-1), inset 0 0 0 1px var(--d-lijn);
+}
+
+.pm-soort__knop svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+
+.pm-bank:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.pm-bank:disabled:hover {
+  border-color: transparent;
+  background: var(--d-oppervlak-2);
+}
+
+.pm-bank:disabled:active {
+  transform: none;
+}
+
+.pm-bank[aria-pressed="true"]:disabled::after {
+  display: none;
+}
+
+.pm-credit-note {
+  margin: 0.65rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--d-inkt-zacht);
+}
+
+.pm-veld[hidden] {
+  display: none;
+}
+
+/* ---------- 9.3 ING betaalpas: nu liggend ---------- */
+.pas-ing .pm-logo {
+  left: 7.6cqw;
+  top: 6.4cqw;
+  width: 29cqw;
+}
+
+.pas-ing .pm-contactloos {
+  right: 8cqw;
+  top: 8.2cqw;
+  width: 5.6cqw;
+  height: 5.6cqw;
+}
+
+.pas-ing .pm-chip {
+  left: 8.6cqw;
+  top: 21.6cqw;
+  width: 10.8cqw;
+  height: 8cqw;
+  border-radius: 1.35cqw;
+}
+
+.pas-ing .pm-chip path {
+  stroke-width: 1.6;
+}
+
+.pas-ing .pm-net {
+  right: 7.4cqw;
+  top: auto;
+  bottom: 7.3cqw;
+  width: 19.5cqw;
+}
+
+.pas-ing .pm-net--visa {
+  right: 7.8cqw;
+  bottom: 8.7cqw;
+  width: 17cqw;
+}
+
+.pas-ing .pm-gegevens {
+  left: 8cqw;
+  top: auto;
+  bottom: 7.2cqw;
+  width: 64cqw;
+  gap: 0.72cqw;
+}
+
+.pas-ing .pm-fit--naam {
+  font-size: 4.2cqw;
+  letter-spacing: 0.045em;
+}
+
+.pas-ing .pm-fit--iban {
+  font-size: 3.2cqw;
+  letter-spacing: 0.04em;
+}
+
+.pas-ing .pm-fit--nummer {
+  font-size: 3.05cqw;
+  letter-spacing: 0.07em;
+}
+
+/* ---------- 9.4 Knab betaalpas: nu liggend ---------- */
+.pas-knab .pm-logo {
+  left: 7.6cqw;
+  top: 4.3cqw;
+  width: 22cqw;
+}
+
+.pas-knab .pm-contactloos {
+  right: 8cqw;
+  top: 4.7cqw;
+  width: 5.2cqw;
+  height: 5.2cqw;
+}
+
+.pas-knab .knab-paneel {
+  inset: 14cqw 6.5cqw 12.5cqw;
+  border-radius: 2.8cqw;
+}
+
+.pas-knab .knab-accent {
+  left: 6.5cqw;
+  right: 6.5cqw;
+  top: 14cqw;
+  height: 0.85cqw;
+  border-radius: 1cqw;
+}
+
+.pas-knab .pm-chip {
+  left: 10.8cqw;
+  top: 19.6cqw;
+  width: 10.5cqw;
+  height: 7.8cqw;
+  border-radius: 1.35cqw;
+}
+
+.pas-knab .pm-chip path {
+  stroke-width: 1.6;
+}
+
+.pas-knab .pm-gegevens {
+  left: 10.8cqw;
+  bottom: 16.2cqw;
+  width: 48.5cqw;
+  gap: 0.62cqw;
+}
+
+.pas-knab .pm-fit--naam {
+  font-size: 4.05cqw;
+  color: #37417f;
+}
+
+.pas-knab .pm-fit--iban {
+  font-size: 3.12cqw;
+  color: #333e6b;
+}
+
+.pas-knab .pm-fit--nummer {
+  font-size: 3.02cqw;
+  color: #333e6b;
+}
+
+.pas-knab .pm-net {
+  right: 7.4cqw;
+  bottom: 3.5cqw;
+  width: 17.5cqw;
+  color: #fff;
+}
+
+.pas-knab .knab-voet {
+  left: 7.6cqw;
+  bottom: 4.9cqw;
+  font-size: 2.05cqw;
+}
+
+/* ---------- 9.5 Creditcards, allemaal liggend ---------- */
+
+/* ABN AMRO Credit Card (zilver) / Gold Card (goud) */
+.pas-abn-credit {
+  color: #1c2830;
+  background-color: #b7b8b8;
+  background-image:
+    repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.24) 0 1.1%, rgba(255, 255, 255, 0) 1.1% 5.8%, rgba(0, 0, 0, 0.05) 5.8% 7.8%),
+    linear-gradient(118deg, #dedfdf 0%, #b7b8b8 26%, #ebebeb 41%, #a9aaaa 60%, #d0d1d1 78%, #969797 100%);
+}
+
+.pas-abn-credit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, transparent 32%, rgba(0, 0, 0, 0.16) 100%);
+}
+
+.pas-abn-credit::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 2.4cqw;
+  background: linear-gradient(180deg, #1aa89c 0%, #007d73 55%, #005a54 100%);
+  box-shadow: -0.3cqw 0 1.2cqw rgba(0, 0, 0, 0.18);
+}
+
+.pas-abn-credit--goud {
+  color: #2b2414;
+  background-color: #deb54c;
+  background-image:
+    repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.24) 0 1.1%, rgba(255, 255, 255, 0) 1.1% 5.8%, rgba(90, 55, 0, 0.07) 5.8% 7.8%),
+    linear-gradient(118deg, #fae9b6 0%, #e1bb59 26%, #f8e29f 41%, #c39736 60%, #e8c668 78%, #b08024 100%);
+}
+
+.pas-abn-credit .pm-logo {
+  left: 7.4cqw;
+  top: 6.5cqw;
+  width: 25.5cqw;
+}
+
+.pas-abn-credit .pm-chip {
+  left: 8.6cqw;
+  top: 21.6cqw;
+  width: 10.8cqw;
+  height: 8cqw;
+  border-radius: 1.35cqw;
+}
+
+.pas-abn-credit .pm-contactloos {
+  left: 21.6cqw;
+  top: 23.8cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #22323a;
+}
+
+.pas-abn-credit--goud .pm-contactloos {
+  color: #4a3510;
+}
+
+.pas-abn-credit .pm-net {
+  right: 6.6cqw;
+  top: auto;
+  bottom: 7.2cqw;
+  width: 19.5cqw;
+  color: #141c22;
+}
+
+.pas-abn-credit--goud .pm-net {
+  color: #2b2414;
+}
+
+.pas-abn-credit .pm-gegevens {
+  left: 7.4cqw;
+  bottom: 7.2cqw;
+  width: 63cqw;
+  color: #1c2830;
+}
+
+.pas-abn-credit--goud .pm-gegevens {
+  color: #2b2414;
+}
+
+.pas-abn-credit .pm-fit > span {
+  text-shadow: 0 0.1cqw 0.12cqw rgba(255, 255, 255, 0.38);
+}
+
+/* ING Creditcard More (zilver, Mastercard) */
+.pas-ing-credit {
+  color: #20262b;
+  background-color: #c2c2c2;
+  background-image:
+    repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.3) 0 1.2%, rgba(255, 255, 255, 0) 1.2% 6%, rgba(0, 0, 0, 0.045) 6% 8.4%),
+    linear-gradient(118deg, #e6e6e6 0%, #c4c4c4 24%, #dddddd 42%, #adadad 62%, #cfcfcf 80%, #a3a3a3 100%);
+}
+
+.pas-ing-credit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, transparent 30%, rgba(0, 0, 0, 0.14) 100%);
+}
+
+.pas-ing-credit::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 3cqw;
+  background: linear-gradient(180deg, #ff8f26 0%, #ff6800 58%, #e55500 100%);
+  box-shadow: -0.3cqw 0 1.2cqw rgba(0, 0, 0, 0.16);
+}
+
+.pas-ing-credit .pm-logo {
+  left: 7.5cqw;
+  top: 6.4cqw;
+  width: 27cqw;
+}
+
+.pas-ing-credit .pm-chip {
+  left: 8.5cqw;
+  top: 21.5cqw;
+  width: 10.8cqw;
+  height: 8cqw;
+  border-radius: 1.35cqw;
+}
+
+.pas-ing-credit .pm-contactloos {
+  left: 21.6cqw;
+  top: 23.6cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #3a3f43;
+}
+
+.pas-ing-credit .pm-net {
+  right: 7.4cqw;
+  top: 7.2cqw;
+  width: 19cqw;
+  color: #1a1c20;
+}
+
+.pas-ing-credit .pm-net--visa {
+  color: #1a1f71;
+}
+
+.pas-ing-credit .pm-gegevens {
+  left: 8cqw;
+  bottom: 7.2cqw;
+  width: 63cqw;
+  color: #20262b;
+}
+
+.pas-ing-credit .pm-fit > span {
+  text-shadow: 0 0.1cqw 0.14cqw rgba(255, 255, 255, 0.34);
+}
+
+/* Rabobank Rabo GoldCard (goud met ruitpatroon) */
+.pas-rabo-credit {
+  color: #262a55;
+  background-color: #f0cb0c;
+  background-image:
+    radial-gradient(60% 80% at 88% 6%, rgba(255, 252, 222, 0.68) 0%, transparent 60%),
+    linear-gradient(152deg, #f8d81c 0%, #f0cb0c 50%, #dfb500 100%);
+}
+
+.pas-rabo-credit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.1) 0 1px, transparent 1px 7px);
+}
+
+.pas-rabo-credit .rabo-lijnen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  color: #fff4ae;
+  opacity: 0.98;
+  pointer-events: none;
+}
+
+.pas-rabo-credit .pm-logo {
+  left: 7.6cqw;
+  right: auto;
+  top: 7.1cqw;
+  width: 26.5cqw;
+}
+
+.pas-rabo-credit .pm-chip {
+  left: 8.6cqw;
+  top: 21.6cqw;
+  width: 10.8cqw;
+  height: 8cqw;
+  border-radius: 1.35cqw;
+}
+
+.pas-rabo-credit .pm-contactloos {
+  left: 21.8cqw;
+  top: 23.8cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #262a55;
+}
+
+.pas-rabo-credit .pm-net {
+  left: auto;
+  right: 7.2cqw;
+  top: auto;
+  bottom: 7.2cqw;
+  width: 19cqw;
+  color: #1c2050;
+}
+
+.pas-rabo-credit .pm-net--visa {
+  right: 7.6cqw;
+  bottom: 8.5cqw;
+  width: 17cqw;
+  color: #1a1f71;
+}
+
+.pas-rabo-credit .pm-gegevens {
+  left: 7.8cqw;
+  right: auto;
+  bottom: 7.2cqw;
+  width: 61cqw;
+  align-items: flex-start;
+  text-align: left;
+  color: #283795;
+}
+
+.pas-rabo-credit .pm-fit--naam {
+  color: #283795;
+}
+
+/* bunq Metal Credit Card (zwart roestvrij staal) */
+.pas-bunq-credit {
+  color: #eeeef3;
+  background-color: #111215;
+  background-image:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 4px),
+    linear-gradient(118deg, #2c2d32 0%, #101114 24%, #24252b 42%, #08090b 62%, #1e1f24 82%, #0a0b0d 100%);
+}
+
+.pas-bunq-credit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.16) 0%, transparent 26%, transparent 62%, rgba(0, 0, 0, 0.36) 100%),
+    linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.36) 100%);
+}
+
+.pas-bunq-credit .pm-woordmerk {
+  left: 7cqw;
+  top: 5.8cqw;
+  font-size: 9.8cqw;
+  letter-spacing: -0.055em;
+  color: #f4f4f7;
+  text-shadow: 0 0.2cqw 0.5cqw rgba(0, 0, 0, 0.55);
+}
+
+.pas-bunq-credit .pm-contactloos {
+  right: 7.5cqw;
+  top: 7.6cqw;
+  width: 6.2cqw;
+  height: 6.2cqw;
+  color: #d8d8df;
+}
+
+.pas-bunq-credit .pm-chip {
+  left: 7.2cqw;
+  top: 24.5cqw;
+  width: 10.8cqw;
+  height: 8cqw;
+  border-radius: 1.35cqw;
+}
+
+.pas-bunq-credit .pm-net {
+  right: 7cqw;
+  top: auto;
+  bottom: 7.4cqw;
+  width: 20cqw;
+}
+
+.pas-bunq-credit .pm-gegevens {
+  left: 7cqw;
+  bottom: 7.4cqw;
+  width: 63cqw;
+  color: #eeeef3;
+}
+
+.pas-bunq-credit .pm-fit > span,
+.pas-bunq-credit .pm-verval__label {
+  text-shadow: 0 0.15cqw 0.4cqw rgba(0, 0, 0, 0.65);
+}
+
+/* Knab Creditcard (turquoise, Mastercard) */
+.pas-knab-credit {
+  color: #fff;
+  background-color: #18a8a8;
+  background-image:
+    radial-gradient(72% 95% at 96% 0%, rgba(8, 56, 88, 0.94) 0%, rgba(8, 56, 88, 0.45) 34%, transparent 62%),
+    linear-gradient(150deg, #25bbbb 0%, #18a8a8 52%, #0f8d92 100%);
+}
+
+.pas-knab-credit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 52%, rgba(4, 46, 60, 0.42) 100%);
+}
+
+.pas-knab-credit .pm-kunst {
+  z-index: 0;
+}
+
+.pas-knab-credit .pm-logo {
+  left: 7.6cqw;
+  top: 6.4cqw;
+  width: 24cqw;
+}
+
+.pas-knab-credit .pm-contactloos {
+  right: 8cqw;
+  top: 8.1cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #fff;
+}
+
+.pas-knab-credit .pm-chip {
+  left: 8.5cqw;
+  top: 21.6cqw;
+  width: 10.8cqw;
+  height: 8cqw;
+  border-radius: 1.35cqw;
+}
+
+.pas-knab-credit .pm-net {
+  right: 7.3cqw;
+  top: auto;
+  bottom: 7.2cqw;
+  width: 19.5cqw;
+  color: #fff;
+}
+
+.pas-knab-credit .pm-gegevens {
+  left: 7.6cqw;
+  bottom: 7.2cqw;
+  width: 62cqw;
+  color: #fff;
+}
+
+.pas-knab-credit .pm-fit > span,
+.pas-knab-credit .pm-verval__label {
+  text-shadow: 0 0.15cqw 0.35cqw rgba(0, 40, 52, 0.55);
+}
+
+.pas-knab-credit .pm-verval__label {
+  opacity: 0.88;
+}
+
+/* Revolut Ultra (platinum-plated, zilver) */
+.pas-revolut-credit {
+  color: #15171c;
+  background-color: #b9b9b9;
+  background-image:
+    linear-gradient(118deg, rgba(255, 255, 255, 0.36) 0 9%, transparent 9% 18%, rgba(255, 255, 255, 0.15) 18% 28%, transparent 28% 100%),
+    linear-gradient(118deg, #f1f1f1 0%, #cacaca 20%, #9c9c9c 38%, #d6d6d6 52%, #808080 72%, #b9b9b9 86%, #5c5c5c 100%);
+}
+
+.pas-revolut-credit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 52%, rgba(24, 24, 28, 0.24) 100%);
+}
+
+.pas-revolut-credit .pm-woordmerk {
+  left: 7.5cqw;
+  top: 6.4cqw;
+  font-size: 8.2cqw;
+  letter-spacing: -0.038em;
+  color: #15171c;
+  text-shadow: 0 0.1cqw 0.14cqw rgba(255, 255, 255, 0.36);
+}
+
+.pas-revolut-credit .pm-ultra {
+  position: absolute;
+  right: 7.5cqw;
+  top: 7.8cqw;
+  z-index: 4;
+  color: #17191e;
+  font-family: var(--d-mono);
+  font-size: 2.7cqw;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.pas-revolut-credit .pm-chip {
+  left: 8.2cqw;
+  top: 21.6cqw;
+  width: 10.8cqw;
+  height: 8cqw;
+  border-radius: 1.35cqw;
+}
+
+.pas-revolut-credit .pm-contactloos {
+  left: 21.4cqw;
+  top: 23.7cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #1b1d22;
+}
+
+.pas-revolut-credit .pm-net {
+  right: 7cqw;
+  top: auto;
+  bottom: 7.2cqw;
+  width: 19.5cqw;
+  color: #fff;
+}
+
+.pas-revolut-credit .pm-gegevens {
+  left: 7.6cqw;
+  bottom: 7.2cqw;
+  width: 62cqw;
+  color: #15171c;
+}
+
+.pas-revolut-credit .pm-fit > span,
+.pas-revolut-credit .pm-verval__label {
+  text-shadow: 0 0.1cqw 0.12cqw rgba(255, 255, 255, 0.3);
+}
+
+/* ASN Bank Creditcard (koraalrood met maroen band, Visa) */
+.pas-asn-credit {
+  color: #fff7ef;
+  background-color: #e75747;
+  background-image:
+    radial-gradient(65% 95% at 92% 12%, rgba(248, 215, 120, 0.34) 0%, transparent 58%),
+    linear-gradient(150deg, #f06b5a 0%, #e75747 52%, #d54438 100%);
+}
+
+.pas-asn-credit::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 0;
+  height: 22cqw;
+  pointer-events: none;
+  background: linear-gradient(112deg, #781838 0%, #5b0c2a 100%);
+  -webkit-clip-path: polygon(0 0, 100% 0, 100% 68%, 80% 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 68%, 80% 100%, 0 100%);
+}
+
+.pas-asn-credit::after {
+  content: "";
+  position: absolute;
+  right: 11cqw;
+  bottom: 9cqw;
+  z-index: 1;
+  width: 26cqw;
+  height: 26cqw;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(248, 215, 120, 0.26) 0%, rgba(248, 215, 120, 0) 68%);
+}
+
+.pas-asn-credit .pm-logo {
+  left: 7.6cqw;
+  top: 5.4cqw;
+  width: 25cqw;
+}
+
+.pas-asn-credit .pm-contactloos {
+  right: 8cqw;
+  top: 6.8cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #fff7ef;
+}
+
+.pas-asn-credit .pm-chip {
+  left: 8.5cqw;
+  top: 25.2cqw;
+  width: 10.8cqw;
+  height: 8cqw;
+  border-radius: 1.35cqw;
+}
+
+.pas-asn-credit .pm-net {
+  right: 7.4cqw;
+  top: auto;
+  bottom: 7.2cqw;
+  width: 16.5cqw;
+}
+
+.pas-asn-credit .pm-gegevens {
+  left: 8cqw;
+  bottom: 7.2cqw;
+  width: 63cqw;
+  color: #fff7ef;
+}
+
+.pas-asn-credit .pm-fit > span,
+.pas-asn-credit .pm-verval__label {
+  text-shadow: 0 0.15cqw 0.35cqw rgba(86, 12, 8, 0.5);
+}
+
+/* ---------- 9.6 Collectie als raster: alle vijftien passen in beeld ---------- */
+.pm-rail {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 1.3rem 1rem;
+  overflow: visible;
+  margin-inline: 0;
+  padding: 0.5rem 0 1.1rem;
+  scroll-snap-type: none;
+}
+
+.pm-mini {
+  width: 100%;
+  min-width: 0;
+  scroll-snap-align: none;
+}
+
+.pm-mini__kaart[data-stand="liggend"] {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 300 / 189.25;
+  --ms: 0.65;
+}
+
+.pm-mini__vlak {
+  transform: scale(var(--ms, 0.65));
+}
+
+.pm-mini__type {
+  white-space: normal;
+  line-height: 1.4;
+}
+
+@media (max-width: 980px) {
+  .pm-rail {
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .pm-rail {
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 1rem 0.75rem;
+  }
+
+  .pm-mini__naam {
+    font-size: 0.82rem;
+  }
+
+  .pm-mini__type {
+    font-size: 0.58rem;
+    letter-spacing: 0.045em;
+  }
+}
+
+/* ==========================================================================
+   9.7 Kleur-, patroon- en randverfijning (na controle tegen de referenties)
+   ========================================================================== */
+
+/* Handsigatuurfont (SIL Open Font License, zie assets/fonts/Caveat-OFL.txt) */
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/caveat-latin.woff2") format("woff2");
+}
+
+/* Herkenningsinkepingen: rond voor de betaalpas, vierkant voor de creditcard.
+   De uitsnede staat in de rechterrand, ongeveer 73% vanaf de bovenkant.
+   De Three.js-geometrie snijdt dezelfde inkeping echt uit het model. */
+:root {
+  --pm-mask-rond: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%2063.1'%20preserveAspectRatio='none'%3E%3Cpath%20fill='%23fff'%20fill-rule='evenodd'%20d='M0%200H100V63.1H0Z%20M102%2039.2C96.1%2040.8%2096.1%2052.2%20102%2053.8Z'/%3E%3C/svg%3E");
+  --pm-mask-vierkant: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%2063.1'%20preserveAspectRatio='none'%3E%3Cpath%20fill='%23fff'%20fill-rule='evenodd'%20d='M0%200H100V63.1H0Z%20M102%2042H98.3Q97.2%2042%2097.2%2043.1V48.9Q97.2%2050%2098.3%2050H102Z'/%3E%3C/svg%3E");
+}
+
+.pm-kaart[data-inkeping="rond"] .pm-vlak,
+.pm-kaart[data-inkeping="rond"] .pm-rand,
+.pm-mini__kaart[data-inkeping="rond"] .pm-vlak {
+  -webkit-mask-image: var(--pm-mask-rond);
+  mask-image: var(--pm-mask-rond);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.pm-kaart[data-inkeping="vierkant"] .pm-vlak,
+.pm-kaart[data-inkeping="vierkant"] .pm-rand,
+.pm-mini__kaart[data-inkeping="vierkant"] .pm-vlak {
+  -webkit-mask-image: var(--pm-mask-vierkant);
+  mask-image: var(--pm-mask-vierkant);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+/* De miniatuur zelf heeft geen eigen achtergrond nodig: de uitsnede moet de
+   paginakleur laten zien, niet een donker vlak. */
+.pm-mini__kaart {
+  background: transparent;
+}
+
+/* Rabo GoldCard: metallic goud in plaats van helder geel. */
+.pas-rabo-credit {
+  color: #2a2213;
+  background-color: #c6a55b;
+  background-image:
+    radial-gradient(66% 90% at 86% 4%, rgba(255, 249, 224, 0.82) 0%, transparent 58%),
+    radial-gradient(44% 64% at 6% 96%, rgba(86, 62, 22, 0.42) 0%, transparent 68%),
+    repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.16) 0 1.1%, rgba(255, 255, 255, 0) 1.1% 6.2%, rgba(92, 64, 18, 0.07) 6.2% 7.8%),
+    linear-gradient(135deg, #d9bf7c 0%, #c6a354 20%, #eed9a0 38%, #bb9548 54%, #d8b96f 72%, #a6813c 100%);
+}
+
+.pas-rabo-credit::before {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 250, 232, 0.28) 0 0.18cqw, transparent 0.35cqw),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.13) 0 1px, transparent 1px 7px);
+  background-size: 3.2cqw 3.2cqw, auto;
+}
+
+.pas-rabo-credit .rabo-lijnen {
+  color: #f3dfaa;
+  opacity: 0.82;
+}
+
+.pas-rabo-credit .pm-gegevens,
+.pas-rabo-credit .pm-fit--naam {
+  color: #2a2213;
+}
+
+.pas-rabo-credit .pm-fit > span,
+.pas-rabo-credit .pm-verval__label {
+  text-shadow: 0 0.08cqw 0.1cqw rgba(255, 247, 218, 0.45);
+}
+
+/* bunq Metal: zwarte antenne-inkeping naast de chip. */
+.pas-bunq-credit .pm-antenna {
+  position: absolute;
+  left: 19.1cqw;
+  top: 24.9cqw;
+  z-index: 4;
+  width: 1.25cqw;
+  height: 2.3cqw;
+  border-radius: 1cqw;
+  background: #040506;
+  box-shadow: inset 0 0 0 0.15cqw rgba(255, 255, 255, 0.16), 0 0.2cqw 0.4cqw rgba(0, 0, 0, 0.5);
+}
+
+/* Handtekening: initialen in Caveat met een deterministische krabbel erdoor. */
+.pm-handtekening {
+  padding: 0.55cqw 1.4cqw 0.6cqw;
+  justify-content: flex-start;
+}
+
+.pm-handtekening__label {
+  flex: none;
+  font-size: 1.35cqw;
+}
+
+.pm-signatuur {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  height: 7.4cqw;
+  display: flex;
+  align-items: center;
+  margin-top: 0.1cqw;
+}
+
+.pm-signatuur.is-leeg {
+  opacity: 0.62;
+}
+
+.pm-initialen {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  padding-left: 1.1cqw;
+  font-family: "Caveat", "Segoe Script", "Bradley Hand", "Snell Roundhand", cursive;
+  font-size: 7.4cqw;
+  font-weight: 600;
+  line-height: 0.7;
+  letter-spacing: 0.025em;
+  color: #171a22;
+  white-space: nowrap;
+  transform: rotate(-5deg) translateY(-0.2cqw);
+  transform-origin: left center;
+}
+
+.pm-krabbel {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  z-index: 2;
+  width: 36cqw;
+  height: 9.2cqw;
+  overflow: visible;
+  transform: translateY(-48%);
+  pointer-events: none;
+}
+
+.pm-krabbel path {
+  fill: none;
+  stroke: #171a22;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+
+/* Achterkant passend maken: compactere verticale maten, kleiner netwerklogo
+   en de handtekening binnen het strookje. */
+.pm-achter {
+  padding: 4.7cqw 7cqw 4.3cqw;
+}
+
+.pm-magneet {
+  height: 10.5cqw;
+  margin-top: 3.2cqw;
+}
+
+.pm-achter__rij {
+  margin-top: 3.6cqw;
+}
+
+.pm-achter__uitleg {
+  max-width: 82cqw;
+  padding-top: 2.2cqw;
+}
+
+.pm-achter__voet {
+  margin-top: 1.9cqw;
+}
+
+.pm-achter__net {
+  width: 11.5cqw;
+}
+
+.pm-krabbel {
+  width: 30cqw;
+  height: 7.2cqw;
+  transform: translateY(-50%);
+}
+
+/* Knoppen in de kop */
+.pm-hero-acties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+
+.pm-hero-acties .d-btn {
+  flex: 1 1 auto;
+}
+
+/* Einde pasmodellen.css */
+

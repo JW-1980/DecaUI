@@ -1,0 +1,231 @@
+{
+  "versie": 1,
+  "intervalMaanden": 3,
+  "timeoutSeconden": 20,
+  "userAgent": "Mozilla/5.0 (Linux; Android 17) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36 DecaUI-PasmodellenControle/1.0",
+  "toelichting": "Bronnen voor de periodieke controle van de 15 pasmodellen in showcase/pasmodellen.html. Wijzig hier URL's of voeg referentieafbeeldingen toe; de checker slaat de laatste vingerafdrukken op in status.json.",
+  "passen": [
+    {
+      "id": "abn:debit",
+      "bank": "ABN AMRO",
+      "soort": "debit",
+      "label": "ABN AMRO — Debit Mastercard (betaalpas)",
+      "model": "pas-abn",
+      "paginas": [
+        { "url": "https://www.abnamro.nl/nl/prive/betalen/betaalpas/mastercard/index.html", "label": "ABN AMRO — Je nieuwe betaalpas" },
+        { "url": "https://www.abnamro.com/nl/nieuws/abn-amro-bank-introduceert-in-nederland-de-nieuwe-debit-mastercard-betaalpas", "label": "ABN AMRO — persbericht Debit Mastercard (2025)" }
+      ],
+      "afbeeldingen": [
+        { "url": "https://assets.abnamro.com/api/public/content/betaalpas-overzicht-original.png", "referentie": "abn-debit.png", "label": "ABN AMRO betaalpas (productbeeld)" }
+      ]
+    },
+    {
+      "id": "abn:credit",
+      "bank": "ABN AMRO",
+      "soort": "credit",
+      "label": "ABN AMRO — Credit Card / Gold Card",
+      "model": "pas-abn-credit",
+      "paginas": [
+        { "url": "https://www.abnamro.nl/nl/prive/betalen/creditcards/credit-card/index.html", "label": "ABN AMRO — Credit Card" },
+        { "url": "https://www.creditcard.nl/aanvragen/abn-amro-creditcard", "label": "Creditcard.nl — ABN AMRO Creditcard" }
+      ],
+      "afbeeldingen": [
+        { "url": "https://www.creditcard.nl/wp-content/uploads/abn-amro-creditcard-2026-bijgesneden.png", "referentie": "abn-credit.png", "label": "ABN AMRO Creditcard (2026)" }
+      ]
+    },
+    {
+      "id": "ing:debit",
+      "bank": "ING",
+      "soort": "debit",
+      "label": "ING — Betaalpas (Debit Mastercard / Visa Debit)",
+      "model": "pas-ing",
+      "paginas": [
+        { "url": "https://www.ing.nl/particulier/betalen/passen/nieuwe-betaalpas", "label": "ING — De vernieuwde ING Betaalpas" },
+        { "url": "https://nieuws.ing.nl/nl-NL/258006-ing-markeert-40-jaar-pinnen-in-nederland-met-introductie-vernieuwde-betaalpas/", "label": "ING — persbericht vernieuwde betaalpas (2025)" }
+      ],
+      "afbeeldingen": [
+        { "url": "https://d21buns5ku92am.cloudfront.net/69197/images/627657-NL_Orange_Debit_Mastercard-163a26-medium-1763474106.png", "referentie": "ing-debit-mastercard.png", "label": "ING oranje betaalpas (Mastercard)" },
+        { "url": "https://d21buns5ku92am.cloudfront.net/69197/images/627656-NL_Orange_Debit_Visa-889a6d-medium-1763474106.png", "referentie": "ing-debit-visa.png", "label": "ING oranje betaalpas (Visa Debit)" }
+      ]
+    },
+    {
+      "id": "ing:credit",
+      "bank": "ING",
+      "soort": "credit",
+      "label": "ING — Creditcard More",
+      "model": "pas-ing-credit",
+      "paginas": [
+        { "url": "https://www.ing.nl/particulier/betalen/creditcards/vernieuwde-creditcard", "label": "ING — Het nieuwe uiterlijk van je ING Creditcard" },
+        { "url": "https://www.creditcard.nl/aanvragen/ing-creditcard", "label": "Creditcard.nl — ING Creditcard" }
+      ],
+      "afbeeldingen": [
+        { "url": "https://www.creditcard.nl/wp-content/uploads/ING-Creditcard-1.png", "referentie": "ing-credit.png", "label": "ING Creditcard (zilver)" },
+        { "url": "https://d21buns5ku92am.cloudfront.net/69197/images/527921-Touch%20Card%20-52f56c-large-1709130107.jpg", "referentie": "ing-credit-touchcard.jpg", "label": "ING Touch Card (2024)" }
+      ]
+    },
+    {
+      "id": "rabo:debit",
+      "bank": "Rabobank",
+      "soort": "debit",
+      "label": "Rabobank — Betaalpas (Debit Mastercard / Visa Debit)",
+      "model": "pas-rabo",
+      "paginas": [
+        { "url": "https://www.rabobank.nl/particulieren/betalen/betaalpas/visa-debit-mastercard", "label": "Rabobank — Visa Debit & Debit Mastercard" }
+      ],
+      "afbeeldingen": [
+        { "url": "https://media.rabobank.com/m/360a4999060fc63f/original/Maestro-betaalpas-particulier.png", "referentie": "rabo-debit.png", "label": "Rabobank betaalpas (particulier)" },
+        { "url": "https://media.rabobank.com/m/5a21cce57a06ad8e/original/nieuwe-passen-png.png", "referentie": "rabo-debit-passen.png", "label": "Rabobank nieuwe passen" }
+      ]
+    },
+    {
+      "id": "rabo:credit",
+      "bank": "Rabobank",
+      "soort": "credit",
+      "label": "Rabobank — Rabo GoldCard",
+      "model": "pas-rabo-credit",
+      "paginas": [
+        { "url": "https://www.rabobank.nl/particulieren/betalen/creditcard/rabo-goldcard", "label": "Rabobank — Rabo GoldCard" },
+        { "url": "https://www.creditcard.nl/aanvragen/rabo-goldcard", "label": "Creditcard.nl — Rabo GoldCard" }
+      ],
+      "afbeeldingen": [
+        { "url": "https://www.creditcard.nl/wp-content/uploads/Rabo-GoldCard.png", "referentie": "rabo-credit-goldcard.png", "label": "Rabo GoldCard (goud)" }
+      ]
+    },
+    {
+      "id": "bunq:debit",
+      "bank": "bunq",
+      "soort": "debit",
+      "label": "bunq — Debit Card (regenboog)",
+      "model": "pas-bunq",
+      "paginas": [
+        { "url": "https://www.bunq.com/personal/cards", "label": "bunq — Cards" }
+      ],
+      "afbeeldingen": [
+        { "url": "https://framerusercontent.com/images/3ZFwv8MyIiuecJA3dXhpAMjFE.png?width=1060&height=848", "referentie": "bunq-debit.png", "label": "bunq debit card (regenboog)" }
+      ]
+    },
+    {
+      "id": "bunq:credit",
+      "bank": "bunq",
+      "soort": "credit",
+      "label": "bunq — Metal Credit Card",
+      "model": "pas-bunq-credit",
+      "paginas": [
+        { "url": "https://help.bunq.com/articles/metal-credit-card-how-does-it-work-and-how-can-i-order", "label": "bunq Help — Metal Credit Card" },
+        { "url": "https://www.bunq.com/personal/cards", "label": "bunq — Cards" }
+      ],
+      "afbeeldingen": [
+        { "url": "https://framerusercontent.com/images/Q1RAEZOYg1Cn6aRCejg71hr2JFQ.png?width=1000&height=1000", "referentie": "bunq-credit-metal.png", "label": "bunq Metal Credit Card (zwart)" }
+      ]
+    },
+    {
+      "id": "knab:debit",
+      "bank": "Knab",
+      "soort": "debit",
+      "label": "Knab — Debit Mastercard (betaalpas)",
+      "model": "pas-knab",
+      "paginas": [
+        { "url": "https://www.knab.nl/particulier/betalen/betaalpas/debit-mastercard", "label": "Knab — Je betaalpas van Debit Mastercard" }
+      ],
+      "afbeeldingen": [
+        { "url": "https://assets-eu-01.kc-usercontent.com/35355cb5-f8a5-0105-c237-9bab7d11ff84/d1e4eeff-5069-4034-9ba2-8e3b2590b256/DMC%20-%20PhoneEuro%20-%20particulier%20zakelijk.png", "referentie": "knab-debit.png", "label": "Knab Debit Mastercard (particulier/zakelijk)" }
+      ]
+    },
+    {
+      "id": "knab:credit",
+      "bank": "Knab",
+      "soort": "credit",
+      "label": "Knab — Creditcard (Mastercard)",
+      "model": "pas-knab-credit",
+      "paginas": [
+        { "url": "https://www.knab.nl/particulier/betalen/creditcard/knab-creditcard", "label": "Knab — Knab Creditcard" },
+        { "url": "https://knab.icsbusiness.nl/", "label": "ICS Business — Knab Creditcard Zakelijk" }
+      ],
+      "afbeeldingen": [
+        { "url": "https://knab.icsbusiness.nl/img/global/cards/knab-zakelijke-card.png", "referentie": "knab-credit.png", "label": "Knab Creditcard (turquoise)" }
+      ]
+    },
+    {
+      "id": "revolut:debit",
+      "bank": "Revolut",
+      "soort": "debit",
+      "label": "Revolut — Standard card",
+      "model": "pas-revolut",
+      "paginas": [
+        { "url": "https://cardfacedb.com/card/568?lang=en", "label": "CardFaceDB — Revolut Standard Card", "headers": { "Referer": "https://cardfacedb.com/" } }
+      ],
+      "afbeeldingen": [
+        { "url": "https://cardfacedb.com/uploads/cards/previews/f325d0c435fab15400f1f646743626ed4ce38846800c92c11b2372133f34537a-960.webp", "referentie": "revolut-debit.webp", "label": "Revolut Standard card", "headers": { "Referer": "https://cardfacedb.com/" } }
+      ]
+    },
+    {
+      "id": "revolut:credit",
+      "bank": "Revolut",
+      "soort": "credit",
+      "label": "Revolut — Ultra (premium creditcardmodel)",
+      "model": "pas-revolut-credit",
+      "paginas": [
+        { "url": "https://cardfacedb.com/card/631?lang=en", "label": "CardFaceDB — Revolut Ultra", "headers": { "Referer": "https://cardfacedb.com/" } }
+      ],
+      "afbeeldingen": [
+        { "url": "https://cardfacedb.com/uploads/cards/previews/ede0c341098d13132920cc585f007d1abcdde9f1e3567a6bd0f33773ef622d6c-960.webp", "referentie": "revolut-credit-ultra.webp", "label": "Revolut Ultra (platina)", "headers": { "Referer": "https://cardfacedb.com/" } }
+      ]
+    },
+    {
+      "id": "asn:debit",
+      "bank": "ASN Bank",
+      "soort": "debit",
+      "label": "ASN Bank — Betaalpas (Visa Debit)",
+      "model": "pas-asn",
+      "paginas": [
+        { "url": "https://www.asnbank.nl/bank-voor-de-toekomst/visa-debit-of-debit-mastercard-betaalpas.html", "label": "ASN Bank — Visa Debit of Debit Mastercard" }
+      ],
+      "afbeeldingen": [
+        { "url": "https://www.asnbank.nl/upload_mm/b/b/2/6888_fullimage_mastercard%20of%20visa%20pas.png", "referentie": "asn-debit.png", "label": "ASN Bank betaalpas (crème/geel)" }
+      ]
+    },
+    {
+      "id": "asn:credit",
+      "bank": "ASN Bank",
+      "soort": "credit",
+      "label": "ASN Bank — Creditcard (Visa)",
+      "model": "pas-asn-credit",
+      "paginas": [
+        { "url": "https://www.asnbank.nl/betalen/asn-creditcard.html", "label": "ASN Bank — Creditcard aanvragen" },
+        { "url": "https://www.creditcard.nl/aanvragen/asn-bank-creditcard", "label": "Creditcard.nl — ASN Bank Creditcard" }
+      ],
+      "afbeeldingen": [
+        { "url": "https://www.creditcard.nl/wp-content/uploads/ASN-Bank-Creditcard.png", "referentie": "asn-credit.png", "label": "ASN Bank Creditcard (koraal/maroen)" },
+        { "url": "https://www.asnbank.nl/upload_mm/0/3/0/256_fullimage_creditcard%20groot.png", "referentie": "asn-credit-product.png", "label": "ASN Bank Creditcard (productbeeld)" }
+      ]
+    },
+    {
+      "id": "triodos:debit",
+      "bank": "Triodos Bank",
+      "soort": "debit",
+      "label": "Triodos Bank — Betaalpas (Visa Debit)",
+      "model": "pas-triodos",
+      "paginas": [
+        { "url": "https://www.triodos.nl/service/particulieren/betalen/betaalpas", "label": "Triodos Bank — Je nieuwe Triodos Betaalpas" },
+        { "url": "https://www.triodos.co.uk/articles/2024/meet-your-new-triodos-debit-card", "label": "Triodos — Meet your new debit card" }
+      ],
+      "afbeeldingen": [
+        { "url": "https://www.triodos.co.uk/binaries/content/gallery/tbuk/hero-images/articles/2024/card-4.jpg/card-4.jpg/triodoshippo%3AheroImageFullWidthMobile", "referentie": "triodos-debit-uk.jpg", "label": "Triodos Bank debitcard (vlindervleugel, UK)" },
+        { "url": "https://www.triodos.nl/binaries/content/gallery/tbnl/hero-images/overige/nieuwe-betaalkaart-triodos-bank-foto-jurre-rompa.jpg/nieuwe-betaalkaart-triodos-bank-foto-jurre-rompa.jpg/triodoshippo%3AheroImageFullWidthMobile", "referentie": "triodos-debit-hero.jpg", "label": "Triodos Bank nieuwe betaalpas (foto)" }
+      ]
+    },
+    {
+      "id": "triodos:credit",
+      "bank": "Triodos Bank",
+      "soort": "credit",
+      "label": "Triodos Bank — monitor: geen creditcard",
+      "model": null,
+      "beschikbaar": false,
+      "waarschuwingAlsAfwezig": "geen creditcards",
+      "paginas": [
+        { "url": "https://www.triodos.nl/veelgestelde-vragen/kan-ik-bij-triodos-bank-een-creditcard-aanvragen?id=f0af7a23f878", "label": "Triodos — Kan ik een creditcard aanvragen?" }
+      ],
+      "afbeeldingen": []
+    }
+  ]
+}

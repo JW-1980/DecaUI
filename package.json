@@ -14,6 +14,7 @@
   "scripts": {
     "catalogus": "node tools/componenten/genereer-catalogus.mjs",
     "handleiding": "node tools/componenten/genereer-handleiding.mjs",
+    "pasmodellen:controle": "node tools/pasmodellen/controleer-pasmodellen.mjs",
     "test:node": "node tools/componenten/thema-voorbeeld.test.mjs && node tools/componenten/controleer-gebruik.test.mjs && node tools/componenten/catalogus.test.mjs && node tools/componenten/handleiding.test.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
