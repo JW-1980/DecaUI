@@ -39,7 +39,7 @@ export default function Kleurveld({ className = "", ...rest }) {
       <div className="demo demo--vol">
       <div className="kleurveld">
       <label className="kleurveld__vak" style={{ background: "#2b3bc4" }}>
-      <input type="color" value="#2b3bc4" aria-label="Kies een kleur" />
+      <input type="color" defaultValue="#2b3bc4" aria-label="Kies een kleur" />
       </label>
       <span className="kleurveld__waarde" data-waarde>#2B3BC4</span>
       </div>

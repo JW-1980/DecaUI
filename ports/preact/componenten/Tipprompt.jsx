@@ -37,7 +37,7 @@ export default function Tipprompt({ className = "", ...rest }) {
       {...rest}
     >
       <div className="tipprompt" style={{ width: "100%" }} data-tip>
-      <div className="tipprompt__kop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.8Z" /></svg>Tip · van uw eigen gegevens</div>
+      <div className="tipprompt__kop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.8Z" /></svg>Tip · van uw eigen gegevens</div>
       <div className="tipprompt__tekst">Vijf mutaties van deze maand lijken op vorige maand. Wilt u dezelfde regels toepassen?</div>
       <div className="demo__rij">
       <button className="knop knop--primair" style={{ minHeight: "2.2rem", fontSize: ".75rem" }} data-toe>Toepassen</button>

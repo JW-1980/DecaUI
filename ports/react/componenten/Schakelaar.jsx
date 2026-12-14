@@ -38,7 +38,7 @@ export default function Schakelaar({ className = "", ...rest }) {
     >
       <div style={{ display: "grid", gap: ".2rem", width: "100%" }}>
       <label className="schakelaar">
-      <input type="checkbox" checked />
+      <input type="checkbox" defaultChecked />
       <span className="schakelaar__spoor"><span className="schakelaar__knop"></span></span>
       <span>Meldingen bij een nieuwe mutatie</span>
       <span className="schakelaar__stand" data-stand>Aan</span>

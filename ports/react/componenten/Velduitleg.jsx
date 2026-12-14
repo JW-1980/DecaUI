@@ -41,7 +41,7 @@ export default function Velduitleg({ className = "", ...rest }) {
       <button className="hulpknop" aria-label="Uitleg over kostendrager" data-tip>?</button>
       </span>
       <span data-uitleg hidden>De kostenplaats binnen een project. Laat leeg als de boeking niet aan een project hangt.</span>
-      <input className="invoer" value="Marketing" aria-label="Kostendrager" />
+      <input className="invoer" defaultValue="Marketing" aria-label="Kostendrager" />
       </div>
     </div>
   );

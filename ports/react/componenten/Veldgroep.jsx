@@ -38,8 +38,8 @@ export default function Veldgroep({ className = "", ...rest }) {
     >
       <fieldset className="veldgroep veldgroep--2" style={{ width: "100%", border: "0", padding: "0", margin: "0" }}>
       <legend className="veld__label" style={{ marginBottom: ".4rem", fontSize: ".8125rem", fontWeight: "600" }}>Periode</legend>
-      <div className="veld"><label className="veld__label" htmlFor="vg-1">Van</label><input className="invoer" id="vg-1" value="01-01-2026" /></div>
-      <div className="veld"><label className="veld__label" htmlFor="vg-2">Tot en met</label><input className="invoer" id="vg-2" value="31-03-2026" /></div>
+      <div className="veld"><label className="veld__label" htmlFor="vg-1">Van</label><input className="invoer" id="vg-1" defaultValue="01-01-2026" /></div>
+      <div className="veld"><label className="veld__label" htmlFor="vg-2">Tot en met</label><input className="invoer" id="vg-2" defaultValue="31-03-2026" /></div>
       </fieldset>
     </div>
   );

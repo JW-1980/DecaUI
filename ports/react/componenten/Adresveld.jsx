@@ -39,15 +39,15 @@ export default function Adresveld({ className = "", ...rest }) {
       <div className="adresveld" style={{ width: "100%" }}>
       <div className="veld adresveld__straat">
       <label className="veld__label" htmlFor="av-straat">Straat en huisnummer</label>
-      <input className="invoer" id="av-straat" value="Oude Boteringestraat 42" />
+      <input className="invoer" id="av-straat" defaultValue="Oude Boteringestraat 42" />
       </div>
       <div className="veld">
       <label className="veld__label" htmlFor="av-postcode">Postcode</label>
-      <input className="invoer" id="av-postcode" value="9712 GL" />
+      <input className="invoer" id="av-postcode" defaultValue="9712 GL" />
       </div>
       <div className="veld">
       <label className="veld__label" htmlFor="av-plaats">Plaats</label>
-      <input className="invoer" id="av-plaats" value="Groningen" />
+      <input className="invoer" id="av-plaats" defaultValue="Groningen" />
       </div>
       </div>
     </div>

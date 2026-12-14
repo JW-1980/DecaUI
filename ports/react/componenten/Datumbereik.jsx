@@ -38,9 +38,9 @@ export default function Datumbereik({ className = "", ...rest }) {
     >
       <div style={{ display: "grid", gap: ".45rem", width: "100%" }}>
       <div className="datumbereik">
-      <input className="invoer" type="text" placeholder="01-01-2026" value="01-01-2026" aria-label="Vanaf" />
+      <input className="invoer" type="text" placeholder="01-01-2026" defaultValue="01-01-2026" aria-label="Vanaf" />
       <span className="datumbereik__tot">tot</span>
-      <input className="invoer" type="text" placeholder="31-03-2026" value="31-03-2026" aria-label="Tot en met" />
+      <input className="invoer" type="text" placeholder="31-03-2026" defaultValue="31-03-2026" aria-label="Tot en met" />
       </div>
       <div className="demo__rij">
       <button className="knop knop--tekst" style={{ fontSize: ".72rem" }}>Deze maand</button>

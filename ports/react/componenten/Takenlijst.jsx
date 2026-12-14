@@ -60,7 +60,7 @@ export default function Takenlijst({ className = "", ...rest }) {
       <span className="taak__titel">Jaarrekening 2025 vastgesteld</span>
       <span className="taak__meta"><span className="taak__prioriteit">Normaal</span> · klaar</span>
       </span>
-      <label className="selectievakje"><input type="checkbox" checked aria-label="Jaarrekening 2025" /></label>
+      <label className="selectievakje"><input type="checkbox" defaultChecked aria-label="Jaarrekening 2025" /></label>
       </li>
       </ul>
       <div className="veld__hulp" data-taaktelling>1 van 3 klaar</div>
