@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("veldgroep", root));
   onDestroy(() => opruimen("veldgroep", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="veldgroep" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="veldgroep" {...rest}>
   <fieldset class="veldgroep veldgroep--2" style="width:100%;border:0;padding:0;margin:0">
   <legend class="veld__label" style="margin-bottom:.4rem;font-size:.8125rem;font-weight:600">Periode</legend>
   <div class="veld"><label class="veld__label" for="vg-1">Van</label><input class="invoer" id="vg-1" value="01-01-2026"></div>

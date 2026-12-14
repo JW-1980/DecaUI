@@ -39,11 +39,11 @@ export default function Ibanveld({ className = "", ...rest }) {
       <div className="demo demo--vol">
       <div className="veld" style={{ maxWidth: "22rem" }}>
       <label className="veld__label" htmlFor="ib-in">IBAN</label>
-      <input className="invoer" id="ib-in" style={{ fontFamily: "var(--d-mono)", letterSpacing: ".06em" }} value="NL18 RABO 0123 4567 89" />
+      <input className="invoer" id="ib-in" style={{ fontFamily: "var(--d-mono)", letterSpacing: ".06em" }} defaultValue="NL18 RABO 0123 4567 89" />
       </div>
       <div className="iban">
       <span className="iban__waarde">NL18 RABO 0123 4567 89</span>
-      <span className="iban__controle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8.5 12.5 2.5 2.5 4.5-5" /></svg>Elfproef klopt</span>
+      <span className="iban__controle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8.5 12.5 2.5 2.5 4.5-5" /></svg>Elfproef klopt</span>
       </div>
       </div>
     </div>

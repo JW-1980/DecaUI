@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("grafiek", root));
   onDestroy(() => opruimen("grafiek", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="grafiek" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="grafiek" {...rest}>
   <div class="grafiek">
   <div class="grafiek__vlak" role="img" aria-label="Omzet per maand: oktober 34, november 58, december 42, januari 71, februari 48, maart 84 duizend euro">
   <div class="grafiek__staaf grafiek__staaf--zacht" style="--waarde:40.476190476190474"></div><div class="grafiek__staaf grafiek__staaf--zacht" style="--waarde:69.04761904761905"></div><div class="grafiek__staaf grafiek__staaf--zacht" style="--waarde:50"></div><div class="grafiek__staaf grafiek__staaf--zacht" style="--waarde:84.52380952380952"></div><div class="grafiek__staaf grafiek__staaf--zacht" style="--waarde:57.14285714285714"></div><div class="grafiek__staaf" style="--waarde:100"></div>

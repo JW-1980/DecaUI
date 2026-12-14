@@ -43,7 +43,7 @@ export default function Bedragveld({ className = "", ...rest }) {
       <span style={{ position: "absolute", left: ".65rem", pointerEvents: "none", color: "var(--on-surface-variant)", fontSize: ".85rem" }}>€</span>
       <span className="veld__eenheid">EUR</span>
       </div>
-      <div className="veld__hulp" data-uitleg>Plakken mag: € 1.234,56 of 1,234.56.</div>
+      <div className="veld__hulp" data-uitleg="">Plakken mag: € 1.234,56 of 1,234.56.</div>
       </div>
     </div>
   );

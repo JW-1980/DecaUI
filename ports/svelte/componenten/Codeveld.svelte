@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("codeveld", root));
   onDestroy(() => opruimen("codeveld", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="codeveld" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="codeveld" {...rest}>
   <div class="veld" style="width:100%;max-width:16rem">
   <label class="veld__label" for="cv-code">Boekingscode</label>
   <input class="invoer codeveld" id="cv-code" maxlength="8" placeholder="AB12CD34" autocomplete="off">

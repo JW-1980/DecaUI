@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const STAPPER_META = {
   selector: "deca-stapper",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="stapper">
+    <div #root class="port-component {{ className }}" data-deca="stapper">
       <div class="demo demo--vol">
       <ol class="stapper">
       <li class="stapper__stap stapper__stap--klaar"><span class="stapper__bol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Relatie</li>
@@ -46,13 +48,13 @@ export const STAPPER_META = {
 export class StapperComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("stapper", this.element.nativeElement);
+    initialiseer("stapper", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("stapper", this.element.nativeElement);
+    opruimen("stapper", this.root.nativeElement);
   }
 }

@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("melding", root));
   onDestroy(() => opruimen("melding", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="melding" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="melding" {...rest}>
   <div class="demo demo--vol">
   <div class="melding melding--succes" role="status">
   <span class="melding__icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span>

@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const HANDELINGREGEL_META = {
   selector: "deca-handelingregel",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="handelingregel">
+    <div #root class="port-component {{ className }}" data-deca="handelingregel">
       <div class="demo demo--vol">
       <div class="handelingregel">
       <span class="handelingregel__tekst">Mutatie 2026-0412 verwijderd <span>· 30 dagen ongedaan te maken</span></span>
@@ -43,13 +45,13 @@ export const HANDELINGREGEL_META = {
 export class HandelingregelComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("handelingregel", this.element.nativeElement);
+    initialiseer("handelingregel", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("handelingregel", this.element.nativeElement);
+    opruimen("handelingregel", this.root.nativeElement);
   }
 }

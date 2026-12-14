@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const DOCUMENTVIEWER_META = {
   selector: "deca-documentviewer",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="documentviewer">
+    <div #root class="port-component {{ className }}" data-deca="documentviewer">
       <div class="documentviewer" style="width:100%">
       <div class="documentviewer__balk">
       <span>Scan · 1 pagina</span>
@@ -51,13 +53,13 @@ export const DOCUMENTVIEWER_META = {
 export class DocumentviewerComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("documentviewer", this.element.nativeElement);
+    initialiseer("documentviewer", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("documentviewer", this.element.nativeElement);
+    opruimen("documentviewer", this.root.nativeElement);
   }
 }

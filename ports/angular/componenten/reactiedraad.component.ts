@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const REACTIEDRAAD_META = {
   selector: "deca-reactiedraad",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="reactiedraad">
+    <div #root class="port-component {{ className }}" data-deca="reactiedraad">
       <div class="reactiedraad" style="width:100%">
       <div class="reactie">
       <span class="reactie__bol">AH</span>
@@ -57,13 +59,13 @@ export const REACTIEDRAAD_META = {
 export class ReactiedraadComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("reactiedraad", this.element.nativeElement);
+    initialiseer("reactiedraad", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("reactiedraad", this.element.nativeElement);
+    opruimen("reactiedraad", this.root.nativeElement);
   }
 }

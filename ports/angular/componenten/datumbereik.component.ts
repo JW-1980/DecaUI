@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const DATUMBEREIK_META = {
   selector: "deca-datumbereik",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="datumbereik">
+    <div #root class="port-component {{ className }}" data-deca="datumbereik">
       <div style="display:grid;gap:.45rem;width:100%">
       <div class="datumbereik">
       <input class="invoer" type="text" placeholder="01-01-2026" value="01-01-2026" aria-label="Vanaf">
@@ -48,13 +50,13 @@ export const DATUMBEREIK_META = {
 export class DatumbereikComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("datumbereik", this.element.nativeElement);
+    initialiseer("datumbereik", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("datumbereik", this.element.nativeElement);
+    opruimen("datumbereik", this.root.nativeElement);
   }
 }

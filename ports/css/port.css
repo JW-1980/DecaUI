@@ -329,6 +329,12 @@
   line-height: 1.4;
 }
 
+/* Angular host: een custom element is standaard inline; de component vult
+   de breedte zoals de andere poorten. */
+.deca-host {
+  display: block;
+}
+
 /* ---------- Detailweergave ---------- */
 .port-detail {
   display: grid;

@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const STATUSLABEL_META = {
   selector: "deca-statuslabel",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="statuslabel">
+    <div #root class="port-component {{ className }}" data-deca="statuslabel">
       <div class="demo demo--vol">
       <div class="demo__rij">
       <span class="statuslabel statuslabel--succes"><span class="statuslabel__stip"></span>Betaald</span>
@@ -47,13 +49,13 @@ export const STATUSLABEL_META = {
 export class StatuslabelComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("statuslabel", this.element.nativeElement);
+    initialiseer("statuslabel", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("statuslabel", this.element.nativeElement);
+    opruimen("statuslabel", this.root.nativeElement);
   }
 }

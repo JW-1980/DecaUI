@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const AANTAL_META = {
   selector: "deca-aantal",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="aantal">
+    <div #root class="port-component {{ className }}" data-deca="aantal">
       <div class="demo demo--vol">
       <div class="demo__rij" style="gap:1.2rem">
       <span class="aantal" style="font-size:1.25rem">12<span class="aantal__eenheid">stuks</span></span>
@@ -43,13 +45,13 @@ export const AANTAL_META = {
 export class AantalComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("aantal", this.element.nativeElement);
+    initialiseer("aantal", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("aantal", this.element.nativeElement);
+    opruimen("aantal", this.root.nativeElement);
   }
 }

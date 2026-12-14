@@ -15,7 +15,7 @@ export const meta = {
 
 /** HulpPaneel — Vensters en context. */
 export default function Hulp(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("hulp", root));
@@ -23,7 +23,11 @@ export default function Hulp(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="hulp"
       {...rest}
     >

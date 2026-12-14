@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const TIPPROMPT_META = {
   selector: "deca-tipprompt",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="tipprompt">
+    <div #root class="port-component {{ className }}" data-deca="tipprompt">
       <div class="tipprompt" style="width:100%" data-tip>
       <div class="tipprompt__kop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.8Z"/></svg>Tip · van uw eigen gegevens</div>
       <div class="tipprompt__tekst">Vijf mutaties van deze maand lijken op vorige maand. Wilt u dezelfde regels toepassen?</div>
@@ -44,13 +46,13 @@ export const TIPPROMPT_META = {
 export class TippromptComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("tipprompt", this.element.nativeElement);
+    initialiseer("tipprompt", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("tipprompt", this.element.nativeElement);
+    opruimen("tipprompt", this.root.nativeElement);
   }
 }

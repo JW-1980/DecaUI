@@ -37,7 +37,7 @@ export default function Takenlijst({ className = "", ...rest }) {
       {...rest}
     >
       <div className="demo demo--vol">
-      <ul className="takenlijst" data-taken>
+      <ul className="takenlijst" data-taken="">
       <li className="taak" data-klaar="nee">
       <span className="taak__greep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="1" /><circle cx="15" cy="7" r="1" /><circle cx="9" cy="12" r="1" /><circle cx="15" cy="12" r="1" /><circle cx="9" cy="17" r="1" /><circle cx="15" cy="17" r="1" /></svg></span>
       <span className="taak__tekst">
@@ -63,7 +63,7 @@ export default function Takenlijst({ className = "", ...rest }) {
       <label className="selectievakje"><input type="checkbox" defaultChecked aria-label="Jaarrekening 2025" /></label>
       </li>
       </ul>
-      <div className="veld__hulp" data-taaktelling>1 van 3 klaar</div>
+      <div className="veld__hulp" data-taaktelling="">1 van 3 klaar</div>
       </div>
     </div>
   );

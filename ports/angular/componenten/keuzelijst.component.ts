@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const KEUZELIJST_META = {
   selector: "deca-keuzelijst",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="keuzelijst">
+    <div #root class="port-component {{ className }}" data-deca="keuzelijst">
       <div class="veld" style="width:100%;max-width:20rem">
       <label class="veld__label" for="kl-gb">Grootboekrekening</label>
       <select class="select" id="kl-gb">
@@ -45,13 +47,13 @@ export const KEUZELIJST_META = {
 export class KeuzelijstComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("keuzelijst", this.element.nativeElement);
+    initialiseer("keuzelijst", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("keuzelijst", this.element.nativeElement);
+    opruimen("keuzelijst", this.root.nativeElement);
   }
 }

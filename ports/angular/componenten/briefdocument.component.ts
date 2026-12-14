@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const BRIEFDOCUMENT_META = {
   selector: "deca-briefdocument",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="briefdocument">
+    <div #root class="port-component {{ className }}" data-deca="briefdocument">
       <div class="document" style="width:100%">
       <div class="document__watermerk">CONCEPT</div>
       <div class="document__kop">
@@ -50,13 +52,13 @@ export const BRIEFDOCUMENT_META = {
 export class BriefdocumentComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("briefdocument", this.element.nativeElement);
+    initialiseer("briefdocument", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("briefdocument", this.element.nativeElement);
+    opruimen("briefdocument", this.root.nativeElement);
   }
 }

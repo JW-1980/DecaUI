@@ -15,7 +15,7 @@ export const meta = {
 
 /** Zoekkeuze — Formulieren en invoer. */
 export default function Zoekkeuze(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("zoekkeuze", root));
@@ -23,7 +23,11 @@ export default function Zoekkeuze(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="zoekkeuze"
       {...rest}
     >

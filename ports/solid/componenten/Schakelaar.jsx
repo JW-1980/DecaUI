@@ -15,7 +15,7 @@ export const meta = {
 
 /** Schakelaar — Formulieren en invoer. */
 export default function Schakelaar(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("schakelaar", root));
@@ -23,7 +23,11 @@ export default function Schakelaar(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="schakelaar"
       {...rest}
     >
@@ -32,13 +36,13 @@ export default function Schakelaar(props) {
       <input type="checkbox" checked />
       <span class="schakelaar__spoor"><span class="schakelaar__knop"></span></span>
       <span>Meldingen bij een nieuwe mutatie</span>
-      <span class="schakelaar__stand" data-stand>Aan</span>
+      <span class="schakelaar__stand" data-stand="">Aan</span>
       </label>
       <label class="schakelaar">
       <input type="checkbox" />
       <span class="schakelaar__spoor"><span class="schakelaar__knop"></span></span>
       <span>Automatisch boeken</span>
-      <span class="schakelaar__stand" data-stand>Uit</span>
+      <span class="schakelaar__stand" data-stand="">Uit</span>
       </label>
       </div>
     </div>

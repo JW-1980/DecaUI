@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const RAPPORTCONTAINER_META = {
   selector: "deca-rapportcontainer",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="rapportcontainer">
+    <div #root class="port-component {{ className }}" data-deca="rapportcontainer">
       <div class="rapport" style="width:100%">
       <div class="rapport__kop"><span>Resultatenrekening</span><span>Q1 2026</span></div>
       <div class="rapport__vlak">
@@ -47,13 +49,13 @@ export const RAPPORTCONTAINER_META = {
 export class RapportcontainerComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("rapportcontainer", this.element.nativeElement);
+    initialiseer("rapportcontainer", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("rapportcontainer", this.element.nativeElement);
+    opruimen("rapportcontainer", this.root.nativeElement);
   }
 }

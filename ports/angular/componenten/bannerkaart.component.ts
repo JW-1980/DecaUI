@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const BANNERKAART_META = {
   selector: "deca-bannerkaart",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="bannerkaart">
+    <div #root class="port-component {{ className }}" data-deca="bannerkaart">
       <div class="bannerkaart" style="width:100%">
       <span class="chip d-chip d-chip--merk" style="align-self:start">Nieuw</span>
       <div class="bannerkaart__titel">Btw-aangifte in één keer</div>
@@ -42,13 +44,13 @@ export const BANNERKAART_META = {
 export class BannerkaartComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("bannerkaart", this.element.nativeElement);
+    initialiseer("bannerkaart", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("bannerkaart", this.element.nativeElement);
+    opruimen("bannerkaart", this.root.nativeElement);
   }
 }

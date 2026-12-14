@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const BEWAARSTATUS_META = {
   selector: "deca-bewaarstatus",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="bewaarstatus">
+    <div #root class="port-component {{ className }}" data-deca="bewaarstatus">
       <div class="demo demo--vol">
       <div class="statusbalk" style="border-radius:8px;width:100%">
       <span class="statusitem"><span class="statusitem__stip"></span><span data-bewaard>Alles bewaard</span></span>
@@ -42,13 +44,13 @@ export const BEWAARSTATUS_META = {
 export class BewaarstatusComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("bewaarstatus", this.element.nativeElement);
+    initialiseer("bewaarstatus", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("bewaarstatus", this.element.nativeElement);
+    opruimen("bewaarstatus", this.root.nativeElement);
   }
 }

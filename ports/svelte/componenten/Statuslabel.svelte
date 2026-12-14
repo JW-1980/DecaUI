@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("statuslabel", root));
   onDestroy(() => opruimen("statuslabel", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="statuslabel" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="statuslabel" {...rest}>
   <div class="demo demo--vol">
   <div class="demo__rij">
   <span class="statuslabel statuslabel--succes"><span class="statuslabel__stip"></span>Betaald</span>

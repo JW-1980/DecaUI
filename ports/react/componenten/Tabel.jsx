@@ -37,7 +37,7 @@ export default function Tabel({ className = "", ...rest }) {
       {...rest}
     >
       <div className="tabelscroller" style={{ width: "100%" }}>
-      <table className="tabel" data-tabel>
+      <table className="tabel" data-tabel="">
       <thead><tr>
       <th><button className="tabel__sorteer" data-sorteer="naam">Relatie <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></th>
       <th><button className="tabel__sorteer" data-sorteer="datum">Datum <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></th>

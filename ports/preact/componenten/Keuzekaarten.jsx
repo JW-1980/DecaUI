@@ -39,7 +39,7 @@ export default function Keuzekaarten({ className = "", ...rest }) {
       <fieldset className="keuzekaarten" style={{ width: "100%" }}>
       <legend className="veld__label" style={{ marginBottom: ".4rem" }}>Soort relatie</legend>
       <label className="keuzekaart">
-      <input type="radio" name="kk-soort" value="zakelijk" checked />
+      <input type="radio" name="kk-soort" value="zakelijk" defaultChecked />
       <span className="keuzerondje"></span>
       <span className="keuzekaart__tekst"><b>Zakelijk</b><span>Met btw-nummer en KvK</span></span>
       </label>

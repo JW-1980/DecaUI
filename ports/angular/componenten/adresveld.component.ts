@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const ADRESVELD_META = {
   selector: "deca-adresveld",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="adresveld">
+    <div #root class="port-component {{ className }}" data-deca="adresveld">
       <div class="adresveld" style="width:100%">
       <div class="veld adresveld__straat">
       <label class="veld__label" for="av-straat">Straat en huisnummer</label>
@@ -50,13 +52,13 @@ export const ADRESVELD_META = {
 export class AdresveldComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("adresveld", this.element.nativeElement);
+    initialiseer("adresveld", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("adresveld", this.element.nativeElement);
+    opruimen("adresveld", this.root.nativeElement);
   }
 }

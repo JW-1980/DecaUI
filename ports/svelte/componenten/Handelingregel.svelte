@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("handelingregel", root));
   onDestroy(() => opruimen("handelingregel", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="handelingregel" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="handelingregel" {...rest}>
   <div class="demo demo--vol">
   <div class="handelingregel">
   <span class="handelingregel__tekst">Mutatie 2026-0412 verwijderd <span>· 30 dagen ongedaan te maken</span></span>

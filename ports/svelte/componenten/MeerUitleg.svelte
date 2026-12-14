@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("meer-uitleg", root));
   onDestroy(() => opruimen("meer-uitleg", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="meer-uitleg" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="meer-uitleg" {...rest}>
   <div class="meer-uitleg" style="width:100%">
   <button class="meer-uitleg__knop" aria-expanded="false" aria-controls="mu-inhoud">Waarom deze boeking? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   <div id="mu-inhoud" hidden>

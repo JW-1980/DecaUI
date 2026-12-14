@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const LIJSTREGEL_META = {
   selector: "deca-lijstregel",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="lijstregel">
+    <div #root class="port-component {{ className }}" data-deca="lijstregel">
       <div style="width:100%">
 
       <button class="lijstregel">
@@ -54,13 +56,13 @@ export const LIJSTREGEL_META = {
 export class LijstregelComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("lijstregel", this.element.nativeElement);
+    initialiseer("lijstregel", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("lijstregel", this.element.nativeElement);
+    opruimen("lijstregel", this.root.nativeElement);
   }
 }

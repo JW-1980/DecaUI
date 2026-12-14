@@ -31,10 +31,8 @@ import Knop from "./componenten/Knop.svelte";
 ## Gedrag en beperkingen
 
 - De markup is het canonieke voorbeeld uit de showcase; inhoud en varianten staan
-  vast, zoals in de bron. De component is presentatiegericht en neemt `className`
-  en overige attributen over op de root.
+  vast, zoals in de bron. `className` en overige props worden via `{...rest}` op de root gezet.
 - Interne id's, `for`-verwijzingen en formuliernamen krijgen per instantie een
   prefix, zodat meerdere exemplaren op één pagina kunnen staan.
-- Het gedrag komt uit `ports/js/index.mjs` (dezelfde initialisaties als de
-  showcase). De initialisatie start in de levenscyclus van het framework.
+- Het gedrag komt uit `ports/js/index.mjs` (dezelfde initialisaties als de showcase). De initialisatie start in `onMount` en ruimt op in `onDestroy`.
 - De showcase is niet gewijzigd; zie `ports/BUGS.md` voor gevonden fouten.

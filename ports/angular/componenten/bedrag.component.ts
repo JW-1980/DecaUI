@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const BEDRAG_META = {
   selector: "deca-bedrag",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="bedrag">
+    <div #root class="port-component {{ className }}" data-deca="bedrag">
       <div class="demo demo--vol">
       <div class="bedrag bedrag--groot">€ 12.480,50</div>
       <div class="demo__rij">
@@ -45,13 +47,13 @@ export const BEDRAG_META = {
 export class BedragComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("bedrag", this.element.nativeElement);
+    initialiseer("bedrag", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("bedrag", this.element.nativeElement);
+    opruimen("bedrag", this.root.nativeElement);
   }
 }

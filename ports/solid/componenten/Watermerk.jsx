@@ -15,7 +15,7 @@ export const meta = {
 
 /** Watermerk — Documenten en rapporten. */
 export default function Watermerk(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("watermerk", root));
@@ -23,7 +23,11 @@ export default function Watermerk(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="watermerk"
       {...rest}
     >

@@ -15,7 +15,7 @@ export const meta = {
 
 /** Zoekveld — Formulieren en invoer. */
 export default function Zoekveld(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("zoekveld", root));
@@ -23,14 +23,18 @@ export default function Zoekveld(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="zoekveld"
       {...rest}
     >
       <div class="veld" style={{ width: "100%", "max-width": "20rem" }}>
       <label class="veld__label" for="zv-in">Zoeken in mutaties</label>
-      <div class="veld__omhulsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg><input class="invoer invoer--met-icoon" id="zv-in" type="search" placeholder="Naam, bedrag of nummer" style={{ "padding-right": "2.4rem" }} /><button class="sluitknop" data-wis aria-label="Wissen" style={{ position: "absolute", right: ".3rem", width: "2rem", height: "2rem", display: "none" }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button></div>
-      <div class="veld__hulp" data-telling>24 mutaties</div>
+      <div class="veld__omhulsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg><input class="invoer invoer--met-icoon" id="zv-in" type="search" placeholder="Naam, bedrag of nummer" style={{ "padding-right": "2.4rem" }} /><button class="sluitknop" data-wis="" aria-label="Wissen" style={{ position: "absolute", right: ".3rem", width: "2rem", height: "2rem", display: "none" }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button></div>
+      <div class="veld__hulp" data-telling="">24 mutaties</div>
       </div>
     </div>
   );

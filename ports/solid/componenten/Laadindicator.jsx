@@ -15,7 +15,7 @@ export const meta = {
 
 /** Laadindicator — Formulier- en weergavebouwstenen. */
 export default function Laadindicator(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("laadindicator", root));
@@ -23,7 +23,11 @@ export default function Laadindicator(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="laadindicator"
       {...rest}
     >

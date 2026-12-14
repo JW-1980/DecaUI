@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const KAART_META = {
   selector: "deca-kaart",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="kaart">
+    <div #root class="port-component {{ className }}" data-deca="kaart">
       <div class="kaart" data-klikbaar="ja" style="width:100%">
       <div class="kaart__kop">
       <div>
@@ -47,13 +49,13 @@ export const KAART_META = {
 export class KaartComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("kaart", this.element.nativeElement);
+    initialiseer("kaart", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("kaart", this.element.nativeElement);
+    opruimen("kaart", this.root.nativeElement);
   }
 }

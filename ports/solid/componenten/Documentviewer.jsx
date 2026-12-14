@@ -15,7 +15,7 @@ export const meta = {
 
 /** Documentviewer — Documenten en rapporten. */
 export default function Documentviewer(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("documentviewer", root));
@@ -23,19 +23,23 @@ export default function Documentviewer(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="documentviewer"
       {...rest}
     >
       <div class="documentviewer" style={{ width: "100%" }}>
       <div class="documentviewer__balk">
       <span>Scan · 1 pagina</span>
-      <button data-uit aria-label="Verkleinen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5M8 11h6" /></svg></button>
-      <button data-in aria-label="Vergroten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5M11 8v6M8 11h6" /></svg></button>
-      <button data-draai aria-label="Draaien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg></button>
+      <button data-uit="" aria-label="Verkleinen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5M8 11h6" /></svg></button>
+      <button data-in="" aria-label="Vergroten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5M11 8v6M8 11h6" /></svg></button>
+      <button data-draai="" aria-label="Draaien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg></button>
       </div>
-      <div class="documentviewer__pagina" data-vlak>
-      <div class="documentviewer__vel" data-vel>
+      <div class="documentviewer__pagina" data-vlak="">
+      <div class="documentviewer__vel" data-vel="">
       <i></i><i style={{ width: "80%" }}></i><i style={{ width: "92%" }}></i><i style={{ width: "70%" }}></i>
       <i style={{ "margin-top": "6px" }}></i><i style={{ width: "88%" }}></i><i style={{ width: "60%" }}></i>
       <span class="documentviewer__markering" style={{ left: "14%", top: "38%", width: "56%", height: "9%" }}></span>

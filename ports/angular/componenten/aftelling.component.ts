@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const AFTELLING_META = {
   selector: "deca-aftelling",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="aftelling">
+    <div #root class="port-component {{ className }}" data-deca="aftelling">
       <div class="demo demo--vol">
       <div class="aftelling" data-aftelling>
       <span class="aftelling__deel"><span class="aftelling__getal" data-deel="u">00</span><span class="aftelling__label">uur</span></span>
@@ -49,13 +51,13 @@ export const AFTELLING_META = {
 export class AftellingComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("aftelling", this.element.nativeElement);
+    initialiseer("aftelling", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("aftelling", this.element.nativeElement);
+    opruimen("aftelling", this.root.nativeElement);
   }
 }

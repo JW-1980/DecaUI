@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const FORMULIERVOET_META = {
   selector: "deca-formuliervoet",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="formuliervoet">
+    <div #root class="port-component {{ className }}" data-deca="formuliervoet">
       <div class="werkvlak" style="width:100%">
       <div class="veld__hulp">Wijzigingen worden pas bewaard als u opslaat.</div>
       <div class="werkvlak__voet">
@@ -44,13 +46,13 @@ export const FORMULIERVOET_META = {
 export class FormuliervoetComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("formuliervoet", this.element.nativeElement);
+    initialiseer("formuliervoet", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("formuliervoet", this.element.nativeElement);
+    opruimen("formuliervoet", this.root.nativeElement);
   }
 }

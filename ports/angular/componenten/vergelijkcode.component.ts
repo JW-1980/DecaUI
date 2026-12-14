@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const VERGELIJKCODE_META = {
   selector: "deca-vergelijkcode",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="vergelijkcode">
+    <div #root class="port-component {{ className }}" data-deca="vergelijkcode">
       <div class="demo demo--vol">
       <div class="vergelijkcode">
       <span class="vergelijkcode__groep">8F2A</span>
@@ -44,13 +46,13 @@ export const VERGELIJKCODE_META = {
 export class VergelijkcodeComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("vergelijkcode", this.element.nativeElement);
+    initialiseer("vergelijkcode", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("vergelijkcode", this.element.nativeElement);
+    opruimen("vergelijkcode", this.root.nativeElement);
   }
 }

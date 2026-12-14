@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("qr-code", root));
   onDestroy(() => opruimen("qr-code", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="qr-code" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="qr-code" {...rest}>
   <div class="demo__rij" style="gap:.75rem">
   <div data-qr></div>
   <div style="display:grid;gap:.15rem">

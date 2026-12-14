@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const BRONFILTER_META = {
   selector: "deca-bronfilter",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="bronfilter">
+    <div #root class="port-component {{ className }}" data-deca="bronfilter">
       <div class="demo demo--vol">
       <div class="bronfilter" data-bron>
       <button class="filterchip" aria-pressed="true">Alles</button>
@@ -45,13 +47,13 @@ export const BRONFILTER_META = {
 export class BronfilterComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("bronfilter", this.element.nativeElement);
+    initialiseer("bronfilter", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("bronfilter", this.element.nativeElement);
+    opruimen("bronfilter", this.root.nativeElement);
   }
 }

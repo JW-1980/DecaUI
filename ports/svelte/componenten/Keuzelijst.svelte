@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("keuzelijst", root));
   onDestroy(() => opruimen("keuzelijst", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="keuzelijst" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="keuzelijst" {...rest}>
   <div class="veld" style="width:100%;max-width:20rem">
   <label class="veld__label" for="kl-gb">Grootboekrekening</label>
   <select class="select" id="kl-gb">

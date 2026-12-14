@@ -42,7 +42,7 @@ export default function Knoppengroep({ className = "", ...rest }) {
       <button aria-pressed="false">Kaarten</button>
       <button aria-pressed="false">Raster</button>
       </div>
-      <div className="veld__hulp" data-uit>Weergave: lijst</div>
+      <div className="veld__hulp" data-uit="">Weergave: lijst</div>
       </div>
     </div>
   );

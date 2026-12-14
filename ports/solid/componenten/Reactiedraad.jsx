@@ -15,7 +15,7 @@ export const meta = {
 
 /** Reactiedraad — Lijsten, tabellen en paginering. */
 export default function Reactiedraad(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("reactiedraad", root));
@@ -23,7 +23,11 @@ export default function Reactiedraad(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="reactiedraad"
       {...rest}
     >
@@ -43,8 +47,8 @@ export default function Reactiedraad(props) {
       </div>
       </div>
       <div class="reactie__invoer">
-      <input class="invoer" data-invoer placeholder="Schrijf een reactie…" aria-label="Reactie" />
-      <button class="knop knop--primair" data-stuur aria-label="Verstuur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+      <input class="invoer" data-invoer="" placeholder="Schrijf een reactie…" aria-label="Reactie" />
+      <button class="knop knop--primair" data-stuur="" aria-label="Verstuur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
       </div>
       <div class="veld__hulp">Enter verstuurt; de tekst blijft in de thread.</div>
       </div>

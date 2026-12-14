@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("revisiehistorie", root));
   onDestroy(() => opruimen("revisiehistorie", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="revisiehistorie" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="revisiehistorie" {...rest}>
   <div class="revisiehistorie" style="width:100%">
   <div class="revisie revisie--nu">
   <span class="revisie__stip"></span>

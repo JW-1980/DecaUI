@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const SYNCSTATUS_META = {
   selector: "deca-syncstatus",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="syncstatus">
+    <div #root class="port-component {{ className }}" data-deca="syncstatus">
       <div class="demo demo--vol">
       <div class="statusbalk" style="border-radius:8px;width:100%">
       <span class="syncstatus" data-sync><span class="syncstatus__pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span data-synctekst>Synchroniseren…</span></span>
@@ -42,13 +44,13 @@ export const SYNCSTATUS_META = {
 export class SyncstatusComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("syncstatus", this.element.nativeElement);
+    initialiseer("syncstatus", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("syncstatus", this.element.nativeElement);
+    opruimen("syncstatus", this.root.nativeElement);
   }
 }

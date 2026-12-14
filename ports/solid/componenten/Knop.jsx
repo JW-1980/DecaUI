@@ -15,7 +15,7 @@ export const meta = {
 
 /** Knop — Basisbediening. */
 export default function Knop(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("knop", root));
@@ -23,14 +23,18 @@ export default function Knop(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="knop"
       {...rest}
     >
 
       <div class="demo demo--vol">
       <div class="demo__rij">
-      <button class="knop knop--primair" data-boek>Boeken</button>
+      <button class="knop knop--primair" data-boek="">Boeken</button>
       <button class="knop knop--secundair">Annuleren</button>
       <button class="knop knop--tekst">Meer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
       </div>

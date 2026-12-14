@@ -66,7 +66,7 @@ function bouwReact(naam, importHaken, importBron) {
   const bestanden = [];
   for (const s of specs) {
     const P = pascal(s.id);
-    const jsx = naarJsx(s.demonstratie.html, { classNaam: 'className', forNaam: 'htmlFor' });
+    const jsx = naarJsx(s.demonstratie.html, { soort: 'react', classNaam: 'className', forNaam: 'htmlFor' });
     const inhoud = `/* ${KOP}${s.id}.json. */
 import { useEffect, useRef } from "${importHaken}";
 import { initialiseer } from "../../js/index.mjs";
@@ -143,7 +143,7 @@ function bouwSolid() {
   const bestanden = [];
   for (const s of specs) {
     const P = pascal(s.id);
-    const jsx = naarJsx(s.demonstratie.html, { classNaam: 'class', forNaam: 'for' });
+    const jsx = naarJsx(s.demonstratie.html, { soort: 'solid', classNaam: 'class', forNaam: 'for' });
     const inhoud = `/* ${KOP}${s.id}.json. */
 import { onMount, splitProps } from "solid-js";
 import { initialiseer } from "../../js/index.mjs";
@@ -152,7 +152,7 @@ export const meta = ${JSON.stringify(meta(s), null, 2)};
 
 /** ${s.naam} — ${s.categorie}. */
 export default function ${P}(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer(${jsString(s.id)}, root));
@@ -160,7 +160,11 @@ export default function ${P}(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca=${jsString(s.id)}
       {...rest}
     >
@@ -263,6 +267,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -277,8 +282,9 @@ export const ${P.toUpperCase()}_META = ${JSON.stringify(meta(s), null, 2)};
   selector: ${jsString(selector)},
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: \`
-    <div class="port-component {{ className }}" data-deca=${jsString(s.id)}>
+    <div #root class="port-component {{ className }}" data-deca=${jsString(s.id)}>
 ${indent(template, 6)}
     </div>
   \`,
@@ -286,14 +292,14 @@ ${indent(template, 6)}
 export class ${P}Component implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer(${jsString(s.id)}, this.element.nativeElement);
+    initialiseer(${jsString(s.id)}, this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen(${jsString(s.id)}, this.element.nativeElement);
+    opruimen(${jsString(s.id)}, this.root.nativeElement);
   }
 }
 `;
@@ -314,7 +320,7 @@ export const componenten = ${JSON.stringify(
     )};
 `,
   );
-  schrijf(path.join(uit, 'README.md'), leesmij('angular', '@angular/core'));
+  schrijf(path.join(uit, 'README.md'), leesmij('angular', '@angular/core @angular/common @angular/platform-browser'));
   return bestanden.length;
 }
 
@@ -334,14 +340,14 @@ function bouwSvelte() {
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer(${jsString(s.id)}, root));
   onDestroy(() => opruimen(${jsString(s.id)}, root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca=${jsString(s.id)} {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca=${jsString(s.id)} {...rest}>
 ${indent(escapeTemplateBraces(s.demonstratie.html), 2)}
 </div>
 `;
@@ -540,11 +546,14 @@ function bouwJQuery() {
   function maak(root, opties) {
     var $root = root && root.jquery ? root : $(root);
     var instellingen = opties || {};
-    $root.addClass("port-component").attr("data-deca", META.id).html(HTML);
-    if (instellingen.className) $root.addClass(instellingen.className);
-    if (window.DecaGedrag) {
-      window.DecaGedrag.opnieuw(META.id, $root[0]);
-    }
+    $root.each(function () {
+      var $dit = $(this);
+      $dit.addClass("port-component").attr("data-deca", META.id).html(HTML);
+      if (instellingen.className) $dit.addClass(instellingen.className);
+      if (window.DecaGedrag) {
+        window.DecaGedrag.opnieuw(META.id, this);
+      }
+    });
     return $root;
   }
 
@@ -653,7 +662,7 @@ export default class ${P} extends Component {
       data-deca=${jsString(s.id)}
       {{levenscyclus ${jsString(s.id)}}}
     >
-${indent(s.demonstratie.html, 6)}
+${indent(escapeTemplateBraces(s.demonstratie.html), 6)}
     </div>
   </template>
 }
@@ -677,7 +686,7 @@ export const componenten = ${JSON.stringify(
     )};
 `,
   );
-  schrijf(path.join(uit, 'README.md'), leesmij('ember', 'ember-source, ember-modifier'));
+  schrijf(path.join(uit, 'README.md'), leesmij('ember', 'ember-source ember-modifier'));
   return bestanden.length;
 }
 
@@ -696,30 +705,111 @@ function leesmij(lib, pakket) {
     ember: 'Ember Octane',
   };
   const naam = namen[lib];
-  const voorbeeld = {
-    react: `<Knop className="mijn-knop" aria-label="Boeken" />`,
-    preact: `<Knop className="mijn-knop" aria-label="Boeken" />`,
-    solid: `<Knop className="mijn-knop" aria-label="Boeken" />`,
-    vue: `<Knop class="mijn-knop" aria-label="Boeken" />`,
-    angular: `<deca-knop className="mijn-knop" aria-label="Boeken"></deca-knop>`,
-    svelte: `<Knop class="mijn-knop" aria-label="Boeken" />`,
-    lit: `<deca-knop class="mijn-knop" aria-label="Boeken"></deca-knop>`,
-    alpine: `<!-- fragment invoegen en Alpine.initTree(container) -->`,
-    jquery: `$('.doel').decaKnop({ className: 'mijn-knop' });`,
-    ember: `<Knop @className="mijn-knop" aria-label="Boeken" />`,
+  const c = {
+    react: {
+      invoer: 'import Knop from "./componenten/Knop.jsx";',
+      voorbeeld: '<Knop className="mijn-knop" aria-label="Boeken" />',
+      bestand: 'index.js',
+      meta: '`meta`',
+      attributen: '`className` en overige props worden op de root gezet.',
+      gedrag: 'In React StrictMode start de initialisatie dank zij een ref-guard maar één keer.',
+    },
+    preact: {
+      invoer: 'import Knop from "./componenten/Knop.jsx";',
+      voorbeeld: '<Knop className="mijn-knop" aria-label="Boeken" />',
+      bestand: 'index.js',
+      meta: '`meta`',
+      attributen: '`className` en overige props worden op de root gezet.',
+      gedrag: 'De initialisatie start in `useEffect` met een ref-guard.',
+    },
+    solid: {
+      invoer: 'import Knop from "./componenten/Knop.jsx";',
+      voorbeeld: '<Knop class="mijn-knop" aria-label="Boeken" />',
+      bestand: 'index.js',
+      meta: '`meta`',
+      attributen: '`className` en `class` worden allebei geaccepteerd en op de root gezet.',
+      gedrag: 'De initialisatie start in `onMount`; SVG-attributen en stijlen blijven kebab-case, zoals Solid ze verwacht.',
+    },
+    vue: {
+      invoer: 'import Knop from "./componenten/Knop.vue";',
+      voorbeeld: '<Knop class="mijn-knop" aria-label="Boeken" />',
+      bestand: 'index.js',
+      meta: '`meta`',
+      attributen: '`className` en `$attrs` worden op de root gezet; `inheritAttrs: false` voorkomt dubbele attributen.',
+      gedrag: 'De initialisatie start in `onMounted` en ruimt op in `onBeforeUnmount`.',
+    },
+    angular: {
+      invoer: 'import { KnopComponent } from "./componenten/knop.component";',
+      voorbeeld: '<deca-knop className="mijn-knop" aria-label="Boeken"></deca-knop>',
+      bestand: 'index.ts',
+      meta: '`KNOP_META`',
+      attributen: '`@Input() className`; de host is `display: block` via de klasse `deca-host`.',
+      gedrag: 'De initialisatie start in `ngAfterViewInit` op de binnenste root en ruimt op in `ngOnDestroy`.',
+    },
+    svelte: {
+      invoer: 'import Knop from "./componenten/Knop.svelte";',
+      voorbeeld: '<Knop class="mijn-knop" aria-label="Boeken" />',
+      bestand: 'index.js',
+      meta: '`meta`',
+      attributen: '`className` en overige props worden via `{...rest}` op de root gezet.',
+      gedrag: 'De initialisatie start in `onMount` en ruimt op in `onDestroy`.',
+    },
+    lit: {
+      invoer: 'import { DecaKnop } from "./componenten/knop.js";',
+      voorbeeld: '<deca-knop class="mijn-knop" aria-label="Boeken"></deca-knop>',
+      bestand: 'index.js',
+      meta: '`meta`',
+      attributen:
+        'Gebruik `extraClass`; `className` is de native HTMLElement-eigenschap en wordt bewust niet overschreven. Attributen op de host worden niet automatisch naar de binnenste div gekopieerd.',
+      gedrag: 'De initialisatie start in `firstUpdated`; `disconnectedCallback` markeert de component als opgeruimd.',
+    },
+    alpine: {
+      invoer: '<!-- fragment uit componenten/<Naam>.html -->',
+      voorbeeld: '<div x-data x-init="window.DecaGedrag.initialiseer(\'knop\', $el)"> … </div>',
+      bestand: 'fragmenten.js',
+      meta: '`data-naam` en `data-categorie` op de root',
+      attributen: 'Geen component-props; de fragmentroot is een gewone div met `x-data`.',
+      gedrag: '`x-init` start de initialisatie. Voeg je een fragment later in, roep dan `Alpine.initTree(container)` aan.',
+      opbouw:
+        '- `componenten/` — één HTML-fragment per component.\n- `fragmenten.js` — object met alle 88 fragmenten (sleutel = component-id).\n- `index.html` — galerij die de fragmenten invoegt en Alpine start.',
+      gedragBron:
+        'Dezelfde initialisaties als de showcase, uit `ports/js/gedrag.js` (geladen na `helpers.js`).',
+    },
+    jquery: {
+      invoer: '<script src="bundel.js"></script>',
+      voorbeeld: "$('.doel').decaKnop({ className: 'mijn-knop' });",
+      bestand: 'bundel.js',
+      meta: '`META` in `window.DecaJQuery[id].meta`',
+      attributen: '`maak(root, { className })`; de plug-in werkt op elke selector, ook op meerdere elementen.',
+      gedrag: '`maak()` zet de markup en roept `DecaGedrag.opnieuw()` per element aan.',
+      opbouw:
+        '- `componenten/` — één plug-in per component.\n- `bundel.js` — alle plug-ins in één bestand.\n- `index.html` — galerij met de 88 plug-ins.',
+      gedragBron:
+        'Dezelfde initialisaties als de showcase, uit `ports/js/gedrag.js` (geladen na `helpers.js`).',
+    },
+    ember: {
+      invoer: 'import Knop from "./componenten/Knop.gjs";',
+      voorbeeld: '<Knop @className="mijn-knop" aria-label="Boeken" />',
+      bestand: 'index.js',
+      meta: '`meta`',
+      attributen: '`@className`; er is bewust geen `...attributes`, omdat de canonieke markup de root bezit.',
+      gedrag: 'Een `ember-modifier` start de initialisatie en geeft een cleanup terug.',
+    },
   }[lib];
-  const invoer = {
-    react: `import Knop from "./componenten/Knop.jsx";`,
-    preact: `import Knop from "./componenten/Knop.jsx";`,
-    solid: `import Knop from "./componenten/Knop.jsx";`,
-    vue: `import Knop from "./componenten/Knop.vue";`,
-    angular: `import { KnopComponent } from "./componenten/knop.component";`,
-    svelte: `import Knop from "./componenten/Knop.svelte";`,
-    lit: `import { DecaKnop } from "./componenten/knop.js";`,
-    alpine: `<script src="../vendor/alpine.min.js"></script>`,
-    jquery: `<script src="bundel.js"></script>`,
-    ember: `import Knop from "./componenten/Knop.gjs";`,
-  }[lib];
+
+  if (!c.opbouw) {
+    c.opbouw = `- \`componenten/\` — één bestand per component.\n- \`${c.bestand}\` — alle componenten plus een \`componenten\`-lijst met metadata.\n- ${c.meta} — per component dezelfde gegevens als in \`ports/spec/index.json\`.`;
+  }
+  if (!c.gedragBron) {
+    c.gedragBron = 'Het gedrag komt uit `ports/js/index.mjs` (dezelfde initialisaties als de showcase).';
+  }
+
+  const installatie =
+    lib === 'alpine'
+      ? 'Geen buildstap nodig. Laad `ports/js/helpers.js`, `ports/js/gedrag.js` en Alpine (de demo gebruikt `ports/vendor/alpine.min.js`) vóór je de fragmenten invoegt.'
+      : lib === 'jquery'
+        ? 'Laad jQuery vóór `bundel.js` (de demo gebruikt `ports/vendor/jquery.min.js`). Voor een app: `npm install jquery`.'
+        : `\`\`\`sh\nnpm install ${pakket}\n\`\`\``;
 
   return `# ${naam}-poort
 
@@ -728,9 +818,7 @@ canonieke DecaUI-markup en start dezelfde kleine gedragskern als de vanille-poor
 
 ## Installeren
 
-\`\`\`sh
-npm install ${pakket}
-\`\`\`
+${installatie}
 
 Neem \`ports/css/deca.css\` en \`ports/css/port.css\` op in je pagina (of importeer ze in je
 bundle). De componenten verwachten de DecaUI-tokens en -klassen.
@@ -738,35 +826,31 @@ bundle). De componenten verwachten de DecaUI-tokens en -klassen.
 ## Gebruik
 
 \`\`\`js
-${invoer}
+${c.invoer}
 \`\`\`
 
 \`\`\`html
-${voorbeeld}
+${c.voorbeeld}
 \`\`\`
 
 ## Opbouw
 
-- \`componenten/\` — één bestand per component.
-- \`index.js\` — alle componenten plus een \`componenten\`-lijst met metadata.
-- \`meta\` — per component dezelfde gegevens als in \`ports/spec/index.json\`.
+${c.opbouw}
 
 ## Gedrag en beperkingen
 
 - De markup is het canonieke voorbeeld uit de showcase; inhoud en varianten staan
-  vast, zoals in de bron. De component is presentatiegericht en neemt \`className\`
-  en overige attributen over op de root.
+  vast, zoals in de bron. ${c.attributen}
 - Interne id's, \`for\`-verwijzingen en formuliernamen krijgen per instantie een
   prefix, zodat meerdere exemplaren op één pagina kunnen staan.
-- Het gedrag komt uit \`ports/js/index.mjs\` (dezelfde initialisaties als de
-  showcase). ${lib === 'react' || lib === 'preact' ? 'In React StrictMode start de initialisatie dank zij een ref-guard maar één keer.' : 'De initialisatie start in de levenscyclus van het framework.'}
+- ${c.gedragBron} ${c.gedrag}
 - De showcase is niet gewijzigd; zie \`ports/BUGS.md\` voor gevonden fouten.
 `;
 }
 
 /* ---------- Uitvoeren ---------- */
 const aantallen = {
-  react: bouwReact('react', 'react', 'react, react-dom'),
+  react: bouwReact('react', 'react', 'react react-dom'),
   preact: bouwReact('preact', 'preact/hooks', 'preact'),
   solid: bouwSolid(),
   vue: bouwVue(),

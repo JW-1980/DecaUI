@@ -38,10 +38,10 @@ export default function Velduitleg({ className = "", ...rest }) {
     >
       <div className="velduitleg" style={{ width: "100%", maxWidth: "22rem" }}>
       <span className="velduitleg__term">Kostendrager
-      <button className="hulpknop" aria-label="Uitleg over kostendrager" data-tip>?</button>
+      <button className="hulpknop" aria-label="Uitleg over kostendrager" data-tip="">?</button>
       </span>
-      <span data-uitleg hidden>De kostenplaats binnen een project. Laat leeg als de boeking niet aan een project hangt.</span>
-      <input className="invoer" value="Marketing" aria-label="Kostendrager" />
+      <span data-uitleg="" hidden>De kostenplaats binnen een project. Laat leeg als de boeking niet aan een project hangt.</span>
+      <input className="invoer" defaultValue="Marketing" aria-label="Kostendrager" />
       </div>
     </div>
   );

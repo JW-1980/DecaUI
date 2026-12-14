@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const AIKNOPPEN_META = {
   selector: "deca-ai-knoppen",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="ai-knoppen">
+    <div #root class="port-component {{ className }}" data-deca="ai-knoppen">
       <div class="demo demo--vol">
       <div class="demo__rij">
       <button class="ai-knop" data-ai><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>Vraag AI</button>
@@ -43,13 +45,13 @@ export const AIKNOPPEN_META = {
 export class AiKnoppenComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("ai-knoppen", this.element.nativeElement);
+    initialiseer("ai-knoppen", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("ai-knoppen", this.element.nativeElement);
+    opruimen("ai-knoppen", this.root.nativeElement);
   }
 }

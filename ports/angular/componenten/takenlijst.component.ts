@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const TAKENLIJST_META = {
   selector: "deca-takenlijst",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="takenlijst">
+    <div #root class="port-component {{ className }}" data-deca="takenlijst">
       <div class="demo demo--vol">
       <ul class="takenlijst" data-taken>
       <li class="taak" data-klaar="nee">
@@ -65,13 +67,13 @@ export const TAKENLIJST_META = {
 export class TakenlijstComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("takenlijst", this.element.nativeElement);
+    initialiseer("takenlijst", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("takenlijst", this.element.nativeElement);
+    opruimen("takenlijst", this.root.nativeElement);
   }
 }

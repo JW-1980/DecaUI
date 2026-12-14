@@ -15,7 +15,7 @@ export const meta = {
 
 /** Syncstatus — Statusbalkonderdelen. */
 export default function Syncstatus(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("syncstatus", root));
@@ -23,13 +23,17 @@ export default function Syncstatus(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="syncstatus"
       {...rest}
     >
       <div class="demo demo--vol">
       <div class="statusbalk" style={{ "border-radius": "8px", width: "100%" }}>
-      <span class="syncstatus" data-sync><span class="syncstatus__pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><path d="M7 22l-4-4 4-4" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /></svg></span><span data-synctekst>Synchroniseren…</span></span>
+      <span class="syncstatus" data-sync=""><span class="syncstatus__pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><path d="M7 22l-4-4 4-4" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /></svg></span><span data-synctekst="">Synchroniseren…</span></span>
       </div>
       <div class="veld__hulp">De pijl draait alleen zolang het synchroniseren duurt.</div>
       </div>

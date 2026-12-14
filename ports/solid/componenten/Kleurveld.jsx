@@ -15,7 +15,7 @@ export const meta = {
 
 /** Kleurveld — Formulieren en invoer. */
 export default function Kleurveld(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("kleurveld", root));
@@ -23,7 +23,11 @@ export default function Kleurveld(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="kleurveld"
       {...rest}
     >
@@ -32,9 +36,9 @@ export default function Kleurveld(props) {
       <label class="kleurveld__vak" style={{ background: "#2b3bc4" }}>
       <input type="color" value="#2b3bc4" aria-label="Kies een kleur" />
       </label>
-      <span class="kleurveld__waarde" data-waarde>#2B3BC4</span>
+      <span class="kleurveld__waarde" data-waarde="">#2B3BC4</span>
       </div>
-      <div class="kleurstaal" data-stalen>
+      <div class="kleurstaal" data-stalen="">
       <button type="button" style={{ background: "#2b3bc4" }} aria-label="Kleur #2b3bc4" aria-pressed="true"></button><button type="button" style={{ background: "#0f766e" }} aria-label="Kleur #0f766e" aria-pressed="false"></button><button type="button" style={{ background: "#b45309" }} aria-label="Kleur #b45309" aria-pressed="false"></button><button type="button" style={{ background: "#b91c1c" }} aria-label="Kleur #b91c1c" aria-pressed="false"></button><button type="button" style={{ background: "#6b4fc4" }} aria-label="Kleur #6b4fc4" aria-pressed="false"></button><button type="button" style={{ background: "#3d4056" }} aria-label="Kleur #3d4056" aria-pressed="false"></button>
       </div>
       </div>

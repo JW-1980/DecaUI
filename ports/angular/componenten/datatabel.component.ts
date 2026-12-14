@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const DATATABEL_META = {
   selector: "deca-datatabel",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="datatabel">
+    <div #root class="port-component {{ className }}" data-deca="datatabel">
       <div class="tabelscroller" style="width:100%">
       <table class="tabel tabel--zebra">
       <thead><tr><th>Mutatie</th><th>Status</th><th class="num">Bedrag</th><th></th></tr></thead>
@@ -46,13 +48,13 @@ export const DATATABEL_META = {
 export class DatatabelComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("datatabel", this.element.nativeElement);
+    initialiseer("datatabel", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("datatabel", this.element.nativeElement);
+    opruimen("datatabel", this.root.nativeElement);
   }
 }

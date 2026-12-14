@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const TERUGDRAAIDIALOOG_META = {
   selector: "deca-terugdraaidialoog",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="terugdraaidialoog">
+    <div #root class="port-component {{ className }}" data-deca="terugdraaidialoog">
       <div class="demo demo--vol">
       <button class="knop knop--secundair" data-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-6.4 2.6L3 8"/><path d="M3 3v5h5"/></svg>Terugdraaien…</button>
       <dialog class="dialoog" data-dlg aria-labelledby="td-titel">
@@ -52,13 +54,13 @@ export const TERUGDRAAIDIALOOG_META = {
 export class TerugdraaidialoogComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("terugdraaidialoog", this.element.nativeElement);
+    initialiseer("terugdraaidialoog", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("terugdraaidialoog", this.element.nativeElement);
+    opruimen("terugdraaidialoog", this.root.nativeElement);
   }
 }

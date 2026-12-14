@@ -5,9 +5,7 @@ canonieke DecaUI-markup en start dezelfde kleine gedragskern als de vanille-poor
 
 ## Installeren
 
-```sh
-npm install jquery
-```
+Laad jQuery vóór `bundel.js` (de demo gebruikt `ports/vendor/jquery.min.js`). Voor een app: `npm install jquery`.
 
 Neem `ports/css/deca.css` en `ports/css/port.css` op in je pagina (of importeer ze in je
 bundle). De componenten verwachten de DecaUI-tokens en -klassen.
@@ -24,17 +22,15 @@ $('.doel').decaKnop({ className: 'mijn-knop' });
 
 ## Opbouw
 
-- `componenten/` — één bestand per component.
-- `index.js` — alle componenten plus een `componenten`-lijst met metadata.
-- `meta` — per component dezelfde gegevens als in `ports/spec/index.json`.
+- `componenten/` — één plug-in per component.
+- `bundel.js` — alle plug-ins in één bestand.
+- `index.html` — galerij met de 88 plug-ins.
 
 ## Gedrag en beperkingen
 
 - De markup is het canonieke voorbeeld uit de showcase; inhoud en varianten staan
-  vast, zoals in de bron. De component is presentatiegericht en neemt `className`
-  en overige attributen over op de root.
+  vast, zoals in de bron. `maak(root, { className })`; de plug-in werkt op elke selector, ook op meerdere elementen.
 - Interne id's, `for`-verwijzingen en formuliernamen krijgen per instantie een
   prefix, zodat meerdere exemplaren op één pagina kunnen staan.
-- Het gedrag komt uit `ports/js/index.mjs` (dezelfde initialisaties als de
-  showcase). De initialisatie start in de levenscyclus van het framework.
+- Dezelfde initialisaties als de showcase, uit `ports/js/gedrag.js` (geladen na `helpers.js`). `maak()` zet de markup en roept `DecaGedrag.opnieuw()` per element aan.
 - De showcase is niet gewijzigd; zie `ports/BUGS.md` voor gevonden fouten.

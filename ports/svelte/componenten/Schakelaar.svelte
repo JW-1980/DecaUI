@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("schakelaar", root));
   onDestroy(() => opruimen("schakelaar", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="schakelaar" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="schakelaar" {...rest}>
   <div style="display:grid;gap:.2rem;width:100%">
   <label class="schakelaar">
   <input type="checkbox" checked>

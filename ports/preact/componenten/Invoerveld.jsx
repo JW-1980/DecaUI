@@ -39,12 +39,12 @@ export default function Invoerveld({ className = "", ...rest }) {
       <div className="demo demo--vol" style={{ maxWidth: "20rem" }}>
       <div className="veld">
       <label className="veld__label" htmlFor="iv-rel">Relatienummer</label>
-      <input className="invoer" id="iv-rel" value="REL-2026-0184" />
+      <input className="invoer" id="iv-rel" defaultValue="REL-2026-0184" />
       <div className="veld__hulp">U vindt dit nummer op de factuur.</div>
       </div>
       <div className="veld">
       <label className="veld__label" htmlFor="iv-zoek">Zoeken</label>
-      <div className="veld__omhulsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg><input className="invoer invoer--met-icoon" id="iv-zoek" placeholder="Naam of nummer" /></div>
+      <div className="veld__omhulsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg><input className="invoer invoer--met-icoon" id="iv-zoek" placeholder="Naam of nummer" /></div>
       </div>
       </div>
     </div>

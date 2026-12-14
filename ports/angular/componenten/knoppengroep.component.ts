@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const KNOPPENGROEP_META = {
   selector: "deca-knoppengroep",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="knoppengroep">
+    <div #root class="port-component {{ className }}" data-deca="knoppengroep">
       <div class="demo demo--vol">
       <div class="knoppengroep" role="group" aria-label="Weergave">
       <button aria-pressed="true">Lijst</button>
@@ -44,13 +46,13 @@ export const KNOPPENGROEP_META = {
 export class KnoppengroepComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("knoppengroep", this.element.nativeElement);
+    initialiseer("knoppengroep", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("knoppengroep", this.element.nativeElement);
+    opruimen("knoppengroep", this.root.nativeElement);
   }
 }

@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const SELECTIEVAKJE_META = {
   selector: "deca-selectievakje",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="selectievakje">
+    <div #root class="port-component {{ className }}" data-deca="selectievakje">
       <div style="display:grid;gap:.45rem;width:100%">
       <label class="selectievakje"><input type="checkbox" data-alles checked><span class="selectievakje__tekst"><b>Alle mutaties</b><small>3 van 3 geselecteerd</small></span></label>
       <div style="display:grid;gap:.35rem;padding-left:1.6rem">
@@ -44,13 +46,13 @@ export const SELECTIEVAKJE_META = {
 export class SelectievakjeComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("selectievakje", this.element.nativeElement);
+    initialiseer("selectievakje", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("selectievakje", this.element.nativeElement);
+    opruimen("selectievakje", this.root.nativeElement);
   }
 }

@@ -38,7 +38,7 @@ export default function Datumveld({ className = "", ...rest }) {
     >
       <div className="veld" style={{ width: "100%", maxWidth: "13rem" }}>
       <label className="veld__label" htmlFor="dv-datum">Factuurdatum</label>
-      <input className="invoer invoer--datum" id="dv-datum" inputMode="numeric" placeholder="dd-mm-jjjj" value="14-03-2026" aria-describedby="dv-hulp" />
+      <input className="invoer invoer--datum" id="dv-datum" inputMode="numeric" placeholder="dd-mm-jjjj" defaultValue="14-03-2026" aria-describedby="dv-hulp" />
       <div className="veld__hulp" id="dv-hulp">Vorm: 14-03-2026.</div>
       </div>
     </div>

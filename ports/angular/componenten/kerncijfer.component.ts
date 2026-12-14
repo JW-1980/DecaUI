@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const KERNCIJFER_META = {
   selector: "deca-kerncijfer",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="kerncijfer">
+    <div #root class="port-component {{ className }}" data-deca="kerncijfer">
       <div class="demo demo--vol">
       <div class="kerncijfer">
       <span class="kerncijfer__label">Omzet dit kwartaal</span>
@@ -47,13 +49,13 @@ export const KERNCIJFER_META = {
 export class KerncijferComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("kerncijfer", this.element.nativeElement);
+    initialiseer("kerncijfer", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("kerncijfer", this.element.nativeElement);
+    opruimen("kerncijfer", this.root.nativeElement);
   }
 }

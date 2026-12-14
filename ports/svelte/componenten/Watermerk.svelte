@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("watermerk", root));
   onDestroy(() => opruimen("watermerk", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="watermerk" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="watermerk" {...rest}>
   <div class="watermerk" style="width:100%">
   <span class="watermerk__tekst">CONCEPT</span>
   <div style="position:absolute;left:.7rem;top:.6rem;font-family:var(--d-mono);font-size:.55rem;color:var(--on-surface-variant);text-transform:uppercase;letter-spacing:.06em">Nog niet verstuurd</div>

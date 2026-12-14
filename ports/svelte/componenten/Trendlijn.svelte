@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("trendlijn", root));
   onDestroy(() => opruimen("trendlijn", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="trendlijn" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="trendlijn" {...rest}>
   <div style="width:100%;display:grid;gap:.3rem">
   <svg class="trendlijn" viewBox="0 0 240 60" preserveAspectRatio="none" role="img" aria-label="Omzet stijgt van 22 naar 64 duizend euro">
   <path class="vlak" d="M0.0,56.0 L26.7,46.1 L53.3,51.0 L80.0,36.2 L106.7,41.1 L133.3,26.3 L160.0,18.9 L186.7,23.8 L213.3,11.4 L240.0,4.0 L240,60 L0,60 Z"></path>

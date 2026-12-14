@@ -17,11 +17,14 @@
   function maak(root, opties) {
     var $root = root && root.jquery ? root : $(root);
     var instellingen = opties || {};
-    $root.addClass("port-component").attr("data-deca", META.id).html(HTML);
-    if (instellingen.className) $root.addClass(instellingen.className);
-    if (window.DecaGedrag) {
-      window.DecaGedrag.opnieuw(META.id, $root[0]);
-    }
+    $root.each(function () {
+      var $dit = $(this);
+      $dit.addClass("port-component").attr("data-deca", META.id).html(HTML);
+      if (instellingen.className) $dit.addClass(instellingen.className);
+      if (window.DecaGedrag) {
+        window.DecaGedrag.opnieuw(META.id, this);
+      }
+    });
     return $root;
   }
 

@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const TIJDLIJN_META = {
   selector: "deca-tijdlijn",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="tijdlijn">
+    <div #root class="port-component {{ className }}" data-deca="tijdlijn">
       <ul class="tijdlijn" style="width:100%">
       <li><span class="tijdlijn__tijd">14:05</span><span>Kostenplaats gewijzigd</span><span class="tijdlijn__dot tijdlijn__dot--nu"></span></li>
       <li><span class="tijdlijn__tijd">09:12</span><span>Factuur gekoppeld</span><span class="tijdlijn__dot"></span></li>
@@ -42,13 +44,13 @@ export const TIJDLIJN_META = {
 export class TijdlijnComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("tijdlijn", this.element.nativeElement);
+    initialiseer("tijdlijn", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("tijdlijn", this.element.nativeElement);
+    opruimen("tijdlijn", this.root.nativeElement);
   }
 }

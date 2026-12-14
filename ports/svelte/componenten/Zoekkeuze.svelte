@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("zoekkeuze", root));
   onDestroy(() => opruimen("zoekkeuze", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="zoekkeuze" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="zoekkeuze" {...rest}>
   <div class="veld zoekkeuze" style="width:100%;max-width:18rem">
   <label class="veld__label" for="zk-in">Relatie</label>
   <input class="invoer" id="zk-in" role="combobox" aria-expanded="false" aria-controls="zk-lijst" aria-autocomplete="list" placeholder="Typ een naam…" autocomplete="off">

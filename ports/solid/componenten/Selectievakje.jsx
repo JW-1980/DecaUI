@@ -15,7 +15,7 @@ export const meta = {
 
 /** Selectievakje — Formulieren en invoer. */
 export default function Selectievakje(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("selectievakje", root));
@@ -23,16 +23,20 @@ export default function Selectievakje(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="selectievakje"
       {...rest}
     >
       <div style={{ display: "grid", gap: ".45rem", width: "100%" }}>
-      <label class="selectievakje"><input type="checkbox" data-alles checked /><span class="selectievakje__tekst"><b>Alle mutaties</b><small>3 van 3 geselecteerd</small></span></label>
+      <label class="selectievakje"><input type="checkbox" data-alles="" checked /><span class="selectievakje__tekst"><b>Alle mutaties</b><small>3 van 3 geselecteerd</small></span></label>
       <div style={{ display: "grid", gap: ".35rem", "padding-left": "1.6rem" }}>
-      <label class="selectievakje"><input type="checkbox" data-kind checked />2026-0412 · Bakkerij De Vries</label>
-      <label class="selectievakje"><input type="checkbox" data-kind checked />2026-0413 · Studio Noord</label>
-      <label class="selectievakje"><input type="checkbox" data-kind checked />2026-0414 · Kantoor van Zant</label>
+      <label class="selectievakje"><input type="checkbox" data-kind="" checked />2026-0412 · Bakkerij De Vries</label>
+      <label class="selectievakje"><input type="checkbox" data-kind="" checked />2026-0413 · Studio Noord</label>
+      <label class="selectievakje"><input type="checkbox" data-kind="" checked />2026-0414 · Kantoor van Zant</label>
       </div>
       </div>
     </div>

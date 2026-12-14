@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("gegevenslijst", root));
   onDestroy(() => opruimen("gegevenslijst", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="gegevenslijst" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="gegevenslijst" {...rest}>
   <div class="gegevenslijst" style="width:100%">
   <div class="gegevenslijst__rij"><span class="gegevenslijst__label">Factuurnummer</span><span class="gegevenslijst__waarde">2026-0412</span></div>
   <div class="gegevenslijst__rij"><span class="gegevenslijst__label">Relatie</span><span class="gegevenslijst__waarde">Bakkerij De Vries</span></div>

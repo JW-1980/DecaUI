@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const VELDUITLEG_META = {
   selector: "deca-velduitleg",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="velduitleg">
+    <div #root class="port-component {{ className }}" data-deca="velduitleg">
       <div class="velduitleg" style="width:100%;max-width:22rem">
       <span class="velduitleg__term">Kostendrager
       <button class="hulpknop" aria-label="Uitleg over kostendrager" data-tip>?</button>
@@ -43,13 +45,13 @@ export const VELDUITLEG_META = {
 export class VelduitlegComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("velduitleg", this.element.nativeElement);
+    initialiseer("velduitleg", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("velduitleg", this.element.nativeElement);
+    opruimen("velduitleg", this.root.nativeElement);
   }
 }

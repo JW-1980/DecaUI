@@ -38,16 +38,16 @@ export default function Schakelaar({ className = "", ...rest }) {
     >
       <div style={{ display: "grid", gap: ".2rem", width: "100%" }}>
       <label className="schakelaar">
-      <input type="checkbox" checked />
+      <input type="checkbox" defaultChecked />
       <span className="schakelaar__spoor"><span className="schakelaar__knop"></span></span>
       <span>Meldingen bij een nieuwe mutatie</span>
-      <span className="schakelaar__stand" data-stand>Aan</span>
+      <span className="schakelaar__stand" data-stand="">Aan</span>
       </label>
       <label className="schakelaar">
       <input type="checkbox" />
       <span className="schakelaar__spoor"><span className="schakelaar__knop"></span></span>
       <span>Automatisch boeken</span>
-      <span className="schakelaar__stand" data-stand>Uit</span>
+      <span className="schakelaar__stand" data-stand="">Uit</span>
       </label>
       </div>
     </div>

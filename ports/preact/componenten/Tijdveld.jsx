@@ -38,8 +38,8 @@ export default function Tijdveld({ className = "", ...rest }) {
     >
       <div className="veld" style={{ width: "100%", maxWidth: "13rem" }}>
       <label className="veld__label" htmlFor="tv-tijd">Tijd</label>
-      <input className="invoer" id="tv-tijd" type="time" value="14:30" />
-      <div className="veld__hulp" data-gesproken>Half drie 's middags</div>
+      <input className="invoer" id="tv-tijd" type="time" defaultValue="14:30" />
+      <div className="veld__hulp" data-gesproken="">Half drie 's middags</div>
       </div>
     </div>
   );

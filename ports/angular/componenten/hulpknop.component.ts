@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const HULPKNOP_META = {
   selector: "deca-hulpknop",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="hulpknop">
+    <div #root class="port-component {{ className }}" data-deca="hulpknop">
       <div class="demo">
       <div class="demo__rij">
       <span style="font-size:.8125rem">Periode vergrendelen</span>
@@ -45,13 +47,13 @@ export const HULPKNOP_META = {
 export class HulpknopComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("hulpknop", this.element.nativeElement);
+    initialiseer("hulpknop", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("hulpknop", this.element.nativeElement);
+    opruimen("hulpknop", this.root.nativeElement);
   }
 }

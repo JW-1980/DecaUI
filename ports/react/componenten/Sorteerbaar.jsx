@@ -45,7 +45,7 @@ export default function Sorteerbaar({ className = "", ...rest }) {
       <option value="naam">Naam, A–Z</option>
       </select>
       </div>
-      <ol data-lijst style={{ display: "grid", gap: ".25rem", fontSize: ".78rem", listStyle: "none" }}></ol>
+      <ol data-lijst="" style={{ display: "grid", gap: ".25rem", fontSize: ".78rem", listStyle: "none" }}></ol>
       </div>
     </div>
   );

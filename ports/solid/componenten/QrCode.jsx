@@ -15,7 +15,7 @@ export const meta = {
 
 /** QrCode — Meerstapsformulieren. */
 export default function QrCode(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("qr-code", root));
@@ -23,12 +23,16 @@ export default function QrCode(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="qr-code"
       {...rest}
     >
       <div class="demo__rij" style={{ gap: ".75rem" }}>
-      <div data-qr></div>
+      <div data-qr=""></div>
       <div style={{ display: "grid", gap: ".15rem" }}>
       <span style={{ "font-size": ".78rem", "font-weight": "600" }}>Scan met de app</span>
       <span class="veld__hulp">De code bevat alleen een sleutel, geen gegevens.</span>

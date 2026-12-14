@@ -15,7 +15,7 @@ export const meta = {
 
 /** Aantal — Weergave van getallen. */
 export default function Aantal(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("aantal", root));
@@ -23,7 +23,11 @@ export default function Aantal(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="aantal"
       {...rest}
     >

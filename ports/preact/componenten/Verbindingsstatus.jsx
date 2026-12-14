@@ -38,8 +38,8 @@ export default function Verbindingsstatus({ className = "", ...rest }) {
     >
       <div className="demo demo--vol">
       <div className="statusbalk" style={{ borderRadius: "8px", width: "100%" }}>
-      <span className="statusitem" data-verbinding><span className="statusitem__stip"></span><span data-tekst>Online</span></span>
-      <button className="knop knop--tekst" style={{ fontSize: ".68rem", minHeight: "1.8rem" }} data-wissel>Simuleer offline</button>
+      <span className="statusitem" data-verbinding=""><span className="statusitem__stip"></span><span data-tekst="">Online</span></span>
+      <button className="knop knop--tekst" style={{ fontSize: ".68rem", minHeight: "1.8rem" }} data-wissel="">Simuleer offline</button>
       </div>
       <div className="veld__hulp">Offline verandert de status, niet de inhoud: u kunt blijven werken.</div>
       </div>

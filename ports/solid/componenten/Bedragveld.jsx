@@ -15,7 +15,7 @@ export const meta = {
 
 /** Bedragveld — Formulieren en invoer. */
 export default function Bedragveld(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("bedragveld", root));
@@ -23,7 +23,11 @@ export default function Bedragveld(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="bedragveld"
       {...rest}
     >
@@ -34,7 +38,7 @@ export default function Bedragveld(props) {
       <span style={{ position: "absolute", left: ".65rem", "pointer-events": "none", color: "var(--on-surface-variant)", "font-size": ".85rem" }}>€</span>
       <span class="veld__eenheid">EUR</span>
       </div>
-      <div class="veld__hulp" data-uitleg>Plakken mag: € 1.234,56 of 1,234.56.</div>
+      <div class="veld__hulp" data-uitleg="">Plakken mag: € 1.234,56 of 1,234.56.</div>
       </div>
     </div>
   );

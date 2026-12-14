@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const PERCENTAGE_META = {
   selector: "deca-percentage",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="percentage">
+    <div #root class="port-component {{ className }}" data-deca="percentage">
       <div class="demo demo--vol">
       <div class="demo__rij" style="gap:1.4rem">
       <span class="percentage percentage--op">+4,2%</span>
@@ -44,13 +46,13 @@ export const PERCENTAGE_META = {
 export class PercentageComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("percentage", this.element.nativeElement);
+    initialiseer("percentage", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("percentage", this.element.nativeElement);
+    opruimen("percentage", this.root.nativeElement);
   }
 }

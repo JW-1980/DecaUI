@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("bronfilter", root));
   onDestroy(() => opruimen("bronfilter", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="bronfilter" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="bronfilter" {...rest}>
   <div class="demo demo--vol">
   <div class="bronfilter" data-bron>
   <button class="filterchip" aria-pressed="true">Alles</button>

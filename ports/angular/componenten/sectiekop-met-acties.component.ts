@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const SECTIEKOPMETACTIES_META = {
   selector: "deca-sectiekop-met-acties",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="sectiekop-met-acties">
+    <div #root class="port-component {{ className }}" data-deca="sectiekop-met-acties">
       <div class="sectiekop" style="width:100%">
       <div class="sectiekop__titel">Recente boekingen <span class="statuslabel statuslabel--neutraal">24</span></div>
       <div class="sectiekop__acties">
@@ -42,13 +44,13 @@ export const SECTIEKOPMETACTIES_META = {
 export class SectiekopMetActiesComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("sectiekop-met-acties", this.element.nativeElement);
+    initialiseer("sectiekop-met-acties", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("sectiekop-met-acties", this.element.nativeElement);
+    opruimen("sectiekop-met-acties", this.root.nativeElement);
   }
 }

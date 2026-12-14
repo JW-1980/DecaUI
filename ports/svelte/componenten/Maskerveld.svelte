@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("maskerveld", root));
   onDestroy(() => opruimen("maskerveld", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="maskerveld" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="maskerveld" {...rest}>
   <div class="demo demo--vol">
   <div class="maskerveld" data-masker>
   <input class="maskerveld__vak" maxlength="1" inputmode="text" aria-label="Teken 1"><input class="maskerveld__vak" maxlength="1" inputmode="text" aria-label="Teken 2"><input class="maskerveld__vak" maxlength="1" inputmode="text" aria-label="Teken 3"><input class="maskerveld__vak" maxlength="1" inputmode="text" aria-label="Teken 4">

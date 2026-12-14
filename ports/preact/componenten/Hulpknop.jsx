@@ -39,9 +39,9 @@ export default function Hulpknop({ className = "", ...rest }) {
       <div className="demo">
       <div className="demo__rij">
       <span style={{ fontSize: ".8125rem" }}>Periode vergrendelen</span>
-      <button className="hulpknop" data-hulp aria-expanded="false" aria-label="Uitleg over vergrendelen">?</button>
+      <button className="hulpknop" data-hulp="" aria-expanded="false" aria-label="Uitleg over vergrendelen">?</button>
       </div>
-      <div className="hulp" data-paneel hidden>
+      <div className="hulp" data-paneel="" hidden>
       <span>Een vergrendelde periode kan alleen door een beheerder worden heropend. Boek eerst alle openstaande posten.</span>
       </div>
       </div>

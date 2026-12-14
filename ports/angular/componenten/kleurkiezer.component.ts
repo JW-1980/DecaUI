@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const KLEURKIEZER_META = {
   selector: "deca-kleurkiezer",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="kleurkiezer">
+    <div #root class="port-component {{ className }}" data-deca="kleurkiezer">
       <div class="kleurkiezer" style="width:100%">
       <div class="kleurkiezer__rij"><input type="color" value="#2b3bc4" data-kleur="1" aria-label="Kleur reeks 1"><span>Reeks 1</span><span class="kleurkiezer__contrast" data-contrast="1"></span></div>
       <div class="kleurkiezer__rij"><input type="color" value="#0f766e" data-kleur="2" aria-label="Kleur reeks 2"><span>Reeks 2</span><span class="kleurkiezer__contrast" data-contrast="2"></span></div>
@@ -42,13 +44,13 @@ export const KLEURKIEZER_META = {
 export class KleurkiezerComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("kleurkiezer", this.element.nativeElement);
+    initialiseer("kleurkiezer", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("kleurkiezer", this.element.nativeElement);
+    opruimen("kleurkiezer", this.root.nativeElement);
   }
 }

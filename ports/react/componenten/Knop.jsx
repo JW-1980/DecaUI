@@ -39,7 +39,7 @@ export default function Knop({ className = "", ...rest }) {
 
       <div className="demo demo--vol">
       <div className="demo__rij">
-      <button className="knop knop--primair" data-boek>Boeken</button>
+      <button className="knop knop--primair" data-boek="">Boeken</button>
       <button className="knop knop--secundair">Annuleren</button>
       <button className="knop knop--tekst">Meer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
       </div>

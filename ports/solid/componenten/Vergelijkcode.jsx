@@ -15,7 +15,7 @@ export const meta = {
 
 /** Vergelijkcode — Meerstapsformulieren. */
 export default function Vergelijkcode(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("vergelijkcode", root));
@@ -23,7 +23,11 @@ export default function Vergelijkcode(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="vergelijkcode"
       {...rest}
     >

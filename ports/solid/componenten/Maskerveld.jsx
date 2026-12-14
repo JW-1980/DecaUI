@@ -15,7 +15,7 @@ export const meta = {
 
 /** Maskerveld — Formulier- en weergavebouwstenen. */
 export default function Maskerveld(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("maskerveld", root));
@@ -23,15 +23,19 @@ export default function Maskerveld(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="maskerveld"
       {...rest}
     >
       <div class="demo demo--vol">
-      <div class="maskerveld" data-masker>
+      <div class="maskerveld" data-masker="">
       <input class="maskerveld__vak" maxLength="1" inputMode="text" aria-label="Teken 1" /><input class="maskerveld__vak" maxLength="1" inputMode="text" aria-label="Teken 2" /><input class="maskerveld__vak" maxLength="1" inputMode="text" aria-label="Teken 3" /><input class="maskerveld__vak" maxLength="1" inputMode="text" aria-label="Teken 4" />
       </div>
-      <div class="veld__hulp" data-melding>Vier tekens van de controlecode.</div>
+      <div class="veld__hulp" data-melding="">Vier tekens van de controlecode.</div>
       </div>
     </div>
   );

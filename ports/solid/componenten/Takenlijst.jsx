@@ -15,7 +15,7 @@ export const meta = {
 
 /** Takenlijst / Taak — Lijsten, tabellen en paginering. */
 export default function Takenlijst(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("takenlijst", root));
@@ -23,12 +23,16 @@ export default function Takenlijst(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="takenlijst"
       {...rest}
     >
       <div class="demo demo--vol">
-      <ul class="takenlijst" data-taken>
+      <ul class="takenlijst" data-taken="">
       <li class="taak" data-klaar="nee">
       <span class="taak__greep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="1" /><circle cx="15" cy="7" r="1" /><circle cx="9" cy="12" r="1" /><circle cx="15" cy="12" r="1" /><circle cx="9" cy="17" r="1" /><circle cx="15" cy="17" r="1" /></svg></span>
       <span class="taak__tekst">
@@ -54,7 +58,7 @@ export default function Takenlijst(props) {
       <label class="selectievakje"><input type="checkbox" checked aria-label="Jaarrekening 2025" /></label>
       </li>
       </ul>
-      <div class="veld__hulp" data-taaktelling>1 van 3 klaar</div>
+      <div class="veld__hulp" data-taaktelling="">1 van 3 klaar</div>
       </div>
     </div>
   );

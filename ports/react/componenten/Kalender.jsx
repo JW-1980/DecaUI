@@ -36,7 +36,7 @@ export default function Kalender({ className = "", ...rest }) {
       data-deca="kalender"
       {...rest}
     >
-      <div className="kalender" data-kalender></div>
+      <div className="kalender" data-kalender=""></div>
     </div>
   );
 }

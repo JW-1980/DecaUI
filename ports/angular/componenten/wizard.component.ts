@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const WIZARD_META = {
   selector: "deca-wizard",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="wizard">
+    <div #root class="port-component {{ className }}" data-deca="wizard">
       <div class="wizard" style="width:100%" data-wizard>
       <ol class="stapper" data-stapper>
       <li class="stapper__stap stapper__stap--actief"><span class="stapper__bol">1</span>Gegevens</li>
@@ -50,13 +52,13 @@ export const WIZARD_META = {
 export class WizardComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("wizard", this.element.nativeElement);
+    initialiseer("wizard", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("wizard", this.element.nativeElement);
+    opruimen("wizard", this.root.nativeElement);
   }
 }

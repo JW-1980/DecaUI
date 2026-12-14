@@ -15,7 +15,7 @@ export const meta = {
 
 /** Knoppengroep / Knoppenrij — Formulier- en weergavebouwstenen. */
 export default function Knoppengroep(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("knoppengroep", root));
@@ -23,7 +23,11 @@ export default function Knoppengroep(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="knoppengroep"
       {...rest}
     >
@@ -33,7 +37,7 @@ export default function Knoppengroep(props) {
       <button aria-pressed="false">Kaarten</button>
       <button aria-pressed="false">Raster</button>
       </div>
-      <div class="veld__hulp" data-uit>Weergave: lijst</div>
+      <div class="veld__hulp" data-uit="">Weergave: lijst</div>
       </div>
     </div>
   );

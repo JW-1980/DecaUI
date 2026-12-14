@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const MASKERVELD_META = {
   selector: "deca-maskerveld",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="maskerveld">
+    <div #root class="port-component {{ className }}" data-deca="maskerveld">
       <div class="demo demo--vol">
       <div class="maskerveld" data-masker>
       <input class="maskerveld__vak" maxlength="1" inputmode="text" aria-label="Teken 1"><input class="maskerveld__vak" maxlength="1" inputmode="text" aria-label="Teken 2"><input class="maskerveld__vak" maxlength="1" inputmode="text" aria-label="Teken 3"><input class="maskerveld__vak" maxlength="1" inputmode="text" aria-label="Teken 4">
@@ -42,13 +44,13 @@ export const MASKERVELD_META = {
 export class MaskerveldComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("maskerveld", this.element.nativeElement);
+    initialiseer("maskerveld", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("maskerveld", this.element.nativeElement);
+    opruimen("maskerveld", this.root.nativeElement);
   }
 }

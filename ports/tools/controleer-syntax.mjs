@@ -10,7 +10,14 @@ import { fileURLToPath } from 'node:url';
 
 const hier = path.dirname(fileURLToPath(import.meta.url));
 const werk = path.resolve(hier, '..', '..');
-const portsRoot = process.env.PORTS_ROOT ? path.resolve(process.env.PORTS_ROOT) : path.join(werk, 'ports');
+const envRoot = process.env.PORTS_ROOT ? path.resolve(process.env.PORTS_ROOT) : path.join(werk, 'ports');
+const portsRoot = fs.existsSync(path.join(envRoot, 'spec', 'componenten'))
+  ? envRoot
+  : path.join(envRoot, 'ports');
+if (!fs.existsSync(path.join(portsRoot, 'spec', 'componenten'))) {
+  console.error('Geen ports-map gevonden. Zet PORTS_ROOT op de ports-map of op de repo-root.');
+  process.exit(2);
+}
 const vereis = createRequire(path.join(werk, 'ports', '.tools', 'package.json'));
 
 const esbuild = vereis('esbuild');
@@ -78,6 +85,11 @@ for (const lib of bibliotheken) {
       keur(lib, naam, fout);
     }
   }
+}
+
+if (!resultaten.length) {
+  console.error('Geen componentbestanden gevonden onder ' + portsRoot + '/<lib>/componenten.');
+  process.exit(2);
 }
 
 const perLib = {};

@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("kerncijfer", root));
   onDestroy(() => opruimen("kerncijfer", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="kerncijfer" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="kerncijfer" {...rest}>
   <div class="demo demo--vol">
   <div class="kerncijfer">
   <span class="kerncijfer__label">Omzet dit kwartaal</span>

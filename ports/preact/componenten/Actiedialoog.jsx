@@ -37,12 +37,12 @@ export default function Actiedialoog({ className = "", ...rest }) {
       {...rest}
     >
       <div className="demo demo--vol">
-      <button className="knop knop--gevaar" data-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>Mutatie verwijderen</button>
-      <dialog className="dialoog" data-dlg aria-labelledby="ad-titel">
+      <button className="knop knop--gevaar" data-open=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>Mutatie verwijderen</button>
+      <dialog className="dialoog" data-dlg="" aria-labelledby="ad-titel">
       <div className="dialoog__vlak actiedialoog__vlak">
       <div className="dialoog__kop">
       <div className="dialoog__titel" id="ad-titel">Mutatie 2026-0412 verwijderen?</div>
-      <button className="sluitknop" data-sluit aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
+      <button className="sluitknop" data-sluit="" aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
       </div>
       <ul className="actiedialoog__lijst">
       <li>De boeking verdwijnt uit grootboek 4400.</li>
@@ -50,8 +50,8 @@ export default function Actiedialoog({ className = "", ...rest }) {
       <li>U kunt dit binnen 30 dagen ongedaan maken.</li>
       </ul>
       <div className="dialoog__voet">
-      <button className="knop knop--tekst" data-sluit>Annuleren</button>
-      <button className="knop knop--gevaar" data-sluit>Verwijderen</button>
+      <button className="knop knop--tekst" data-sluit="">Annuleren</button>
+      <button className="knop knop--gevaar" data-sluit="">Verwijderen</button>
       </div>
       </div>
       </dialog>

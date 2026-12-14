@@ -15,7 +15,7 @@ export const meta = {
 
 /** Tabel / TabelKop / TabelRij / TabelCel / TabelScroller / TabelSkelet — Lijsten, tabellen en paginering. */
 export default function Tabel(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("tabel", root));
@@ -23,12 +23,16 @@ export default function Tabel(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="tabel"
       {...rest}
     >
       <div class="tabelscroller" style={{ width: "100%" }}>
-      <table class="tabel" data-tabel>
+      <table class="tabel" data-tabel="">
       <thead><tr>
       <th><button class="tabel__sorteer" data-sorteer="naam">Relatie <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></th>
       <th><button class="tabel__sorteer" data-sorteer="datum">Datum <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></th>

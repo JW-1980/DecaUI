@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("tijdlijn", root));
   onDestroy(() => opruimen("tijdlijn", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="tijdlijn" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="tijdlijn" {...rest}>
   <ul class="tijdlijn" style="width:100%">
   <li><span class="tijdlijn__tijd">14:05</span><span>Kostenplaats gewijzigd</span><span class="tijdlijn__dot tijdlijn__dot--nu"></span></li>
   <li><span class="tijdlijn__tijd">09:12</span><span>Factuur gekoppeld</span><span class="tijdlijn__dot"></span></li>

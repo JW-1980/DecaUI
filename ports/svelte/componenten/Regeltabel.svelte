@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("regeltabel", root));
   onDestroy(() => opruimen("regeltabel", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="regeltabel" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="regeltabel" {...rest}>
   <div class="regeltabel" style="width:100%;max-width:20rem">
   <div class="regeltabel__regel"><span class="regeltabel__label">Netto omzet</span><span class="bedrag">€ 12.480,50</span></div>
   <div class="regeltabel__regel"><span class="regeltabel__label">Btw 21%</span><span class="bedrag">€ 2.620,90</span></div>

@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const UITKLAPPER_META = {
   selector: "deca-uitklapper",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="uitklapper">
+    <div #root class="port-component {{ className }}" data-deca="uitklapper">
       <div style="display:grid;gap:.4rem;width:100%">
       <div class="uitklapper">
       <button class="uitklapper__kop" aria-expanded="true">Kenmerken <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -46,13 +48,13 @@ export const UITKLAPPER_META = {
 export class UitklapperComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("uitklapper", this.element.nativeElement);
+    initialiseer("uitklapper", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("uitklapper", this.element.nativeElement);
+    opruimen("uitklapper", this.root.nativeElement);
   }
 }

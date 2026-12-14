@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const TOESTANDEN_META = {
   selector: "deca-toestanden",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="toestanden">
+    <div #root class="port-component {{ className }}" data-deca="toestanden">
       <div class="demo demo--vol">
       <div class="leegte">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
@@ -53,13 +55,13 @@ export const TOESTANDEN_META = {
 export class ToestandenComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("toestanden", this.element.nativeElement);
+    initialiseer("toestanden", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("toestanden", this.element.nativeElement);
+    opruimen("toestanden", this.root.nativeElement);
   }
 }

@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const MEERUITLEG_META = {
   selector: "deca-meer-uitleg",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="meer-uitleg">
+    <div #root class="port-component {{ className }}" data-deca="meer-uitleg">
       <div class="meer-uitleg" style="width:100%">
       <button class="meer-uitleg__knop" aria-expanded="false" aria-controls="mu-inhoud">Waarom deze boeking? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div id="mu-inhoud" hidden>
@@ -42,13 +44,13 @@ export const MEERUITLEG_META = {
 export class MeerUitlegComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("meer-uitleg", this.element.nativeElement);
+    initialiseer("meer-uitleg", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("meer-uitleg", this.element.nativeElement);
+    opruimen("meer-uitleg", this.root.nativeElement);
   }
 }

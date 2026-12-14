@@ -6,7 +6,7 @@ canonieke DecaUI-markup en start dezelfde kleine gedragskern als de vanille-poor
 ## Installeren
 
 ```sh
-npm install @angular/core
+npm install @angular/core @angular/common @angular/platform-browser
 ```
 
 Neem `ports/css/deca.css` en `ports/css/port.css` op in je pagina (of importeer ze in je
@@ -25,16 +25,14 @@ import { KnopComponent } from "./componenten/knop.component";
 ## Opbouw
 
 - `componenten/` — één bestand per component.
-- `index.js` — alle componenten plus een `componenten`-lijst met metadata.
-- `meta` — per component dezelfde gegevens als in `ports/spec/index.json`.
+- `index.ts` — alle componenten plus een `componenten`-lijst met metadata.
+- `KNOP_META` — per component dezelfde gegevens als in `ports/spec/index.json`.
 
 ## Gedrag en beperkingen
 
 - De markup is het canonieke voorbeeld uit de showcase; inhoud en varianten staan
-  vast, zoals in de bron. De component is presentatiegericht en neemt `className`
-  en overige attributen over op de root.
+  vast, zoals in de bron. `@Input() className`; de host is `display: block` via de klasse `deca-host`.
 - Interne id's, `for`-verwijzingen en formuliernamen krijgen per instantie een
   prefix, zodat meerdere exemplaren op één pagina kunnen staan.
-- Het gedrag komt uit `ports/js/index.mjs` (dezelfde initialisaties als de
-  showcase). De initialisatie start in de levenscyclus van het framework.
+- Het gedrag komt uit `ports/js/index.mjs` (dezelfde initialisaties als de showcase). De initialisatie start in `ngAfterViewInit` op de binnenste root en ruimt op in `ngOnDestroy`.
 - De showcase is niet gewijzigd; zie `ports/BUGS.md` voor gevonden fouten.

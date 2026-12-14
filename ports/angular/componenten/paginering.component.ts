@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const PAGINERING_META = {
   selector: "deca-paginering",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="paginering">
+    <div #root class="port-component {{ className }}" data-deca="paginering">
       <div class="demo demo--vol">
       <div class="paginering" data-pager role="navigation" aria-label="Paginering">
       <button data-stap="-1" aria-label="Vorige pagina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -44,13 +46,13 @@ export const PAGINERING_META = {
 export class PagineringComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("paginering", this.element.nativeElement);
+    initialiseer("paginering", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("paginering", this.element.nativeElement);
+    opruimen("paginering", this.root.nativeElement);
   }
 }

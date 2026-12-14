@@ -15,7 +15,7 @@ export const meta = {
 
 /** Bewaarstatus — Statusbalkonderdelen. */
 export default function Bewaarstatus(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("bewaarstatus", root));
@@ -23,15 +23,19 @@ export default function Bewaarstatus(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="bewaarstatus"
       {...rest}
     >
       <div class="demo demo--vol">
       <div class="statusbalk" style={{ "border-radius": "8px", width: "100%" }}>
-      <span class="statusitem"><span class="statusitem__stip"></span><span data-bewaard>Alles bewaard</span></span>
+      <span class="statusitem"><span class="statusitem__stip"></span><span data-bewaard="">Alles bewaard</span></span>
       </div>
-      <button class="knop knop--secundair" style={{ "font-size": ".72rem", "min-height": "2.2rem" }} data-bewaar><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 18a4 4 0 0 0 .6-8A6 6 0 0 0 6 9a3.5 3.5 0 0 0 .5 9Z" /></svg>Bewaren</button>
+      <button class="knop knop--secundair" style={{ "font-size": ".72rem", "min-height": "2.2rem" }} data-bewaar=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 18a4 4 0 0 0 .6-8A6 6 0 0 0 6 9a3.5 3.5 0 0 0 .5 9Z" /></svg>Bewaren</button>
       </div>
     </div>
   );

@@ -15,7 +15,7 @@ export const meta = {
 
 /** Actiedialoog — Vensters en context. */
 export default function Actiedialoog(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("actiedialoog", root));
@@ -23,17 +23,21 @@ export default function Actiedialoog(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="actiedialoog"
       {...rest}
     >
       <div class="demo demo--vol">
-      <button class="knop knop--gevaar" data-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>Mutatie verwijderen</button>
-      <dialog class="dialoog" data-dlg aria-labelledby="ad-titel">
+      <button class="knop knop--gevaar" data-open=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>Mutatie verwijderen</button>
+      <dialog class="dialoog" data-dlg="" aria-labelledby="ad-titel">
       <div class="dialoog__vlak actiedialoog__vlak">
       <div class="dialoog__kop">
       <div class="dialoog__titel" id="ad-titel">Mutatie 2026-0412 verwijderen?</div>
-      <button class="sluitknop" data-sluit aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
+      <button class="sluitknop" data-sluit="" aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
       </div>
       <ul class="actiedialoog__lijst">
       <li>De boeking verdwijnt uit grootboek 4400.</li>
@@ -41,8 +45,8 @@ export default function Actiedialoog(props) {
       <li>U kunt dit binnen 30 dagen ongedaan maken.</li>
       </ul>
       <div class="dialoog__voet">
-      <button class="knop knop--tekst" data-sluit>Annuleren</button>
-      <button class="knop knop--gevaar" data-sluit>Verwijderen</button>
+      <button class="knop knop--tekst" data-sluit="">Annuleren</button>
+      <button class="knop knop--gevaar" data-sluit="">Verwijderen</button>
       </div>
       </div>
       </dialog>

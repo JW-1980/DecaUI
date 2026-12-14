@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const CODEBLOK_META = {
   selector: "deca-codeblok",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="codeblok">
+    <div #root class="port-component {{ className }}" data-deca="codeblok">
       <div class="codeblok">
       <div class="codeblok__kop"><span>voorbeeld.tsx</span><span>TypeScript</span></div>
       <pre><span class="codeblok__rij"><span class="codeblok__nr">1</span><span><span class="tok-sleutel">import</span> &#123; Knop, Kaart &#125; <span class="tok-sleutel">from</span> <span class="tok-tekenreeks">"@deca/ui"</span>;</span></span>
@@ -48,13 +50,13 @@ export const CODEBLOK_META = {
 export class CodeblokComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("codeblok", this.element.nativeElement);
+    initialiseer("codeblok", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("codeblok", this.element.nativeElement);
+    opruimen("codeblok", this.root.nativeElement);
   }
 }

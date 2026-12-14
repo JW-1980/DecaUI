@@ -75,7 +75,7 @@ const HTML_ATTRS = {
   marginwidth: 'marginWidth',
 };
 
-function stijlObject(style) {
+function stijlObject(style, behoudKebab = false) {
   const delen = style
     .split(';')
     .map((d) => d.trim())
@@ -89,6 +89,13 @@ function stijlObject(style) {
     if (!sleutel) continue;
     if (sleutel.startsWith('--')) {
       paren.push(`${JSON.stringify(sleutel)}: ${JSON.stringify(waarde)}`);
+    } else if (behoudKebab) {
+      // Solid zet stijlen als DOM-eigenschappen; kebab-case blijft kebab-case.
+      paren.push(
+        /^[a-zA-Z_$][\w$]*$/.test(sleutel)
+          ? `${sleutel}: ${JSON.stringify(waarde)}`
+          : `${JSON.stringify(sleutel)}: ${JSON.stringify(waarde)}`,
+      );
     } else {
       sleutel = sleutel.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
       paren.push(`${sleutel}: ${JSON.stringify(waarde)}`);
@@ -110,6 +117,13 @@ function verwerkTag(tag, opties) {
   const rest = m[2];
   const zelfSluitend = m[3] === '/';
   const isJsx = opties.jsx;
+  const soort = opties.soort || 'react';
+  const isFormulier = ['input', 'textarea', 'select'].includes(naam.toLowerCase());
+  const typeMatch = rest.match(/\btype\s*=\s*["']([^"']+)/);
+  const veldType = (typeMatch ? typeMatch[1] : 'text').toLowerCase();
+  const vasteWaarde =
+    naam.toLowerCase() === 'input' &&
+    ['radio', 'checkbox', 'hidden', 'submit', 'button', 'reset', 'image', 'file'].includes(veldType);
 
   const attrRe = /([a-zA-Z_:][-a-zA-Z0-9_:.]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
   let attributen = '';
@@ -122,13 +136,16 @@ function verwerkTag(tag, opties) {
     }
     if (naamAttr === 'class') naamAttr = opties.classNaam;
     else if (naamAttr === 'for') naamAttr = opties.forNaam;
+    else if (soort === 'react' && isFormulier && naamAttr === 'value' && !vasteWaarde) naamAttr = 'defaultValue';
+    else if (soort === 'react' && isFormulier && naamAttr === 'checked') naamAttr = 'defaultChecked';
     else if (HTML_ATTRS[naamAttr]) naamAttr = HTML_ATTRS[naamAttr];
-    else if (SVG_ATTRS[naamAttr]) naamAttr = SVG_ATTRS[naamAttr];
+    else if (soort !== 'solid' && SVG_ATTRS[naamAttr]) naamAttr = SVG_ATTRS[naamAttr];
 
     if (waarde === undefined) {
-      attributen += ` ${naamAttr}`;
+      // Een bare data-attribuut is in HTML leeg, niet "true".
+      attributen += naamAttr.startsWith('data-') ? ` ${naamAttr}=""` : ` ${naamAttr}`;
     } else if (naamAttr === 'style') {
-      attributen += ` style=${stijlObject(waarde)}`;
+      attributen += ` style=${stijlObject(waarde, soort === 'solid')}`;
     } else {
       attributen += ` ${naamAttr}="${escapeHtmlWaarde(waarde)}"`;
     }
@@ -152,7 +169,7 @@ function escapeJsxTekst(tekst) {
  * @param {{classNaam?: string, forNaam?: string}} opties
  */
 export function naarJsx(html, opties = {}) {
-  const instellingen = { jsx: true, classNaam: 'className', forNaam: 'htmlFor', ...opties };
+  const instellingen = { jsx: true, soort: 'react', classNaam: 'className', forNaam: 'htmlFor', ...opties };
   const delen = html.split(/(<[^>]*>)/g);
   let uit = '';
   for (const deel of delen) {
@@ -187,13 +204,20 @@ export function jsString(tekst) {
   return JSON.stringify(tekst);
 }
 
-/** Inspringen van een markupblok. */
+/** Inspringen van een markupblok, zonder de inhoud van <pre>/<textarea> te raken. */
 export function indent(tekst, ruimte = 6) {
   const pad = ' '.repeat(ruimte);
-  return tekst
+  const blokken = [];
+  const beschermd = tekst.replace(/<(pre|textarea)\b[^>]*>[\s\S]*?<\/\1>/gi, (blok) => {
+    const token = `\u0000DECA_BLOK_${blokken.length}\u0000`;
+    blokken.push(blok);
+    return token;
+  });
+  const uit = beschermd
     .split('\n')
     .map((regel) => (regel.trim() ? pad + regel.trimStart() : ''))
     .join('\n');
+  return uit.replace(/\u0000DECA_BLOK_(\d+)\u0000/g, (_, nummer) => blokken[Number(nummer)]);
 }
 
 /** PascalCase uit een component-id. */

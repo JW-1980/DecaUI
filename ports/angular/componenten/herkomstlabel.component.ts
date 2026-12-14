@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const HERKOMSTLABEL_META = {
   selector: "deca-herkomstlabel",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="herkomstlabel">
+    <div #root class="port-component {{ className }}" data-deca="herkomstlabel">
       <div class="demo demo--vol">
       <div class="demo__rij">
       <span class="herkomstlabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>handmatig</span>
@@ -44,13 +46,13 @@ export const HERKOMSTLABEL_META = {
 export class HerkomstlabelComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("herkomstlabel", this.element.nativeElement);
+    initialiseer("herkomstlabel", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("herkomstlabel", this.element.nativeElement);
+    opruimen("herkomstlabel", this.root.nativeElement);
   }
 }

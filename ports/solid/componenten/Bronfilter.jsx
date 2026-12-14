@@ -15,7 +15,7 @@ export const meta = {
 
 /** Bronfilter — Register van handelingen: revisie, ongedaan maken en terugdraaien. */
 export default function Bronfilter(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("bronfilter", root));
@@ -23,18 +23,22 @@ export default function Bronfilter(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="bronfilter"
       {...rest}
     >
       <div class="demo demo--vol">
-      <div class="bronfilter" data-bron>
+      <div class="bronfilter" data-bron="">
       <button class="filterchip" aria-pressed="true">Alles</button>
       <button class="filterchip" aria-pressed="false">Bank</button>
       <button class="filterchip" aria-pressed="false">AI</button>
       <button class="filterchip" aria-pressed="false">Handmatig</button>
       </div>
-      <div class="veld__hulp" data-uit>Alle herkomsten</div>
+      <div class="veld__hulp" data-uit="">Alle herkomsten</div>
       </div>
     </div>
   );

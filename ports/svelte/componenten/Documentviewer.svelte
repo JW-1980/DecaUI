@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("documentviewer", root));
   onDestroy(() => opruimen("documentviewer", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="documentviewer" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="documentviewer" {...rest}>
   <div class="documentviewer" style="width:100%">
   <div class="documentviewer__balk">
   <span>Scan · 1 pagina</span>

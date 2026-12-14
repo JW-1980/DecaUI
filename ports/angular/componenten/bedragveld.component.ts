@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const BEDRAGVELD_META = {
   selector: "deca-bedragveld",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="bedragveld">
+    <div #root class="port-component {{ className }}" data-deca="bedragveld">
       <div class="veld" style="width:100%;max-width:14rem">
       <label class="veld__label" for="bv-bedrag">Bedrag</label>
       <div class="veld__omhulsel">
@@ -45,13 +47,13 @@ export const BEDRAGVELD_META = {
 export class BedragveldComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("bedragveld", this.element.nativeElement);
+    initialiseer("bedragveld", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("bedragveld", this.element.nativeElement);
+    opruimen("bedragveld", this.root.nativeElement);
   }
 }

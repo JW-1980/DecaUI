@@ -39,11 +39,11 @@ export default function Tabelhulp({ className = "", ...rest }) {
       <div className="demo demo--vol">
       <div className="tabelhulp">
       <div className="tabelhulp__filters">
-      <button className="filterchip" aria-pressed="true" data-filter>Alles</button>
-      <button className="filterchip" aria-pressed="false" data-filter>Openstaand</button>
-      <button className="filterchip" aria-pressed="false" data-filter>Betaald</button>
+      <button className="filterchip" aria-pressed="true" data-filter="">Alles</button>
+      <button className="filterchip" aria-pressed="false" data-filter="">Openstaand</button>
+      <button className="filterchip" aria-pressed="false" data-filter="">Betaald</button>
       </div>
-      <span data-telling>24 rijen</span>
+      <span data-telling="">24 rijen</span>
       </div>
       <div className="demo__rij">
       <button className="knop knop--secundair" style={{ minHeight: "2.2rem", fontSize: ".75rem" }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M12 15V3M7 10l5 5 5-5" /></svg>Exporteren</button>

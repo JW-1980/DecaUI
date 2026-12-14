@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const HERSTELSLEUTEL_META = {
   selector: "deca-herstelsleutel",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="herstelsleutel">
+    <div #root class="port-component {{ className }}" data-deca="herstelsleutel">
       <div class="demo demo--vol">
       <div class="herstelsleutel">
       <span>7F2A</span><span>K9QX</span><span>3M4B</span><span>R8TD</span>
@@ -45,13 +47,13 @@ export const HERSTELSLEUTEL_META = {
 export class HerstelsleutelComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("herstelsleutel", this.element.nativeElement);
+    initialiseer("herstelsleutel", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("herstelsleutel", this.element.nativeElement);
+    opruimen("herstelsleutel", this.root.nativeElement);
   }
 }

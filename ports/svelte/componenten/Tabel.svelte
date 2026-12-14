@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("tabel", root));
   onDestroy(() => opruimen("tabel", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="tabel" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="tabel" {...rest}>
   <div class="tabelscroller" style="width:100%">
   <table class="tabel" data-tabel>
   <thead><tr>

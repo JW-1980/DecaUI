@@ -42,7 +42,7 @@ export default function Kaart({ className = "", ...rest }) {
       <div className="kaart__meta">Grootboek · 4400</div>
       <div className="kaart__titel">Crediteuren</div>
       </div>
-      <div className="kaart__icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg></div>
+      <div className="kaart__icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg></div>
       </div>
       <p style={{ fontSize: ".78rem", color: "var(--on-surface-variant)" }}>14 openstaande posten, samen € 8.240,50.</p>
       <div className="kaart__voet"><span>Laatst geboekt 12-03</span><span className="bedrag">€ 8.240,50</span></div>

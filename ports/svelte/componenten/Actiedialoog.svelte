@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("actiedialoog", root));
   onDestroy(() => opruimen("actiedialoog", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="actiedialoog" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="actiedialoog" {...rest}>
   <div class="demo demo--vol">
   <button class="knop knop--gevaar" data-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Mutatie verwijderen</button>
   <dialog class="dialoog" data-dlg aria-labelledby="ad-titel">

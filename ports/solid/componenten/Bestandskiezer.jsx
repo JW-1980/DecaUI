@@ -15,7 +15,7 @@ export const meta = {
 
 /** Bestandskiezer — Formulieren en invoer. */
 export default function Bestandskiezer(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("bestandskiezer", root));
@@ -23,7 +23,11 @@ export default function Bestandskiezer(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="bestandskiezer"
       {...rest}
     >
@@ -31,7 +35,7 @@ export default function Bestandskiezer(props) {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M12 3v12M7 8l5-5 5 5" /></svg>
       <span><b>Sleep een bestand hierheen</b><br />of <span style={{ color: "var(--primary)", "text-decoration": "underline" }}>kies een bestand</span> · PDF of JPG, max. 10 MB</span>
       <input type="file" accept="application/pdf,image/jpeg,image/png" />
-      <span class="veld__hulp" data-bestand></span>
+      <span class="veld__hulp" data-bestand=""></span>
       </label>
     </div>
   );

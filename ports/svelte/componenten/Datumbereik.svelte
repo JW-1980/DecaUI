@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("datumbereik", root));
   onDestroy(() => opruimen("datumbereik", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="datumbereik" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="datumbereik" {...rest}>
   <div style="display:grid;gap:.45rem;width:100%">
   <div class="datumbereik">
   <input class="invoer" type="text" placeholder="01-01-2026" value="01-01-2026" aria-label="Vanaf">

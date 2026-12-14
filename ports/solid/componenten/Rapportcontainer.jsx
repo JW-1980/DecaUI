@@ -15,7 +15,7 @@ export const meta = {
 
 /** RapportContainer — Documenten en rapporten. */
 export default function Rapportcontainer(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("rapportcontainer", root));
@@ -23,7 +23,11 @@ export default function Rapportcontainer(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="rapportcontainer"
       {...rest}
     >

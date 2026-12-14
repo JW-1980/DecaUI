@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const DIALOOG_META = {
   selector: "deca-dialoog",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="dialoog">
+    <div #root class="port-component {{ className }}" data-deca="dialoog">
       <div class="demo demo--vol">
       <button class="knop knop--secundair" data-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>Venster openen</button>
       <dialog class="dialoog" data-dlg aria-labelledby="dl-titel">
@@ -58,13 +60,13 @@ export const DIALOOG_META = {
 export class DialoogComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("dialoog", this.element.nativeElement);
+    initialiseer("dialoog", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("dialoog", this.element.nativeElement);
+    opruimen("dialoog", this.root.nativeElement);
   }
 }

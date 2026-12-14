@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const VERBINDINGSSTATUS_META = {
   selector: "deca-verbindingsstatus",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="verbindingsstatus">
+    <div #root class="port-component {{ className }}" data-deca="verbindingsstatus">
       <div class="demo demo--vol">
       <div class="statusbalk" style="border-radius:8px;width:100%">
       <span class="statusitem" data-verbinding><span class="statusitem__stip"></span><span data-tekst>Online</span></span>
@@ -43,13 +45,13 @@ export const VERBINDINGSSTATUS_META = {
 export class VerbindingsstatusComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("verbindingsstatus", this.element.nativeElement);
+    initialiseer("verbindingsstatus", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("verbindingsstatus", this.element.nativeElement);
+    opruimen("verbindingsstatus", this.root.nativeElement);
   }
 }

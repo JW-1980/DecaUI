@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("tabelhulp", root));
   onDestroy(() => opruimen("tabelhulp", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="tabelhulp" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="tabelhulp" {...rest}>
   <div class="demo demo--vol">
   <div class="tabelhulp">
   <div class="tabelhulp__filters">

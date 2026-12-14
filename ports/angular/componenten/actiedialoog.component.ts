@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const ACTIEDIALOOG_META = {
   selector: "deca-actiedialoog",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="actiedialoog">
+    <div #root class="port-component {{ className }}" data-deca="actiedialoog">
       <div class="demo demo--vol">
       <button class="knop knop--gevaar" data-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Mutatie verwijderen</button>
       <dialog class="dialoog" data-dlg aria-labelledby="ad-titel">
@@ -56,13 +58,13 @@ export const ACTIEDIALOOG_META = {
 export class ActiedialoogComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("actiedialoog", this.element.nativeElement);
+    initialiseer("actiedialoog", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("actiedialoog", this.element.nativeElement);
+    opruimen("actiedialoog", this.root.nativeElement);
   }
 }

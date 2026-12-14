@@ -15,7 +15,7 @@ export const meta = {
 
 /** DataTabel — Lijsten, tabellen en paginering. */
 export default function Datatabel(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("datatabel", root));
@@ -23,7 +23,11 @@ export default function Datatabel(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="datatabel"
       {...rest}
     >

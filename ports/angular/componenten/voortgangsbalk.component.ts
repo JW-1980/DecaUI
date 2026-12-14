@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const VOORTGANGSBALK_META = {
   selector: "deca-voortgangsbalk",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="voortgangsbalk">
+    <div #root class="port-component {{ className }}" data-deca="voortgangsbalk">
       <div class="demo demo--vol" style="max-width:20rem">
       <div class="voortgang">
       <div class="voortgang__kop"><span>Bestand verwerken</span><span data-pct>40%</span></div>
@@ -47,13 +49,13 @@ export const VOORTGANGSBALK_META = {
 export class VoortgangsbalkComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("voortgangsbalk", this.element.nativeElement);
+    initialiseer("voortgangsbalk", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("voortgangsbalk", this.element.nativeElement);
+    opruimen("voortgangsbalk", this.root.nativeElement);
   }
 }

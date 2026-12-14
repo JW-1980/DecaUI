@@ -15,7 +15,7 @@ export const meta = {
 
 /** Herkomstlabel — Register van handelingen: revisie, ongedaan maken en terugdraaien. */
 export default function Herkomstlabel(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("herkomstlabel", root));
@@ -23,7 +23,11 @@ export default function Herkomstlabel(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="herkomstlabel"
       {...rest}
     >

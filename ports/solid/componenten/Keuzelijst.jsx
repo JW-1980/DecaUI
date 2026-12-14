@@ -15,7 +15,7 @@ export const meta = {
 
 /** Keuzelijst — Formulieren en invoer. */
 export default function Keuzelijst(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("keuzelijst", root));
@@ -23,7 +23,11 @@ export default function Keuzelijst(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="keuzelijst"
       {...rest}
     >

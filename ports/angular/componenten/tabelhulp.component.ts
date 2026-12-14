@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const TABELHULP_META = {
   selector: "deca-tabelhulp",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="tabelhulp">
+    <div #root class="port-component {{ className }}" data-deca="tabelhulp">
       <div class="demo demo--vol">
       <div class="tabelhulp">
       <div class="tabelhulp__filters">
@@ -50,13 +52,13 @@ export const TABELHULP_META = {
 export class TabelhulpComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("tabelhulp", this.element.nativeElement);
+    initialiseer("tabelhulp", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("tabelhulp", this.element.nativeElement);
+    opruimen("tabelhulp", this.root.nativeElement);
   }
 }

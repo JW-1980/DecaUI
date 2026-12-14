@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("voortgangsbalk", root));
   onDestroy(() => opruimen("voortgangsbalk", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="voortgangsbalk" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="voortgangsbalk" {...rest}>
   <div class="demo demo--vol" style="max-width:20rem">
   <div class="voortgang">
   <div class="voortgang__kop"><span>Bestand verwerken</span><span data-pct>40%</span></div>

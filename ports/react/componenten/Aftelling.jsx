@@ -37,7 +37,7 @@ export default function Aftelling({ className = "", ...rest }) {
       {...rest}
     >
       <div className="demo demo--vol">
-      <div className="aftelling" data-aftelling>
+      <div className="aftelling" data-aftelling="">
       <span className="aftelling__deel"><span className="aftelling__getal" data-deel="u">00</span><span className="aftelling__label">uur</span></span>
       <span className="aftelling__scheiding">:</span>
       <span className="aftelling__deel"><span className="aftelling__getal" data-deel="m">15</span><span className="aftelling__label">min</span></span>
@@ -45,7 +45,7 @@ export default function Aftelling({ className = "", ...rest }) {
       <span className="aftelling__deel"><span className="aftelling__getal" data-deel="s">00</span><span className="aftelling__label">sec</span></span>
       </div>
       <div className="demo__rij">
-      <button className="knop knop--secundair" style={{ fontSize: ".72rem", minHeight: "2.2rem" }} data-start><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>Start 15 seconden</button>
+      <button className="knop knop--secundair" style={{ fontSize: ".72rem", minHeight: "2.2rem" }} data-start=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>Start 15 seconden</button>
       <span className="veld__hulp">Daarna stopt de beweging.</span>
       </div>
       </div>

@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const SCHAKELAAR_META = {
   selector: "deca-schakelaar",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="schakelaar">
+    <div #root class="port-component {{ className }}" data-deca="schakelaar">
       <div style="display:grid;gap:.2rem;width:100%">
       <label class="schakelaar">
       <input type="checkbox" checked>
@@ -50,13 +52,13 @@ export const SCHAKELAAR_META = {
 export class SchakelaarComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("schakelaar", this.element.nativeElement);
+    initialiseer("schakelaar", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("schakelaar", this.element.nativeElement);
+    opruimen("schakelaar", this.root.nativeElement);
   }
 }

@@ -15,7 +15,7 @@ export const meta = {
 
 /** Statuslabel — Status, meldingen en toestanden. */
 export default function Statuslabel(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("statuslabel", root));
@@ -23,7 +23,11 @@ export default function Statuslabel(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="statuslabel"
       {...rest}
     >

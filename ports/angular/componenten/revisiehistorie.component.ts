@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const REVISIEHISTORIE_META = {
   selector: "deca-revisiehistorie",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="revisiehistorie">
+    <div #root class="port-component {{ className }}" data-deca="revisiehistorie">
       <div class="revisiehistorie" style="width:100%">
       <div class="revisie revisie--nu">
       <span class="revisie__stip"></span>
@@ -60,13 +62,13 @@ export const REVISIEHISTORIE_META = {
 export class RevisiehistorieComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("revisiehistorie", this.element.nativeElement);
+    initialiseer("revisiehistorie", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("revisiehistorie", this.element.nativeElement);
+    opruimen("revisiehistorie", this.root.nativeElement);
   }
 }

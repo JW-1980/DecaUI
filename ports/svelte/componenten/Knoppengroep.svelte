@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("knoppengroep", root));
   onDestroy(() => opruimen("knoppengroep", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="knoppengroep" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="knoppengroep" {...rest}>
   <div class="demo demo--vol">
   <div class="knoppengroep" role="group" aria-label="Weergave">
   <button aria-pressed="true">Lijst</button>

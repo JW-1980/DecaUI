@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("sleepzones", root));
   onDestroy(() => opruimen("sleepzones", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="sleepzones" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="sleepzones" {...rest}>
   <div class="sleepzones" style="width:100%">
   <div class="sleepzone" data-zone="bron">
   <div class="sleepzone__kop"><span>Niet gekoppeld</span><span data-tel>2</span></div>

@@ -37,13 +37,13 @@ export default function Bronfilter({ className = "", ...rest }) {
       {...rest}
     >
       <div className="demo demo--vol">
-      <div className="bronfilter" data-bron>
+      <div className="bronfilter" data-bron="">
       <button className="filterchip" aria-pressed="true">Alles</button>
       <button className="filterchip" aria-pressed="false">Bank</button>
       <button className="filterchip" aria-pressed="false">AI</button>
       <button className="filterchip" aria-pressed="false">Handmatig</button>
       </div>
-      <div className="veld__hulp" data-uit>Alle herkomsten</div>
+      <div className="veld__hulp" data-uit="">Alle herkomsten</div>
       </div>
     </div>
   );

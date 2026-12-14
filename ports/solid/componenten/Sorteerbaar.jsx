@@ -15,7 +15,7 @@ export const meta = {
 
 /** Sorteerbaar — Lijsten, tabellen en paginering. */
 export default function Sorteerbaar(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("sorteerbaar", root));
@@ -23,7 +23,11 @@ export default function Sorteerbaar(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="sorteerbaar"
       {...rest}
     >
@@ -36,7 +40,7 @@ export default function Sorteerbaar(props) {
       <option value="naam">Naam, A–Z</option>
       </select>
       </div>
-      <ol data-lijst style={{ display: "grid", gap: ".25rem", "font-size": ".78rem", "list-style": "none" }}></ol>
+      <ol data-lijst="" style={{ display: "grid", gap: ".25rem", "font-size": ".78rem", "list-style": "none" }}></ol>
       </div>
     </div>
   );

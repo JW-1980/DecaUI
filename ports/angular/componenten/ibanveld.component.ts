@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const IBANVELD_META = {
   selector: "deca-ibanveld",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="ibanveld">
+    <div #root class="port-component {{ className }}" data-deca="ibanveld">
       <div class="demo demo--vol">
       <div class="veld" style="max-width:22rem">
       <label class="veld__label" for="ib-in">IBAN</label>
@@ -46,13 +48,13 @@ export const IBANVELD_META = {
 export class IbanveldComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("ibanveld", this.element.nativeElement);
+    initialiseer("ibanveld", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("ibanveld", this.element.nativeElement);
+    opruimen("ibanveld", this.root.nativeElement);
   }
 }

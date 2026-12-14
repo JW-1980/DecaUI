@@ -37,10 +37,10 @@ export default function Maskerveld({ className = "", ...rest }) {
       {...rest}
     >
       <div className="demo demo--vol">
-      <div className="maskerveld" data-masker>
+      <div className="maskerveld" data-masker="">
       <input className="maskerveld__vak" maxLength="1" inputMode="text" aria-label="Teken 1" /><input className="maskerveld__vak" maxLength="1" inputMode="text" aria-label="Teken 2" /><input className="maskerveld__vak" maxLength="1" inputMode="text" aria-label="Teken 3" /><input className="maskerveld__vak" maxLength="1" inputMode="text" aria-label="Teken 4" />
       </div>
-      <div className="veld__hulp" data-melding>Vier tekens van de controlecode.</div>
+      <div className="veld__hulp" data-melding="">Vier tekens van de controlecode.</div>
       </div>
     </div>
   );

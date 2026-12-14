@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const TRENDLIJN_META = {
   selector: "deca-trendlijn",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="trendlijn">
+    <div #root class="port-component {{ className }}" data-deca="trendlijn">
       <div style="width:100%;display:grid;gap:.3rem">
       <svg class="trendlijn" viewBox="0 0 240 60" preserveAspectRatio="none" role="img" aria-label="Omzet stijgt van 22 naar 64 duizend euro">
       <path class="vlak" d="M0.0,56.0 L26.7,46.1 L53.3,51.0 L80.0,36.2 L106.7,41.1 L133.3,26.3 L160.0,18.9 L186.7,23.8 L213.3,11.4 L240.0,4.0 L240,60 L0,60 Z"></path>
@@ -44,13 +46,13 @@ export const TRENDLIJN_META = {
 export class TrendlijnComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("trendlijn", this.element.nativeElement);
+    initialiseer("trendlijn", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("trendlijn", this.element.nativeElement);
+    opruimen("trendlijn", this.root.nativeElement);
   }
 }

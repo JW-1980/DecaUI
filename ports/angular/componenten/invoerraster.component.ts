@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const INVOERRASTER_META = {
   selector: "deca-invoerraster",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="invoerraster">
+    <div #root class="port-component {{ className }}" data-deca="invoerraster">
       <div class="invoerraster" style="width:100%">
       <div class="veld"><label class="veld__label" for="ir-1">Ordernummer</label><input class="invoer" id="ir-1" value="PO-2026-0081"></div>
       <div class="veld"><label class="veld__label" for="ir-2">Orderdatum</label><input class="invoer" id="ir-2" value="14-03-2026"></div>
@@ -42,13 +44,13 @@ export const INVOERRASTER_META = {
 export class InvoerrasterComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("invoerraster", this.element.nativeElement);
+    initialiseer("invoerraster", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("invoerraster", this.element.nativeElement);
+    opruimen("invoerraster", this.root.nativeElement);
   }
 }

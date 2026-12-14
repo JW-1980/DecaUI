@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("herkomstlabel", root));
   onDestroy(() => opruimen("herkomstlabel", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="herkomstlabel" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="herkomstlabel" {...rest}>
   <div class="demo demo--vol">
   <div class="demo__rij">
   <span class="herkomstlabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>handmatig</span>

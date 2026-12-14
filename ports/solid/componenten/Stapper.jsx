@@ -15,7 +15,7 @@ export const meta = {
 
 /** Stapper — Meerstapsformulieren. */
 export default function Stapper(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("stapper", root));
@@ -23,7 +23,11 @@ export default function Stapper(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="stapper"
       {...rest}
     >

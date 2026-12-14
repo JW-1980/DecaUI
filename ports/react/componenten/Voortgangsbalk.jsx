@@ -38,14 +38,14 @@ export default function Voortgangsbalk({ className = "", ...rest }) {
     >
       <div className="demo demo--vol" style={{ maxWidth: "20rem" }}>
       <div className="voortgang">
-      <div className="voortgang__kop"><span>Bestand verwerken</span><span data-pct>40%</span></div>
-      <div className="voortgang__spoor"><div className="voortgang__vulling" data-vulling style={{ width: "40%" }}></div></div>
+      <div className="voortgang__kop"><span>Bestand verwerken</span><span data-pct="">40%</span></div>
+      <div className="voortgang__spoor"><div className="voortgang__vulling" data-vulling="" style={{ width: "40%" }}></div></div>
       </div>
       <div className="voortgang">
       <div className="voortgang__kop"><span>Controle</span><span>Klaar</span></div>
       <div className="voortgang__spoor"><div className="voortgang__vulling voortgang__vulling--succes" style={{ width: "100%" }}></div></div>
       </div>
-      <button className="knop knop--secundair" style={{ fontSize: ".72rem", minHeight: "2.2rem" }} data-verder><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>10% erbij</button>
+      <button className="knop knop--secundair" style={{ fontSize: ".72rem", minHeight: "2.2rem" }} data-verder=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>10% erbij</button>
       </div>
     </div>
   );

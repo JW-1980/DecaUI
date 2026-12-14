@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const DATUMVELD_META = {
   selector: "deca-datumveld",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="datumveld">
+    <div #root class="port-component {{ className }}" data-deca="datumveld">
       <div class="veld" style="width:100%;max-width:13rem">
       <label class="veld__label" for="dv-datum">Factuurdatum</label>
       <input class="invoer invoer--datum" id="dv-datum" inputmode="numeric" placeholder="dd-mm-jjjj" value="14-03-2026" aria-describedby="dv-hulp">
@@ -41,13 +43,13 @@ export const DATUMVELD_META = {
 export class DatumveldComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("datumveld", this.element.nativeElement);
+    initialiseer("datumveld", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("datumveld", this.element.nativeElement);
+    opruimen("datumveld", this.root.nativeElement);
   }
 }

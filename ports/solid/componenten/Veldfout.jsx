@@ -15,7 +15,7 @@ export const meta = {
 
 /** VeldFout — Formulieren en invoer. */
 export default function Veldfout(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("veldfout", root));
@@ -23,7 +23,11 @@ export default function Veldfout(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="veldfout"
       {...rest}
     >

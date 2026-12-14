@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("wizard", root));
   onDestroy(() => opruimen("wizard", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="wizard" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="wizard" {...rest}>
   <div class="wizard" style="width:100%" data-wizard>
   <ol class="stapper" data-stapper>
   <li class="stapper__stap stapper__stap--actief"><span class="stapper__bol">1</span>Gegevens</li>

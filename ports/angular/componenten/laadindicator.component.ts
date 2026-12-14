@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const LAADINDICATOR_META = {
   selector: "deca-laadindicator",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="laadindicator">
+    <div #root class="port-component {{ className }}" data-deca="laadindicator">
       <div class="demo demo--vol">
       <div class="laadindicator"><span class="laadindicator__ring"></span>Mutaties ophalen…</div>
       <div class="laadindicator" style="font-size:.75rem"><span class="laadindicator__ring" style="width:.8rem;height:.8rem"></span>Bezig met controleren</div>
@@ -41,13 +43,13 @@ export const LAADINDICATOR_META = {
 export class LaadindicatorComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("laadindicator", this.element.nativeElement);
+    initialiseer("laadindicator", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("laadindicator", this.element.nativeElement);
+    opruimen("laadindicator", this.root.nativeElement);
   }
 }

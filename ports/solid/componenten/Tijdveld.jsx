@@ -15,7 +15,7 @@ export const meta = {
 
 /** Tijdveld — Formulier- en weergavebouwstenen. */
 export default function Tijdveld(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("tijdveld", root));
@@ -23,14 +23,18 @@ export default function Tijdveld(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="tijdveld"
       {...rest}
     >
       <div class="veld" style={{ width: "100%", "max-width": "13rem" }}>
       <label class="veld__label" for="tv-tijd">Tijd</label>
       <input class="invoer" id="tv-tijd" type="time" value="14:30" />
-      <div class="veld__hulp" data-gesproken>Half drie 's middags</div>
+      <div class="veld__hulp" data-gesproken="">Half drie 's middags</div>
       </div>
     </div>
   );

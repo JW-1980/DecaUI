@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const GEGEVENSLIJST_META = {
   selector: "deca-gegevenslijst",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="gegevenslijst">
+    <div #root class="port-component {{ className }}" data-deca="gegevenslijst">
       <div class="gegevenslijst" style="width:100%">
       <div class="gegevenslijst__rij"><span class="gegevenslijst__label">Factuurnummer</span><span class="gegevenslijst__waarde">2026-0412</span></div>
       <div class="gegevenslijst__rij"><span class="gegevenslijst__label">Relatie</span><span class="gegevenslijst__waarde">Bakkerij De Vries</span></div>
@@ -42,13 +44,13 @@ export const GEGEVENSLIJST_META = {
 export class GegevenslijstComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("gegevenslijst", this.element.nativeElement);
+    initialiseer("gegevenslijst", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("gegevenslijst", this.element.nativeElement);
+    opruimen("gegevenslijst", this.root.nativeElement);
   }
 }

@@ -15,7 +15,7 @@ export const meta = {
 
 /** Afbeelding — Formulier- en weergavebouwstenen. */
 export default function Afbeelding(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("afbeelding", root));
@@ -23,7 +23,11 @@ export default function Afbeelding(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="afbeelding"
       {...rest}
     >

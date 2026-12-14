@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const QRCODE_META = {
   selector: "deca-qr-code",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="qr-code">
+    <div #root class="port-component {{ className }}" data-deca="qr-code">
       <div class="demo__rij" style="gap:.75rem">
       <div data-qr></div>
       <div style="display:grid;gap:.15rem">
@@ -43,13 +45,13 @@ export const QRCODE_META = {
 export class QrCodeComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("qr-code", this.element.nativeElement);
+    initialiseer("qr-code", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("qr-code", this.element.nativeElement);
+    opruimen("qr-code", this.root.nativeElement);
   }
 }

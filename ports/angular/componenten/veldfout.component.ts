@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const VELDFOUT_META = {
   selector: "deca-veldfout",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="veldfout">
+    <div #root class="port-component {{ className }}" data-deca="veldfout">
       <div class="veld veld--fout" style="width:100%;max-width:20rem">
       <label class="veld__label" for="vf-mail">E-mailadres</label>
       <input class="invoer" id="vf-mail" value="jan@" aria-invalid="true" aria-describedby="vf-fout">
@@ -41,13 +43,13 @@ export const VELDFOUT_META = {
 export class VeldfoutComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("veldfout", this.element.nativeElement);
+    initialiseer("veldfout", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("veldfout", this.element.nativeElement);
+    opruimen("veldfout", this.root.nativeElement);
   }
 }

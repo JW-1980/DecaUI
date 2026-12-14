@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("hulpknop", root));
   onDestroy(() => opruimen("hulpknop", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="hulpknop" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="hulpknop" {...rest}>
   <div class="demo">
   <div class="demo__rij">
   <span style="font-size:.8125rem">Periode vergrendelen</span>

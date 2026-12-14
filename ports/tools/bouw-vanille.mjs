@@ -109,6 +109,15 @@ const html = `<!doctype html>
     <span class="port-telling" data-telling aria-live="polite"></span>
   </div>
 
+  <noscript>
+    <p class="port-noscript">
+      Deze galerij heeft JavaScript nodig: de 88 voorbeelden, de filters, de
+      codeknoppen en de herstartknop worden pas in de browser opgebouwd. Met
+      JavaScript uit blijven de kaarten leeg. De markup van elk component staat
+      in <code>ports/spec/componenten/</code>.
+    </p>
+  </noscript>
+
   <main class="port-grid" id="port-grid">
     ${index
       .map(

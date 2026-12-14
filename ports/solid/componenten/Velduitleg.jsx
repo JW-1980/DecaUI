@@ -15,7 +15,7 @@ export const meta = {
 
 /** VeldUitleg — Vensters en context. */
 export default function Velduitleg(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("velduitleg", root));
@@ -23,15 +23,19 @@ export default function Velduitleg(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="velduitleg"
       {...rest}
     >
       <div class="velduitleg" style={{ width: "100%", "max-width": "22rem" }}>
       <span class="velduitleg__term">Kostendrager
-      <button class="hulpknop" aria-label="Uitleg over kostendrager" data-tip>?</button>
+      <button class="hulpknop" aria-label="Uitleg over kostendrager" data-tip="">?</button>
       </span>
-      <span data-uitleg hidden>De kostenplaats binnen een project. Laat leeg als de boeking niet aan een project hangt.</span>
+      <span data-uitleg="" hidden>De kostenplaats binnen een project. Laat leeg als de boeking niet aan een project hangt.</span>
       <input class="invoer" value="Marketing" aria-label="Kostendrager" />
       </div>
     </div>

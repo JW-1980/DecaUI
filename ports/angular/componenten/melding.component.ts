@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const MELDING_META = {
   selector: "deca-melding",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="melding">
+    <div #root class="port-component {{ className }}" data-deca="melding">
       <div class="demo demo--vol">
       <div class="melding melding--succes" role="status">
       <span class="melding__icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span>
@@ -55,13 +57,13 @@ export const MELDING_META = {
 export class MeldingComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("melding", this.element.nativeElement);
+    initialiseer("melding", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("melding", this.element.nativeElement);
+    opruimen("melding", this.root.nativeElement);
   }
 }

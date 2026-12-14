@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("periodekiezer", root));
   onDestroy(() => opruimen("periodekiezer", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="periodekiezer" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="periodekiezer" {...rest}>
   <div style="display:grid;gap:.5rem;width:100%">
   <div class="periodekiezer" role="group" aria-label="Periode">
   <button type="button" aria-pressed="false">Q1</button>

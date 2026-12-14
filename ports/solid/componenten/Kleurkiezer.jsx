@@ -15,7 +15,7 @@ export const meta = {
 
 /** KleurKiezer — Visualisatie en indeling. */
 export default function Kleurkiezer(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("kleurkiezer", root));
@@ -23,7 +23,11 @@ export default function Kleurkiezer(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="kleurkiezer"
       {...rest}
     >

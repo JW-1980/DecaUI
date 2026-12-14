@@ -37,11 +37,11 @@ export default function Selectievakje({ className = "", ...rest }) {
       {...rest}
     >
       <div style={{ display: "grid", gap: ".45rem", width: "100%" }}>
-      <label className="selectievakje"><input type="checkbox" data-alles defaultChecked /><span className="selectievakje__tekst"><b>Alle mutaties</b><small>3 van 3 geselecteerd</small></span></label>
+      <label className="selectievakje"><input type="checkbox" data-alles="" defaultChecked /><span className="selectievakje__tekst"><b>Alle mutaties</b><small>3 van 3 geselecteerd</small></span></label>
       <div style={{ display: "grid", gap: ".35rem", paddingLeft: "1.6rem" }}>
-      <label className="selectievakje"><input type="checkbox" data-kind defaultChecked />2026-0412 · Bakkerij De Vries</label>
-      <label className="selectievakje"><input type="checkbox" data-kind defaultChecked />2026-0413 · Studio Noord</label>
-      <label className="selectievakje"><input type="checkbox" data-kind defaultChecked />2026-0414 · Kantoor van Zant</label>
+      <label className="selectievakje"><input type="checkbox" data-kind="" defaultChecked />2026-0412 · Bakkerij De Vries</label>
+      <label className="selectievakje"><input type="checkbox" data-kind="" defaultChecked />2026-0413 · Studio Noord</label>
+      <label className="selectievakje"><input type="checkbox" data-kind="" defaultChecked />2026-0414 · Kantoor van Zant</label>
       </div>
       </div>
     </div>

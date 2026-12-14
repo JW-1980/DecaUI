@@ -59,10 +59,12 @@ ports/deepseek/            ← 880 varianten
 - **Spec** — `tools/bouw-spec.mjs` leest de 88 demo's en de immersive metadata
   uit de showcase en schrijft `spec/componenten/<id>.json`. De demo-markup is
   de canonieke presentatie; de init-functie is het gedrag.
-- **Gedragskern** — `tools/bouw-gedrag.mjs` zet de 44 init-functies om naar
-  `js/gedrag.js`. De kern geeft elk component een prefix voor id's,
-  `for`/`aria`-verwijzingen en formuliernamen — ook de 44 componenten zonder
-  init-functie — zodat meerdere exemplaren op één pagina kunnen staan.
+- **Gedragskern** — `tools/gedrag-kern.js` is het sjabloon; `tools/bouw-gedrag.mjs`
+  vult het met de 44 init-functies tot `js/gedrag.js`. De kern geeft elk component
+  een prefix voor id's, `for`/`aria`-verwijzingen en formuliernamen — ook de 44
+  componenten zonder init-functie — zodat meerdere exemplaren op één pagina
+  kunnen staan. Ze houdt init-luisteraars bij, zodat opnieuw initialiseren geen
+  dubbele handlers oplevert.
 - **Poorten** — `tools/bouw-poorten.mjs` genereert per framework een eigen
   component: JSX met hooks, een Vue-SFC, een Angular-standalone component, een
   Svelte 5-component, een LitElement, een Alpine-fragment, een jQuery-plug-in of
@@ -86,13 +88,11 @@ node tools/bouw-deepseek.mjs    # variantenlab
 node tools/bouw-demos.mjs       # React- en Lit-demo's bundelen
 ```
 
-**Let op:** `js/gedrag.js` is in de review van december 2026 handmatig herzien
-(prefix-normalisatie, naamgeving van componenten zonder gedrag,
-luisteraaropruiming en foutdetail). Die wijziging staat nog niet in
-`tools/bouw-gedrag.mjs`; neem haar eerst over, anders maakt `bouw-gedrag.mjs`
-de fix ongedaan. Zie `review/kern.md`. Dezelfde kern zit ook gebundeld in
-`react/demo/bundel.js` en `lit/demo/bundel.js`; die bundels moeten opnieuw
-worden gemaakt voordat ze de fix bevatten.
+De reviewfixes van december 2026 zitten in het sjabloon `tools/gedrag-kern.js`:
+prefix-normalisatie, naamgeving van componenten zonder gedrag, luisteraaropruiming
+en foutdetail. `bouw-gedrag.mjs` maakt daar `js/gedrag.js` van; de React- en
+Lit-bundels worden daarna met `bouw-demos.mjs` opnieuw gemaakt. Zie
+`review/kern.md` en `review/ronde2-kern.md`.
 
 ## Controleren
 
@@ -100,7 +100,12 @@ worden gemaakt voordat ze de fix bevatten.
 node tools/controleer-bron.mjs      # showcase nog steeds ongewijzigd
 node tools/controleer-syntax.mjs    # 880 bestanden met echte parsers
 node tools/controleer-poorten.mjs   # 1056 reviewcellen → review/matrix.md
+node tools/vergelijk-markup.mjs     # klassenpariteit per component per poort
 ```
+
+Vanuit een git-worktree gebruik je `PORTS_ROOT="$PWD/ports"` (of `"$PWD"`;
+de controles herkennen beide). De npm-hulppakketten voor de compilers staan in
+`ports/.tools/` en zijn niet in de repository opgenomen.
 
 Draai je dit vanuit een worktree, zet dan `PORTS_ROOT` op de **ports-map**,
 bijvoorbeeld `PORTS_ROOT="$PWD/ports" node /pad/naar/ports/tools/controleer-syntax.mjs`.

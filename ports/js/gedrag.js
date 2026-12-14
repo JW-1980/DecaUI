@@ -1,18 +1,16 @@
 /* ==========================================================================
    DecaUI-poorten — gedragskern
-   Gegenereerd uit de init-functies van showcase/assets/js/demos-*.js.
-   Niet met de hand bewerken: pas tools/bouw-gedrag.mjs aan en genereer opnieuw.
-   LET OP: deze kopie is in de review van 2026-12 handmatig herzien (prefix-
-   normalisatie, naamgeving voor componenten zonder gedrag, luisteraaropruiming,
-   foutdetail). Neem die wijzigingen over in tools/bouw-gedrag.mjs voordat u
-   opnieuw genereert; zie ports/review/kern.md.
+   Gegenereerd door tools/bouw-gedrag.mjs uit tools/gedrag-kern.js en de
+   init-functies van showcase/assets/js/demos-*.js.
+   Pas de sjabloon of de generator aan, niet dit bestand.
 
-   Elke poort roept initialiseer('<id>', root) aan na het plaatsen van de markup.
-   De kern doet drie dingen:
+   De kern doet vier dingen:
    1. id's, for/aria-verwijzingen en formuliernamen een prefix per instantie
-      geven, zodat twee exemplaren elkaar niet bijten;
+      geven, ook voor componenten zonder gedrag;
    2. de oorspronkelijke initialisatie uitvoeren;
-   3. bijhouden dat de root al geïnitialiseerd is.
+   3. init-luisteraars bijhouden, zodat opnieuw initialiseren geen dubbele
+      handlers oplevert;
+   4. bijhouden dat de root al geïnitialiseerd is.
    ========================================================================== */
 (function (global) {
   'use strict';

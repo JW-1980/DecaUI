@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const CODEVELD_META = {
   selector: "deca-codeveld",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="codeveld">
+    <div #root class="port-component {{ className }}" data-deca="codeveld">
       <div class="veld" style="width:100%;max-width:16rem">
       <label class="veld__label" for="cv-code">Boekingscode</label>
       <input class="invoer codeveld" id="cv-code" maxlength="8" placeholder="AB12CD34" autocomplete="off">
@@ -41,13 +43,13 @@ export const CODEVELD_META = {
 export class CodeveldComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("codeveld", this.element.nativeElement);
+    initialiseer("codeveld", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("codeveld", this.element.nativeElement);
+    opruimen("codeveld", this.root.nativeElement);
   }
 }

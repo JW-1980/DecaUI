@@ -15,7 +15,7 @@ export const meta = {
 
 /** Periodekiezer — Formulieren en invoer. */
 export default function Periodekiezer(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("periodekiezer", root));
@@ -23,7 +23,11 @@ export default function Periodekiezer(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="periodekiezer"
       {...rest}
     >

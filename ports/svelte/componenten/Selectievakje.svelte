@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("selectievakje", root));
   onDestroy(() => opruimen("selectievakje", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="selectievakje" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="selectievakje" {...rest}>
   <div style="display:grid;gap:.45rem;width:100%">
   <label class="selectievakje"><input type="checkbox" data-alles checked><span class="selectievakje__tekst"><b>Alle mutaties</b><small>3 van 3 geselecteerd</small></span></label>
   <div style="display:grid;gap:.35rem;padding-left:1.6rem">

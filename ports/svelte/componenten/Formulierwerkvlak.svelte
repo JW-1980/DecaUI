@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("formulierwerkvlak", root));
   onDestroy(() => opruimen("formulierwerkvlak", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="formulierwerkvlak" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="formulierwerkvlak" {...rest}>
   <div class="werkvlak" style="width:100%">
   <div class="werkvlak__kop"><div class="werkvlak__titel">Nieuwe relatie</div><div class="veld__hulp">Twee velden zijn verplicht.</div></div>
   <div class="veld">

@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const FORMULIERWERKVLAK_META = {
   selector: "deca-formulierwerkvlak",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="formulierwerkvlak">
+    <div #root class="port-component {{ className }}" data-deca="formulierwerkvlak">
       <div class="werkvlak" style="width:100%">
       <div class="werkvlak__kop"><div class="werkvlak__titel">Nieuwe relatie</div><div class="veld__hulp">Twee velden zijn verplicht.</div></div>
       <div class="veld">
@@ -47,13 +49,13 @@ export const FORMULIERWERKVLAK_META = {
 export class FormulierwerkvlakComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("formulierwerkvlak", this.element.nativeElement);
+    initialiseer("formulierwerkvlak", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("formulierwerkvlak", this.element.nativeElement);
+    opruimen("formulierwerkvlak", this.root.nativeElement);
   }
 }

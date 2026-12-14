@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const ZOEKKEUZE_META = {
   selector: "deca-zoekkeuze",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="zoekkeuze">
+    <div #root class="port-component {{ className }}" data-deca="zoekkeuze">
       <div class="veld zoekkeuze" style="width:100%;max-width:18rem">
       <label class="veld__label" for="zk-in">Relatie</label>
       <input class="invoer" id="zk-in" role="combobox" aria-expanded="false" aria-controls="zk-lijst" aria-autocomplete="list" placeholder="Typ een naam…" autocomplete="off">
@@ -41,13 +43,13 @@ export const ZOEKKEUZE_META = {
 export class ZoekkeuzeComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("zoekkeuze", this.element.nativeElement);
+    initialiseer("zoekkeuze", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("zoekkeuze", this.element.nativeElement);
+    opruimen("zoekkeuze", this.root.nativeElement);
   }
 }

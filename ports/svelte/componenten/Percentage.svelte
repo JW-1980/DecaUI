@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("percentage", root));
   onDestroy(() => opruimen("percentage", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="percentage" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="percentage" {...rest}>
   <div class="demo demo--vol">
   <div class="demo__rij" style="gap:1.4rem">
   <span class="percentage percentage--op">+4,2%</span>

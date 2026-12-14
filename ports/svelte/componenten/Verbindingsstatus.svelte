@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("verbindingsstatus", root));
   onDestroy(() => opruimen("verbindingsstatus", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="verbindingsstatus" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="verbindingsstatus" {...rest}>
   <div class="demo demo--vol">
   <div class="statusbalk" style="border-radius:8px;width:100%">
   <span class="statusitem" data-verbinding><span class="statusitem__stip"></span><span data-tekst>Online</span></span>

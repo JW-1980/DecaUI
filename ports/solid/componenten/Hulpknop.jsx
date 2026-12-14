@@ -15,7 +15,7 @@ export const meta = {
 
 /** HulpKnop — Vensters en context. */
 export default function Hulpknop(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("hulpknop", root));
@@ -23,16 +23,20 @@ export default function Hulpknop(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="hulpknop"
       {...rest}
     >
       <div class="demo">
       <div class="demo__rij">
       <span style={{ "font-size": ".8125rem" }}>Periode vergrendelen</span>
-      <button class="hulpknop" data-hulp aria-expanded="false" aria-label="Uitleg over vergrendelen">?</button>
+      <button class="hulpknop" data-hulp="" aria-expanded="false" aria-label="Uitleg over vergrendelen">?</button>
       </div>
-      <div class="hulp" data-paneel hidden>
+      <div class="hulp" data-paneel="" hidden>
       <span>Een vergrendelde periode kan alleen door een beheerder worden heropend. Boek eerst alle openstaande posten.</span>
       </div>
       </div>

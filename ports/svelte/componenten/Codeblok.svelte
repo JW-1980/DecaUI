@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("codeblok", root));
   onDestroy(() => opruimen("codeblok", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="codeblok" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="codeblok" {...rest}>
   <div class="codeblok">
   <div class="codeblok__kop"><span>voorbeeld.tsx</span><span>TypeScript</span></div>
   <pre><span class="codeblok__rij"><span class="codeblok__nr">1</span><span><span class="tok-sleutel">import</span> &#123; Knop, Kaart &#125; <span class="tok-sleutel">from</span> <span class="tok-tekenreeks">"@deca/ui"</span>;</span></span>

@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const SLEEPZONES_META = {
   selector: "deca-sleepzones",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="sleepzones">
+    <div #root class="port-component {{ className }}" data-deca="sleepzones">
       <div class="sleepzones" style="width:100%">
       <div class="sleepzone" data-zone="bron">
       <div class="sleepzone__kop"><span>Niet gekoppeld</span><span data-tel>2</span></div>
@@ -47,13 +49,13 @@ export const SLEEPZONES_META = {
 export class SleepzonesComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("sleepzones", this.element.nativeElement);
+    initialiseer("sleepzones", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("sleepzones", this.element.nativeElement);
+    opruimen("sleepzones", this.root.nativeElement);
   }
 }

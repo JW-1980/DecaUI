@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("laadindicator", root));
   onDestroy(() => opruimen("laadindicator", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="laadindicator" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="laadindicator" {...rest}>
   <div class="demo demo--vol">
   <div class="laadindicator"><span class="laadindicator__ring"></span>Mutaties ophalen…</div>
   <div class="laadindicator" style="font-size:.75rem"><span class="laadindicator__ring" style="width:.8rem;height:.8rem"></span>Bezig met controleren</div>

@@ -39,11 +39,11 @@ export default function Bedragveld({ className = "", ...rest }) {
       <div className="veld" style={{ width: "100%", maxWidth: "14rem" }}>
       <label className="veld__label" htmlFor="bv-bedrag">Bedrag</label>
       <div className="veld__omhulsel">
-      <input className="invoer" id="bv-bedrag" inputMode="decimal" value="1.234,56" style={{ paddingLeft: "1.6rem", textAlign: "right", paddingRight: "2.4rem" }} />
+      <input className="invoer" id="bv-bedrag" inputMode="decimal" defaultValue="1.234,56" style={{ paddingLeft: "1.6rem", textAlign: "right", paddingRight: "2.4rem" }} />
       <span style={{ position: "absolute", left: ".65rem", pointerEvents: "none", color: "var(--on-surface-variant)", fontSize: ".85rem" }}>€</span>
       <span className="veld__eenheid">EUR</span>
       </div>
-      <div className="veld__hulp" data-uitleg>Plakken mag: € 1.234,56 of 1,234.56.</div>
+      <div className="veld__hulp" data-uitleg="">Plakken mag: € 1.234,56 of 1,234.56.</div>
       </div>
     </div>
   );

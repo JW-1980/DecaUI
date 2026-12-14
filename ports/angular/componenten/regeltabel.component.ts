@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const REGELTABEL_META = {
   selector: "deca-regeltabel",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="regeltabel">
+    <div #root class="port-component {{ className }}" data-deca="regeltabel">
       <div class="regeltabel" style="width:100%;max-width:20rem">
       <div class="regeltabel__regel"><span class="regeltabel__label">Netto omzet</span><span class="bedrag">€ 12.480,50</span></div>
       <div class="regeltabel__regel"><span class="regeltabel__label">Btw 21%</span><span class="bedrag">€ 2.620,90</span></div>
@@ -42,13 +44,13 @@ export const REGELTABEL_META = {
 export class RegeltabelComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("regeltabel", this.element.nativeElement);
+    initialiseer("regeltabel", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("regeltabel", this.element.nativeElement);
+    opruimen("regeltabel", this.root.nativeElement);
   }
 }

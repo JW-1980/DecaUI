@@ -15,7 +15,7 @@ export const meta = {
 
 /** Revisiehistorie — Revisiehistorie. */
 export default function Revisiehistorie(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("revisiehistorie", root));
@@ -23,7 +23,11 @@ export default function Revisiehistorie(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="revisiehistorie"
       {...rest}
     >

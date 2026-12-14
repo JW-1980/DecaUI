@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const PERIODEKIEZER_META = {
   selector: "deca-periodekiezer",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="periodekiezer">
+    <div #root class="port-component {{ className }}" data-deca="periodekiezer">
       <div style="display:grid;gap:.5rem;width:100%">
       <div class="periodekiezer" role="group" aria-label="Periode">
       <button type="button" aria-pressed="false">Q1</button>
@@ -45,13 +47,13 @@ export const PERIODEKIEZER_META = {
 export class PeriodekiezerComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("periodekiezer", this.element.nativeElement);
+    initialiseer("periodekiezer", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("periodekiezer", this.element.nativeElement);
+    opruimen("periodekiezer", this.root.nativeElement);
   }
 }

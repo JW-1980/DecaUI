@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("terugdraaidialoog", root));
   onDestroy(() => opruimen("terugdraaidialoog", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="terugdraaidialoog" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="terugdraaidialoog" {...rest}>
   <div class="demo demo--vol">
   <button class="knop knop--secundair" data-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-6.4 2.6L3 8"/><path d="M3 3v5h5"/></svg>Terugdraaien…</button>
   <dialog class="dialoog" data-dlg aria-labelledby="td-titel">

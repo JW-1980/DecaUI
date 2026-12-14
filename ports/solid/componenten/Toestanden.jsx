@@ -15,7 +15,7 @@ export const meta = {
 
 /** LegeToestand / Skelet / Laden / LaadSkelet — Status, meldingen en toestanden. */
 export default function Toestanden(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("toestanden", root));
@@ -23,7 +23,11 @@ export default function Toestanden(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="toestanden"
       {...rest}
     >

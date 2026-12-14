@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("sorteerbaar", root));
   onDestroy(() => opruimen("sorteerbaar", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="sorteerbaar" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="sorteerbaar" {...rest}>
   <div class="demo demo--vol" style="max-width:16rem">
   <div class="veld">
   <label class="veld__label" for="sr-op">Sorteren op</label>

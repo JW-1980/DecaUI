@@ -15,7 +15,7 @@ export const meta = {
 
 /** SorteerKop / TabelWerkbalk / TabelGeenResultaat — Lijsten, tabellen en paginering. */
 export default function Tabelhulp(props) {
-  const [lokaal, rest] = splitProps(props, ["className"]);
+  const [lokaal, rest] = splitProps(props, ["className", "class"]);
   let root;
 
   onMount(() => initialiseer("tabelhulp", root));
@@ -23,18 +23,22 @@ export default function Tabelhulp(props) {
   return (
     <div
       ref={root}
-      class={"port-component" + (lokaal.className ? " " + lokaal.className : "")}
+      class={
+        "port-component" +
+        (lokaal.className ? " " + lokaal.className : "") +
+        (lokaal.class ? " " + lokaal.class : "")
+      }
       data-deca="tabelhulp"
       {...rest}
     >
       <div class="demo demo--vol">
       <div class="tabelhulp">
       <div class="tabelhulp__filters">
-      <button class="filterchip" aria-pressed="true" data-filter>Alles</button>
-      <button class="filterchip" aria-pressed="false" data-filter>Openstaand</button>
-      <button class="filterchip" aria-pressed="false" data-filter>Betaald</button>
+      <button class="filterchip" aria-pressed="true" data-filter="">Alles</button>
+      <button class="filterchip" aria-pressed="false" data-filter="">Openstaand</button>
+      <button class="filterchip" aria-pressed="false" data-filter="">Betaald</button>
       </div>
-      <span data-telling>24 rijen</span>
+      <span data-telling="">24 rijen</span>
       </div>
       <div class="demo__rij">
       <button class="knop knop--secundair" style={{ "min-height": "2.2rem", "font-size": ".75rem" }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M12 15V3M7 10l5 5 5-5" /></svg>Exporteren</button>

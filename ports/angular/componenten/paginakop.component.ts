@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const PAGINAKOP_META = {
   selector: "deca-paginakop",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="paginakop">
+    <div #root class="port-component {{ className }}" data-deca="paginakop">
       <div class="paginakop" style="width:100%">
       <a class="paginakop__terug" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Bankmutaties</a>
       <div class="paginakop__rij">
@@ -46,13 +48,13 @@ export const PAGINAKOP_META = {
 export class PaginakopComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("paginakop", this.element.nativeElement);
+    initialiseer("paginakop", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("paginakop", this.element.nativeElement);
+    opruimen("paginakop", this.root.nativeElement);
   }
 }

@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("bannerkaart", root));
   onDestroy(() => opruimen("bannerkaart", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="bannerkaart" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="bannerkaart" {...rest}>
   <div class="bannerkaart" style="width:100%">
   <span class="chip d-chip d-chip--merk" style="align-self:start">Nieuw</span>
   <div class="bannerkaart__titel">Btw-aangifte in één keer</div>

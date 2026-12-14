@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("keuzekaarten", root));
   onDestroy(() => opruimen("keuzekaarten", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="keuzekaarten" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="keuzekaarten" {...rest}>
   <fieldset class="keuzekaarten" style="width:100%">
   <legend class="veld__label" style="margin-bottom:.4rem">Soort relatie</legend>
   <label class="keuzekaart">

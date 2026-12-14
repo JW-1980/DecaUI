@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const KLEURVELD_META = {
   selector: "deca-kleurveld",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="kleurveld">
+    <div #root class="port-component {{ className }}" data-deca="kleurveld">
       <div class="demo demo--vol">
       <div class="kleurveld">
       <label class="kleurveld__vak" style="background:#2b3bc4">
@@ -47,13 +49,13 @@ export const KLEURVELD_META = {
 export class KleurveldComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("kleurveld", this.element.nativeElement);
+    initialiseer("kleurveld", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("kleurveld", this.element.nativeElement);
+    opruimen("kleurveld", this.root.nativeElement);
   }
 }

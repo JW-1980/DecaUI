@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const TABEL_META = {
   selector: "deca-tabel",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="tabel">
+    <div #root class="port-component {{ className }}" data-deca="tabel">
       <div class="tabelscroller" style="width:100%">
       <table class="tabel" data-tabel>
       <thead><tr>
@@ -51,13 +53,13 @@ export const TABEL_META = {
 export class TabelComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("tabel", this.element.nativeElement);
+    initialiseer("tabel", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("tabel", this.element.nativeElement);
+    opruimen("tabel", this.root.nativeElement);
   }
 }

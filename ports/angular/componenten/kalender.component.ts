@@ -5,6 +5,7 @@ import {
   ElementRef,
   Input,
   OnDestroy,
+  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { initialiseer, opruimen } from "../../js/index.mjs";
@@ -28,8 +29,9 @@ export const KALENDER_META = {
   selector: "deca-kalender",
   standalone: true,
   encapsulation: ViewEncapsulation.None,
+  host: { class: "deca-host" },
   template: `
-    <div class="port-component {{ className }}" data-deca="kalender">
+    <div #root class="port-component {{ className }}" data-deca="kalender">
       <div class="kalender" data-kalender></div>
     </div>
   `,
@@ -37,13 +39,13 @@ export const KALENDER_META = {
 export class KalenderComponent implements AfterViewInit, OnDestroy {
   @Input() className = "";
 
-  constructor(private readonly element: ElementRef<HTMLElement>) {}
+  @ViewChild("root", { static: true }) root!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    initialiseer("kalender", this.element.nativeElement);
+    initialiseer("kalender", this.root.nativeElement);
   }
 
   ngOnDestroy(): void {
-    opruimen("kalender", this.element.nativeElement);
+    opruimen("kalender", this.root.nativeElement);
   }
 }

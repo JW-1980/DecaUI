@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("bedragveld", root));
   onDestroy(() => opruimen("bedragveld", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="bedragveld" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="bedragveld" {...rest}>
   <div class="veld" style="width:100%;max-width:14rem">
   <label class="veld__label" for="bv-bedrag">Bedrag</label>
   <div class="veld__omhulsel">

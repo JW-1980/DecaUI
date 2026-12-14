@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("uitklapper", root));
   onDestroy(() => opruimen("uitklapper", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="uitklapper" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="uitklapper" {...rest}>
   <div style="display:grid;gap:.4rem;width:100%">
   <div class="uitklapper">
   <button class="uitklapper__kop" aria-expanded="true">Kenmerken <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>

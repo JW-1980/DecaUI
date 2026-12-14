@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("paginering", root));
   onDestroy(() => opruimen("paginering", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="paginering" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="paginering" {...rest}>
   <div class="demo demo--vol">
   <div class="paginering" data-pager role="navigation" aria-label="Paginering">
   <button data-stap="-1" aria-label="Vorige pagina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>

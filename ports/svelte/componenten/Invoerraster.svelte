@@ -16,14 +16,14 @@
   import { onDestroy, onMount } from "svelte";
   import { initialiseer, opruimen } from "../../js/index.mjs";
 
-  let { className = "", ...rest } = $props();
+  let { className = "", class: eigenClass = "", ...rest } = $props();
   let root;
 
   onMount(() => initialiseer("invoerraster", root));
   onDestroy(() => opruimen("invoerraster", root));
 </script>
 
-<div bind:this={root} class="port-component {className}" data-deca="invoerraster" {...rest}>
+<div bind:this={root} class="port-component {className} {eigenClass}" data-deca="invoerraster" {...rest}>
   <div class="invoerraster" style="width:100%">
   <div class="veld"><label class="veld__label" for="ir-1">Ordernummer</label><input class="invoer" id="ir-1" value="PO-2026-0081"></div>
   <div class="veld"><label class="veld__label" for="ir-2">Orderdatum</label><input class="invoer" id="ir-2" value="14-03-2026"></div>
