@@ -39,10 +39,12 @@ python3 -m http.server 8777
 
 Samen: **968 poortbestanden** (88 × 11) en **880 varianten**.
 
-De runtime-controle hierboven is gedaan in **jsdom**, niet in een echte browser
-(die was in de reviewomgeving niet beschikbaar). Daarmee zijn mount, aantal
-geïnitialiseerde componenten en consolefouten meetbaar; layout, animaties en
-visuele gelijkheid zijn dat niet.
+De kolom "Status" komt uit de bouwcontrole: **jsdom** voor de runtime en echte
+compilers voor de rest. De tweede reviewronde heeft de vijf draaiende poorten
+(vanille, React, Lit, Alpine, jQuery) daarnaast in een **echte browser** gemeten
+— zie `review/ronde2-kern.md`. Daarmee zijn mount, aantal geïnitialiseerde
+componenten, prefixen en consolefouten meetbaar; layout, animaties en visuele
+gelijkheid niet.
 
 ## Hoe het werkt
 
@@ -103,14 +105,19 @@ node tools/controleer-poorten.mjs   # 1056 reviewcellen → review/matrix.md
 node tools/vergelijk-markup.mjs     # klassenpariteit per component per poort
 ```
 
-Vanuit een git-worktree gebruik je `PORTS_ROOT="$PWD/ports"` (of `"$PWD"`;
-de controles herkennen beide). De npm-hulppakketten voor de compilers staan in
-`ports/.tools/` en zijn niet in de repository opgenomen.
+`PORTS_ROOT` mag naar de **ports-map** of naar de **repo-root** wijzen; de
+controles herkennen beide en stoppen met exit 2 als ze geen `spec/componenten`
+vinden. Vanuit een git-worktree is dit de vorm:
 
-Draai je dit vanuit een worktree, zet dan `PORTS_ROOT` op de **ports-map**,
-bijvoorbeeld `PORTS_ROOT="$PWD/ports" node /pad/naar/ports/tools/controleer-syntax.mjs`.
-Zonder die variabele kijken de controles naar de ports-map van de hoofdwerkmap;
-met `PORTS_ROOT="$PWD"` (de repo-root) vinden ze `spec/` niet.
+```sh
+PORTS_ROOT="$PWD/ports" node /pad/naar/ports/tools/controleer-syntax.mjs
+```
+
+Zonder `PORTS_ROOT` gebruiken de controles de ports-map van de checkout waarin
+het script zelf staat. De npm-hulppakketten voor de compilers staan in
+`ports/.tools/` en zijn niet in de repository opgenomen; een verse worktree
+leent de scripts dus van de hoofdwerkmap en zet `PORTS_ROOT` op zijn eigen
+`ports/`.
 
 `controleer-syntax.mjs` gebruikt esbuild, `@vue/compiler-sfc`, de
 Svelte-compiler, `@angular/compiler`, `@glimmer/syntax` en parse5. De
@@ -142,9 +149,11 @@ De varianten zijn nieuwe skins; markup en gedrag blijven die van de poort.
   boven 880 keer handmatig state-management, en staat per bestand uitgelegd.
 - De frameworks met een compiler (Vue, Angular, Svelte, Solid, Preact, Ember)
   zijn **syntax-gecontroleerd met de echte compiler**. React, Lit, Alpine,
-  jQuery en vanille zijn daarnaast in jsdom gemount (88/88, 0 consolefouten);
-  een echte browser is in deze review niet gebruikt, dus visueel gedrag,
-  layout en animaties blijven onverifieerd.
+  jQuery en vanille zijn in jsdom gemount (88/88, 0 consolefouten) en in de
+  tweede reviewronde opnieuw in een echte browser gemeten: per poort 88 roots,
+  44 met gedrag, 44 zonder, 0 fouten en unieke prefixen (zie
+  `review/ronde2-kern.md`). Layout, animaties en pixelgelijkheid zijn nog
+  steeds niet gemeten.
 - De showcase is de bron van waarheid. Zie `BUGS.md` voor fouten die daar zijn
   gevonden; de poorten lossen sommige daarvan lokaal op (bijvoorbeeld
   `.alleen-lezer` en id-namespacing), zonder de bron te wijzigen.
