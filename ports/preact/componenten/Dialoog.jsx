@@ -37,7 +37,7 @@ export default function Dialoog({ className = "", ...rest }) {
       {...rest}
     >
       <div className="demo demo--vol">
-      <button className="knop knop--secundair" data-open=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" /></svg>Venster openen</button>
+      <button className="knop knop--secundair" data-open=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" /></svg>Venster openen</button>
       <dialog className="dialoog" data-dlg="" aria-labelledby="dl-titel">
       <div className="dialoog__vlak">
       <div className="dialoog__kop">
@@ -45,7 +45,7 @@ export default function Dialoog({ className = "", ...rest }) {
       <div className="dialoog__titel" id="dl-titel">Boeking vastleggen</div>
       <div className="veld__hulp">De mutatie wordt aan grootboek 4400 gekoppeld.</div>
       </div>
-      <button className="sluitknop" data-sluit="" aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
+      <button className="sluitknop" data-sluit="" aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
       </div>
       <div className="veld">
       <label className="veld__label" htmlFor="dl-rel">Relatie</label>

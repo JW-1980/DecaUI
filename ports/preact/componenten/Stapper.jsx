@@ -38,7 +38,7 @@ export default function Stapper({ className = "", ...rest }) {
     >
       <div className="demo demo--vol">
       <ol className="stapper">
-      <li className="stapper__stap stapper__stap--klaar"><span className="stapper__bol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span>Relatie</li>
+      <li className="stapper__stap stapper__stap--klaar"><span className="stapper__bol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span>Relatie</li>
       <li className="stapper__lijn"></li>
       <li className="stapper__stap stapper__stap--actief"><span className="stapper__bol">2</span>Bedrag</li>
       <li className="stapper__lijn"></li>

@@ -39,7 +39,7 @@ export default function SectiekopMetActies({ className = "", ...rest }) {
       <div className="sectiekop" style={{ width: "100%" }}>
       <div className="sectiekop__titel">Recente boekingen <span className="statuslabel statuslabel--neutraal">24</span></div>
       <div className="sectiekop__acties">
-      <button className="knop knop--tekst" style={{ fontSize: ".78rem" }}>Alles bekijken <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+      <button className="knop knop--tekst" style={{ fontSize: ".78rem" }}>Alles bekijken <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
       </div>
       </div>
     </div>
