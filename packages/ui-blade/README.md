@@ -28,10 +28,10 @@ catalogus in DecaUI is ouder; voor de componenten van dit pakket is de standaard
   aangepast*). Waar die port afweek van de standaard in `keuze.json`, is de standaard hier alsnog uit de catalogus
   geport (`tabbladen`, `beoordeling`, `kerncijfer`, `melding`, `keuzerondjes`, `tabel`). Het commentaar in de CSS-,
   JavaScript- en Blade-bestanden is Engels, zoals in de bron, zodat een vergelijking met de bron leesbaar blijft.
-- **Licentie:** de herkomst is de eigen repositories van de eigenaar (de catalogus van boekhouderv3 en de genoemde
-  Laravel-site). DecaUI heeft een eigen [`LICENSE.md`](../../LICENSE.md); of die ook voor dit pakket geldt, is niet
-  vastgesteld. `package.json` heeft geen veld `license`; dat veld laat dit pakket bewust open tot de eigenaar de
-  licentie bevestigt (zie *Open punten*).
+- **Licentie:** gesloten bron, alle rechten voorbehouden (besluit eigenaar 14-12-2026: de software is commercieel en
+  closed source). `package.json` heeft `"license": "UNLICENSED"` en `"private": true`: het pakket wordt niet
+  gepubliceerd of verspreid. De licentievoorwaarden zelf regelt de eigenaar buiten de repository.
+  Dit pakket valt **niet** onder de [`LICENSE.md`](../../LICENSE.md) van DecaUI.
 
 ## Inhoud
 
@@ -410,8 +410,6 @@ het antwoordveld van `reactiedraad` dat met hoogte en doorzichtigheid uitklapt. 
 
 ## Open punten
 
-- **Licentie:** de eigenaar bevestigt onder welke licentie dit pakket valt; tot dan blijft het veld `license` in
-  `package.json` leeg. Aanbeveling: dezelfde licentie als de repository waarin het pakket wordt gebruikt.
 - Een contrastmeting van de voorbeeldadapter in licht en donker.
 - De gedragscontrole in een testrun van de operator draaien, ook in Firefox en Safari.
 - De Vue-port staat in [`packages/ui-vue`](../ui-vue/README.md) en deelt het tokencontract van dit pakket. Zij opent

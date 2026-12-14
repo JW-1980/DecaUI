@@ -29,10 +29,10 @@ catalogus in DecaUI is ouder; voor de componenten van dit pakket is de standaard
   van de standaard in `keuze.json`, is de standaard alsnog uit de catalogus geport (`kerncijfer`, `keuzerondjes`,
   `reactiedraad`). Het commentaar in de CSS-, TypeScript- en Vue-bestanden is Engels, zoals in de bron, zodat een
   vergelijking met de bron leesbaar blijft; zichtbare teksten zijn Nederlands.
-- **Licentie:** de herkomst is de eigen repositories van de eigenaar (de catalogus van boekhouderv3 en de genoemde
-  Laravel-toepassing). DecaUI heeft een eigen [`LICENSE.md`](../../LICENSE.md); of die ook voor dit pakket geldt, is
-  niet vastgesteld. `package.json` heeft geen veld `license`; dat veld blijft bewust open tot de eigenaar de licentie
-  bevestigt (zie *Open punten*).
+- **Licentie:** gesloten bron, alle rechten voorbehouden (besluit eigenaar 14-12-2026: de software is commercieel en
+  closed source). `package.json` heeft `"license": "UNLICENSED"` en `"private": true`: het pakket wordt niet
+  gepubliceerd of verspreid. De licentievoorwaarden zelf regelt de eigenaar buiten de repository.
+  Dit pakket valt **niet** onder de [`LICENSE.md`](../../LICENSE.md) van DecaUI.
 
 ## Inhoud
 
@@ -354,8 +354,6 @@ klassen `im-` en tokens die bestaan).
 
 ## Open punten
 
-- **Licentie:** de eigenaar bevestigt onder welke licentie dit pakket valt; tot dan blijft het veld `license` in
-  `package.json` leeg. Aanbeveling: dezelfde licentie als de repository waarin het pakket wordt gebruikt.
 - **Tests in de repository:** het pakket heeft geen `devDependencies` en geen `scripts`, dus zijn tests draaien niet
   in een poort van DecaUI. Aanbeveling: Vitest, `@vue/test-utils`, jsdom en `vue-tsc` als `devDependencies` en een script `test`
   toevoegen en het pakket in CI opnemen; dat is een keuze van de eigenaar.
