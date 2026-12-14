@@ -203,7 +203,7 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #93805f;
+  color: #7c6a4e;
 }
 
 .ds-lijst button {
@@ -236,7 +236,7 @@
 
 .ds-lijst button span {
   font-size: 0.62rem;
-  color: #a08b68;
+  color: #7c6a4e;
   font-variant-numeric: tabular-nums;
 }
 
@@ -375,7 +375,7 @@
   font-size: 0.64rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #a08b68;
+  color: #7c6a4e;
 }
 
 .ds-kaart__vak {
@@ -415,11 +415,11 @@
   align-items: center;
   gap: 5px;
   margin-bottom: 4px;
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   font-weight: 750;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #a08b68;
+  color: #7c6a4e;
 }
 
 /* ---------- Sun Neumorphism ---------- */
@@ -432,8 +432,8 @@
   --nb-licht: #fffdf7;
   --nb-donker: #c6bba7;
   --nb-inkt: #3d372c;
-  --nb-zacht: #6d6353;
-  --nb-accent: #b26a18;
+  --nb-zacht: #675d4e;
+  --nb-accent: #8c4f10;
   --nb-radius: 16px;
   --nb-buiten: -7px -7px 16px var(--nb-licht), 7px 7px 16px var(--nb-donker);
   --nb-binnen: inset -5px -5px 12px var(--nb-licht), inset 5px 5px 12px var(--nb-donker);
@@ -464,7 +464,11 @@
   --on-primary: #fff8ec;
   --primary-container: color-mix(in srgb, var(--nb-accent) 84%, #fff);
   --secondary: var(--nb-accent);
-  --tertiary: #8b5e34;
+  --tertiary: #7a4f28;
+  --on-tertiary: #fff8ec;
+  --succes-tekst: #046b4c;
+  --aandacht-tekst: #8a4a08;
+  --kritiek-tekst: #9f1a1a;
   --knop-radius: var(--nb-radius);
   --d-radius: var(--nb-radius);
   --zebra: color-mix(in srgb, var(--nb) 94%, #fff);
@@ -475,7 +479,7 @@
   --nb: #e9e2d4;
   --nb-licht: #fffdf7;
   --nb-donker: #c6bba7;
-  --nb-accent: #b26a18;
+  --nb-accent: #8c4f10;
 }
 
 /* Zonverdiept: alles lijkt in de plaat gedrukt. */
@@ -483,7 +487,7 @@
   --nb: #e4ded1;
   --nb-licht: #fbf7ee;
   --nb-donker: #bdb2a0;
-  --nb-accent: #8f5a1f;
+  --nb-accent: #7d4810;
   --nb-radius: 13px;
   --nb-buiten: inset -6px -6px 14px var(--nb-licht), inset 6px 6px 14px var(--nb-donker);
   --nb-binnen: inset -8px -8px 18px var(--nb-licht), inset 8px 8px 18px var(--nb-donker);
@@ -494,7 +498,7 @@
   --nb: #efe9dc;
   --nb-licht: #fffdf8;
   --nb-donker: #cabfab;
-  --nb-accent: #a8611f;
+  --nb-accent: #8a4f14;
   --nb-radius: 19px;
   --nb-buiten:
     -8px -8px 18px var(--nb-licht),
@@ -512,7 +516,7 @@
   --nb: #f3dfc4;
   --nb-licht: #fff6e5;
   --nb-donker: #d3a878;
-  --nb-accent: #c06a2e;
+  --nb-accent: #8e4e13;
   --nb-radius: 26px;
   --nb-buiten:
     -9px -9px 20px #fff1dc,
@@ -528,16 +532,19 @@
 
 /* Zonring: neumorfistisch met een amberen focusring. */
 .ds-neu[data-neu="5"] {
-  --nb: #ece6d8;
-  --nb-licht: #fffdf8;
-  --nb-donker: #c3b8a3;
-  --nb-accent: #b26a18;
-  --nb-radius: 15px;
-  --nb-ring: 0 0 0 2px rgb(178 106 24 / 0.45);
+  --nb: #e4e7e0;
+  --nb-licht: #fdfffa;
+  --nb-donker: #b8beb2;
+  --nb-accent: #8c4f10;
+  --nb-radius: 20px;
+  --nb-ring: 0 0 0 2px rgb(140 79 16 / 0.55);
   --nb-buiten:
-    -6px -6px 14px var(--nb-licht),
-    6px 6px 14px var(--nb-donker),
-    0 0 0 1px rgb(255 255 255 / 0.5);
+    -5px -5px 12px var(--nb-licht),
+    5px 5px 12px var(--nb-donker),
+    0 0 0 1.5px rgb(140 79 16 / 0.45);
+  background:
+    radial-gradient(circle at 50% -30%, #f7fbf2 0%, transparent 60%),
+    var(--nb);
 }
 
 /* ---------- Neumorfistische componenten ---------- */
@@ -557,7 +564,6 @@
   .bannerkaart,
   .briefdocument,
   .rapportcontainer,
-  .codeblok,
   .kerncijfer,
   .hulp,
   .hulpknop,
@@ -575,6 +581,12 @@
   border-radius: var(--nb-radius) !important;
   color: var(--nb-inkt) !important;
   box-shadow: var(--nb-buiten);
+}
+
+/* Het codeblok houdt zijn donkere vlak: de pastel-syntaxis is daarop getekend. */
+.ds-neu .codeblok {
+  border-radius: calc(var(--nb-radius) * 0.8) !important;
+  box-shadow: 0 14px 26px -22px rgb(61 55 44 / 0.8), inset 0 0 0 1px rgb(0 0 0 / 0.25);
 }
 
 .ds-neu :is(.knop, button, .filterchip, .chip, .stapper__knop, .paginering__knop):hover {
@@ -615,7 +627,7 @@
 }
 
 .ds-neu :is(input, textarea, .invoer, .codeveld)::placeholder {
-  color: color-mix(in srgb, var(--nb-inkt) 48%, var(--nb));
+  color: color-mix(in srgb, var(--nb-inkt) 76%, var(--nb));
 }
 
 .ds-neu :is(input, textarea, select, .invoer, .codeveld):focus {
@@ -693,6 +705,19 @@
   box-shadow: 0 20px 40px -30px rgb(58 45 27 / 0.55);
   font-family: var(--d-sans);
   isolation: isolate;
+
+  /* De materialen zetten de basiskleuren; deze afgeleiden zorgen dat
+     onderdelen die een tussenliggend token gebruiken niet terugvallen op
+     het koele standaardpalet van DecaUI. */
+  --surface-bright: color-mix(in srgb, var(--surface-lowest) 96%, #fff);
+  --surface-high: color-mix(in srgb, var(--surface) 84%, var(--on-surface));
+  --surface-highest: color-mix(in srgb, var(--surface) 74%, var(--on-surface));
+  --zebra: color-mix(in srgb, var(--surface-lowest) 93%, var(--on-surface));
+  --disabled-vlak: color-mix(in srgb, var(--surface) 86%, var(--on-surface));
+  --on-disabled: color-mix(in srgb, var(--on-surface) 60%, var(--surface));
+  --secondary: var(--primary);
+  --tertiary: var(--primary);
+  --on-tertiary: var(--on-primary);
 }
 
 .ds-obj__vak {
@@ -721,10 +746,10 @@
 }
 
 .ds-obj__plaat span {
-  font-size: 0.6rem;
+  font-size: 0.64rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  opacity: 0.72;
+  opacity: 1;
   white-space: nowrap;
 }
 
@@ -767,7 +792,7 @@
   --surface-low: #d9dee1;
   --surface-container: #ccd3d7;
   --on-surface: #2c3338;
-  --on-surface-variant: #566168;
+  --on-surface-variant: #4a545b;
   --outline: #8c969d;
   --outline-variant: #b4bcc1;
   --primary: #345d78;
@@ -789,7 +814,7 @@
   text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
 }
 
-.ds-obj[data-obj="hardware"] :is(input, select, textarea, .invoer, .select) {
+.ds-obj[data-obj="hardware"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea, .invoer, .select) {
   background: #eef1f3 !important;
   border-color: #8f99a0 !important;
   box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.18), inset 0 -1px 0 rgb(255 255 255 / 0.8);
@@ -863,7 +888,7 @@
   font-size: 0.78em;
 }
 
-.ds-obj[data-obj="papier"] :is(input, select, textarea, .invoer, .select) {
+.ds-obj[data-obj="papier"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea, .invoer, .select) {
   background: #fffdf7 !important;
   border: 1px dashed #9b8760 !important;
   border-radius: 2px !important;
@@ -919,7 +944,7 @@
   --surface-low: #e5d2b6;
   --surface-container: #dcc4a4;
   --on-surface: #3a2a1a;
-  --on-surface-variant: #6e5439;
+  --on-surface-variant: #5e462e;
   --outline: #9a7245;
   --outline-variant: #cdb08d;
   --primary: #7a4a1e;
@@ -944,7 +969,7 @@
   box-shadow: inset 0 2px 4px rgb(60 34 12 / 0.35);
 }
 
-.ds-obj[data-obj="hout"] :is(input, select, textarea, .invoer, .select) {
+.ds-obj[data-obj="hout"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea, .invoer, .select) {
   background: #f7ecdc !important;
   border: 1px solid #9a7245 !important;
   box-shadow: inset 0 2px 4px rgb(80 48 20 / 0.2);
@@ -961,10 +986,6 @@
   box-shadow:
     inset 0 0 34px rgb(20 32 20 / 0.4),
     0 22px 42px -30px rgb(24 38 24 / 0.65);
-}
-
-.ds-obj[data-obj="textiel"]:not(:has(.ds-obj__plaat))::after {
-  content: "";
 }
 
 .ds-obj[data-obj="textiel"] .ds-obj__vak {
@@ -992,7 +1013,7 @@
   --surface-low: #e9e1d0;
   --surface-container: #ded5c2;
   --on-surface: #363a2f;
-  --on-surface-variant: #626553;
+  --on-surface-variant: #545746;
   --outline: #8b8b74;
   --outline-variant: #cec8b6;
   --primary: #4f6449;
@@ -1004,8 +1025,8 @@
 
 .ds-obj[data-obj="textiel"] :is(.knop, button, .filterchip, .chip) {
   background:
-    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.28) 0 2px, transparent 2px 4px),
-    #6c8166 !important;
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.16) 0 2px, transparent 2px 4px),
+    #45563f !important;
   border: 1px dashed #e9dfc9 !important;
   color: #fbf7ec !important;
   border-radius: 12px !important;
@@ -1013,7 +1034,12 @@
   text-shadow: 0 -1px 0 rgb(0 0 0 / 0.25);
 }
 
-.ds-obj[data-obj="textiel"] :is(input, select, textarea, .invoer, .select) {
+/* In een donkergroene rijknoop is de secundaire tekst donker geërfd; til hem op. */
+.ds-obj[data-obj="textiel"] .lijstregel .lijstregel__tekst span {
+  color: color-mix(in srgb, #fbf7ec 82%, transparent);
+}
+
+.ds-obj[data-obj="textiel"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea, .invoer, .select) {
   background: #faf4e8 !important;
   border: 1px dashed #8b8b74 !important;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6);
@@ -1065,7 +1091,7 @@
   --surface-low: #e5dfcd;
   --surface-container: #d9d2bd;
   --on-surface: #23383b;
-  --on-surface-variant: #55686a;
+  --on-surface-variant: #415456;
   --outline: #6f8b8e;
   --outline-variant: #c3ceca;
   --primary: #2f6870;
@@ -1086,7 +1112,7 @@
     0 3px 6px rgb(16 44 48 / 0.22);
 }
 
-.ds-obj[data-obj="keramiek"] :is(input, select, textarea, .invoer, .select) {
+.ds-obj[data-obj="keramiek"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea, .invoer, .select) {
   background: #f7f4e9 !important;
   border: 1px solid #9db7b9 !important;
   box-shadow: inset 0 3px 7px rgb(44 88 95 / 0.16);
@@ -1094,6 +1120,41 @@
 
 .ds-obj :is(.knop, button, input, select, textarea) {
   transition: box-shadow 140ms ease, transform 140ms ease, background-color 140ms ease;
+}
+
+/* Een aangevinkt vakje moet aangevinkt blijven: de materiaalregels hierboven
+   mogen de checked-staat niet overschrijven. */
+.ds-obj .selectievakje input {
+  background: var(--surface-lowest) !important;
+  border-color: var(--outline) !important;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+.ds-obj .selectievakje input:checked,
+.ds-obj .selectievakje--onbepaald input {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  box-shadow: none;
+}
+
+.ds-obj .selectievakje input:disabled {
+  background: var(--disabled-vlak) !important;
+  border-color: var(--outline-variant) !important;
+}
+
+.ds-obj :is(input, textarea, .invoer)::placeholder {
+  color: color-mix(in srgb, var(--on-surface-variant) 88%, transparent);
+}
+
+/* Twee onderdelen erven in de donkere codeblokken een te lichte kleur. */
+.ds-neu .codeblok__nr,
+.ds-obj .codeblok__nr {
+  color: #8f9ac9;
+}
+
+.ds-neu .aftelling__scheiding,
+.ds-obj .aftelling__scheiding {
+  color: var(--on-surface-variant);
 }
 
 /* ---------- Kleine schermen ---------- */

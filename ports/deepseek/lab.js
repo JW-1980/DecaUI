@@ -159,6 +159,10 @@
       }
       try {
         component.maak(vak);
+        // De gedragskern namespacet alleen componenten met een init-functie.
+        // Deze statische componenten hebben id's; zonder deze stap houden de
+        // vijf kaarten dezelfde id's en wijzen labels naar het eerste vak.
+        window.DecaGedrag?.namespaceer?.(vak);
       } catch (fout) {
         console.error('[deepseek-lab] ' + c.id, fout);
         vak.textContent = 'Deze variant kon niet worden geplaatst.';
