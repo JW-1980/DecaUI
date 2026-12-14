@@ -32,6 +32,11 @@ const props = withDefaults(
 defineSlots<{ default?: () => unknown; skelet?: () => unknown }>();
 
 const inhoud = ref<HTMLElement | null>(null);
+/**
+ * A skeleton was on screen in this instance. Only then does the content fade in (budget rule 5): content that is there
+ * from the start, after a server render or when the block is mounted again by a filter or a sort, appears at once.
+ */
+const naSkelet = ref(props.laden);
 const reserve = ref<string | undefined>(undefined);
 const sleutel = (): string => `im-skelet-wissel:${props.onthoudAls}`;
 
@@ -73,7 +78,12 @@ onMounted(() => {
 
 watch(
     () => props.laden,
-    () => void onthoud(),
+    (laden) => {
+        if (laden) {
+            naSkelet.value = true;
+        }
+        void onthoud();
+    },
 );
 </script>
 
@@ -84,7 +94,7 @@ watch(
                 <slot name="skelet" />
             </div>
         </Transition>
-        <div v-if="!laden" ref="inhoud" class="im-skelet-wissel__inhoud">
+        <div v-if="!laden" ref="inhoud" class="im-skelet-wissel__inhoud" :class="{ 'im-skelet-wissel__inhoud--na-skelet': naSkelet }">
             <slot />
         </div>
     </div>

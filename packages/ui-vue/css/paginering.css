@@ -101,3 +101,15 @@ a.im-pagina:hover {
         outline: 2px solid Highlight;
     }
 }
+
+/* An empty summary stays in the accessibility tree (it is a live region that must exist before it speaks), without
+   taking room on the page. */
+.im-paginering-samenvatting:empty {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

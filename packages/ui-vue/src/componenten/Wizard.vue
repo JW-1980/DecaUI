@@ -14,9 +14,10 @@
  * Accessibility, carried here so no flow has to repeat it:
  *  - the step list is a `<nav>` with an `<ol>` and `aria-current="step"`; a completed step and a step with errors say
  *    so in words, not only with a glyph or a colour; steps that may be visited are buttons;
- *  - "Stap X van Y: titel" is announced through a polite live region that is in the page from the start;
- *  - when the step changes while focus was inside the wizard, focus moves to the new heading (the pressed control no
- *    longer exists); a step restored on page load does not pull focus;
+ *  - a step change is announced once: when focus was inside the wizard, focus moves to the new heading (the pressed
+ *    control no longer exists), which is described by "Stap X van Y"; otherwise "Stap X van Y: titel" goes to a
+ *    polite live region that is in the page, empty, from the start. Never both, so nothing is read twice. A step
+ *    restored on page load does not pull focus and announces nothing;
  *  - when `geblokkeerd` changes (the host counts every refused step) focus goes to the first field with
  *    `aria-invalid="true"`, else to an element with `data-im-foutoverzicht`, else to the heading (WCAG 3.3.1);
  *    `focusEersteFout()` does the same on request;
@@ -84,6 +85,7 @@ defineSlots<{
 const teksten = useTeksten();
 const uid = useId();
 const naamId = `im-wizard-${uid}-naam`;
+const standId = `im-wizard-${uid}-stand`;
 const kopId = `im-wizard-${uid}-kop`;
 const wortel = ref<HTMLElement | null>(null);
 const kop = ref<HTMLElement | null>(null);
@@ -97,7 +99,7 @@ const isLaatste = computed(() => index.value === totaal.value - 1);
 const vorige = computed(() => (index.value > 0 ? props.stappen[index.value - 1] : undefined));
 const volgende = computed(() => (isLaatste.value ? undefined : props.stappen[index.value + 1]));
 const stand = computed(() => vulIn(teksten.wizardStand, { stap: positie.value, totaal: totaal.value }));
-const aankondiging = computed(() => vulIn(teksten.wizardAankondiging, { stap: positie.value, totaal: totaal.value, titel: huidigeStap.value.titel }));
+const aankondigingTekst = computed(() => vulIn(teksten.wizardAankondiging, { stap: positie.value, totaal: totaal.value, titel: huidigeStap.value.titel }));
 const procent = computed(() => (totaal.value > 0 ? Math.min(100, Math.round((positie.value / totaal.value) * 100)) : 0));
 
 /** Which way the reader moved, for the panel's entrance. Set before the re-render, so the new panel reads it. */
@@ -114,14 +116,23 @@ function verminderdeBeweging(): boolean {
     return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/** A new step: when focus was inside the wizard (read before the pressed control is removed), the heading takes it. */
+/** What the live region says: empty until a step change that did not move focus. */
+const aankondiging = ref('');
+
+/**
+ * A new step: when focus was inside the wizard (read before the pressed control is removed), the heading takes it and
+ * the live region stays quiet; otherwise the live region says where the reader is now.
+ */
 watch(
     () => props.huidig,
     () => {
         const actief = typeof document === 'undefined' ? null : document.activeElement;
         if (actief === null || wortel.value === null || !wortel.value.contains(actief)) {
+            aankondiging.value = aankondigingTekst.value;
+
             return;
         }
+        aankondiging.value = '';
         void nextTick(() => {
             wortel.value?.scrollIntoView?.({ block: 'start', behavior: verminderdeBeweging() ? 'auto' : 'smooth' });
             kop.value?.focus({ preventScroll: true });
@@ -191,7 +202,7 @@ defineExpose({ focusEersteFout });
         <form novalidate @submit.prevent="opVerzenden">
             <p class="im-wizard-kop">
                 <span :id="naamId" class="im-wizard-naam">{{ naam }}</span>
-                <span class="im-wizard-stand" data-im-wizard-stand>{{ stand }}</span>
+                <span :id="standId" class="im-wizard-stand" data-im-wizard-stand>{{ stand }}</span>
             </p>
 
             <nav :aria-label="teksten.wizardVoortgang">
@@ -233,7 +244,7 @@ defineExpose({ focusEersteFout });
                 <p class="im-sr-only" aria-live="polite" data-im-wizard-aankondiging>{{ aankondiging }}</p>
             </nav>
 
-            <component :is="`h${kopNiveau}`" :id="kopId" ref="kop" tabindex="-1" class="im-wizard-titel">
+            <component :is="`h${kopNiveau}`" :id="kopId" ref="kop" tabindex="-1" class="im-wizard-titel" :aria-describedby="standId">
                 {{ huidigeStap.titel }}
             </component>
 

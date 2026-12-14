@@ -24,6 +24,8 @@
 .im-schakel-label {
     color: var(--immersie-tekst);
     font-weight: 600;
+    /* A click on the label switches (Schakelaar.vue), as for a native control. */
+    cursor: pointer;
 }
 
 .im-schakel-uitleg {

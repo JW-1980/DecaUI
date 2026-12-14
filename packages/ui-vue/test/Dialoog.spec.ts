@@ -18,6 +18,7 @@ describe('Dialoog ("Schalen vanuit de knop")', () => {
         expect(wrapper.find('p').exists()).toBe(false);
 
         await wrapper.setProps({ open: true });
+        await flushPromises();
 
         expect(showModal).toHaveBeenCalledTimes(1);
         expect(wrapper.get('p').text()).toBe('Inhoud');
@@ -127,5 +128,114 @@ describe('Dialoog ("Schalen vanuit de knop")', () => {
         await flushPromises();
 
         expect(venster.style.transformOrigin).toBe('120px 120px');
+    });
+
+    describe('a native close the component did not start (F1)', () => {
+        it('opens itself again when it may not be closed: no second Escape gets past it', async () => {
+            const wrapper = mount(Dialoog, { props: { open: true, sluitbaar: false, ariaLabel: 'Kies' }, slots: { default: '<button>Ja</button>' }, attachTo: document.body });
+            const dialoog = wrapper.get('dialog').element as HTMLDialogElement;
+
+            // The browser closes it without a cancel event the page could refuse.
+            dialoog.close();
+            dialoog.dispatchEvent(new Event('close'));
+            await flushPromises();
+
+            expect(dialoog.open).toBe(true);
+            expect(document.body.style.overflow).toBe('hidden');
+            expect(wrapper.emitted('sluit')).toBeUndefined();
+        });
+
+        it('asks the caller to close, and closes properly when the caller agrees', async () => {
+            const wrapper = mount(Dialoog, { props: { open: true, ariaLabel: 'Bevestigen' }, attachTo: document.body, ...echteOvergang });
+            const dialoog = wrapper.get('dialog').element as HTMLDialogElement;
+
+            dialoog.close();
+            dialoog.dispatchEvent(new Event('close'));
+            expect(wrapper.emitted('sluit')).toHaveLength(1);
+            await wrapper.setProps({ open: false });
+            await new Promise((klaar) => setTimeout(klaar, 50));
+            await flushPromises();
+
+            expect(document.body.style.overflow).toBe('');
+            expect(wrapper.emitted('gesloten')).toHaveLength(1);
+        });
+
+        it('lets go of the page and its content when the caller does not respond', async () => {
+            document.body.style.overflow = 'scroll';
+            const wrapper = mount(Dialoog, { props: { open: true, ariaLabel: 'Bevestigen' }, slots: { default: '<p>Inhoud</p>' }, attachTo: document.body });
+            const dialoog = wrapper.get('dialog').element as HTMLDialogElement;
+
+            dialoog.close();
+            dialoog.dispatchEvent(new Event('close'));
+            await flushPromises();
+
+            expect(wrapper.emitted('sluit')).toHaveLength(1);
+            expect(document.body.style.overflow).toBe('scroll');
+            expect(wrapper.find('p').exists()).toBe(false);
+            expect(wrapper.emitted('gesloten')).toHaveLength(1);
+        });
+
+        it('ignores the close it started itself after the leave transition', async () => {
+            const wrapper = mount(Dialoog, { props: { open: true, ariaLabel: 'Bevestigen' }, attachTo: document.body, ...echteOvergang });
+            const dialoog = wrapper.get('dialog').element as HTMLDialogElement;
+
+            await wrapper.setProps({ open: false });
+            await new Promise((klaar) => setTimeout(klaar, 50));
+            await flushPromises();
+            dialoog.dispatchEvent(new Event('close'));
+            await flushPromises();
+
+            expect(wrapper.emitted('sluit')).toBeUndefined();
+            expect(wrapper.emitted('gesloten')).toHaveLength(1);
+        });
+    });
+
+    describe('first focus (F2)', () => {
+        it('opens the native dialog after its content rendered and focuses the slot\'s autofocus element', async () => {
+            const wrapper = mount(Dialoog, {
+                props: { open: false, ariaLabel: 'Verwijderen' },
+                slots: { default: '<button data-weg>Verwijderen</button><button data-veilig autofocus>Annuleren</button>' },
+                attachTo: document.body,
+            });
+
+            await wrapper.setProps({ open: true });
+            await flushPromises();
+
+            expect(document.activeElement).toBe(wrapper.get('[data-veilig]').element);
+        });
+
+        it('focuses the first focusable content, not the close button, when nothing has autofocus', async () => {
+            const wrapper = mount(Dialoog, { props: { open: false, ariaLabel: 'Kies' }, slots: { default: '<p>Tekst</p><button data-eerste>Annuleren</button><button>Doorgaan</button>' }, attachTo: document.body });
+
+            await wrapper.setProps({ open: true });
+            await flushPromises();
+
+            expect(document.activeElement).toBe(wrapper.get('[data-eerste]').element);
+        });
+
+        it('falls back to the close button, and without one to the dialog', async () => {
+            const metKnop = mount(Dialoog, { props: { open: false, ariaLabel: 'Info' }, slots: { default: '<p>Alleen tekst</p>' }, attachTo: document.body });
+            await metKnop.setProps({ open: true });
+            await flushPromises();
+            expect(document.activeElement).toBe(metKnop.get('.im-venster-sluit').element);
+            metKnop.unmount();
+
+            const zonderKnop = mount(Dialoog, { props: { open: true, sluitbaar: false, ariaLabel: 'Bezig' }, slots: { default: '<p>Even geduld</p>' }, attachTo: document.body });
+            await flushPromises();
+            expect(document.activeElement).toBe(zonderKnop.get('dialog').element);
+        });
+    });
+
+    it('counts the scroll lock over nested dialogs, so any closing order gives back the page\'s own value', async () => {
+        document.body.style.overflow = 'scroll';
+        const buiten = mount(Dialoog, { props: { open: true, ariaLabel: 'Buiten' }, attachTo: document.body });
+        const binnen = mount(Dialoog, { props: { open: true, ariaLabel: 'Binnen' }, attachTo: document.body });
+        expect(document.body.style.overflow).toBe('hidden');
+
+        // The outer one closes first: the inner one still holds the page.
+        await buiten.setProps({ open: false });
+        expect(document.body.style.overflow).toBe('hidden');
+        await binnen.setProps({ open: false });
+        expect(document.body.style.overflow).toBe('scroll');
     });
 });

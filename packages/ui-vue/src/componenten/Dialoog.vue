@@ -1,3 +1,11 @@
+<script lang="ts">
+/**
+ * Module state (one per page, not per instance): the scroll lock shared by every open dialog, counted, so the value
+ * the page had before the first dialog comes back only when the last one lets go, in whatever order they close.
+ */
+const scrollslot = { aantal: 0, bewaard: '' };
+</script>
+
 <script setup lang="ts">
 /**
  * dialoog · "Schalen vanuit de knop" (catalogue standard). A modal window on a native `<dialog>`: the browser gives
@@ -11,7 +19,16 @@
  *    timer, so it follows the token durations a host sets;
  *  - Escape is handled through the dialog's own `cancel` event, not a document-wide keydown listener, so only the
  *    top-most dialog reacts; a dialog that may not be closed keeps itself open;
- *  - the scroll lock restores the value the page had, not an empty string;
+ *  - a native `close` that did not come from this component (a second Escape that the browser no longer lets the
+ *    page cancel, `dialog.close()` from elsewhere) is not left unanswered: a dialog that may not be closed opens
+ *    itself again, any other asks the caller with `sluit` and, when the caller keeps `open` true, releases the
+ *    scroll lock and its content so the page is not left locked behind a dialog that is gone;
+ *  - the native dialog is opened after its content has rendered, and focus then goes to the slot's `[autofocus]`
+ *    element, else the first focusable element of the content, else the close button, else the dialog (which carries
+ *    `tabindex="-1"` for that last step). A
+ *    destructive dialog puts its safe choice first or marks it `autofocus`;
+ *  - the scroll lock is counted over all open dialogs, so nested dialogs that close in any order give back the value
+ *    the page had before the first one, not an empty string;
  *  - the opener watcher is released when the dialog unmounts.
  * `gesloten` fires once the `<dialog>` has really closed. Until then the page behind it is inert; a caller whose
  * opener no longer exists moves focus on `gesloten`, not on `sluit`.
@@ -72,7 +89,10 @@ const venster = ref<HTMLElement | null>(null);
 const toon = ref(props.open);
 /** The content is rendered: from opening until the dialog has really closed. */
 const inhoud = ref(props.open);
-let vorigeOverflow: string | null = null;
+/** This dialog holds one of the counted scroll locks. */
+let vergrendeld = false;
+/** The component is unmounting: a `close` event from then on is its own. (After its own leave `open` is false.) */
+let sluitZelf = false;
 let stopOpeners: (() => void) | null = null;
 
 /** A nameless dialog is announced only as "dialog". A name is not invented here: the caller is told in development. */
@@ -84,23 +104,56 @@ function waarschuwZonderNaam(): void {
 }
 
 function vergrendelScroll(): void {
-    if (vorigeOverflow === null) {
-        vorigeOverflow = document.body.style.overflow;
+    if (vergrendeld) {
+        return;
+    }
+    vergrendeld = true;
+    if (scrollslot.aantal === 0) {
+        scrollslot.bewaard = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
     }
+    scrollslot.aantal += 1;
 }
 
 function geefScrollVrij(): void {
-    if (vorigeOverflow !== null) {
-        document.body.style.overflow = vorigeOverflow;
-        vorigeOverflow = null;
+    if (!vergrendeld) {
+        return;
     }
+    vergrendeld = false;
+    scrollslot.aantal = Math.max(0, scrollslot.aantal - 1);
+    if (scrollslot.aantal === 0) {
+        document.body.style.overflow = scrollslot.bewaard;
+    }
+}
+
+const FOCUSBAAR = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** First focus inside the window: `[autofocus]`, the first focusable content, the close button, the dialog. */
+function zetBeginFocus(): void {
+    const houder = venster.value;
+    if (houder === null) {
+        return;
+    }
+    const sluitknop = houder.querySelector<HTMLElement>('.im-venster-sluit');
+    const inhoudsdoelen = Array.from(houder.querySelectorAll<HTMLElement>(FOCUSBAAR)).filter((element) => element !== sluitknop);
+    const doel = houder.querySelector<HTMLElement>('[autofocus]') ?? inhoudsdoelen[0] ?? sluitknop ?? dialoog.value;
+    doel?.focus();
 }
 
 function toonModaal(): void {
     if (dialoog.value !== null && !dialoog.value.open) {
         dialoog.value.showModal();
     }
+}
+
+/** Opens the native dialog once its content is in the document, so the content's focus target exists. */
+async function openNatief(): Promise<void> {
+    await nextTick();
+    if (!props.open || dialoog.value === null || dialoog.value.open) {
+        return;
+    }
+    dialoog.value.showModal();
+    zetBeginFocus();
 }
 
 watch(
@@ -113,8 +166,7 @@ watch(
             vergrendelScroll();
             inhoud.value = true;
             toon.value = true;
-            toonModaal();
-            void nextTick(() => scaleFromOpener(venster.value, midden));
+            void openNatief().then(() => scaleFromOpener(venster.value, midden));
         } else {
             geefScrollVrij();
             toon.value = false;
@@ -146,6 +198,32 @@ function opAnnuleren(event: Event): void {
     }
 }
 
+/**
+ * The native dialog closed without this component closing it. The `close` event is not cancelable, so the state is
+ * put right afterwards: never an `open` dialog that is not on screen while the page behind it stays locked.
+ */
+async function opNatiefSluiten(): Promise<void> {
+    // Closed by this component, or a stale event for a dialog that is open again: nothing to put right.
+    if (sluitZelf || !props.open || dialoog.value === null || dialoog.value.open) {
+        return;
+    }
+    if (!props.sluitbaar) {
+        toonModaal();
+        zetBeginFocus();
+
+        return;
+    }
+    emit('sluit');
+    await nextTick();
+    if (props.open && dialoog.value !== null && !dialoog.value.open) {
+        // The caller did not respond: the window is gone, so its lock and content go too.
+        geefScrollVrij();
+        toon.value = false;
+        inhoud.value = false;
+        emit('gesloten');
+    }
+}
+
 onMounted(() => {
     stopOpeners = watchOpeners();
     // A dialog mounted already open never runs the watcher above.
@@ -153,6 +231,7 @@ onMounted(() => {
         waarschuwZonderNaam();
         vergrendelScroll();
         toonModaal();
+        zetBeginFocus();
     }
 });
 
@@ -160,6 +239,8 @@ onBeforeUnmount(() => {
     stopOpeners?.();
     stopOpeners = null;
     geefScrollVrij();
+    // Stays set: a `close` event the browser delivers after the unmount is this component's own.
+    sluitZelf = true;
     if (dialoog.value?.open) {
         dialoog.value.close();
     }
@@ -170,11 +251,13 @@ onBeforeUnmount(() => {
     <dialog
         ref="dialoog"
         class="im-dialoog"
+        tabindex="-1"
         :role="rol"
         aria-modal="true"
         :aria-labelledby="ariaLabelledby"
         :aria-label="label"
         @cancel="opAnnuleren"
+        @close="opNatiefSluiten"
     >
         <div class="im-dialoog-houder">
             <Transition name="im-sluier">

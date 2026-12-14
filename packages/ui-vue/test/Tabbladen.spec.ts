@@ -107,6 +107,34 @@ describe('Tabbladen ("Glijdende onderstreping")', () => {
         expect(wrapper.get('.im-streep').classes()).not.toContain('im-streep--glijdt');
     });
 
+    it('carries the bar over to the next page of the same strip, and only of the same strip (memoryKey)', async () => {
+        // Page one: the reader chooses the third tab, and the link takes them to a new page (this strip unmounts).
+        const eerste = mount(Tabbladen, { props: { items, actiefHref: '/a', label: 'x' }, attachTo: document.body });
+        await nextTick();
+        await eerste.findAll('a')[2].trigger('click');
+        eerste.unmount();
+
+        // Page two, the same strip: the bar starts where it stood and glides to the new tab.
+        const tweede = mount(Tabbladen, { props: { items, actiefHref: '/c', label: 'x' }, attachTo: document.body });
+        await nextTick();
+        expect(tweede.get('.im-streep').attributes('style')).toContain('translate(0px, 44px)');
+        await new Promise((klaar) => requestAnimationFrame(() => klaar(undefined)));
+        await nextTick();
+        expect(tweede.get('.im-streep').attributes('style')).toContain('translate(240px, 44px)');
+        expect(tweede.get('.im-streep').classes()).toContain('im-streep--glijdt');
+        tweede.unmount();
+
+        // Another strip (other tabs) inherits nothing: it is placed at its tab without movement.
+        const opnieuw = mount(Tabbladen, { props: { items, actiefHref: '/a', label: 'x' }, attachTo: document.body });
+        await nextTick();
+        await opnieuw.findAll('a')[1].trigger('click');
+        opnieuw.unmount();
+        const ander = mount(Tabbladen, { props: { items: items.slice(0, 2), actiefHref: '/b', label: 'x' }, attachTo: document.body });
+        await nextTick();
+        expect(ander.get('.im-streep').attributes('style')).toContain('translate(120px, 44px)');
+        expect(ander.get('.im-streep').classes()).not.toContain('im-streep--glijdt');
+    });
+
     it('server-renders the current tab\'s own mark without a bar', async () => {
         const { renderToString } = await import('vue/server-renderer');
         const { createSSRApp } = await import('vue');

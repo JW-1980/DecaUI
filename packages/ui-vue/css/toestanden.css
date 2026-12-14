@@ -3,7 +3,8 @@
  *
  * Hook: `.im-skelet-wissel`, a one-cell grid holding the skeleton and, once it is there, the content, so the swap
  * does not move the page (SkeletWissel.vue). The skeleton leaves through `<Transition name="im-skelet">`; the
- * content carries `.im-skelet-wissel__inhoud` and fades in once. Called `.im-wissel` in the source port; renamed
+ * content carries `.im-skelet-wissel__inhoud` and fades in once, only when it replaces a skeleton that was shown
+ * (`.im-skelet-wissel__inhoud--na-skelet`). Called `.im-wissel` in the source port; renamed
  * because @boekhouder/ui-blade uses `.im-wissel` for the cross-fade of its bewaarstatus.
  */
 .im-skelet-wissel {
@@ -30,7 +31,9 @@
     opacity: 0;
 }
 
-.im-skelet-wissel__inhoud {
+/* Only content that replaces a skeleton the reader saw fades in; content that is there from the start does not move
+   (budget rule 5). SkeletWissel.vue sets the modifier. */
+.im-skelet-wissel__inhoud--na-skelet {
     animation: im-inhoud-in var(--immersie-duur-overlay) var(--immersie-verloop) both;
 }
 

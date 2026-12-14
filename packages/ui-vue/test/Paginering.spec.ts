@@ -66,6 +66,22 @@ describe('Paginering ("Verschuivende pil")', () => {
         expect(wrapper.get('p').text()).toBe('1 tot 3 van 3');
     });
 
+    it('keeps one summary live region in the page, empty from the start, and never mounts it again', async () => {
+        const wrapper = mount(Paginering, { props: { links } });
+        const regio = wrapper.get('[aria-live="polite"]').element;
+        expect(regio.textContent).toBe('');
+
+        await wrapper.setProps({ samenvatting: '11 tot 20 van 42' });
+        expect(wrapper.get('[aria-live="polite"]').element).toBe(regio);
+        expect(regio.textContent).toBe('11 tot 20 van 42');
+
+        // Fewer pages: the strip goes, the region stays the same element.
+        await wrapper.setProps({ links: links.slice(0, 3), samenvatting: '1 tot 3 van 3' });
+        expect(wrapper.find('nav').exists()).toBe(false);
+        expect(wrapper.get('[aria-live="polite"]').element).toBe(regio);
+        expect(regio.textContent).toBe('1 tot 3 van 3');
+    });
+
     it('takes the host\'s own words for the steps and the landmark', () => {
         const wrapper = mount(Paginering, { props: { links, label: 'Resultaten', vorigeLabel: 'Previous page', volgendeLabel: 'Next page' } });
 

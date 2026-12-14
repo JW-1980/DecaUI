@@ -98,37 +98,43 @@ function linkProps(link: PaginaLink): Record<string, unknown> {
 </script>
 
 <template>
-    <nav v-if="links.length > 3" :aria-label="label ?? teksten.paginering" class="im-paginering">
-        <p v-if="samenvatting" class="im-paginering-samenvatting" aria-live="polite" aria-atomic="true">{{ samenvatting }}</p>
-        <div ref="strook" class="im-paginering-strook" :data-im-pil="pil.visible.value ? '' : undefined">
-            <span
-                v-if="pil.visible.value"
-                class="im-pil"
-                :class="{ 'im-pil--glijdt': pil.gliding.value }"
-                :style="pil.style.value"
-                aria-hidden="true"
-                @transitionend="pil.settle()"
-            />
-            <template v-for="(link, index) in links" :key="index">
-                <span v-if="isWeglating(link, index)" class="im-pagina im-pagina--weglating">{{ link.label }}</span>
+    <div class="im-paginering-wortel">
+        <!--
+            One root that stays: the summary's live region is in the page from the first render and is never mounted
+            again, so a new summary (another page, a filter) is announced; it is not taken out and put back with its
+            text, also not when the strip appears or goes because the number of pages changed.
+        -->
+        <p class="im-paginering-samenvatting" aria-live="polite" aria-atomic="true">{{ samenvatting ?? '' }}</p>
+        <nav v-if="links.length > 3" :aria-label="label ?? teksten.paginering" class="im-paginering">
+            <div ref="strook" class="im-paginering-strook" :data-im-pil="pil.visible.value ? '' : undefined">
                 <span
-                    v-else-if="link.url === null"
-                    class="im-pagina im-pagina--uit"
-                    role="link"
-                    aria-disabled="true"
-                    :aria-label="linkLabel(link, index)"
-                >{{ zichtbaar(link, index) }}</span>
-                <component
-                    :is="as"
-                    v-else
-                    v-bind="linkProps(link)"
-                    class="im-pagina"
-                    :class="{ 'im-pagina--stap': isVorige(index) || isVolgende(index) }"
-                    :aria-current="link.active ? 'page' : undefined"
-                    :aria-label="linkLabel(link, index)"
-                >{{ zichtbaar(link, index) }}</component>
-            </template>
-        </div>
-    </nav>
-    <p v-else-if="samenvatting" class="im-paginering-samenvatting" aria-live="polite" aria-atomic="true">{{ samenvatting }}</p>
+                    v-if="pil.visible.value"
+                    class="im-pil"
+                    :class="{ 'im-pil--glijdt': pil.gliding.value }"
+                    :style="pil.style.value"
+                    aria-hidden="true"
+                    @transitionend="pil.settle()"
+                />
+                <template v-for="(link, index) in links" :key="index">
+                    <span v-if="isWeglating(link, index)" class="im-pagina im-pagina--weglating">{{ link.label }}</span>
+                    <span
+                        v-else-if="link.url === null"
+                        class="im-pagina im-pagina--uit"
+                        role="link"
+                        aria-disabled="true"
+                        :aria-label="linkLabel(link, index)"
+                    >{{ zichtbaar(link, index) }}</span>
+                    <component
+                        :is="as"
+                        v-else
+                        v-bind="linkProps(link)"
+                        class="im-pagina"
+                        :class="{ 'im-pagina--stap': isVorige(index) || isVolgende(index) }"
+                        :aria-current="link.active ? 'page' : undefined"
+                        :aria-label="linkLabel(link, index)"
+                    >{{ zichtbaar(link, index) }}</component>
+                </template>
+            </div>
+        </nav>
+    </div>
 </template>

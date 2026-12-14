@@ -28,6 +28,22 @@ describe('immersive/SkeletWissel ("Skelet naar inhoud")', () => {
         expect(wrapper.find('ul').exists()).toBe(true);
     });
 
+    it('fades the content in only when it replaces a skeleton that was shown (budget rule 5)', async () => {
+        // There from the start (a server render, a block mounted again by a filter or a sort): no entrance.
+        const meteen = mount(SkeletWissel, { props: { laden: false }, slots });
+        expect(meteen.get('.im-skelet-wissel__inhoud').classes()).not.toContain('im-skelet-wissel__inhoud--na-skelet');
+
+        // After a skeleton the reader saw: the content fades in, once.
+        const geladen = mount(SkeletWissel, { props: { laden: true }, slots });
+        await geladen.setProps({ laden: false });
+        expect(geladen.get('.im-skelet-wissel__inhoud').classes()).toContain('im-skelet-wissel__inhoud--na-skelet');
+
+        // Loading again later in the same block shows a skeleton again, so the content fades in again.
+        await meteen.setProps({ laden: true });
+        await meteen.setProps({ laden: false });
+        expect(meteen.get('.im-skelet-wissel__inhoud').classes()).toContain('im-skelet-wissel__inhoud--na-skelet');
+    });
+
     describe('remember-as: the height the content had last time is held open under the skeleton', () => {
         afterEach(() => {
             window.sessionStorage.clear();

@@ -34,7 +34,8 @@ describe('Wizard ("Panelen schuiven met de richting")', () => {
         expect(wrapper.get('[data-im-wizard-stand]').text()).toBe('Stap 2 van 3');
         expect(wrapper.get('[role="progressbar"]').attributes('aria-valuetext')).toBe('Stap 2 van 3');
         expect(wrapper.get('[data-im-wizard-aankondiging]').attributes('aria-live')).toBe('polite');
-        expect(wrapper.get('[data-im-wizard-aankondiging]').text()).toBe('Stap 2 van 3: Regels');
+        // Empty on load: a step restored with the page is not announced.
+        expect(wrapper.get('[data-im-wizard-aankondiging]').text()).toBe('');
         expect(wrapper.get('[aria-current="step"]').text()).toContain('Regels');
         expect(wrapper.get('.im-wizard-uitleg').text()).toBe('Voeg de factuurregels toe.');
     });
@@ -106,6 +107,10 @@ describe('Wizard ("Panelen schuiven met de richting")', () => {
 
         expect(document.activeElement?.textContent?.trim()).toBe('Regels');
         expect(document.activeElement?.getAttribute('tabindex')).toBe('-1');
+        // Announced once: the focused heading carries "Stap 2 van 3" as its description, the live region stays quiet.
+        const beschrijving = document.getElementById(document.activeElement?.getAttribute('aria-describedby') ?? '');
+        expect(beschrijving?.textContent).toBe('Stap 2 van 3');
+        expect(wrapper.get('[data-im-wizard-aankondiging]').text()).toBe('');
     });
 
     it('does not pull focus when the step changes while focus is elsewhere', async () => {
@@ -118,6 +123,8 @@ describe('Wizard ("Panelen schuiven met de richting")', () => {
         await nextTick();
 
         expect(document.activeElement).toBe(buiten);
+        // Focus did not move, so the live region says where the reader is now.
+        expect(wrapper.get('[data-im-wizard-aankondiging]').text()).toBe('Stap 2 van 3: Regels');
     });
 
     it('focuses the first invalid field when the host reports a refused step', async () => {

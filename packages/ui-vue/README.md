@@ -143,7 +143,8 @@ const opener = ref<HTMLElement | null>(null);
 
 `Paginering` werkt op dezelfde manier (`as`, `adresProp`, `linkAttributen`) met links in de vorm van een
 Laravel-paginator (`{ url, label, active }`); een label wordt altijd als tekst getoond, nooit als HTML. `Menu` krijgt zijn
-knop in het slot `knop` en zet zelf `aria-expanded`, `aria-haspopup` en `aria-controls` op die knop.
+knop in het slot `knop` en zet zelf `aria-expanded` en `aria-controls` op die knop; het is een disclosure, geen ARIA-menu,
+dus zonder `aria-haspopup`.
 `Selectievakje`, `Keuzerondje` en `Schakelaar` geven `class` en `style` aan hun omhulsel en elk ander attribuut
 (`name`, `id`, `aria-*`, `required`, `form` …) aan het native invoerelement.
 
@@ -208,7 +209,10 @@ formulering als ui-blade waar de regels gelijk zijn:
 - **Beweging zonder handeling alleen bij het eerste tonen** (regel 5): het optellen van een kerncijfer speelt één keer
   per pad en nooit tijdens de hydratie. Een markering (tabbladen, paginering) glijdt alleen na een keuze van de lezer;
   de eerste plaatsing, een andere schermbreedte of een wijziging die de lezer niet zelf deed, beweegt niet. Een bedrag
-  telt nooit op (regel 9) en de exacte waarde staat altijd voorleesbaar in de tekst.
+  telt alleen op bij het eerste tonen van een kerncijfer, zoals regel 9 toestaat (`countable()` herkent ook een bedrag
+  als `€ 12`); de host zet `Kerncijfer` dus niet op een invoer- of boekscherm. De exacte waarde staat altijd
+  voorleesbaar in de tekst. `SkeletWissel` laat de inhoud alleen invloeien als er eerst een skelet stond; inhoud die
+  er meteen is, verschijnt zonder beweging.
 - **Vaak gebruikte elementen bewegen subtiel** (regel 10): het menu ontvouwt zonder getrapte items.
 - **Geen decoratief effect**: geen accent uit de catalogus is geport.
 
@@ -224,8 +228,8 @@ een uitzondering in een ander bestand laat die test falen. Een besluit van de op
 | `reactiedraad` | `height` met `overflow` als discrete overgang | `css/reactiedraad.css` | Zelfde familie als de uitklapper; een `transform` kan een formulier niet openen zonder de tekst te persen. Zonder ondersteuning of met minder beweging verschijnt het alleen |
 | `selectievakje`, `kopieerknop` | `stroke-dashoffset` van het vinkje | `css/selectievakje.css`, `css/kopieerknop.css` | Het vinkje tekent zich (familie *selecteren* en *geslaagd*); het pad is kort en de beweging duurt hoogstens 200 ms |
 
-De uitzondering voor `reactiedraad` is nieuw ten opzichte van ui-blade, dat dit id met `transform` port (zie *Open
-punten*).
+Dezelfde uitzondering voor `reactiedraad` staat in ui-blade, dat het antwoordveld sinds de herstelronde ook met hoogte
+en doorzichtigheid opent (`packages/ui-blade/css/reactiedraad.css`).
 
 ## Minder beweging
 
@@ -267,17 +271,32 @@ De componenten houden zich aan WCAG 2.1 AA voor wat zij zelf renderen. Wat de ho
 - **Standaardvarianten:** `kerncijfer` tilt op, `keuzerondjes` heeft tegels (`Keuzetegels.vue` is nieuw) en
   `reactiedraad` klapt uit met hoogte en doorzichtigheid.
 - **Dialoog:** sluit na het einde van de overgang (`after-leave`) in plaats van na een vaste 200 ms; Escape komt van het
-  `cancel`-event van de native `<dialog>` in plaats van een luisteraar op het hele document; de scrollvergrendeling zet
-  de vorige waarde terug.
+  `cancel`-event van de native `<dialog>` in plaats van een luisteraar op het hele document. Ook een native `close` die
+  niet van het component kwam (een tweede Escape die de browser niet meer laat weigeren, of `close()` van elders) krijgt
+  een antwoord: een venster dat niet mag sluiten, opent zich opnieuw; een ander vraagt met `sluit` om te sluiten en
+  geeft, als de aanroeper `open` niet op `false` zet, de pagina en zijn inhoud vrij. De native dialoog opent pas als de
+  inhoud er staat; de focus gaat dan naar het element met `autofocus` in het slot, anders naar het eerste focusbare
+  element van de inhoud, anders naar de sluitknop en anders naar het venster zelf. Bij een destructieve keuze zet de
+  host de veilige keuze vooraan of geeft hij haar `autofocus`. De scrollvergrendeling telt over alle open vensters,
+  zodat geneste vensters in elke volgorde kunnen sluiten en de pagina haar eigen waarde terugkrijgt.
 - **openerOrigin:** `watchOpeners()` geeft een opruimfunctie terug en telt per document hoeveel componenten luisteren;
   de laatste haalt de luisteraars weg.
 - **Menu:** opent en sluit alleen met een klik (de native knop maakt van Enter en Spatie al een klik); de bron schakelde
   ook op `keydown` op het omhulsel, wat dubbel kon schakelen of een link in het menu kon blokkeren.
 - **Kopieerknop:** de live region staat er vanaf het begin (in de bron kwam zij pas met haar tekst in de pagina, zodat
   een schermlezer de eerste melding kon missen); het sociale deelmenu van de bron is niet geport.
-- **Paginering:** labels zijn tekst; de bron gaf ze als HTML weer (via een sanitizer).
+- **Menu:** zet `aria-expanded` en `aria-controls` op de knop en geen `aria-haspopup`: het is een disclosure.
+- **Paginering:** labels zijn tekst; de bron gaf ze als HTML weer (via een sanitizer). De live region met de
+  samenvatting staat er vanaf het begin, leeg, en blijft hetzelfde element als de strook verdwijnt; leeg is zij visueel
+  verborgen.
+- **Wizard:** een stapwissel wordt één keer gemeld. Staat de focus in de wizard, dan gaat zij naar de kop van de nieuwe
+  stap, die met `aria-describedby` de stand ("Stap 2 van 3") meegeeft, en blijft de live region leeg; staat de focus
+  erbuiten, dan meldt de live region de stap.
 - **Schakelaar:** geen `im-druk` op de schakelaar (één effect per handeling); de prop `testId` is vervallen (een host
-  geeft `data-testid` als attribuut).
+  geeft `data-testid` als attribuut). Een klik op het label schakelt en zet de focus op de schakelaar. Met `name` stuurt
+  de schakelaar zijn stand mee in een formulier via een verborgen veld, zoals ui-blade: `waarde` (standaard `1`) als hij
+  aan staat, `uitWaarde` als hij uit staat (zonder `uitWaarde` gaat er dan niets mee); een uitgeschakelde schakelaar
+  stuurt niets.
 - **Duur:** het vinkje van het selectievakje hoogstens 200 ms en het binnenkomen van het menu hoogstens 200 ms (het
   *gelijktrekken* van de standaard).
 
@@ -294,8 +313,14 @@ De componenten houden zich aan WCAG 2.1 AA voor wat zij zelf renderen. Wat de ho
 ## Verificatie
 
 De tests staan in `test/` en draaien met Vitest in jsdom. Ze staan in **geen CI-pijplijn** en het pakket declareert
-Vitest, `@vue/test-utils`, jsdom en `vue-tsc` niet: wie ze draait, wijst zelf een installatie aan. In DecaUI zijn ze
-**`NOT EXECUTED`**.
+Vitest, `@vue/test-utils`, jsdom en `vue-tsc` niet: het heeft geen `devDependencies` en geen `scripts`, dus de tests
+draaien niet in DecaUI zelf. Wie ze draait, wijst zelf een installatie aan. Ze als `devDependencies` en
+script toevoegen (en in CI opnemen) is een keuze van de eigenaar; aanbeveling onder *Open punten*. In DecaUI zijn
+ze **`NOT EXECUTED`**.
+
+Het pakket staat in de workspaces van `package.json`, dus `npm ci --omit=dev` installeert nu ook Vue 3: npm neemt de
+`peerDependency` van dit pakket mee (`package-lock.json`, `node_modules/vue` 3.5.47 met `"peer": true`). Dat volgt uit
+het lockbestand; `npm ci` is hier niet uitgevoerd.
 
 ```sh
 vitest run --config packages/ui-vue/vitest.config.ts
@@ -314,6 +339,10 @@ klassen `im-` en tokens die bestaan).
   van DecaUI, op een kopie van het pakket met Vue 3.5.43, Vitest 5.0.2, jsdom 30.1.1 en `@vue/test-utils` 2.5.1 uit
   een andere checkout: `vitest run` 15 testbestanden, 153 tests geslaagd; `vue-tsc --noEmit` (TypeScript 6.0.3) op
   beide configuraties exitcode 0, en een opzettelijke typefout in een `.vue`-bestand gaf exitcode 2.
+- Na de sceptische review opnieuw uitgevoerd op 14-12-2026, weer op verzoek van de coördinerende agent en op dezelfde
+  kopie: `vitest run` 15 testbestanden, 167 tests geslaagd; `vue-tsc --noEmit` op beide configuraties exitcode 0. Zonder
+  de afhandeling van de native `close` faalden drie van de nieuwe dialoogtests, en met een overvloeiing zonder
+  voorafgaand skelet faalde de nieuwe test van `SkeletWissel`.
 - Vijf opzettelijke breuken (geen opruimen in `openerOrigin`, de live region van de kopieerknop met `v-if`, het menu
   op `keydown`, paginalabels als HTML, de dialoog zonder `after-leave`) lieten elk een of meer tests falen.
 - **In DecaUI:** de poorten (tests, build, lint, typecheck) en de tests van dit pakket `NOT EXECUTED`.
@@ -329,7 +358,7 @@ klassen `im-` en tokens die bestaan).
 - **Uitzonderingen op budgetregel 12** (tabel onder *Het bewegingsbudget*): een besluit van de operator dat ze toestaat,
   of een herschrijving naar `transform`/`opacity`. Aanbeveling: vastleggen als uitzondering in
   `IMMERSIEF-BEELDTAAL.md`, samen met die van ui-blade, omdat ze uit de catalogus zelf komen.
-- **`reactiedraad` in ui-blade** opent het antwoordveld met `transform` en `opacity` (`css/reactiedraad.css` daar),
-  hier met hoogte en doorzichtigheid zoals de standaard. Aanbeveling: ui-blade gelijktrekken met deze port, of de
-  operator besluit dat de variant met `transform` volstaat.
+- **Tests in de repository:** het pakket heeft geen `devDependencies` en geen `scripts`, dus zijn tests draaien niet
+  in een poort van DecaUI. Aanbeveling: Vitest, `@vue/test-utils`, jsdom en `vue-tsc` als `devDependencies` en een script `test`
+  toevoegen en het pakket in CI opnemen; dat is een keuze van de eigenaar.
 - De tests in een testrun van de operator draaien en in een echte browser controleren.

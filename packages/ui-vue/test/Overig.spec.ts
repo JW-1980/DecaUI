@@ -43,6 +43,32 @@ describe('Kopieerknop ("Vinkje tekenen")', () => {
         expect(wrapper.emitted('gekopieerd')).toHaveLength(1);
     });
 
+    it('starts a second press from rest, so the tick draws again and the region announces again', async () => {
+        klembord(vi.fn(async () => undefined));
+        const wrapper = mount(Kopieerknop, { props: { tekst: 'NL00BANK0123456789' } });
+        const status = wrapper.get('[role="status"]').element;
+        const teksten: string[] = [];
+        const waarnemer = new MutationObserver(() => teksten.push(status.textContent ?? ''));
+        waarnemer.observe(status, { childList: true, characterData: true, subtree: true });
+
+        await wrapper.get('button').trigger('click');
+        await flushPromises();
+        const eersteVinkje = wrapper.get('[data-im-vinkje]').element;
+
+        await wrapper.get('button').trigger('click');
+        await flushPromises();
+        await Promise.resolve();
+        waarnemer.disconnect();
+
+        // The same words twice need a change in between, or a screen reader stays silent the second time.
+        expect(teksten.filter((tekst) => tekst !== '').length).toBeGreaterThanOrEqual(2);
+        expect(teksten.lastIndexOf('')).toBeGreaterThan(teksten.indexOf('Gekopieerd'));
+        expect(status.textContent).toBe('Gekopieerd');
+        // A new tick element: the drawing animation runs again.
+        expect(wrapper.get('[data-im-vinkje]').element).not.toBe(eersteVinkje);
+        expect(wrapper.emitted('gekopieerd')).toHaveLength(2);
+    });
+
     it('offers the text selected in a field when the clipboard refuses', async () => {
         klembord(async () => {
             throw new Error('geweigerd');

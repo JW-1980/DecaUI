@@ -6,8 +6,8 @@
  * corner under its button, in at most 200 ms, and folds away on the shorter reaction duration.
  *
  * The button is the host's: put one native `<button type="button">` in the `knop` slot. The component sets
- * `aria-expanded`, `aria-haspopup` and `aria-controls` on that button itself, because the state has to be announced
- * on the element the reader focuses, not on a wrapper.
+ * `aria-expanded` and `aria-controls` on that button itself, because the state has to be announced on the element
+ * the reader focuses, not on a wrapper. No `aria-haspopup`: that announces an ARIA menu, which this disclosure is not.
  *
  * Ported from Nutricompare resources/js/Components/Dropdown.vue (5c8c8e0b) without Tailwind and with Dutch names.
  * Change against the source: the wrapper only listens to `click`. The source also toggled on keydown Enter and
@@ -54,7 +54,6 @@ function zetStand(): void {
         return;
     }
     element.setAttribute('aria-expanded', open.value ? 'true' : 'false');
-    element.setAttribute('aria-haspopup', 'true');
     element.setAttribute('aria-controls', paneelId);
 }
 

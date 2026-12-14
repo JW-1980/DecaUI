@@ -113,10 +113,46 @@ describe('Schakelaar ("Standtekst die meeschuift")', () => {
     });
 
     it('puts class on the row and every other attribute on the switch', () => {
-        const wrapper = mount(Schakelaar, { props: { modelValue: false, label: 'x' }, attrs: { class: 'rij', 'data-test': 'herinnering', name: 'h' } });
+        const wrapper = mount(Schakelaar, { props: { modelValue: false, label: 'x' }, attrs: { class: 'rij', 'data-test': 'herinnering', 'aria-keyshortcuts': 'h' } });
 
         expect(wrapper.get('.im-schakel').classes()).toContain('rij');
-        expect(wrapper.get('[role="switch"]').attributes()).toMatchObject({ 'data-test': 'herinnering', name: 'h' });
+        expect(wrapper.get('[role="switch"]').attributes()).toMatchObject({ 'data-test': 'herinnering', 'aria-keyshortcuts': 'h' });
+    });
+
+    it('sends its state with a form through a hidden field: on, off only with uitWaarde, nothing while disabled', async () => {
+        const formulier = document.createElement('form');
+        document.body.append(formulier);
+        const wrapper = mount(Schakelaar, { props: { modelValue: true, label: 'Herinneringen', name: 'herinneringen' }, attachTo: formulier });
+        const verstuurd = () => new FormData(formulier).getAll('herinneringen');
+
+        expect(verstuurd()).toEqual(['1']);
+        await wrapper.setProps({ modelValue: false });
+        expect(verstuurd()).toEqual([]);
+        await wrapper.setProps({ uitWaarde: '0' });
+        expect(verstuurd()).toEqual(['0']);
+        await wrapper.setProps({ modelValue: true, waarde: 'ja' });
+        expect(verstuurd()).toEqual(['ja']);
+        await wrapper.setProps({ uitgeschakeld: true });
+        expect(verstuurd()).toEqual([]);
+        // The switch itself is a button: it never sends a value of its own.
+        expect(wrapper.get('[role="switch"]').attributes('name')).toBeUndefined();
+
+        wrapper.unmount();
+        formulier.remove();
+    });
+
+    it('switches from its visible label and puts focus on the switch, as a native control would', async () => {
+        const wrapper = mount(Schakelaar, { props: { modelValue: false, label: 'Herinneringen' }, attachTo: document.body });
+
+        await wrapper.get('.im-schakel-label').trigger('click');
+
+        expect(wrapper.emitted('update:modelValue')).toEqual([[true]]);
+        expect(document.activeElement).toBe(wrapper.get('[role="switch"]').element);
+
+        await wrapper.setProps({ uitgeschakeld: true });
+        await wrapper.get('.im-schakel-label').trigger('click');
+        expect(wrapper.emitted('update:modelValue')).toHaveLength(1);
+        wrapper.unmount();
     });
 
     it('names itself with the label alone when the row is hidden, and describes itself in reading order', () => {

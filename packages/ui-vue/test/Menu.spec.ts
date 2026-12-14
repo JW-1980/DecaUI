@@ -21,6 +21,8 @@ describe('Menu ("Ontvouwen vanuit de knop")', () => {
 
         expect(knop.attributes('aria-expanded')).toBe('false');
         expect(knop.attributes('aria-controls')).toBe(paneel.attributes('id'));
+        // A disclosure, not an ARIA menu: announcing a popup menu would promise arrow keys it does not have.
+        expect(knop.attributes('aria-haspopup')).toBeUndefined();
 
         await knop.trigger('click');
 
