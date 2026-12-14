@@ -129,13 +129,16 @@
         overflow-wrap: anywhere;
         cursor: pointer;
     }
+}
 
-    .im-keuzetegel > input {
-        position: absolute;
-        inset-block-start: 0.5rem;
-        inset-inline-end: 0.5rem;
-        margin: 0;
-    }
+/* The dot sits in the tile's corner. Outside the layer and with the tile class tripled: the radio rule above sets
+   position: relative with the specificity of its :is() list (0,3,1), which would otherwise win and leave the dot
+   in the text flow. */
+.im-keuzetegel.im-keuzetegel.im-keuzetegel > input[type='radio'] {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+    margin: 0;
 }
 
 .im-keuzetegel:has(input:checked) {

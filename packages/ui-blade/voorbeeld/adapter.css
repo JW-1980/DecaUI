@@ -63,7 +63,7 @@
 /* knop: the host's own button class presses in like .im-knop (css/knop.css); keep in step with that file. */
 @media (prefers-reduced-motion: no-preference) {
     .host-knop:active {
-        transition-duration: 90ms;
+        transition-duration: var(--immersie-duur-reactie);
         transition-timing-function: ease-out;
     }
 }
@@ -93,11 +93,30 @@
 }
 
 /* reactiedraad: a reply slot with the host's own attribute unfolds like [data-im-antwoordveld]
-   (css/reactiedraad.css). */
-@media (prefers-reduced-motion: no-preference) {
-    [data-host-antwoord] > * {
-        transform-origin: top;
-        animation: im-reactiedraad-uit var(--immersie-duur-overlay) var(--immersie-verloop) both;
+   (css/reactiedraad.css; the same recorded exception for `height`). */
+[data-host-antwoord] > * {
+    animation: im-reactiedraad-zicht var(--immersie-duur-overlay) var(--immersie-verloop) both;
+}
+
+@supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    @media (prefers-reduced-motion: no-preference) {
+        [data-host-antwoord] > * {
+            interpolate-size: allow-keywords;
+            height: auto;
+            overflow: visible;
+            animation: none;
+            transition: height var(--immersie-duur-overlay) var(--immersie-verloop),
+                opacity var(--immersie-duur-overlay) var(--immersie-verloop),
+                overflow 0s var(--immersie-duur-overlay) allow-discrete;
+        }
+
+        @starting-style {
+            [data-host-antwoord] > * {
+                height: 0;
+                opacity: 0;
+                overflow: clip;
+            }
+        }
     }
 }
 

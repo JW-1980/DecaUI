@@ -1,20 +1,46 @@
 /*
- * reactiedraad · "Antwoordveld klapt uit"
- * Family: vouwen. Markup: an empty element [data-im-antwoordveld] that the reply form is put into. As soon as
- * it gets a child, that child unfolds once from its top edge (transform and opacity, overlay band). No script.
+ * reactiedraad · "Antwoordveld klapt uit" · family uitklappen
+ *
+ * Markup: an empty element [data-im-antwoordveld] that the reply form is put into, when the reader asks for it.
+ * The catalogue variant opens the reply with height and opacity in one movement (250 ms; here
+ * --immersie-duur-overlay): where the browser can interpolate to `auto` (interpolate-size) and has @starting-style,
+ * the child grows from no height while it fades in, clipped only while it moves, so a focus ring at its edge is
+ * whole once it is open. Everywhere else, and for a reader who asked for less motion, it only fades in, once.
+ * No script.
+ * RECORDED EXCEPTION to "transform and opacity only" (budget rule 12): `height`, with `overflow` as a discrete
+ * switch at the end, as in uitklapper.css. A transform cannot open a form without squeezing its text; it runs once,
+ * on the reader's own action.
  * A host with its own slot attribute maps it in its adapter with the same declarations
  * (see voorbeeld/adapter.css).
  */
-@media (prefers-reduced-motion: no-preference) {
-    [data-im-antwoordveld] > * {
-        transform-origin: top;
-        animation: im-reactiedraad-uit var(--immersie-duur-overlay) var(--immersie-verloop) both;
+[data-im-antwoordveld] > * {
+    animation: im-reactiedraad-zicht var(--immersie-duur-overlay) var(--immersie-verloop) both;
+}
+
+@keyframes im-reactiedraad-zicht {
+    from {
+        opacity: 0;
     }
 }
 
-@keyframes im-reactiedraad-uit {
-    from {
-        opacity: 0;
-        transform: translateY(-6px) scaleY(0.96);
+@supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    @media (prefers-reduced-motion: no-preference) {
+        [data-im-antwoordveld] > * {
+            interpolate-size: allow-keywords;
+            height: auto;
+            overflow: visible;
+            animation: none;
+            transition: height var(--immersie-duur-overlay) var(--immersie-verloop),
+                opacity var(--immersie-duur-overlay) var(--immersie-verloop),
+                overflow 0s var(--immersie-duur-overlay) allow-discrete;
+        }
+
+        @starting-style {
+            [data-im-antwoordveld] > * {
+                height: 0;
+                opacity: 0;
+                overflow: clip;
+            }
+        }
     }
 }

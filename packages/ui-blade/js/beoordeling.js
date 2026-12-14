@@ -4,6 +4,10 @@
  * Writes the word ([data-im-beoordeling-woord]) and the sentence ([data-im-beoordeling-tekst]) of every
  * [data-im-beoordeling] group for the checked star, now and on every change. The fill itself is CSS. No motion.
  *
+ * A host that changes the checked star by script (a "clear" button, a framework model) fires no change event:
+ * it dispatches a bubbling `im:beoordeling` event from inside the group (for example
+ * `input.dispatchEvent(new Event('im:beoordeling', { bubbles: true }))`) and the word and sentence are written again.
+ *
  * Idempotent per root; returns a cleanup that removes the listener. Aborting `signal` does the same.
  *
  * @param {ParentNode} [root]
@@ -52,6 +56,10 @@ export function initBeoordeling(root = document, eigen = {}) {
             const groep = event.target instanceof HTMLInputElement && event.target.type === 'radio'
                 ? event.target.closest('[data-im-beoordeling]')
                 : null;
+            if (groep && (groep === root || root.contains(groep))) werkBij(groep, optiesPerRoot.get(root));
+        }, { signal: afbreken });
+        root.addEventListener('im:beoordeling', (event) => {
+            const groep = event.target instanceof Element ? event.target.closest('[data-im-beoordeling]') : null;
             if (groep && (groep === root || root.contains(groep))) werkBij(groep, optiesPerRoot.get(root));
         }, { signal: afbreken });
     });

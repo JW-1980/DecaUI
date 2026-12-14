@@ -352,6 +352,97 @@ try {
         controleer('keuzetegels: tegel kiest, accentrand, twee kolommen', stand.gekozen === 'kas' && stand.rand === 'rgb(43, 59, 196)' && stand.andere !== stand.rand && stand.kolommen === 2, JSON.stringify(stand));
         await context.close();
     }
+
+    // 15. Keuzetegels: the dot sits in the tile's top-right corner, out of the text flow, for a radio with the
+    //     component class and for a plain radio in [data-im-keuzevelden] (whose rule has specificity 0,3,1).
+    {
+        const { context, page } = await open();
+        const stand = await page.evaluate(() => ['#tegels', '#tegels-velden'].map((id) => {
+            const tegel = document.querySelector(`${id} .im-keuzetegel`);
+            const rondje = tegel.querySelector('input');
+            const tekst = tegel.querySelector('span');
+            const t = tegel.getBoundingClientRect();
+            const r = rondje.getBoundingClientRect();
+            return {
+                id,
+                positie: getComputedStyle(rondje).position,
+                boven: Math.round(r.top - t.top),
+                rechts: Math.round(t.right - r.right),
+                // In the text flow the label text would start below or beside the dot; in the corner it starts at the top.
+                tekstBoven: Math.round(tekst.getBoundingClientRect().top - t.top),
+            };
+        }));
+        const ok = stand.every((s) => s.positie === 'absolute' && s.boven >= 6 && s.boven <= 10 && s.rechts >= 6 && s.rechts <= 10 && s.tekstBoven <= 14);
+        controleer('keuzetegels: rondje in de hoek rechtsboven, niet in de tekst', ok, JSON.stringify(stand));
+        await context.close();
+    }
+
+    // 16. Beoordeling: a scripted change fires no change event; the bubbling im:beoordeling event writes the word again.
+    {
+        const { context, page } = await open();
+        await page.evaluate(() => window.ui.initImmersief());
+        await page.click('#beoordeling .im-beoordeling-ster:nth-child(4)');
+        const lees = () => page.evaluate(() => ({
+            woord: document.querySelector('[data-im-beoordeling-woord]').textContent,
+            tekst: document.querySelector('[data-im-beoordeling-tekst]').textContent,
+        }));
+        await page.evaluate(() => { document.querySelector('#beoordeling input[value="2"]').checked = true; });
+        const zonder = await lees();
+        await page.evaluate(() => document.querySelector('#beoordeling input[value="2"]').dispatchEvent(new Event('im:beoordeling', { bubbles: true })));
+        const met = await lees();
+        await page.evaluate(() => {
+            document.querySelectorAll('#beoordeling input').forEach((i) => { i.checked = false; });
+            document.getElementById('beoordeling').dispatchEvent(new Event('im:beoordeling', { bubbles: true }));
+        });
+        const leeg = await lees();
+        controleer('beoordeling: im:beoordeling schrijft woord en zin na een wijziging door script', zonder.woord === 'Goed' && met.woord === 'Matig' && met.tekst === '2 van 5 sterren' && leeg.woord === '' && leeg.tekst === 'Kies 1 tot en met 5 sterren.', `zonder gebeurtenis ${JSON.stringify(zonder)}, met ${JSON.stringify(met)}, gewist ${JSON.stringify(leeg)}`);
+        await context.close();
+    }
+
+    // 17. Kerncijfer with taal en-US: "1,234" counts and is written back as "1,234"; the nl-NL notation "1.234"
+    //     (a decimal in en-US) is left alone.
+    {
+        const { context, page } = await open();
+        await page.evaluate(() => {
+            document.getElementById('getal').textContent = '1,234';
+            document.getElementById('tegel').insertAdjacentHTML('afterend', '<a class="im-kerncijfer" href="#"><span class="im-kerncijfer-waarde" data-im-tel id="getal-ander">1.234</span></a>');
+            window.ui.initImmersief({ taal: 'en-US' });
+            const getal = document.getElementById('getal');
+            window.scrollTo(0, getal.getBoundingClientRect().top + window.scrollY - window.innerHeight * 1.1);
+        });
+        await page.waitForTimeout(120);
+        const tijdens = await page.evaluate(() => ({
+            doel: document.getElementById('getal').dataset.imDoel,
+            exact: document.querySelector('#getal .im-sr-only')?.textContent,
+            bewegend: document.querySelector('#getal [aria-hidden]')?.textContent,
+        }));
+        await page.waitForTimeout(700);
+        const klaar = await page.evaluate(() => ({
+            eind: document.querySelector('#getal [aria-hidden]')?.textContent,
+            ander: document.getElementById('getal-ander').textContent,
+            anderKinderen: document.getElementById('getal-ander').children.length,
+            anderDoel: document.getElementById('getal-ander').dataset.imDoel ?? null,
+        }));
+        controleer('kerncijfer: en-US telt "1,234" en laat "1.234" staan', tijdens.doel === '1234' && tijdens.exact === '1,234' && tijdens.bewegend !== '1,234' && klaar.eind === '1,234' && klaar.ander === '1.234' && klaar.anderKinderen === 0 && klaar.anderDoel === null, `${JSON.stringify(tijdens)}, ${JSON.stringify(klaar)}`);
+        await context.close();
+    }
+
+    // 18. Reactiedraad: a reply put into [data-im-antwoordveld] grows from no height while it fades in, once.
+    {
+        const { context, page } = await open({ html: '<div data-im-antwoordveld id="antwoordveld"></div>' });
+        const stand = await page.evaluate(async () => {
+            const veld = document.getElementById('antwoordveld');
+            veld.insertAdjacentHTML('beforeend', '<form id="antwoord" style="padding:0;margin:0"><textarea rows="4" style="display:block;margin:0"></textarea></form>');
+            const vorm = document.getElementById('antwoord');
+            await new Promise((klaar) => setTimeout(klaar, 60));
+            // The computed height, not the box: a transform would shrink the box but leave the height alone.
+            const tijdens = { hoogte: parseFloat(getComputedStyle(vorm).height), zicht: Number(getComputedStyle(vorm).opacity) };
+            await new Promise((klaar) => setTimeout(klaar, 500));
+            return { tijdens, eind: { hoogte: parseFloat(getComputedStyle(vorm).height), zicht: Number(getComputedStyle(vorm).opacity), overflow: getComputedStyle(vorm).overflow } };
+        });
+        controleer('reactiedraad: antwoordveld klapt uit met hoogte en doorzichtigheid', stand.tijdens.hoogte > 0 && stand.tijdens.hoogte < stand.eind.hoogte && stand.tijdens.zicht < 1 && stand.eind.zicht === 1 && stand.eind.overflow === 'visible', JSON.stringify(stand));
+        await context.close();
+    }
 } finally {
     await browser.close();
     server.close();

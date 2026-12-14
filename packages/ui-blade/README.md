@@ -58,7 +58,7 @@ catalogus en heet het zo in de kolom *Opmerking*; een accent alleen waar het bew
 | `dialoog` | `css/actiedialoog.css` | Schalen vanuit de knop | Schalen vanuit de knop | Alleen via het bevestigingsvenster; het accent *Gestapelde vensters* is niet geport |
 | `uitklapper`, `uitklapkop` | `css/uitklapper.css` | Zachte hoogte | Zachte hoogte | Op `<details data-im-uitklapper>` |
 | `meer-uitleg` | `css/uitklapper.css` | Pijltje dat meedraait | Pijltje dat meedraait | |
-| `tijdlijn` | `css/uitklapper.css` | details klappen uit met de uitklapper | Uitklapbare details | Het broncommentaar noemt de variant *Pijltje dat meedraait*; het gedrag is dat van de uitklapper |
+| `tijdlijn` | `css/uitklapper.css` | details klappen uit met de uitklapper | Uitklapbare details | Het commentaar in `css/uitklapper.css` noemde de variant eerst *Pijltje dat meedraait* (de variant van `meer-uitleg`); het noemt nu *Uitklapbare details*. Het gedrag is dat van de uitklapper |
 | `laadindicator` | `css/laadindicator.css` | Zachte staart | Zachte staart | |
 | `voortgangsbalk` | `css/voortgangsbalk.css`, Blade `voortgangsbalk` | Aandacht bij bijna vol | Aandacht bij bijna vol | |
 | `menu` | `css/menu.css` | Ontvouwen vanuit de knop | Ontvouwen vanuit de knop | Zonder het getrapt binnenkomen van de items (budgetregel 10) |
@@ -72,8 +72,8 @@ catalogus en heet het zo in de kolom *Opmerking*; een accent alleen waar het bew
 | `bovenbalk` | `css/bovenbalk.css`, `js/bovenbalk.js` | Glas bij scrollen | Glas bij scrollen | |
 | `paginakop` | `css/bovenbalk.css`, `js/bovenbalk.js` | Kop die bij scrollen loskomt | Kop die bij scrollen loskomt | Hetzelfde mechanisme als de bovenbalk |
 | `stapper` | `css/stapper.css` | Vloeiende verbindingslijn | Vloeiende verbindingslijn | |
-| `reactiedraad` | `css/reactiedraad.css` | Antwoordveld klapt uit | Antwoordveld klapt uit | |
-| `knop` | `css/knop.css` | Fysieke druk | Fysieke druk | Het accent *Zwevende primaire actie* is niet geport |
+| `reactiedraad` | `css/reactiedraad.css` | Antwoordveld klapt uit | Antwoordveld klapt uit | De bron schoof het veld met een `transform`; hier hoogte en doorzichtigheid, zoals de standaard. Het accent voor de telefoon is niet geport |
+| `knop` | `css/knop.css` | Fysieke druk | Fysieke druk | Indrukken in `--immersie-duur-reactie` (140 ms); de bron gebruikte 90 ms, de catalogus niet (zie *Het bewegingsbudget*). Het accent *Zwevende primaire actie* is niet geport |
 | `kaart` | `css/kaart.css` | Hoogteniveaus | Hoogteniveaus | |
 | `invoerveld` | `css/invoerveld.css` | Groeiende onderlijn | Groeiende onderlijn | |
 | `tabbladen` | `css/tabbladen.css`, `js/tabbladen.js` | Glijdende onderstreping | Glijdende onderstreping | Binnen de pagina met een echte tablist; tussen pagina's via een view transition. De *Glijdende pil* van de bron (een andere catalogusvariant) is vervallen |
@@ -161,6 +161,14 @@ paginalading (Turbo, Livewire-navigatie, htmx): eerst opruimen, dan opnieuw `ini
 - `voortgangsbalk` op een pagina van dezelfde route: de klasse `im-zelfde-route` moet op `<html>` staan vóór de balk
   voor het eerst wordt weergegeven (in het antwoord van de server, of met een klein klassiek script in `<head>`).
   `markeerZelfdeRoute()` in een module-script komt te laat; de groei breekt dan af op de eindwaarde.
+- `kerncijfer` met een andere taal: geef `taal` mee (`initImmersief({ taal: 'en-US' })`), de taal waarin de server het
+  getal schreef. Het scheidingsteken voor duizendtallen komt uit die taal (`Intl.NumberFormat`, `formatToParts`):
+  `1.234` bij `nl-NL`, `1,234` bij `en-US`. Een getal met het scheidingsteken van een andere taal blijft staan (bij
+  `en-US` kan `1.234` een decimaal getal zijn).
+- `beoordeling` die de host met een script wijzigt (een knop *Wissen*, een model van een framework): dan komt er geen
+  `change`. Stuur na de wijziging een bubbelende gebeurtenis `im:beoordeling` vanuit de groep, bijvoorbeeld
+  `invoer.dispatchEvent(new Event('im:beoordeling', { bubbles: true }))`; het woord en de zin worden dan opnieuw
+  geschreven.
 
 **3. Blade.** Registreer de componentenmap als anonieme componenten, bijvoorbeeld in `AppServiceProvider::boot()`:
 
@@ -257,7 +265,10 @@ Het pakket volgt de regels van [`IMMERSIEF-BEELDTAAL.md`](../../docs/IMMERSIEF-B
 - **Hoogstens één effect per element per handeling** (regel 1); reacties 100–200 ms, overlays en uitklappen 200–300 ms,
   inhoud die verschijnt samen hoogstens 600 ms (regel 6, de tijdtokens). De onderstreping van `tabbladen` rekt eerst
   over het oude en het nieuwe tabblad en krimpt dan naar het nieuwe: één beweging in twee stappen van
-  `--immersie-duur-reactie`, samen 280 ms.
+  `--immersie-duur-reactie`, samen 280 ms. `knop` drukt in met `--immersie-duur-reactie`: de bron gebruikte 90 ms,
+  onder de ondergrens. De catalogus zelf gebruikt geen 90 ms: het *gelijktrekken* in `keuze.json` noemt 120 ms (zoals
+  `.anim-druk`), en de variant in `tools/componenten/immersief/diepte/knop.mjs` drukt in 60 ms in en veert in 250 ms
+  terug. Die 60 ms van de catalogusbron valt ook onder regel 6; dit pakket volgt het token.
 - **Niets volgt de aanwijzer** (regel 8): geen lichtvlek, kanteling of magneet. Het voorbeeld van een score bij
   aanwijzen in `beoordeling` is een kleur, geen beweging.
 - **Eindeloze beweging alleen voor bezig** (regel 4): alleen `laadindicator` draait, en alleen zolang hij in de pagina
@@ -285,6 +296,7 @@ van de catalogus; een besluit van de operator dat ze toestaat, is er niet (zie *
 |---|---|---|---|
 | `invoerveld` | `background-size` van de onderlijn | `css/invoerveld.css` | Een `<input>` heeft geen pseudo-element, dus geen `transform` op een aparte lijn |
 | `uitklapper` | `block-size` via `interpolate-size` en `::details-content`, met `content-visibility` en `overflow` als discrete overgang (`allow-discrete`) | `css/uitklapper.css` | De familie *uitklappen* vraagt hoogte en doorzichtigheid in één beweging; `content-visibility` en `overflow` springen om aan het begin of einde zodat de inhoud tijdens de beweging geknipt blijft. Zonder ondersteuning opent het direct |
+| `reactiedraad` | `height` met `overflow` als discrete overgang | `css/reactiedraad.css` | Zelfde familie als de uitklapper; een `transform` kan een formulier niet openen zonder de tekst te persen. Zonder ondersteuning of met minder beweging verschijnt het alleen |
 | `keuzekaarten`, `takenlijst`, `kopieerknop` | `stroke-dashoffset` van het vinkje | `css/keuzekaarten.css`, `css/takenlijst.css`, `css/kopieerknop.css` | Het vinkje tekent zich (familie *selecteren* en *geslaagd*); het pad is kort en de beweging duurt hoogstens 200 ms |
 | `tabbladen` (links naar pagina's), `stapper` met `data-im-vloei` | `::view-transition-group`: de browser animeert positie én `width`/`height` van de groep | `css/tabbladen.css` (blok `::view-transition-group(im-tab-streep)`), `css/stapper.css` (blok `::view-transition-group(im-stapper-lijn)`) | Een view transition tussen pagina's verschuift de markering van haar oude naar haar nieuwe plek; de browser kiest zelf de geanimeerde eigenschappen. Alleen als de host view transitions aanzet (stap 4) |
 
@@ -326,7 +338,14 @@ in die vijf bestanden nu een eigen blok `prefers-reduced-motion: reduce`.
 - **Voortgangsbalk:** groeit nu echt eenmaal (`@starting-style`); in de bron stond de vulling bij het laden direct op
   haar waarde, terwijl het commentaar zei dat ze eenmaal groeide.
 - **Kerncijfer:** telt nu ook een getal onder het eerste beeld op (bij naderen); de standaardklasse voor de
-  voorleesbare waarde is `im-sr-only` in plaats van `sr-only`.
+  voorleesbare waarde is `im-sr-only` in plaats van `sr-only`. Het scheidingsteken voor duizendtallen volgt `taal`;
+  eerst las het altijd de Nederlandse punt.
+- **Keuzetegels:** het rondje staat in de hoek rechtsboven van de tegel. Eerst won de regel van het rondje
+  (`position: relative`, specificiteit 0,3,1 door haar `:is()`-lijst) en stond het rondje in de tekst; de regel van de
+  tegel staat nu buiten de cascadelaag met de klasse van de tegel driemaal.
+- **Beoordeling:** luistert ook naar de gebeurtenis `im:beoordeling` (zie *Installeren*).
+- **Reactiedraad:** klapt nu uit met hoogte en doorzichtigheid, zoals de standaard en `packages/ui-vue`; eerst met
+  `transform`.
 - **Adapter:** de site-adapter van de bron (koppelingen van eigen klassen, de kleuren van de site, een tweede huid)
   is niet overgenomen; `voorbeeld/adapter.css` toont dezelfde soort koppelingen met verzonnen klassen van een host. De
   regel die op een pagina van dezelfde route de voortgangsbalk stil zet, stond in de adapter van de bron en staat nu in
@@ -362,7 +381,10 @@ dubbele init of bij geneste wortels één keer gevraagd en daarna verzonden, en 
 onderstreping zonder script; woord, zin en vulling van de beoordeling; de melding *Stil bijwerkend* zonder live
 region; het label van de sluitknop van de toast; de voortgangsbalk die eenmaal groeit en op dezelfde route of met
 minder beweging direct op zijn waarde staat; het kerncijfer in en onder het eerste beeld; de tint van rij, kolom en
-kruispunt in de tabel; de keuzetegels. Het script stopt met exitcode 1 als één controle mislukt.
+kruispunt in de tabel; de keuzetegels, met het rondje in de hoek, ook voor een gewone radio in `[data-im-keuzevelden]`;
+het woord van de beoordeling na een wijziging door een script (`im:beoordeling`); het kerncijfer met `taal: 'en-US'`;
+het antwoordveld van `reactiedraad` dat met hoogte en doorzichtigheid uitklapt. Het script stopt met exitcode 1 als
+één controle mislukt.
 
 **Stand van 14-12-2026:**
 - `test/gedrag.mjs`: uitgevoerd op 14-12-2026 bij het maken van dit pakket, buiten de poorten van deze repository, in
@@ -371,6 +393,11 @@ kruispunt in de tabel; de keuzetegels. Het script stopt met exitcode 1 als één
   een dubbele init 13 → 15 → 17) en daarna brak het script af, omdat die stand geen opruimfunctie teruggaf. Op die
   vorige stand werd een formulier met `data-im-bevestig` na een dubbele init ook na zes bevestigingen niet verzonden;
   op deze stand na één bevestiging wel.
+- `test/gedrag.mjs` met de vier controles voor keuzetegels, beoordeling, kerncijfer en reactiedraad: uitgevoerd op
+  14-12-2026 op opdracht van de coördinerende agent (niet in een testrun van de operator), zelfde omgeving: 26 van 26
+  geslaagd, exitcode 0. Op de stand vóór deze wijziging faalden precies die vier (exitcode 1, 22 van 26): het rondje
+  stond in de tekst (`position: relative`), het woord bleef *Goed* na `im:beoordeling`, `1,234` telde niet en `1.234`
+  werd bij `en-US` wel geteld, en de hoogte van het antwoordveld bewoog niet.
 - `node --check` op elk JavaScript-bestand en een import van `js/index.js` in Node; de vier Blade-sjablonen zijn met
   de Blade-compiler van Laravel gecompileerd, met `php -l` gecontroleerd en met voorbeeldprops weergegeven (ook een
   uitgeschakelde `schakelaar` en ongeldige waarden voor `track` en `height`).
@@ -389,5 +416,5 @@ kruispunt in de tabel; de keuzetegels. Het script stopt met exitcode 1 als één
 - Een contrastmeting van de voorbeeldadapter in licht en donker.
 - De gedragscontrole in een testrun van de operator draaien, ook in Firefox en Safari.
 - De Vue-port staat in [`packages/ui-vue`](../ui-vue/README.md) en deelt het tokencontract van dit pakket. Zij opent
-  het antwoordveld van `reactiedraad` met hoogte en doorzichtigheid, zoals de standaard; dit pakket doet dat met
-  `transform`. Aanbeveling: gelijktrekken, of de operator besluit dat de variant met `transform` volstaat.
+  het antwoordveld van `reactiedraad` met hoogte en doorzichtigheid, zoals de standaard; dit pakket doet dat nu ook,
+  met dezelfde uitzondering op budgetregel 12.

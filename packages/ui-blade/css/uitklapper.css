@@ -1,5 +1,6 @@
 /*
- * uitklapper / uitklapkop · "Zachte hoogte", with meer-uitleg and tijdlijn · "Pijltje dat meedraait"
+ * uitklapper / uitklapkop · "Zachte hoogte"; meer-uitleg · "Pijltje dat meedraait"; tijdlijn · "Uitklapbare
+ * details" (the details of a timeline entry unfold with this same uitklapper).
  * Family: uitklappen. Height and opacity change in one movement and the arrow turns; nothing else.
  * Opt-in on a content <details data-im-uitklapper>; never on a <details> that is used as a menu.
  * Browsers without interpolate-size simply open and close at once.
