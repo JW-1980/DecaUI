@@ -85,7 +85,7 @@ Gemeten met postcss over de 87 bestanden:
 | Meting | Waarde |
 | --- | ---: |
 | selector-delen in alle regels | 77.929 |
-| topniveau met `.im-podium` aan het begin | 32.993 |
+| topniveau met `.im-podium` (waarvan 32.703 selector-delen en 290 `:root`-delen) | 32.993 |
 | topniveau zonder `.im-podium` | 27.686 regels / 30.966 selector-delen |
 | waarvan met een algemene (niet-component)selector | 1.409 regels / 1.477 delen, 201 unieke, in 83 van 87 bestanden |
 | `.btn` | 402 selector-delen |

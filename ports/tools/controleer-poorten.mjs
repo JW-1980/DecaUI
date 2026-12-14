@@ -116,7 +116,6 @@ fs.mkdirSync(reviewMap, { recursive: true });
 const json = {
   uitleg:
     'Automatische structuurcontrole per component per poort. Elke cel is pas "pass" als bestaan, id, kenmerkklasse, bediening (indien van toepassing), root en metadata kloppen.',
-  gegenereerd: new Date().toISOString(),
   aantalComponenten: rijen.length,
   totaal,
   rijen,

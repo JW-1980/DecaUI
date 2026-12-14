@@ -264,3 +264,27 @@ Wordt het addendum gemerged en `matrix.json` opnieuw gegenereerd, dan kan de
 release **ja** worden — mits de opdrachtgever de ontbrekende pixelcontrole
 accepteert. De BUG-002-etiketfout (32.993 → 32.703 + 290 `:root`) is daarnaast
 een documentatiecorrectie, geen technische blokkade.
+
+---
+
+## Na de audit — bijgewerkt door de releasemanager
+
+De blokkades zijn afgehandeld:
+
+1. **Alpine en jQuery:** `review3/r3-alpine-jquery` (commit `8a0d449`) is
+   gemerged. Beide reviewbestanden hebben een `## Ronde 3 — na de kernfix`-
+   sectie en eindigen op `satisfied: ja`, met een echte browsermeting: 88 roots,
+   44 met gedrag, 44 zonder, 0 fouten; twee instanties krijgen disjuncte id's;
+   de jQuery-plug-in initialiseert beide elementen van een set.
+2. **`matrix.json`:** het tijdstempel is uit `controleer-poorten.mjs` verwijderd
+   en de matrix is opnieuw gegenereerd. Twee opeenvolgende runs geven nu
+   hetzelfde bestand (MD5 `ffa964450f0efba76612ac2af4a52ed1`); de 40 verouderde
+   Preact-bytewaarden zijn bijgewerkt.
+3. **BUG-002:** het etiket is gecorrigeerd naar 32.703 selector-delen + 290
+   `:root`-delen = 32.993.
+
+Het restrisico blijft staan en is in `README.md`, `BUGS.md` en de reviewbestanden
+gedocumenteerd: er zijn geen screenshots of pixelvergelijkingen gemaakt, de
+Ember-runtime is niet gebouwd en de bronbugs (waaronder `href="#"`) zijn alleen
+gedocumenteerd. Binnen die afspraken is de release **ja**.
+

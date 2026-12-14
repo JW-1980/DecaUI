@@ -178,9 +178,8 @@ De varianten zijn nieuwe skins; markup en gedrag blijven die van de poort.
 
 `review/matrix.md` bevat alle 88 × 12 cellen met de automatische controles.
 Daarnaast schrijft elke reviewagent een `review/<lib>.md` met het oordeel en de
-resterende punten; alle twaalf doelen hebben zo'n bestand. In ronde 1 staan
-Alpine en jQuery op `satisfied: nee`: hun blokkade was de kernfout die in
-`6deebc5` is gerepareerd, maar de herbeoordeling in ronde 2 moet dat nog
-bevestigen. Zie `review/README.md`; de review van de kern, de
-vanille-referentie en het bugrapport staat in `review/kern.md`,
-`review/vanille.md` en `review/bugs.md`.
+resterende punten; alle twaalf doelen hebben zo'n bestand. In ronde 1 stonden
+Alpine en jQuery op `satisfied: nee` vanwege de kernfout; ronde 3 heeft ze na de
+fix op `satisfied: ja` gezet. Alle twaalf doelen zijn nu `ja`. De hercontroles
+staan in `review/ronde2-*.md`; de releasecontrole in
+`review/eindcontrole.md`. Zie `review/README.md` en `review/bevindingen.md`.

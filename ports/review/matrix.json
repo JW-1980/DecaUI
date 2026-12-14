@@ -1,6 +1,5 @@
 {
   "uitleg": "Automatische structuurcontrole per component per poort. Elke cel is pas \"pass\" als bestaan, id, kenmerkklasse, bediening (indien van toepassing), root en metadata kloppen.",
-  "gegenereerd": "2026-12-14T07:58:12.307Z",
   "aantalComponenten": 88,
   "totaal": {
     "vanille": {
@@ -284,7 +283,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 3030
+          "bytes": 3036
         },
         "solid": {
           "lib": "solid",
@@ -650,7 +649,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 1801
+          "bytes": 1804
         },
         "solid": {
           "lib": "solid",
@@ -833,7 +832,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2649
+          "bytes": 2652
         },
         "solid": {
           "lib": "solid",
@@ -1016,7 +1015,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2101
+          "bytes": 2107
         },
         "solid": {
           "lib": "solid",
@@ -1199,7 +1198,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 1793
+          "bytes": 1796
         },
         "solid": {
           "lib": "solid",
@@ -1931,7 +1930,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2303
+          "bytes": 2306
         },
         "solid": {
           "lib": "solid",
@@ -2114,7 +2113,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 1965
+          "bytes": 1968
         },
         "solid": {
           "lib": "solid",
@@ -3578,7 +3577,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2770
+          "bytes": 2776
         },
         "solid": {
           "lib": "solid",
@@ -3761,7 +3760,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 3361
+          "bytes": 3370
         },
         "solid": {
           "lib": "solid",
@@ -4493,7 +4492,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2343
+          "bytes": 2349
         },
         "solid": {
           "lib": "solid",
@@ -4859,7 +4858,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2388
+          "bytes": 2391
         },
         "solid": {
           "lib": "solid",
@@ -5042,7 +5041,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2499
+          "bytes": 2508
         },
         "solid": {
           "lib": "solid",
@@ -5225,7 +5224,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2251
+          "bytes": 2254
         },
         "solid": {
           "lib": "solid",
@@ -5408,7 +5407,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2014
+          "bytes": 2017
         },
         "solid": {
           "lib": "solid",
@@ -5774,7 +5773,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2460
+          "bytes": 2463
         },
         "solid": {
           "lib": "solid",
@@ -6140,7 +6139,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2105
+          "bytes": 2108
         },
         "solid": {
           "lib": "solid",
@@ -6323,7 +6322,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2039
+          "bytes": 2042
         },
         "solid": {
           "lib": "solid",
@@ -7787,7 +7786,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2320
+          "bytes": 2326
         },
         "solid": {
           "lib": "solid",
@@ -8702,7 +8701,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2040
+          "bytes": 2043
         },
         "solid": {
           "lib": "solid",
@@ -8885,7 +8884,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 3335
+          "bytes": 3350
         },
         "solid": {
           "lib": "solid",
@@ -9068,7 +9067,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 1910
+          "bytes": 1913
         },
         "solid": {
           "lib": "solid",
@@ -9251,7 +9250,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2324
+          "bytes": 2330
         },
         "solid": {
           "lib": "solid",
@@ -10166,7 +10165,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 3242
+          "bytes": 3245
         },
         "solid": {
           "lib": "solid",
@@ -10532,7 +10531,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2955
+          "bytes": 2961
         },
         "solid": {
           "lib": "solid",
@@ -10898,7 +10897,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2055
+          "bytes": 2058
         },
         "solid": {
           "lib": "solid",
@@ -11264,7 +11263,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 3931
+          "bytes": 3949
         },
         "solid": {
           "lib": "solid",
@@ -11630,7 +11629,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2000
+          "bytes": 2003
         },
         "solid": {
           "lib": "solid",
@@ -12179,7 +12178,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2057
+          "bytes": 2060
         },
         "solid": {
           "lib": "solid",
@@ -12362,7 +12361,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2837
+          "bytes": 2846
         },
         "solid": {
           "lib": "solid",
@@ -12545,7 +12544,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2347
+          "bytes": 2350
         },
         "solid": {
           "lib": "solid",
@@ -12728,7 +12727,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 3946
+          "bytes": 3955
         },
         "solid": {
           "lib": "solid",
@@ -12911,7 +12910,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 3320
+          "bytes": 3326
         },
         "solid": {
           "lib": "solid",
@@ -13460,7 +13459,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2110
+          "bytes": 2113
         },
         "solid": {
           "lib": "solid",
@@ -13643,7 +13642,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2687
+          "bytes": 2693
         },
         "solid": {
           "lib": "solid",
@@ -14009,7 +14008,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2466
+          "bytes": 2472
         },
         "solid": {
           "lib": "solid",
@@ -14192,7 +14191,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 1933
+          "bytes": 1936
         },
         "solid": {
           "lib": "solid",
@@ -15107,7 +15106,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2146
+          "bytes": 2149
         },
         "solid": {
           "lib": "solid",
@@ -15290,7 +15289,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2251
+          "bytes": 2254
         },
         "solid": {
           "lib": "solid",
@@ -15656,7 +15655,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2667
+          "bytes": 2673
         },
         "solid": {
           "lib": "solid",
@@ -16022,7 +16021,7 @@
             "meta": true,
             "gevuld": true
           },
-          "bytes": 2397
+          "bytes": 2403
         },
         "solid": {
           "lib": "solid",
