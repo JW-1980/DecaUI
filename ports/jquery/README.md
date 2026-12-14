@@ -5,18 +5,23 @@ canonieke DecaUI-markup en start dezelfde kleine gedragskern als de vanille-poor
 
 ## Installeren
 
-Laad jQuery vóór `bundel.js` (de demo gebruikt `ports/vendor/jquery.min.js`). Voor een app: `npm install jquery`.
+Laad `ports/js/helpers.js` en `ports/js/gedrag.js`, dan jQuery (de demo gebruikt `ports/vendor/jquery.min.js`) en dan `bundel.js`. Voor een app: `npm install jquery`.
+
+jQuery 3.7+.
 
 Neem `ports/css/deca.css` en `ports/css/port.css` op in je pagina (of importeer ze in je
 bundle). De componenten verwachten de DecaUI-tokens en -klassen.
 
 ## Gebruik
 
-```js
+```html
+<script src="js/helpers.js"></script>
+<script src="js/gedrag.js"></script>
+<script src="vendor/jquery.min.js"></script>
 <script src="bundel.js"></script>
 ```
 
-```html
+```js
 $('.doel').decaKnop({ className: 'mijn-knop' });
 ```
 

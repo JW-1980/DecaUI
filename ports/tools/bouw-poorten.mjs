@@ -66,7 +66,7 @@ function bouwReact(naam, importHaken, importBron) {
   const bestanden = [];
   for (const s of specs) {
     const P = pascal(s.id);
-    const jsx = naarJsx(s.demonstratie.html, { soort: 'react', classNaam: 'className', forNaam: 'htmlFor' });
+    const jsx = naarJsx(s.demonstratie.html, { soort: naam === 'preact' ? 'preact' : 'react', classNaam: 'className', forNaam: 'htmlFor' });
     const inhoud = `/* ${KOP}${s.id}.json. */
 import { useEffect, useRef } from "${importHaken}";
 import { initialiseer } from "../../js/index.mjs";
@@ -713,6 +713,7 @@ function leesmij(lib, pakket) {
       meta: '`meta`',
       attributen: '`className` en overige props worden op de root gezet.',
       gedrag: 'In React StrictMode start de initialisatie dank zij een ref-guard maar één keer.',
+      versie: 'React 18 of 19',
     },
     preact: {
       invoer: 'import Knop from "./componenten/Knop.jsx";',
@@ -721,6 +722,7 @@ function leesmij(lib, pakket) {
       meta: '`meta`',
       attributen: '`className` en overige props worden op de root gezet.',
       gedrag: 'De initialisatie start in `useEffect` met een ref-guard.',
+      versie: 'Preact 10 of 11',
     },
     solid: {
       invoer: 'import Knop from "./componenten/Knop.jsx";',
@@ -729,6 +731,7 @@ function leesmij(lib, pakket) {
       meta: '`meta`',
       attributen: '`className` en `class` worden allebei geaccepteerd en op de root gezet.',
       gedrag: 'De initialisatie start in `onMount`; SVG-attributen en stijlen blijven kebab-case, zoals Solid ze verwacht.',
+      versie: 'Solid 1.8+',
     },
     vue: {
       invoer: 'import Knop from "./componenten/Knop.vue";',
@@ -737,6 +740,7 @@ function leesmij(lib, pakket) {
       meta: '`meta`',
       attributen: '`className` en `$attrs` worden op de root gezet; `inheritAttrs: false` voorkomt dubbele attributen.',
       gedrag: 'De initialisatie start in `onMounted` en ruimt op in `onBeforeUnmount`.',
+      versie: 'Vue 3.3+ (defineOptions)',
     },
     angular: {
       invoer: 'import { KnopComponent } from "./componenten/knop.component";',
@@ -745,14 +749,16 @@ function leesmij(lib, pakket) {
       meta: '`KNOP_META`',
       attributen: '`@Input() className`; de host is `display: block` via de klasse `deca-host`.',
       gedrag: 'De initialisatie start in `ngAfterViewInit` op de binnenste root en ruimt op in `ngOnDestroy`.',
+      versie: 'Angular 16+ (standalone component)',
     },
     svelte: {
       invoer: 'import Knop from "./componenten/Knop.svelte";',
       voorbeeld: '<Knop class="mijn-knop" aria-label="Boeken" />',
       bestand: 'index.js',
       meta: '`meta`',
-      attributen: '`className` en overige props worden via `{...rest}` op de root gezet.',
+      attributen: '`className` en `class` worden op de root gezet; overige props gaan via `{...rest}`.',
       gedrag: 'De initialisatie start in `onMount` en ruimt op in `onDestroy`.',
+      versie: 'Svelte 5 met runes',
     },
     lit: {
       invoer: 'import { DecaKnop } from "./componenten/knop.js";',
@@ -762,6 +768,7 @@ function leesmij(lib, pakket) {
       attributen:
         'Gebruik `extraClass`; `className` is de native HTMLElement-eigenschap en wordt bewust niet overschreven. Attributen op de host worden niet automatisch naar de binnenste div gekopieerd.',
       gedrag: 'De initialisatie start in `firstUpdated`; `disconnectedCallback` markeert de component als opgeruimd.',
+      versie: 'Lit 3',
     },
     alpine: {
       invoer: '<!-- fragment uit componenten/<Naam>.html -->',
@@ -770,18 +777,23 @@ function leesmij(lib, pakket) {
       meta: '`data-naam` en `data-categorie` op de root',
       attributen: 'Geen component-props; de fragmentroot is een gewone div met `x-data`.',
       gedrag: '`x-init` start de initialisatie. Voeg je een fragment later in, roep dan `Alpine.initTree(container)` aan.',
+      versie: 'Alpine 3',
       opbouw:
         '- `componenten/` — één HTML-fragment per component.\n- `fragmenten.js` — object met alle 88 fragmenten (sleutel = component-id).\n- `index.html` — galerij die de fragmenten invoegt en Alpine start.',
       gedragBron:
         'Dezelfde initialisaties als de showcase, uit `ports/js/gedrag.js` (geladen na `helpers.js`).',
     },
     jquery: {
-      invoer: '<script src="bundel.js"></script>',
+      invoer:
+        '<script src="js/helpers.js"></script>\n<script src="js/gedrag.js"></script>\n<script src="vendor/jquery.min.js"></script>\n<script src="bundel.js"></script>',
       voorbeeld: "$('.doel').decaKnop({ className: 'mijn-knop' });",
+      taalInvoer: 'html',
+      taalVoorbeeld: 'js',
       bestand: 'bundel.js',
       meta: '`META` in `window.DecaJQuery[id].meta`',
       attributen: '`maak(root, { className })`; de plug-in werkt op elke selector, ook op meerdere elementen.',
       gedrag: '`maak()` zet de markup en roept `DecaGedrag.opnieuw()` per element aan.',
+      versie: 'jQuery 3.7+',
       opbouw:
         '- `componenten/` — één plug-in per component.\n- `bundel.js` — alle plug-ins in één bestand.\n- `index.html` — galerij met de 88 plug-ins.',
       gedragBron:
@@ -789,11 +801,12 @@ function leesmij(lib, pakket) {
     },
     ember: {
       invoer: 'import Knop from "./componenten/Knop.gjs";',
-      voorbeeld: '<Knop @className="mijn-knop" aria-label="Boeken" />',
+      voorbeeld: '<Knop @className="mijn-knop" />',
       bestand: 'index.js',
       meta: '`meta`',
       attributen: '`@className`; er is bewust geen `...attributes`, omdat de canonieke markup de root bezit.',
       gedrag: 'Een `ember-modifier` start de initialisatie en geeft een cleanup terug.',
+      versie: 'Ember 5+ met .gjs en ember-modifier',
     },
   }[lib];
 
@@ -808,8 +821,9 @@ function leesmij(lib, pakket) {
     lib === 'alpine'
       ? 'Geen buildstap nodig. Laad `ports/js/helpers.js`, `ports/js/gedrag.js` en Alpine (de demo gebruikt `ports/vendor/alpine.min.js`) vóór je de fragmenten invoegt.'
       : lib === 'jquery'
-        ? 'Laad jQuery vóór `bundel.js` (de demo gebruikt `ports/vendor/jquery.min.js`). Voor een app: `npm install jquery`.'
+        ? 'Laad `ports/js/helpers.js` en `ports/js/gedrag.js`, dan jQuery (de demo gebruikt `ports/vendor/jquery.min.js`) en dan `bundel.js`. Voor een app: `npm install jquery`.'
         : `\`\`\`sh\nnpm install ${pakket}\n\`\`\``;
+  const versie = c.versie ? `\n\n${c.versie}.` : '';
 
   return `# ${naam}-poort
 
@@ -818,18 +832,18 @@ canonieke DecaUI-markup en start dezelfde kleine gedragskern als de vanille-poor
 
 ## Installeren
 
-${installatie}
+${installatie}${versie}
 
 Neem \`ports/css/deca.css\` en \`ports/css/port.css\` op in je pagina (of importeer ze in je
 bundle). De componenten verwachten de DecaUI-tokens en -klassen.
 
 ## Gebruik
 
-\`\`\`js
+\`\`\`${c.taalInvoer || 'js'}
 ${c.invoer}
 \`\`\`
 
-\`\`\`html
+\`\`\`${c.taalVoorbeeld || 'html'}
 ${c.voorbeeld}
 \`\`\`
 

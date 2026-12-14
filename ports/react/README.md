@@ -9,6 +9,8 @@ canonieke DecaUI-markup en start dezelfde kleine gedragskern als de vanille-poor
 npm install react react-dom
 ```
 
+React 18 of 19.
+
 Neem `ports/css/deca.css` en `ports/css/port.css` op in je pagina (of importeer ze in je
 bundle). De componenten verwachten de DecaUI-tokens en -klassen.
 

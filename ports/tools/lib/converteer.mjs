@@ -118,6 +118,7 @@ function verwerkTag(tag, opties) {
   const zelfSluitend = m[3] === '/';
   const isJsx = opties.jsx;
   const soort = opties.soort || 'react';
+  const reactAchtig = soort === 'react' || soort === 'preact';
   const isFormulier = ['input', 'textarea', 'select'].includes(naam.toLowerCase());
   const typeMatch = rest.match(/\btype\s*=\s*["']([^"']+)/);
   const veldType = (typeMatch ? typeMatch[1] : 'text').toLowerCase();
@@ -136,10 +137,10 @@ function verwerkTag(tag, opties) {
     }
     if (naamAttr === 'class') naamAttr = opties.classNaam;
     else if (naamAttr === 'for') naamAttr = opties.forNaam;
-    else if (soort === 'react' && isFormulier && naamAttr === 'value' && !vasteWaarde) naamAttr = 'defaultValue';
-    else if (soort === 'react' && isFormulier && naamAttr === 'checked') naamAttr = 'defaultChecked';
+    else if (reactAchtig && isFormulier && naamAttr === 'value' && !vasteWaarde) naamAttr = 'defaultValue';
+    else if (reactAchtig && isFormulier && naamAttr === 'checked') naamAttr = 'defaultChecked';
     else if (HTML_ATTRS[naamAttr]) naamAttr = HTML_ATTRS[naamAttr];
-    else if (soort !== 'solid' && SVG_ATTRS[naamAttr]) naamAttr = SVG_ATTRS[naamAttr];
+    else if (soort === 'react' && SVG_ATTRS[naamAttr]) naamAttr = SVG_ATTRS[naamAttr];
 
     if (waarde === undefined) {
       // Een bare data-attribuut is in HTML leeg, niet "true".

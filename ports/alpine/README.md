@@ -7,6 +7,8 @@ canonieke DecaUI-markup en start dezelfde kleine gedragskern als de vanille-poor
 
 Geen buildstap nodig. Laad `ports/js/helpers.js`, `ports/js/gedrag.js` en Alpine (de demo gebruikt `ports/vendor/alpine.min.js`) vóór je de fragmenten invoegt.
 
+Alpine 3.
+
 Neem `ports/css/deca.css` en `ports/css/port.css` op in je pagina (of importeer ze in je
 bundle). De componenten verwachten de DecaUI-tokens en -klassen.
 

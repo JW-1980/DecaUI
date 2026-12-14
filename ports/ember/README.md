@@ -9,6 +9,8 @@ canonieke DecaUI-markup en start dezelfde kleine gedragskern als de vanille-poor
 npm install ember-source ember-modifier
 ```
 
+Ember 5+ met .gjs en ember-modifier.
+
 Neem `ports/css/deca.css` en `ports/css/port.css` op in je pagina (of importeer ze in je
 bundle). De componenten verwachten de DecaUI-tokens en -klassen.
 
@@ -19,7 +21,7 @@ import Knop from "./componenten/Knop.gjs";
 ```
 
 ```html
-<Knop @className="mijn-knop" aria-label="Boeken" />
+<Knop @className="mijn-knop" />
 ```
 
 ## Opbouw
