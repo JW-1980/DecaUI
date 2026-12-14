@@ -4,7 +4,7 @@
    ========================================================================== */
 
 /* Twee klassen die de showcase gebruikt maar nergens definieert.
-   In de poorten zijn ze wél gedefinieerd; zie BUGS.md (BUG-001, BUG-002). */
+   In de poorten zijn ze wél gedefinieerd; zie BUGS.md (BUG-001 en BUG-005). */
 .alleen-lezer {
   position: absolute;
   width: 1px;
@@ -300,6 +300,33 @@
   color: var(--on-surface-variant);
   border: 1px dashed var(--outline-variant);
   border-radius: var(--d-radius);
+}
+
+.port-noscript {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--aandacht-rand);
+  border-left-width: 3px;
+  border-radius: var(--d-radius);
+  background: var(--aandacht-vlak);
+  color: var(--aandacht-tekst);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.port-noscript code {
+  font-family: var(--d-mono);
+  font-size: 0.8em;
+}
+
+.port-fout {
+  margin: 0 0 8px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: var(--kritiek-vlak);
+  color: var(--kritiek-tekst);
+  font-size: 0.72rem;
+  line-height: 1.4;
 }
 
 /* ---------- Detailweergave ---------- */
