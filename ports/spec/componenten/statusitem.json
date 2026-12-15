@@ -1,0 +1,94 @@
+{
+  "id": "statusitem",
+  "naam": "Statusitem",
+  "categorie": "Statusbalkonderdelen",
+  "wat": "Eén item in de statusbalk: pictogram en korte tekst in de kleur van de toon; span, knop (onClick, met aria-haspopup=\"dialog\") of koppeling (href).",
+  "props": "icoon, toon (succes, aandacht, kritiek, info, neutraal), titel, live, onClick, uitgeklapt, href, label, stand",
+  "immersief": {
+    "standaard": "Toestand vloeit over",
+    "accent": null,
+    "familie": "toestand",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Toestand vloeit over",
+      "familie": "toestand",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Toestand vloeit over",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Aanwijzen en indrukken",
+        "familie": "aanwijzen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Lade komt uit het item",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Aandacht bij nieuw",
+        "familie": "aandacht",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Getal rolt",
+        "familie": "getal",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Bezig en klaar",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Slot sluit",
+        "familie": "sfeer",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Items schuiven mee",
+        "familie": "ordenen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"statusbalk\" style=\"border-radius:8px;width:100%\">\n      <span class=\"statusitem\"><span class=\"statusitem__stip\"></span>Verbonden</span>\n      <span class=\"statusitem\">laatst bewaard 14:05</span>\n      <span class=\"statusitem statusitem--bezig\"><span class=\"statusitem__stip\"></span>Bezig…</span>\n      <span class=\"statusitem\">v1.0.0</span>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 365,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

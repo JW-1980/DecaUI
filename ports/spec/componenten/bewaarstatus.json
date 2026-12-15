@@ -1,0 +1,102 @@
+{
+  "id": "bewaarstatus",
+  "naam": "Bewaarstatus",
+  "categorie": "Statusbalkonderdelen",
+  "wat": "Automatisch bewaren met de lade Bewaargeschiedenis; alleen een mislukte opslag is een live-regio.",
+  "props": "stand, laatsteBewaard, momenten, opnieuw, onNegeer, teksten",
+  "immersief": {
+    "standaard": "Stand vloeit over",
+    "accent": "Vinkje na opslaan",
+    "familie": "toestand",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Stand vloeit over",
+      "familie": "toestand",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": {
+      "naam": "Vinkje na opslaan",
+      "familie": "geslaagd",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": false,
+      "accent": true
+    },
+    "varianten": [
+      {
+        "naam": "Stand vloeit over",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Lade komt uit het item",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Vinkje na opslaan",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Fout blijft staan tot herstel",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Tijd rolt mee",
+        "familie": "getal",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Telefoon: onderblad op volle breedte",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Telefoon: record schuift naar boven",
+        "familie": "ordenen",
+        "rol": "ondersteunend",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Eén glans na opslaan",
+        "familie": "geslaagd",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\">\n      <div class=\"statusbalk\" style=\"border-radius:8px;width:100%\">\n        <span class=\"statusitem\"><span class=\"statusitem__stip\"></span><span data-bewaard>Alles bewaard</span></span>\n      </div>\n      <button class=\"knop knop--secundair\" style=\"font-size:.72rem;min-height:2.2rem\" data-bewaar><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17 18a4 4 0 0 0 .6-8A6 6 0 0 0 6 9a3.5 3.5 0 0 0 .5 9Z\"/></svg>Bewaren</button>\n    </div>",
+    "init": "const knop = root.querySelector('[data-bewaar]');\n      const uit = root.querySelector('[data-bewaard]');\n      if (!knop) return;\n      knop.addEventListener('click', () => {\n        uit.textContent = 'Bewaren…';\n        knop.disabled = true;\n        setTimeout(() => {\n          uit.textContent = `Bewaard om ${new Date().toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })}`;\n          knop.disabled = false;\n        }, 900);\n      });",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 570,
+    "initBytes": 456,
+    "varianten": 8
+  }
+}

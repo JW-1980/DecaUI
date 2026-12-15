@@ -1,0 +1,102 @@
+{
+  "id": "syncstatus",
+  "naam": "Syncstatus",
+  "categorie": "Statusbalkonderdelen",
+  "wat": "De stand van de sync uit SyncStatus (uit, wacht, verstuurd, geweigerd, conflict) als koppeling; alleen als component, niet in de balk van het product (C7).",
+  "props": "status, href, conflictHref, laatstVerstuurd, teksten; syncstand()",
+  "immersief": {
+    "standaard": "Stand vloeit over",
+    "accent": "Aandacht, twee keer",
+    "familie": "toestand",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Stand vloeit over",
+      "familie": "toestand",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": {
+      "naam": "Aandacht, twee keer",
+      "familie": "aandacht",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": false,
+      "accent": true
+    },
+    "varianten": [
+      {
+        "naam": "Stand vloeit over",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Getal rolt mee",
+        "familie": "getal",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Vinkje tekent zich",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Draait alleen tijdens versturen",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Aandacht, twee keer",
+        "familie": "aandacht",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Lade met details",
+        "familie": "overlay",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Meebewegen met de balkbreedte",
+        "familie": "toestand",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Glans bij afronding",
+        "familie": "sfeer",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\">\n      <div class=\"statusbalk\" style=\"border-radius:8px;width:100%\">\n        <span class=\"syncstatus\" data-sync><span class=\"syncstatus__pijl\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17 2l4 4-4 4\"/><path d=\"M3 11V9a4 4 0 0 1 4-4h14\"/><path d=\"M7 22l-4-4 4-4\"/><path d=\"M21 13v2a4 4 0 0 1-4 4H3\"/></svg></span><span data-synctekst>Synchroniseren…</span></span>\n      </div>\n      <div class=\"veld__hulp\">De pijl draait alleen zolang het synchroniseren duurt.</div>\n    </div>",
+    "init": "const s = root.querySelector('[data-sync]');\n      if (!s) return;\n      s.classList.add('syncstatus--bezig');\n      setTimeout(() => {\n        s.classList.remove('syncstatus--bezig');\n        root.querySelector('[data-synctekst]').textContent = 'Bijgewerkt 14:05';\n      }, 2600);",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 618,
+    "initBytes": 281,
+    "varianten": 8
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "id": "dialoog",
+  "naam": "Dialoog",
+  "categorie": "Vensters en context",
+  "wat": "Modaal venster op Radix met focusval, Esc en focusherstel; variant kiest venster, zijpaneel of de lade die van onderen omhoog schuift.",
+  "props": "open, onOpenChange, titel, ondertitel, voet, formaat, variant, focusOpTitel",
+  "immersief": {
+    "standaard": "Schalen vanuit de knop",
+    "accent": "Gestapelde vensters",
+    "familie": "overlay",
+    "rol": "ondersteunend",
+    "sterkte": "subtiel",
+    "aantal": 10,
+    "standaardFiguur": {
+      "naam": "Schalen vanuit de knop",
+      "familie": "overlay",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": {
+      "naam": "Gestapelde vensters",
+      "familie": "optillen",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": false,
+      "accent": true
+    },
+    "varianten": [
+      {
+        "naam": "Schalen vanuit de knop",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Onderblad",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Waarschuwing",
+        "familie": "overlay",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Zijpaneel",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Bevestigen door te typen",
+        "familie": "zware-handeling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Groot venster dat laadt",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Twee stappen in één venster",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Lade met tussenstanden",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Gestapelde vensters",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Zijpaneel, pagina wijkt terug",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "duidelijk",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\">\n      <button class=\"knop knop--secundair\" data-open><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h6v6M10 14 21 3M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6\"/></svg>Venster openen</button>\n      <dialog class=\"dialoog\" data-dlg aria-labelledby=\"dl-titel\">\n        <div class=\"dialoog__vlak\">\n          <div class=\"dialoog__kop\">\n            <div>\n              <div class=\"dialoog__titel\" id=\"dl-titel\">Boeking vastleggen</div>\n              <div class=\"veld__hulp\">De mutatie wordt aan grootboek 4400 gekoppeld.</div>\n            </div>\n            <button class=\"sluitknop\" data-sluit aria-label=\"Sluiten\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg></button>\n          </div>\n          <div class=\"veld\">\n            <label class=\"veld__label\" for=\"dl-rel\">Relatie</label>\n            <input class=\"invoer\" id=\"dl-rel\" value=\"Bakkerij De Vries\">\n          </div>\n          <div class=\"dialoog__voet\">\n            <button class=\"knop knop--tekst\" data-sluit>Annuleren</button>\n            <button class=\"knop knop--primair\" data-sluit>Boeken</button>\n          </div>\n        </div>\n      </dialog>\n    </div>",
+    "init": "const dlg = root.querySelector('[data-dlg]');\n      if (!dlg) return;\n      root.querySelector('[data-open]')?.addEventListener('click', () => dlg.showModal());\n      dlg.querySelectorAll('[data-sluit]').forEach((b) => b.addEventListener('click', () => dlg.close()));\n      dlg.addEventListener('click', (ev) => {\n        if (ev.target === dlg) dlg.close();\n      });",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 1404,
+    "initBytes": 367,
+    "varianten": 10
+  }
+}

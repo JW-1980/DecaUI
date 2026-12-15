@@ -1,0 +1,94 @@
+{
+  "id": "kleurkiezer",
+  "naam": "KleurKiezer",
+  "categorie": "Visualisatie en indeling",
+  "wat": "Kleur per reeks of segment, met contrastmeting en eerlijke waarschuwing.",
+  "props": "items, kleuren, onWijzig",
+  "immersief": {
+    "standaard": "Contrast dat meerekent",
+    "accent": null,
+    "familie": "invoerhulp",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Contrast dat meerekent",
+      "familie": "invoerhulp",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Stalen met live voorbeeld",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Eigen kleur",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Kleurwiel",
+        "familie": "sfeer",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Kleur met live minigrafiek",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Contrast dat meerekent",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Terug naar standaard",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Meerdere reeksen met voorbeeld",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Kleurcode kopiëren",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"kleurkiezer\" style=\"width:100%\">\n      <div class=\"kleurkiezer__rij\"><input type=\"color\" value=\"#2b3bc4\" data-kleur=\"1\" aria-label=\"Kleur reeks 1\"><span>Reeks 1</span><span class=\"kleurkiezer__contrast\" data-contrast=\"1\"></span></div>\n      <div class=\"kleurkiezer__rij\"><input type=\"color\" value=\"#0f766e\" data-kleur=\"2\" aria-label=\"Kleur reeks 2\"><span>Reeks 2</span><span class=\"kleurkiezer__contrast\" data-contrast=\"2\"></span></div>\n      <div class=\"kleurkiezer__rij\"><input type=\"color\" value=\"#d97706\" data-kleur=\"3\" aria-label=\"Kleur reeks 3\"><span>Reeks 3</span><span class=\"kleurkiezer__contrast\" data-contrast=\"3\"></span></div>\n      <div class=\"grafiek__legenda\" style=\"margin-top:.2rem\"><div><i style=\"background:#2b3bc4\"></i>Omzet</div><div><i style=\"background:#0f766e\"></i>Kosten</div><div><i style=\"background:#d97706\"></i>Marge</div></div>\n    </div>",
+    "init": "const meet = (veld) => {\n        const n = veld.dataset.kleur;\n        const uit = root.querySelector(`[data-contrast=\"${n}\"]`);\n        const achtergrond = token('--surface-lowest');\n        const ratio = contrast(veld.value, achtergrond);\n        uit.textContent = `${ratio.toFixed(1)}:1`;\n        uit.className = `kleurkiezer__contrast ${ratio >= 3 ? 'kleurkiezer__contrast--goed' : 'kleurkiezer__contrast--matig'}`;\n        uit.title = ratio >= 3 ? 'Haalt 3:1 voor grafische elementen' : 'Haalt 3:1 niet; kies een donkerder kleur';\n        root.querySelectorAll('.grafiek__legenda i')[Number(n) - 1].style.background = veld.value;\n      };\n      root.querySelectorAll('[data-kleur]').forEach((v) => {\n        meet(v);\n        v.addEventListener('input', () => meet(v));\n      });",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 880,
+    "initBytes": 783,
+    "varianten": 8
+  }
+}

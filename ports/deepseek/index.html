@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sun Neumorphism &amp; echte voorwerpen — DecaUI × DeepSeek</title>
+<meta name="description" content="880 varianten op de 88 DecaUI-componenten: 5 Sun-Neumorphism-behandelingen en 5 varianten als echte voorwerpen.">
+<link rel="stylesheet" href="../css/deca.css">
+<link rel="stylesheet" href="../css/port.css">
+<link rel="stylesheet" href="deepseek.css">
+</head>
+<body class="ds-body">
+<div class="ds-lab">
+  <header class="ds-kop">
+    <div>
+      <a class="ds-kop__merk" href="../index.html"><span aria-hidden="true">◆</span>DecaUI-poorten · DeepSeek</a>
+      <h1>Zonlicht &amp; <em>echte dingen</em></h1>
+      <p class="ds-kop__onder">
+        Twee families over dezelfde 88 componenten: vijf behandelingen in
+        <b>Sun Neumorphism</b> en vijf die de component als een echt voorwerp neerzetten.
+        Kies links een component, wissel van familie en bekijk alle varianten naast elkaar.
+      </p>
+    </div>
+    <div class="ds-kop__acties">
+      <span class="ds-pil"><span class="ds-stip" aria-hidden="true"></span>880 varianten · live</span>
+      <button class="ds-pil" type="button" id="ds-breed" aria-pressed="false">Breed bekijken</button>
+      <a class="ds-pil ds-pil--vol" href="../vanille/index.html">Bekijk de 88 basispoorten</a>
+    </div>
+  </header>
+
+  <div class="ds-layout">
+    <aside class="ds-zij" aria-label="Componenten">
+      <label class="port-alleen" for="ds-zoek">Zoek een component</label>
+      <input class="ds-zoek" id="ds-zoek" type="search" placeholder="Zoek component…" autocomplete="off">
+      <div class="ds-lijst" id="ds-lijst">
+      <p class="ds-lijst__kop">Basisbediening</p>
+      <button type="button" data-kies="knop" aria-current="false">Knop <span>knop</span></button>
+      <button type="button" data-kies="kbd" aria-current="false">Kbd <span>kbd</span></button>
+      <button type="button" data-kies="kaart" aria-current="false">Kaart <span>kaart</span></button>
+      <button type="button" data-kies="paginakop" aria-current="false">Paginakop <span>paginakop</span></button>
+      <button type="button" data-kies="sectiekop-met-acties" aria-current="false">Sectiekop <span>sectiekop-met-acties</span></button>
+      <button type="button" data-kies="meer-uitleg" aria-current="false">MeerUitleg <span>meer-uitleg</span></button>
+      <button type="button" data-kies="uitklapper" aria-current="false">Uitklapper <span>uitklapper</span></button>
+      <button type="button" data-kies="formulierwerkvlak" aria-current="false">Formulierwerkvlak / FormulierSectie <span>formulierwerkvlak</span></button>
+      <button type="button" data-kies="formuliervoet" aria-current="false">FormulierVoet <span>formuliervoet</span></button>
+      <p class="ds-lijst__kop">Formulieren en invoer</p>
+      <button type="button" data-kies="invoerveld" aria-current="false">Invoerveld <span>invoerveld</span></button>
+      <button type="button" data-kies="keuzelijst" aria-current="false">Keuzelijst <span>keuzelijst</span></button>
+      <button type="button" data-kies="veldfout" aria-current="false">VeldFout <span>veldfout</span></button>
+      <button type="button" data-kies="bedragveld" aria-current="false">Bedragveld <span>bedragveld</span></button>
+      <button type="button" data-kies="getalveld" aria-current="false">Getalveld <span>getalveld</span></button>
+      <button type="button" data-kies="zoekkeuze" aria-current="false">Zoekkeuze <span>zoekkeuze</span></button>
+      <button type="button" data-kies="keuzekaarten" aria-current="false">Keuzekaarten <span>keuzekaarten</span></button>
+      <button type="button" data-kies="datumveld" aria-current="false">Datumveld <span>datumveld</span></button>
+      <button type="button" data-kies="kalender" aria-current="false">Kalender <span>kalender</span></button>
+      <button type="button" data-kies="selectievakje" aria-current="false">Selectievakje <span>selectievakje</span></button>
+      <button type="button" data-kies="kleurveld" aria-current="false">Kleurveld <span>kleurveld</span></button>
+      <button type="button" data-kies="schakelaar" aria-current="false">Schakelaar <span>schakelaar</span></button>
+      <button type="button" data-kies="zoekveld" aria-current="false">Zoekveld <span>zoekveld</span></button>
+      <button type="button" data-kies="bestandskiezer" aria-current="false">Bestandskiezer <span>bestandskiezer</span></button>
+      <button type="button" data-kies="codeveld" aria-current="false">Codeveld <span>codeveld</span></button>
+      <button type="button" data-kies="lijstregel" aria-current="false">Lijstregel <span>lijstregel</span></button>
+      <button type="button" data-kies="periodekiezer" aria-current="false">Periodekiezer <span>periodekiezer</span></button>
+      <button type="button" data-kies="datumbereik" aria-current="false">Datumbereik <span>datumbereik</span></button>
+      <button type="button" data-kies="adresveld" aria-current="false">Adresveld <span>adresveld</span></button>
+      <button type="button" data-kies="invoerraster" aria-current="false">Invoerraster <span>invoerraster</span></button>
+      <button type="button" data-kies="ibanveld" aria-current="false">IbanVeld / IbanWeergave <span>ibanveld</span></button>
+      <p class="ds-lijst__kop">Weergave van getallen</p>
+      <button type="button" data-kies="bedrag" aria-current="false">Bedrag <span>bedrag</span></button>
+      <button type="button" data-kies="aantal" aria-current="false">Aantal <span>aantal</span></button>
+      <button type="button" data-kies="percentage" aria-current="false">Percentage <span>percentage</span></button>
+      <p class="ds-lijst__kop">Status, meldingen en toestanden</p>
+      <button type="button" data-kies="statuslabel" aria-current="false">Statuslabel <span>statuslabel</span></button>
+      <button type="button" data-kies="melding" aria-current="false">Melding <span>melding</span></button>
+      <button type="button" data-kies="toestanden" aria-current="false">LegeToestand / Skelet / Laden / LaadSkelet <span>toestanden</span></button>
+      <p class="ds-lijst__kop">Lijsten, tabellen en paginering</p>
+      <button type="button" data-kies="tabel" aria-current="false">Tabel / TabelKop / TabelRij / TabelCel / TabelScroller / TabelSkelet <span>tabel</span></button>
+      <button type="button" data-kies="regeltabel" aria-current="false">Regeltabel / regelLabel <span>regeltabel</span></button>
+      <button type="button" data-kies="tabelhulp" aria-current="false">SorteerKop / TabelWerkbalk / TabelGeenResultaat <span>tabelhulp</span></button>
+      <button type="button" data-kies="sorteerbaar" aria-current="false">Sorteerbaar <span>sorteerbaar</span></button>
+      <button type="button" data-kies="paginering" aria-current="false">Paginering <span>paginering</span></button>
+      <button type="button" data-kies="datatabel" aria-current="false">DataTabel <span>datatabel</span></button>
+      <button type="button" data-kies="takenlijst" aria-current="false">Takenlijst / Taak <span>takenlijst</span></button>
+      <button type="button" data-kies="reactiedraad" aria-current="false">Reactiedraad <span>reactiedraad</span></button>
+      <button type="button" data-kies="gegevenslijst" aria-current="false">Gegevenslijst <span>gegevenslijst</span></button>
+      <p class="ds-lijst__kop">Meerstapsformulieren</p>
+      <button type="button" data-kies="wizard" aria-current="false">Wizard <span>wizard</span></button>
+      <button type="button" data-kies="stapper" aria-current="false">Stapper <span>stapper</span></button>
+      <button type="button" data-kies="trendlijn" aria-current="false">Trendlijn <span>trendlijn</span></button>
+      <button type="button" data-kies="kerncijfer" aria-current="false">Kerncijfer / Kerncijfers <span>kerncijfer</span></button>
+      <button type="button" data-kies="herstelsleutel" aria-current="false">HerstelsleutelBlok <span>herstelsleutel</span></button>
+      <button type="button" data-kies="vingerafdruk" aria-current="false">VingerafdrukBlok <span>vingerafdruk</span></button>
+      <button type="button" data-kies="qr-code" aria-current="false">QrCode <span>qr-code</span></button>
+      <button type="button" data-kies="vergelijkcode" aria-current="false">Vergelijkcode <span>vergelijkcode</span></button>
+      <button type="button" data-kies="codeblok" aria-current="false">Codeblok <span>codeblok</span></button>
+      <button type="button" data-kies="aftelling" aria-current="false">Aftelling <span>aftelling</span></button>
+      <button type="button" data-kies="voortgangsbalk" aria-current="false">Voortgangsbalk <span>voortgangsbalk</span></button>
+      <p class="ds-lijst__kop">Vensters en context</p>
+      <button type="button" data-kies="dialoog" aria-current="false">Dialoog <span>dialoog</span></button>
+      <button type="button" data-kies="hulp" aria-current="false">HulpPaneel <span>hulp</span></button>
+      <button type="button" data-kies="hulpknop" aria-current="false">HulpKnop <span>hulpknop</span></button>
+      <button type="button" data-kies="velduitleg" aria-current="false">VeldUitleg <span>velduitleg</span></button>
+      <button type="button" data-kies="actiedialoog" aria-current="false">Actiedialoog <span>actiedialoog</span></button>
+      <p class="ds-lijst__kop">AI en begeleiding</p>
+      <button type="button" data-kies="ai-knoppen" aria-current="false">AiKnop <span>ai-knoppen</span></button>
+      <button type="button" data-kies="tipprompt" aria-current="false">TipPromptKaart <span>tipprompt</span></button>
+      <button type="button" data-kies="bannerkaart" aria-current="false">BannerKaart <span>bannerkaart</span></button>
+      <p class="ds-lijst__kop">Documenten en rapporten</p>
+      <button type="button" data-kies="rapportcontainer" aria-current="false">RapportContainer <span>rapportcontainer</span></button>
+      <button type="button" data-kies="watermerk" aria-current="false">Watermerk <span>watermerk</span></button>
+      <button type="button" data-kies="briefdocument" aria-current="false">BriefDocument <span>briefdocument</span></button>
+      <button type="button" data-kies="documentviewer" aria-current="false">Documentviewer <span>documentviewer</span></button>
+      <p class="ds-lijst__kop">Visualisatie en indeling</p>
+      <button type="button" data-kies="grafiek" aria-current="false">Grafiek <span>grafiek</span></button>
+      <button type="button" data-kies="kleurkiezer" aria-current="false">KleurKiezer <span>kleurkiezer</span></button>
+      <button type="button" data-kies="sleepzones" aria-current="false">SleepZones <span>sleepzones</span></button>
+      <p class="ds-lijst__kop">Revisiehistorie</p>
+      <button type="button" data-kies="revisiehistorie" aria-current="false">Revisiehistorie <span>revisiehistorie</span></button>
+      <p class="ds-lijst__kop">Statusbalkonderdelen</p>
+      <button type="button" data-kies="statusitem" aria-current="false">Statusitem <span>statusitem</span></button>
+      <button type="button" data-kies="verbindingsstatus" aria-current="false">Verbindingsstatus <span>verbindingsstatus</span></button>
+      <button type="button" data-kies="bewaarstatus" aria-current="false">Bewaarstatus <span>bewaarstatus</span></button>
+      <button type="button" data-kies="ai-statusitem" aria-current="false">AiStatusitem <span>ai-statusitem</span></button>
+      <button type="button" data-kies="syncstatus" aria-current="false">Syncstatus <span>syncstatus</span></button>
+      <p class="ds-lijst__kop">Formulier- en weergavebouwstenen</p>
+      <button type="button" data-kies="knoppengroep" aria-current="false">Knoppengroep / Knoppenrij <span>knoppengroep</span></button>
+      <button type="button" data-kies="veldgroep" aria-current="false">Veldgroep <span>veldgroep</span></button>
+      <button type="button" data-kies="laadindicator" aria-current="false">Laadindicator <span>laadindicator</span></button>
+      <button type="button" data-kies="tijdveld" aria-current="false">Tijdveld <span>tijdveld</span></button>
+      <button type="button" data-kies="afbeelding" aria-current="false">Afbeelding <span>afbeelding</span></button>
+      <button type="button" data-kies="maskerveld" aria-current="false">Maskerveld <span>maskerveld</span></button>
+      <p class="ds-lijst__kop">Register van handelingen: revisie, ongedaan maken en terugdraaien</p>
+      <button type="button" data-kies="herkomstlabel" aria-current="false">Herkomstlabel <span>herkomstlabel</span></button>
+      <button type="button" data-kies="handelingregel" aria-current="false">Handelingregel <span>handelingregel</span></button>
+      <button type="button" data-kies="terugdraaidialoog" aria-current="false">Terugdraaidialoog <span>terugdraaidialoog</span></button>
+      <button type="button" data-kies="bronfilter" aria-current="false">Bronfilter <span>bronfilter</span></button>
+      <button type="button" data-kies="tijdlijn" aria-current="false">Tijdlijn <span>tijdlijn</span></button>
+      </div>
+    </aside>
+
+    <main class="ds-main">
+      <div class="ds-main__kop">
+        <div>
+          <p class="ds-kaart__plaatje" id="ds-categorie">Basisbediening</p>
+          <h2 class="ds-main__titel" id="ds-titel">Knop</h2>
+          <p class="ds-main__meta" id="ds-meta">10 varianten</p>
+        </div>
+        <div class="ds-nav">
+          <button type="button" id="ds-vorige" aria-label="Vorige component">←</button>
+          <button type="button" id="ds-volgende" aria-label="Volgende component">→</button>
+        </div>
+      </div>
+
+      <div class="ds-tabs" role="tablist" aria-label="Variantenfamilie">
+        <button class="ds-tab" type="button" role="tab" id="ds-tab-neu" aria-selected="true" aria-controls="ds-varianten">Sun Neumorphism</button>
+        <button class="ds-tab" type="button" role="tab" id="ds-tab-obj" aria-selected="false" aria-controls="ds-varianten">Echte voorwerpen</button>
+      </div>
+
+      <p class="ds-uitleg" id="ds-uitleg"></p>
+
+      <section class="ds-varianten" id="ds-varianten" aria-live="polite"></section>
+
+      <p class="ds-kaart__beschrijving" id="ds-voetnoot" style="margin-top:18px">
+        De varianten zijn nieuwe skins van DeepSeek; de componentmarkup, klassen en bediening komen
+        uit de DecaUI-poorten. De oorspronkelijke showcase is niet gewijzigd.
+      </p>
+    </main>
+  </div>
+</div>
+<script src="../js/helpers.js" defer></script>
+<script src="../js/gedrag.js" defer></script>
+<script src="../vanille/componenten.bundel.js" defer></script>
+<script src="varianten.js" defer></script>
+<script src="lab.js" defer></script>
+</body>
+</html>

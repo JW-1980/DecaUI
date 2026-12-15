@@ -1,0 +1,116 @@
+{
+  "id": "keuzekaarten",
+  "naam": "Keuzekaarten",
+  "categorie": "Formulieren en invoer",
+  "wat": "Radiogroep als kaarten, met fieldset/legend en native radio's.",
+  "props": "legenda, naam, keuzes, waarde, onChange, kolommen",
+  "immersief": {
+    "standaard": "Vinkje dat zich tekent",
+    "accent": "Gekozen kaart naar voren",
+    "familie": "selecteren",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 10,
+    "standaardFiguur": {
+      "naam": "Vinkje dat zich tekent",
+      "familie": "selecteren",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": {
+      "naam": "Gekozen kaart naar voren",
+      "familie": "optillen",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": false,
+      "accent": true
+    },
+    "varianten": [
+      {
+        "naam": "Kantelende kaarten met spotlicht",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Glazen selectie",
+        "familie": "selecteren",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Rand die zich omtrekt",
+        "familie": "selecteren",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Vinkje dat zich tekent",
+        "familie": "selecteren",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Toelichting bij de keuze",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Aanbevolen keuze",
+        "familie": "aandacht",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Kaarten met pictogram",
+        "familie": "selecteren",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Verplichte keuze met fout",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Gekozen kaart naar voren",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Kaart uit de verzonken bak",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<fieldset class=\"keuzekaarten\" style=\"width:100%\">\n      <legend class=\"veld__label\" style=\"margin-bottom:.4rem\">Soort relatie</legend>\n      <label class=\"keuzekaart\">\n        <input type=\"radio\" name=\"kk-soort\" value=\"zakelijk\" checked>\n        <span class=\"keuzerondje\"></span>\n        <span class=\"keuzekaart__tekst\"><b>Zakelijk</b><span>Met btw-nummer en KvK</span></span>\n      </label>\n      <label class=\"keuzekaart\">\n        <input type=\"radio\" name=\"kk-soort\" value=\"particulier\">\n        <span class=\"keuzerondje\"></span>\n        <span class=\"keuzekaart__tekst\"><b>Particulier</b><span>Zonder btw, wel factuur</span></span>\n      </label>\n    </fieldset>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 665,
+    "initBytes": 0,
+    "varianten": 10
+  }
+}

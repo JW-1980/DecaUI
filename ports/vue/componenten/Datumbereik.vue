@@ -1,0 +1,42 @@
+<!-- Gegenereerd door ports/tools/bouw-poorten.mjs uit ports/spec/componenten/datumbereik.json. -->
+<script>
+export const meta = {
+  "id": "datumbereik",
+  "naam": "Datumbereik",
+  "categorie": "Formulieren en invoer",
+  "wat": "Twee vrije datums (van en tot en met) met één controle dat de einddatum niet vóór de begindatum ligt; de fout staat bij het tweede veld. Voorinstellingen komen als volledige { van, tot }-paren van de aanroeper.",
+  "props": "van, tot, onWijzig, label, vanLabel, totLabel, min, max, voorinstellingen, hulptekst, fout, uitgeschakeld",
+  "standaard": "Dagenteller met periode in woorden",
+  "accent": null,
+  "heeftGedrag": false
+};
+</script>
+
+<template>
+  <div ref="root" class="port-component" :class="className" v-bind="$attrs" data-deca="datumbereik">
+    <div style="display:grid;gap:.45rem;width:100%">
+    <div class="datumbereik">
+    <input class="invoer" type="text" placeholder="01-01-2026" value="01-01-2026" aria-label="Vanaf">
+    <span class="datumbereik__tot">tot</span>
+    <input class="invoer" type="text" placeholder="31-03-2026" value="31-03-2026" aria-label="Tot en met">
+    </div>
+    <div class="demo__rij">
+    <button class="knop knop--tekst" style="font-size:.72rem">Deze maand</button>
+    <button class="knop knop--tekst" style="font-size:.72rem">Dit kwartaal</button>
+    <button class="knop knop--tekst" style="font-size:.72rem">Dit jaar</button>
+    </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { onBeforeUnmount, onMounted, ref } from "vue";
+import { initialiseer, opruimen } from "../../js/index.mjs";
+
+defineOptions({ inheritAttrs: false });
+defineProps({ className: { type: String, default: "" } });
+
+const root = ref(null);
+onMounted(() => initialiseer("datumbereik", root.value));
+onBeforeUnmount(() => opruimen("datumbereik", root.value));
+</script>

@@ -1,0 +1,94 @@
+{
+  "id": "getalveld",
+  "naam": "Getalveld",
+  "categorie": "Formulieren en invoer",
+  "wat": "Getal zonder valuta, met dezelfde normalisatie; voor percentages, aantallen, uren en koersen.",
+  "props": "waarde, onWijzig, decimalen, voorvoegsel, nasuffix",
+  "immersief": {
+    "standaard": "Pijltoetsen met tik",
+    "accent": null,
+    "familie": "getal",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Pijltoetsen met tik",
+      "familie": "getal",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Percentage met vulling",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Pijltoetsen met tik",
+        "familie": "getal",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Decimalen-hulp",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Minimum en maximum",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Uren en minuten",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Gekoppelde schuif",
+        "familie": "selecteren",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Vorige waarde",
+        "familie": "getal",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Berekend en alleen-lezen",
+        "familie": "getal",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"veld\" style=\"width:100%;max-width:13rem\">\n      <label class=\"veld__label\" for=\"gv-aantal\">Aantal</label>\n      <div style=\"display:flex;gap:.3rem\">\n        <button class=\"knop knop--secundair\" data-min aria-label=\"Eén minder\" style=\"width:2.75rem;padding:0\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/></svg></button>\n        <input class=\"invoer\" id=\"gv-aantal\" type=\"text\" inputmode=\"numeric\" value=\"12\" style=\"text-align:center;flex:1\">\n        <button class=\"knop knop--secundair\" data-plus aria-label=\"Eén meer\" style=\"width:2.75rem;padding:0\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button>\n      </div>\n      <div class=\"veld__hulp\">Stap 1, minstens 1.</div>\n    </div>",
+    "init": "const v = root.querySelector('#gv-aantal');\n      if (!v) return;\n      const stap = (d) => {\n        const n = Math.max(1, (parseInt(v.value, 10) || 0) + d);\n        v.value = String(n);\n      };\n      root.querySelector('[data-min]')?.addEventListener('click', () => stap(-1));\n      root.querySelector('[data-plus]')?.addEventListener('click', () => stap(1));",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 951,
+    "initBytes": 362,
+    "varianten": 8
+  }
+}

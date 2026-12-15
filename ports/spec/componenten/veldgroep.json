@@ -1,0 +1,94 @@
+{
+  "id": "veldgroep",
+  "naam": "Veldgroep",
+  "categorie": "Formulier- en weergavebouwstenen",
+  "wat": "fieldset met legend, hulptekst en groepsfout (VeldFout), beide via aria-describedby; kolommen per containerbreedte.",
+  "props": "legenda, verborgenLegenda, beschrijving, fout, kolommen, uitgeschakeld, variant",
+  "immersief": {
+    "standaard": "Inklapbare groep",
+    "accent": null,
+    "familie": "uitklappen",
+    "rol": "ondersteunend",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Inklapbare groep",
+      "familie": "uitklappen",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Vulgraad",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Focuslicht",
+        "familie": "focus",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Inklapbare groep",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Controle met schudden",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Segmentkeuze",
+        "familie": "selecteren",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Schakelbare groep",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Stappenrail",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Live voorbeeld",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<fieldset class=\"veldgroep veldgroep--2\" style=\"width:100%;border:0;padding:0;margin:0\">\n      <legend class=\"veld__label\" style=\"margin-bottom:.4rem;font-size:.8125rem;font-weight:600\">Periode</legend>\n      <div class=\"veld\"><label class=\"veld__label\" for=\"vg-1\">Van</label><input class=\"invoer\" id=\"vg-1\" value=\"01-01-2026\"></div>\n      <div class=\"veld\"><label class=\"veld__label\" for=\"vg-2\">Tot en met</label><input class=\"invoer\" id=\"vg-2\" value=\"31-03-2026\"></div>\n    </fieldset>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 487,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

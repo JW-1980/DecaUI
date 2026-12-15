@@ -1,0 +1,94 @@
+{
+  "id": "selectievakje",
+  "naam": "Selectievakje",
+  "categorie": "Formulieren en invoer",
+  "wat": "Echt <input type=\"checkbox\"> met label als 44px-klikzone, hulptekst, fout en onbepaalde stand; SelectievakjeGroep met Alles selecteren en telling. Variant Tekenend vinkje.",
+  "props": "label, beschrijving, fout, onbepaald, labelZichtbaar; groep: legenda, opties, waarden, onWijzig, alles",
+  "immersief": {
+    "standaard": "Tekenend vinkje",
+    "accent": null,
+    "familie": "selecteren",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Tekenend vinkje",
+      "familie": "selecteren",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Tekenend vinkje",
+        "familie": "selecteren",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Zachte halo",
+        "familie": "selecteren",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Selectie met som",
+        "familie": "selecteren",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Veerkracht",
+        "familie": "selecteren",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Kaartrij met glans",
+        "familie": "selecteren",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Vulling van onderaf",
+        "familie": "selecteren",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Afsluitchecklist met voortgang",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Doorhalen",
+        "familie": "selecteren",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div style=\"display:grid;gap:.45rem;width:100%\">\n      <label class=\"selectievakje\"><input type=\"checkbox\" data-alles checked><span class=\"selectievakje__tekst\"><b>Alle mutaties</b><small>3 van 3 geselecteerd</small></span></label>\n      <div style=\"display:grid;gap:.35rem;padding-left:1.6rem\">\n        <label class=\"selectievakje\"><input type=\"checkbox\" data-kind checked>2026-0412 · Bakkerij De Vries</label>\n        <label class=\"selectievakje\"><input type=\"checkbox\" data-kind checked>2026-0413 · Studio Noord</label>\n        <label class=\"selectievakje\"><input type=\"checkbox\" data-kind checked>2026-0414 · Kantoor van Zant</label>\n      </div>\n    </div>",
+    "init": "const alles = root.querySelector('[data-alles]');\n      const kinderen = [...root.querySelectorAll('[data-kind]')];\n      if (!alles) return;\n      const tel = root.querySelector('.selectievakje__tekst small');\n      const bij = () => {\n        const aan = kinderen.filter((k) => k.checked).length;\n        alles.checked = aan === kinderen.length;\n        alles.indeterminate = aan > 0 && aan < kinderen.length;\n        if (tel) tel.textContent = `${aan} van ${kinderen.length} geselecteerd`;\n      };\n      alles.addEventListener('change', () => {\n        kinderen.forEach((k) => (k.checked = alles.checked));\n        bij();\n      });\n      kinderen.forEach((k) => k.addEventListener('change', bij));\n      bij();",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 664,
+    "initBytes": 714,
+    "varianten": 8
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "velduitleg",
+  "naam": "VeldUitleg",
+  "categorie": "Vensters en context",
+  "wat": "Het i-icoon naast een veldlabel (HULP-3): korte uitleg in een niet-modale popover, Meer uitleg opent het hulppaneel bij de alinea van het veld. Elk standaardveld krijgt het met de prop uitleg; de app bouwt die prop met veldUitleg(route, element) uit apps/web/src/hulp/veldhulp.ts. Ontwerp ZES-B9 (operator-opdracht, zonder Stitch): design/verkenning-premium/hulp-herkomst.html — pictogram 16 px in een rond vlak van 28 px (aanraakdoel 44 px), indigo bij aanwijzen en open, popover dekkend met dunne rand en zachte schaduw. In een Keuzerondjegroep staat het icoon buiten de legend, zodat de groepsnaam alleen het label is.",
+  "props": "label, uitleg (kort, onMeer, anker, titel, meerLabel)",
+  "immersief": {
+    "standaard": "Rustig met focusrand",
+    "accent": "Zachte opkomst",
+    "familie": "focus",
+    "rol": "functioneel",
+    "sterkte": "geen",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Rustig met focusrand",
+      "familie": "focus",
+      "rol": "functioneel",
+      "sterkte": "geen",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": {
+      "naam": "Zachte opkomst",
+      "familie": "uitklappen",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": false,
+      "accent": true
+    },
+    "varianten": [
+      {
+        "naam": "Rustig met focusrand",
+        "familie": "focus",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Zachte opkomst",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Tint bij aanwijzen",
+        "familie": "aanwijzen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Pijl schuift bij aanwijzen",
+        "familie": "aanwijzen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Popover naar boven",
+        "familie": "uitklappen",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Zonder doorklik",
+        "familie": "toestand",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Ring bij open",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Telefoonbreedte",
+        "familie": "toestand",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"velduitleg\" style=\"width:100%;max-width:22rem\">\n      <span class=\"velduitleg__term\">Kostendrager\n        <button class=\"hulpknop\" aria-label=\"Uitleg over kostendrager\" data-tip>?</button>\n      </span>\n      <span data-uitleg hidden>De kostenplaats binnen een project. Laat leeg als de boeking niet aan een project hangt.</span>\n      <input class=\"invoer\" value=\"Marketing\" aria-label=\"Kostendrager\">\n    </div>",
+    "init": "const b = root.querySelector('[data-tip]');\n      const u = root.querySelector('[data-uitleg]');\n      if (!b || !u) return;\n      b.addEventListener('click', () => {\n        u.hidden = !u.hidden;\n      });",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 425,
+    "initBytes": 206,
+    "varianten": 8
+  }
+}

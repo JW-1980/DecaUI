@@ -1,0 +1,108 @@
+{
+  "id": "datumveld",
+  "naam": "Datumveld",
+  "categorie": "Formulieren en invoer",
+  "wat": "Datum in dd-mm-jjjj met masker, controle bij verlaten en (besluit KEUZE-1-C8) een kalenderknop die een datumkiezer-dialoog opent; Escape en Annuleren sluiten zonder wijziging.",
+  "props": "waarde, onWijzig, onGelezen of ISO-modus iso, onIso (§12e), min, max, kalender (standaard aan)",
+  "immersief": {
+    "standaard": "Lezing in gewone taal",
+    "accent": null,
+    "familie": "invoerhulp",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 10,
+    "standaardFiguur": {
+      "naam": "Lezing in gewone taal",
+      "familie": "invoerhulp",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Spookmasker toont wat nog komt",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Dag, maand en jaar vullen zich",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Lezing in gewone taal",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Het pictogram toont de dag",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Fout met een voorstel dat je zelf kiest",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Bereik als spoor",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Telefoon: cijfertoetsen onder het veld",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Snelle keuzes typen het veld in",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Kalenderpopover onder het veld",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Verzonken veld op een blad dat oprijst",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"veld\" style=\"width:100%;max-width:13rem\">\n      <label class=\"veld__label\" for=\"dv-datum\">Factuurdatum</label>\n      <input class=\"invoer invoer--datum\" id=\"dv-datum\" inputmode=\"numeric\" placeholder=\"dd-mm-jjjj\" value=\"14-03-2026\" aria-describedby=\"dv-hulp\">\n      <div class=\"veld__hulp\" id=\"dv-hulp\">Vorm: 14-03-2026.</div>\n    </div>",
+    "init": "const v = root.querySelector('#dv-datum');\n      const hulp = root.querySelector('#dv-hulp');\n      if (!v) return;\n      v.addEventListener('blur', () => {\n        const m = v.value.match(/^(\\d{1,2})-(\\d{1,2})-(\\d{4})$/);\n        const bestaanbaar = m && (() => {\n          const [d, maand, j] = [Number(m[1]), Number(m[2]), Number(m[3])];\n          const dt = new Date(j, maand - 1, d);\n          return dt.getDate() === d && dt.getMonth() === maand - 1;\n        })();\n        if (!bestaanbaar) {\n          v.setAttribute('aria-invalid', 'true');\n          hulp.textContent = 'Deze datum bestaat niet. Gebruik dd-mm-jjjj.';\n          hulp.style.color = 'var(--kritiek-tekst)';\n        } else {\n          v.removeAttribute('aria-invalid');\n          hulp.textContent = `Gelezen als ${new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}.`;\n          hulp.style.color = '';\n        }\n      });",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 348,
+    "initBytes": 993,
+    "varianten": 10
+  }
+}

@@ -1,0 +1,450 @@
+/* ==========================================================================
+   DecaUI-poorten — portschil
+   Alleen voor de poortpagina's; raakt de componentstyling niet aan.
+   ========================================================================== */
+
+/* Twee klassen die de showcase gebruikt maar nergens definieert.
+   In de poorten zijn ze wél gedefinieerd; zie BUGS.md (BUG-001 en BUG-005). */
+.alleen-lezer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.6rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--info-vlak);
+  color: var(--info-tekst);
+  border: 1px solid var(--info-rand);
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+/* ---------- Basis ---------- */
+.port-body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--d-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.port-app {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 18px clamp(12px, 3.5vw, 32px) 72px;
+}
+
+.port-kop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0 18px;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.port-kop__merk {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  color: var(--on-surface);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.port-kop__merk span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 0.8rem;
+}
+
+.port-kop__titel {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.port-kop__onder {
+  margin: 0.3rem 0 0;
+  color: var(--on-surface-variant);
+  font-size: 0.85rem;
+  max-width: 62ch;
+}
+
+.port-kop__acties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.port-knop {
+  appearance: none;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-lowest);
+  color: var(--on-surface);
+  border-radius: 9px;
+  min-height: 44px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.port-knop:hover {
+  border-color: var(--outline);
+  background: var(--surface-low);
+}
+
+.port-knop--merk {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.port-knop--merk:hover {
+  background: var(--primary-container);
+  border-color: var(--primary-container);
+}
+
+.port-knop[aria-pressed="true"] {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+/* ---------- Navigatie en filters ---------- */
+.port-balk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 14px;
+}
+
+.port-zoek {
+  flex: 1 1 240px;
+  min-height: 44px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 10px;
+  background: var(--surface-lowest);
+  color: var(--on-surface);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.port-zoek:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.port-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.port-chip {
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-lowest);
+  color: var(--on-surface-variant);
+  border-radius: 999px;
+  padding: 0.32rem 0.7rem;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.port-chip[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.port-telling {
+  color: var(--on-surface-variant);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Componentkaarten ---------- */
+.port-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.port-kaart {
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--d-radius);
+  background: var(--surface-lowest);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  break-inside: avoid;
+}
+
+.port-kaart__kop {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px 8px;
+}
+
+.port-kaart__naam {
+  margin: 0;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+}
+
+.port-kaart__categorie {
+  margin: 1px 0 0;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+
+.port-kaart__vak {
+  padding: 12px 14px 14px;
+  border-top: 1px dashed var(--outline-variant);
+  min-width: 0;
+}
+
+.port-kaart__wat {
+  margin: 0 0 10px;
+  color: var(--on-surface-variant);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.port-kaart__voet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding: 9px 14px;
+  border-top: 1px solid var(--outline-variant);
+  background: var(--surface-low);
+}
+
+.port-kaart__voet .port-knop {
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: 0.72rem;
+}
+
+.port-component {
+  min-width: 0;
+}
+
+/* Codeblokken */
+.port-code {
+  margin: 10px 0 0;
+  max-height: 19rem;
+  overflow: auto;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  font-family: var(--d-mono);
+  font-size: 0.68rem;
+  line-height: 1.55;
+  white-space: pre;
+  tab-size: 2;
+  -webkit-overflow-scrolling: touch;
+}
+
+.port-code[hidden] {
+  display: none;
+}
+
+/* Lege staat */
+.port-leeg {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--on-surface-variant);
+  border: 1px dashed var(--outline-variant);
+  border-radius: var(--d-radius);
+}
+
+.port-noscript {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--aandacht-rand);
+  border-left-width: 3px;
+  border-radius: var(--d-radius);
+  background: var(--aandacht-vlak);
+  color: var(--aandacht-tekst);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.port-noscript code {
+  font-family: var(--d-mono);
+  font-size: 0.8em;
+}
+
+.port-fout {
+  margin: 0 0 8px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: var(--kritiek-vlak);
+  color: var(--kritiek-tekst);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+/* Angular host: een custom element is standaard inline; de component vult
+   de breedte zoals de andere poorten. */
+.deca-host {
+  display: block;
+}
+
+/* ---------- Detailweergave ---------- */
+.port-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .port-detail {
+    grid-template-columns: 1fr;
+  }
+}
+
+.port-paneel {
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--d-radius);
+  background: var(--surface-lowest);
+  padding: 16px;
+  min-width: 0;
+}
+
+.port-paneel__titel {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+
+.port-paneel h2 {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.port-meta {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.port-meta div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 8px;
+  border-bottom: 1px dashed var(--outline-variant);
+  padding-bottom: 6px;
+}
+
+.port-meta dt {
+  color: var(--on-surface-variant);
+  font-weight: 650;
+}
+
+.port-meta dd {
+  margin: 0;
+}
+
+.port-podium {
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+}
+
+/* ---------- Hulpmiddelen ---------- */
+.port-alleen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.port-thema {
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-lowest);
+  color: var(--on-surface);
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+[data-theme="donker"] .port-kaart,
+[data-theme="donker"] .port-paneel {
+  background: var(--surface-lowest);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .port-app *,
+  .port-app *::before,
+  .port-app *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .port-kop__acties,
+  .port-balk,
+  .port-kaart__voet {
+    display: none;
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "tijdlijn",
+  "naam": "Tijdlijn",
+  "categorie": "Register van handelingen: revisie, ongedaan maken en terugdraaien",
+  "wat": "Gebeurtenissen in tijdsvolgorde met uitklapbare details (standaard Uitklapbare details).",
+  "props": "gebeurtenissen, label, volgorde",
+  "immersief": {
+    "standaard": "Uitklapbare details",
+    "accent": null,
+    "familie": "uitklappen",
+    "rol": "ondersteunend",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Uitklapbare details",
+      "familie": "uitklappen",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Tekent zich",
+        "familie": "inhoud-verschijnt",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Puls op nu",
+        "familie": "aandacht",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Stroom langs de lijn",
+        "familie": "sfeer",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Uitklapbare details",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Kaarten met licht",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Horizontaal naar verticaal",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Tijdschaal",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Filter op soort",
+        "familie": "ordenen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<ul class=\"tijdlijn\" style=\"width:100%\">\n      <li><span class=\"tijdlijn__tijd\">14:05</span><span>Kostenplaats gewijzigd</span><span class=\"tijdlijn__dot tijdlijn__dot--nu\"></span></li>\n      <li><span class=\"tijdlijn__tijd\">09:12</span><span>Factuur gekoppeld</span><span class=\"tijdlijn__dot\"></span></li>\n      <li><span class=\"tijdlijn__tijd\">12 mrt</span><span>Bedrag gecorrigeerd</span><span class=\"tijdlijn__dot\"></span></li>\n      <li><span class=\"tijdlijn__tijd\">08 mrt</span><span>Mutatie geïmporteerd</span><span class=\"tijdlijn__dot\"></span></li>\n    </ul>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 569,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

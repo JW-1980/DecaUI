@@ -1,0 +1,94 @@
+{
+  "id": "meer-uitleg",
+  "naam": "MeerUitleg",
+  "categorie": "Basisbediening",
+  "wat": "Eén korte zin met de link ‘meer…’ (Knop variant=\"link\") die de rest ter plaatse uitklapt; ‘minder’ klapt in; aria-expanded/aria-controls (CLAUDE.md §4.14; COMPONENT-STANDAARD-1, 30-11-2026). Tests: packages/ui/src/componenten/MeerUitleg.test.tsx.",
+  "props": "kort, meer, meerLabel, minderLabel, grootte (klein, inleiding), standaardOpen, id, dichtInDom (§12e)",
+  "immersief": {
+    "standaard": "Pijltje dat meedraait",
+    "accent": null,
+    "familie": "uitklappen",
+    "rol": "ondersteunend",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Pijltje dat meedraait",
+      "familie": "uitklappen",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Pijltje dat meedraait",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Vervaagde regel in een telefoon",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Pil met plusje en rimpel",
+        "familie": "uitklappen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Accentlijn die zich optrekt",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Scherpstellen",
+        "familie": "uitklappen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Onderlade in een telefoon",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Samenvatting met aantal punten",
+        "familie": "uitklappen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Kaart met lichtvlek",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"meer-uitleg\" style=\"width:100%\">\n      <button class=\"meer-uitleg__knop\" aria-expanded=\"false\" aria-controls=\"mu-inhoud\">Waarom deze boeking? <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button>\n      <div id=\"mu-inhoud\" hidden>\n        De tegenrekening volgt uit de regel in de bankmutatie. DecaUI toont nooit een bedrag zonder herkomst.\n      </div>\n    </div>",
+    "init": "const b = root.querySelector('.meer-uitleg__knop');\n      const v = root.querySelector('#mu-inhoud');\n      if (!b || !v) return;\n      b.addEventListener('click', () => {\n        const open = b.getAttribute('aria-expanded') === 'true';\n        b.setAttribute('aria-expanded', String(!open));\n        v.hidden = open;\n      });",
+    "heeftGedrag": true,
+    "bron": null
+  },
+  "aantallen": {
+    "htmlBytes": 505,
+    "initBytes": 327,
+    "varianten": 8
+  }
+}

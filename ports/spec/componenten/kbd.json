@@ -1,0 +1,94 @@
+{
+  "id": "kbd",
+  "naam": "Kbd",
+  "categorie": "Basisbediening",
+  "wat": "Toets of sneltoets als semantisch <kbd> (KBD-1, 30-11-2026); voor het commandopalet, het overzicht van sneltoetsen, de bovenbalk en het menu Bestand. Tests: packages/ui/src/componenten/Kbd.test.tsx.",
+  "props": "grootte (sm, md), variant (toets, tekst), aria-hidden, className",
+  "immersief": {
+    "standaard": "Rustige toets",
+    "accent": null,
+    "familie": "focus",
+    "rol": "functioneel",
+    "sterkte": "geen",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Rustige toets",
+      "familie": "focus",
+      "rol": "functioneel",
+      "sterkte": "geen",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Rustige toets",
+        "familie": "focus",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Met toetsrelief",
+        "familie": "toestand",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Ingedrukt bij klik",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Groot in een overzicht",
+        "familie": "toestand",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Tekst in een menuregel",
+        "familie": "aanwijzen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Combinatie met plusteken",
+        "familie": "toestand",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Op een donker vlak",
+        "familie": "toestand",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Uitleg bij aanwijzen",
+        "familie": "aanwijzen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo\">\n      <div class=\"demo__rij\"><span class=\"kbd\">⌘</span><span class=\"kbd\">K</span><span class=\"aantal\" style=\"color:var(--on-surface-variant);font-size:.75rem\">Commandopalet</span></div>\n      <div class=\"demo__rij\"><span class=\"kbd kbd--groot\">⌘</span><span class=\"kbd kbd--groot\">↵</span><span class=\"aantal\" style=\"color:var(--on-surface-variant);font-size:.75rem\">Boeken en sluiten</span></div>\n      <div class=\"demo__rij\"><span class=\"kbd\">Esc</span><span class=\"aantal\" style=\"color:var(--on-surface-variant);font-size:.75rem\">Sluiten</span></div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 589,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

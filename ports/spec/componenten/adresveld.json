@@ -1,0 +1,94 @@
+{
+  "id": "adresveld",
+  "naam": "Adresveld",
+  "categorie": "Formulieren en invoer",
+  "wat": "Samengestelde invoer voor een Nederlands adres: postcode, huisnummer, toevoeging, straat en plaats. Geen eigen postcodevalidatie en geen buitenlandse adreslogica; fouten per deel of voor de groep.",
+  "props": "waarde, onWijzig, label, hulptekst, fout, fouten, alleenLezen, uitgeschakeld",
+  "immersief": {
+    "standaard": "Live envelopvoorbeeld",
+    "accent": null,
+    "familie": "invoerhulp",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Live envelopvoorbeeld",
+      "familie": "invoerhulp",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Live envelopvoorbeeld",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Postcodestatus met getekend vinkje",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Straat en plaats klappen open",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Landkiezer",
+        "familie": "selecteren",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Telefoon met onderlade",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Zwevende labels",
+        "familie": "focus",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Adres plakken en laten verdelen",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Omdraaien tussen lezen en bewerken",
+        "familie": "uitklappen",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"adresveld\" style=\"width:100%\">\n      <div class=\"veld adresveld__straat\">\n        <label class=\"veld__label\" for=\"av-straat\">Straat en huisnummer</label>\n        <input class=\"invoer\" id=\"av-straat\" value=\"Oude Boteringestraat 42\">\n      </div>\n      <div class=\"veld\">\n        <label class=\"veld__label\" for=\"av-postcode\">Postcode</label>\n        <input class=\"invoer\" id=\"av-postcode\" value=\"9712 GL\">\n      </div>\n      <div class=\"veld\">\n        <label class=\"veld__label\" for=\"av-plaats\">Plaats</label>\n        <input class=\"invoer\" id=\"av-plaats\" value=\"Groningen\">\n      </div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 607,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

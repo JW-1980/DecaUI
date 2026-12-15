@@ -1,0 +1,94 @@
+{
+  "id": "bedragveld",
+  "naam": "Bedragveld",
+  "categorie": "Formulieren en invoer",
+  "wat": "Bedrag in NL-notatie met niet-bewerkbaar €; normaliseert een ondubbelzinnige punt bij blur.",
+  "props": "waarde, onWijzig, onGelezen, decimalen, valuta",
+  "immersief": {
+    "standaard": "Duizendtallen tijdens typen",
+    "accent": null,
+    "familie": "invoerhulp",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Duizendtallen tijdens typen",
+      "familie": "invoerhulp",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Duizendtallen tijdens typen",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Rekensom in het veld",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Btw-uitsplitsing",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Valuta kiezen",
+        "familie": "selecteren",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Debet of credit",
+        "familie": "selecteren",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Plakken van een bedrag",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Snelle bedragen",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Grens met meter",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"veld\" style=\"width:100%;max-width:14rem\">\n      <label class=\"veld__label\" for=\"bv-bedrag\">Bedrag</label>\n      <div class=\"veld__omhulsel\">\n        <input class=\"invoer\" id=\"bv-bedrag\" inputmode=\"decimal\" value=\"1.234,56\" style=\"padding-left:1.6rem;text-align:right;padding-right:2.4rem\">\n        <span style=\"position:absolute;left:.65rem;pointer-events:none;color:var(--on-surface-variant);font-size:.85rem\">€</span>\n        <span class=\"veld__eenheid\">EUR</span>\n      </div>\n      <div class=\"veld__hulp\" data-uitleg>Plakken mag: € 1.234,56 of 1,234.56.</div>\n    </div>",
+    "init": "const veld = root.querySelector('#bv-bedrag');\n      const uitleg = root.querySelector('[data-uitleg]');\n      if (!veld) return;\n      veld.addEventListener('blur', () => {\n        const ruw = veld.value.replace(/[^0-9,.-]/g, '');\n        const waarde = Number(ruw.replace(/\\./g, '').replace(',', '.'));\n        if (Number.isFinite(waarde) && waarde > 0) {\n          veld.value = new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(waarde);\n          uitleg.textContent = `Gelezen als ${euro(waarde)}.`;\n        }\n      });",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 591,
+    "initBytes": 566,
+    "varianten": 8
+  }
+}

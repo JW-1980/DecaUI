@@ -1,0 +1,102 @@
+{
+  "id": "vingerafdruk",
+  "naam": "VingerafdrukBlok",
+  "categorie": "Meerstapsformulieren",
+  "wat": "De vingerafdruk van een publieke sleutel om op twee schermen te vergelijken: 64 hextekens in 16 groepen van vier, breed twee regels van acht en op een smal scherm vier regels van vier (VINGERAFDRUK-1). Toont alleen; met vingerafdrukGroepen, vingerafdrukRegels, vingerafdrukEenRegel en base64urlNaarHex. Gebruikt in het medewerkerportaal en bij Apparaten en versleuteling.",
+  "props": "waarde, label, className",
+  "immersief": {
+    "standaard": "Rustig met focusrand",
+    "accent": "Groep onder de aanwijzer",
+    "familie": "focus",
+    "rol": "functioneel",
+    "sterkte": "geen",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Rustig met focusrand",
+      "familie": "focus",
+      "rol": "functioneel",
+      "sterkte": "geen",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": {
+      "naam": "Groep onder de aanwijzer",
+      "familie": "aanwijzen",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": false,
+      "accent": true
+    },
+    "varianten": [
+      {
+        "naam": "Rustig met focusrand",
+        "familie": "focus",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Regelnummers",
+        "familie": "invoerhulp",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Groep onder de aanwijzer",
+        "familie": "aanwijzen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Afwisselende groepen",
+        "familie": "invoerhulp",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Met kopieerknop",
+        "familie": "geslaagd",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Twee codes naast elkaar",
+        "familie": "toestand",
+        "rol": "ondersteunend",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Bevestigd",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Rustig verschijnen",
+        "familie": "inhoud-verschijnt",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"vingerafdruk\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a8 8 0 0 0-8 8v3\"/><path d=\"M12 7a4 4 0 0 0-4 4v5\"/><path d=\"M12 11a1 1 0 0 0-1 1v6\"/><path d=\"M16 11v3a9 9 0 0 1-1 4\"/><path d=\"M20 11a8 8 0 0 0-3-6\"/></svg>\n      <div>\n        <div class=\"vingerafdruk__code\">8F2A K7QX</div>\n        <div class=\"vingerafdruk__meta\">Vingerafdruk van deze herstelsleutel</div>\n      </div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-b.js"
+  },
+  "aantallen": {
+    "htmlBytes": 524,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

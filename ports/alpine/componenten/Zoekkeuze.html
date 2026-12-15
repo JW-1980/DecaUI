@@ -1,0 +1,15 @@
+<!-- Gegenereerd door ports/tools/bouw-poorten.mjs uit ports/spec/componenten/zoekkeuze.json. -->
+<div
+  class="port-component"
+  data-deca="zoekkeuze"
+  data-naam="Zoekkeuze"
+  data-categorie="Formulieren en invoer"
+  x-data
+  x-init="window.DecaGedrag.initialiseer('zoekkeuze', $el)"
+>
+  <div class="veld zoekkeuze" style="width:100%;max-width:18rem">
+  <label class="veld__label" for="zk-in">Relatie</label>
+  <input class="invoer" id="zk-in" role="combobox" aria-expanded="false" aria-controls="zk-lijst" aria-autocomplete="list" placeholder="Typ een naam…" autocomplete="off">
+  <ul class="zoekkeuze__lijst" id="zk-lijst" role="listbox" hidden></ul>
+  </div>
+</div>

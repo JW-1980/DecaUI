@@ -1,0 +1,94 @@
+{
+  "id": "hulpknop",
+  "naam": "HulpKnop",
+  "categorie": "Vensters en context",
+  "wat": "Het standaard help-icoon met label; opent het hulppaneel en geeft de focus terug. Zonder hulpId kiest de app de uitleg van de huidige route uit de gebruikershandleiding.",
+  "props": "titel, kort, uitgebreid, label, ariaLabel, compact, icoon",
+  "immersief": {
+    "standaard": "Vraagteken wordt sluitkruis",
+    "accent": null,
+    "familie": "toestand",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Vraagteken wordt sluitkruis",
+      "familie": "toestand",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Draaiende baan",
+        "familie": "aandacht",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Pulserende hulp",
+        "familie": "aandacht",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Magnetische hulp",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": "een effect dat de aanwijzer volgt is in de animatie-inventaris afgewezen (ANIMATIES-FO §7.1 #25)"
+      },
+      {
+        "naam": "Vraagteken dat knikt",
+        "familie": "aanwijzen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Compact met uitlegwolk",
+        "familie": "overlay",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "In de paginakop met paneel",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Indrukbare knop met rimpel",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Vraagteken wordt sluitkruis",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo\">\n      <div class=\"demo__rij\">\n        <span style=\"font-size:.8125rem\">Periode vergrendelen</span>\n        <button class=\"hulpknop\" data-hulp aria-expanded=\"false\" aria-label=\"Uitleg over vergrendelen\">?</button>\n      </div>\n      <div class=\"hulp\" data-paneel hidden>\n        <span>Een vergrendelde periode kan alleen door een beheerder worden heropend. Boek eerst alle openstaande posten.</span>\n      </div>\n    </div>",
+    "init": "const knop = root.querySelector('[data-hulp]');\n      const paneel = root.querySelector('[data-paneel]');\n      if (!knop || !paneel) return;\n      knop.addEventListener('click', () => {\n        const open = knop.getAttribute('aria-expanded') === 'true';\n        knop.setAttribute('aria-expanded', String(!open));\n        paneel.hidden = open;\n      });",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 441,
+    "initBytes": 353,
+    "varianten": 8
+  }
+}

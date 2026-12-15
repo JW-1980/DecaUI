@@ -1,0 +1,94 @@
+{
+  "id": "afbeelding",
+  "naam": "Afbeelding",
+  "categorie": "Formulier- en weergavebouwstenen",
+  "wat": "Vast kader met verhouding en object-fit; verplichte alt of expliciet decoratief; terugval met Opnieuw proberen; met bijschrift een figure.",
+  "props": "src, alt/decoratief, verhouding, pasIn, terugval, bijschrift",
+  "immersief": {
+    "standaard": "Terugval met herstel",
+    "accent": null,
+    "familie": "fout",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Terugval met herstel",
+      "familie": "fout",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Skelet naar scherp",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Vergroten in venster",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Bijschrift uitklappen",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Voorstel om bij te snijden",
+        "familie": "ai-voorstel",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Zacht inzoomen",
+        "familie": "selecteren",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Terugval met herstel",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Galerij met glijdende markering",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Rustige camerabeweging",
+        "familie": "sfeer",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<figure class=\"afbeelding\" style=\"width:100%;margin:0\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"m21 16-5-5-9 9\"/></svg>\n      <figcaption>Bijlage · scan van de factuur</figcaption>\n    </figure>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 393,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

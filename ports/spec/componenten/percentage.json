@@ -1,0 +1,94 @@
+{
+  "id": "percentage",
+  "naam": "Percentage",
+  "categorie": "Weergave van getallen",
+  "wat": "Percentage met komma, duizendtallen en procentteken; verwijdert eindnullen.",
+  "props": "waarde, decimalen",
+  "immersief": {
+    "standaard": "Met minibalk",
+    "accent": null,
+    "familie": "vulling",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Met minibalk",
+      "familie": "vulling",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Vullende ring",
+        "familie": "vulling",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Vloeibare balk",
+        "familie": "vulling",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Optellend percentage",
+        "familie": "getal",
+        "rol": "ondersteunend",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Met minibalk",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Negatief met richting",
+        "familie": "getal",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Vergelijken in procentpunten",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "In een zin",
+        "familie": "sfeer",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Ringetje in een tabel",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\">\n      <div class=\"demo__rij\" style=\"gap:1.4rem\">\n        <span class=\"percentage percentage--op\">+4,2%</span>\n        <span class=\"percentage percentage--neer\">−1,8%</span>\n        <span class=\"percentage\">0,0%</span>\n      </div>\n      <div class=\"veld__hulp\">Kleur volgt de richting, niet de waarde: dalen is niet automatisch fout.</div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-b.js"
+  },
+  "aantallen": {
+    "htmlBytes": 381,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "bestandskiezer",
+  "naam": "Bestandskiezer",
+  "categorie": "Formulieren en invoer",
+  "wat": "Een Knop die een verborgen bestandsveld opent (COMPONENT-STANDAARD-1, 30-11-2026): alleen de knop is focusbaar, het veld zit buiten de tabvolgorde en wordt na elke keuze geleegd, zodat hetzelfde bestand opnieuw gekozen kan worden. Alle Knop-props gelden. Controle op type en grootte blijft bij de aanroeper; sleepgebied en lijst met gekozen bestanden zijn nog kandidaat.",
+  "props": "onKies(bestanden), accept, capture, multiple, disabled, bezig, alle Knop-props, ref (knop, open())",
+  "immersief": {
+    "standaard": "Voortgangsring om het bestandsicoon",
+    "accent": null,
+    "familie": "vulling",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Voortgangsring om het bestandsicoon",
+      "familie": "vulling",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Lopende streeprand",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Voortgangsring om het bestandsicoon",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Document landt met vouwhoek",
+        "familie": "geslaagd",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Zacht licht en tillend icoon",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Stapel bankafschriften met samenvatting",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Telefoon: onderlade met drie keuzes",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Typechips en zachte reactie bij een fout",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Telefoon: stappenspoor",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<label class=\"bestandskiezer\" style=\"width:100%\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M12 3v12M7 8l5-5 5 5\"/></svg>\n      <span><b>Sleep een bestand hierheen</b><br>of <span style=\"color:var(--primary);text-decoration:underline\">kies een bestand</span> · PDF of JPG, max. 10 MB</span>\n      <input type=\"file\" accept=\"application/pdf,image/jpeg,image/png\">\n      <span class=\"veld__hulp\" data-bestand></span>\n    </label>",
+    "init": "const z = root.querySelector('.bestandskiezer');\n      const input = z?.querySelector('input[type=\"file\"]');\n      const uit = z?.querySelector('[data-bestand]');\n      if (!z) return;\n      input?.addEventListener('change', () => {\n        uit.textContent = input.files?.[0] ? `Gekozen: ${input.files[0].name}` : '';\n      });\n      ['dragenter', 'dragover'].forEach((ev) => z.addEventListener(ev, (e2) => { e2.preventDefault(); z.classList.add('is-over'); }));\n      ['dragleave', 'drop'].forEach((ev) => z.addEventListener(ev, (e2) => { e2.preventDefault(); z.classList.remove('is-over'); }));\n      z.addEventListener('drop', (e2) => {\n        const f = e2.dataTransfer?.files?.[0];\n        if (f) uit.textContent = `Klaar om te uploaden: ${f.name}`;\n      });",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 586,
+    "initBytes": 764,
+    "varianten": 8
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "zoekkeuze",
+  "naam": "Zoekkeuze",
+  "categorie": "Formulieren en invoer",
+  "wat": "Combobox met zoeken: typen filtert, pijltjes kiezen, Enter bevestigt, Esc sluit.",
+  "props": "label, opties, waarde, onChange, geenResultaat, max, onGetypt (vrije tekst naast suggesties; optie met vrij)",
+  "immersief": {
+    "standaard": "Zwevende lijst met contactschaduw",
+    "accent": null,
+    "familie": "overlay",
+    "rol": "ondersteunend",
+    "sterkte": "subtiel",
+    "aantal": 10,
+    "standaardFiguur": {
+      "naam": "Zwevende lijst met contactschaduw",
+      "familie": "overlay",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Opdrachtpalet met gloed",
+        "familie": "focus",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Snelfilter-chips",
+        "familie": "selecteren",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Live filteren",
+        "familie": "ordenen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Glijdende selectie in groepen",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Recente zoekopdrachten bij focus",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Geen resultaat met vervolgstap",
+        "familie": "lege-toestand",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Gekozen als token",
+        "familie": "selecteren",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Zoeken met skelet",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Zwevende lijst met contactschaduw",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Veld boven een sluier, opgetilde keuze",
+        "familie": "overlay",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"veld zoekkeuze\" style=\"width:100%;max-width:18rem\">\n      <label class=\"veld__label\" for=\"zk-in\">Relatie</label>\n      <input class=\"invoer\" id=\"zk-in\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"zk-lijst\" aria-autocomplete=\"list\" placeholder=\"Typ een naam…\" autocomplete=\"off\">\n      <ul class=\"zoekkeuze__lijst\" id=\"zk-lijst\" role=\"listbox\" hidden></ul>\n    </div>",
+    "init": "const invoer = root.querySelector('#zk-in');\n      const lijst = root.querySelector('#zk-lijst');\n      if (!invoer || !lijst) return;\n      const relaties = ['Bakkerij De Vries', 'Studio Noord', 'Gemeente Groningen', 'Van Dijk Installaties', 'Kantoor van Zant'];\n      const toon = (filter) => {\n        const q = filter.toLowerCase().trim();\n        const treffers = relaties.filter((r) => r.toLowerCase().includes(q));\n        lijst.innerHTML = treffers.length\n          ? treffers.map((r) => `<li class=\"zoekkeuze__optie\" role=\"option\" tabindex=\"-1\">${i('gebruiker')}${r}</li>`).join('')\n          : `<li class=\"zoekkeuze__optie\" role=\"option\" aria-disabled=\"true\">Geen resultaat</li>`;\n        lijst.hidden = false;\n        invoer.setAttribute('aria-expanded', 'true');\n      };\n      invoer.addEventListener('input', () => toon(invoer.value));\n      invoer.addEventListener('focus', () => toon(invoer.value));\n      lijst.addEventListener('click', (ev) => {\n        const optie = ev.target.closest('.zoekkeuze__optie');\n        if (!optie || optie.getAttribute('aria-disabled')) return;\n        invoer.value = optie.textContent.trim();\n        lijst.hidden = true;\n        invoer.setAttribute('aria-expanded', 'false');\n        invoer.focus();\n      });\n      invoer.addEventListener('blur', () => setTimeout(() => (lijst.hidden = true), 140));",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 389,
+    "initBytes": 1350,
+    "varianten": 10
+  }
+}

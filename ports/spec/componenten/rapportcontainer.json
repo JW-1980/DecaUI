@@ -1,0 +1,108 @@
+{
+  "id": "rapportcontainer",
+  "naam": "RapportContainer",
+  "categorie": "Documenten en rapporten",
+  "wat": "A4-achtige container voor rapporten en afdrukbare overzichten.",
+  "props": "titel, ondertitel, voet, breed",
+  "immersief": {
+    "standaard": "Leesliniaal",
+    "accent": null,
+    "familie": "invoerhulp",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 10,
+    "standaardFiguur": {
+      "naam": "Leesliniaal",
+      "familie": "invoerhulp",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Vel dat optilt",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Stapel pagina's",
+        "familie": "optillen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Ezelsoor",
+        "familie": "sfeer",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Pagina's die doorschuiven",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Leesliniaal",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Leeg rapport dat zich schetst",
+        "familie": "lege-toestand",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Breed met scrollhint",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Regels die inlopen",
+        "familie": "inhoud-verschijnt",
+        "rol": "ondersteunend",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Breed of A4 op het bureau",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Pagina's in de stapel",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"rapport\" style=\"width:100%\">\n      <div class=\"rapport__kop\"><span>Resultatenrekening</span><span>Q1 2026</span></div>\n      <div class=\"rapport__vlak\">\n        <div class=\"regeltabel\">\n          <div class=\"regeltabel__regel\"><span class=\"regeltabel__label\">Omzet</span><span class=\"bedrag\">€ 52.480,50</span></div>\n          <div class=\"regeltabel__regel\"><span class=\"regeltabel__label\">Inkoop</span><span class=\"bedrag bedrag--negatief\">− € 18.420,00</span></div>\n          <div class=\"regeltabel__regel regeltabel__regel--totaal\"><span class=\"regeltabel__label\">Brutomarge</span><span class=\"bedrag\">€ 34.060,50</span></div>\n        </div>\n        <div class=\"veld__hulp\">Gegenereerd uit 128 boekingen · geen handmatige aanpassing.</div>\n      </div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 790,
+    "initBytes": 0,
+    "varianten": 10
+  }
+}

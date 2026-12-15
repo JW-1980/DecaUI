@@ -1,0 +1,94 @@
+{
+  "id": "laadindicator",
+  "naam": "Laadindicator",
+  "categorie": "Formulier- en weergavebouwstenen",
+  "wat": "Ring met role=\"status\" en label; verschijnt na 400 ms; stil bij prefers-reduced-motion en html.animaties-uit.",
+  "props": "label, grootte, inline, toon, zichtbaarLabel, vertraging, blok",
+  "immersief": {
+    "standaard": "Zachte staart",
+    "accent": null,
+    "familie": "bezig",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Zachte staart",
+      "familie": "bezig",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Zachte staart",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Stippen in een assistentbel",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Zoekende golven",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Balk bovenin de pagina",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Knop die meebeweegt",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Stappen die afvinken",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Kaart wordt vernieuwd",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Trek om te vernieuwen",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\">\n      <div class=\"laadindicator\"><span class=\"laadindicator__ring\"></span>Mutaties ophalen…</div>\n      <div class=\"laadindicator\" style=\"font-size:.75rem\"><span class=\"laadindicator__ring\" style=\"width:.8rem;height:.8rem\"></span>Bezig met controleren</div>\n      <div class=\"veld__hulp\">De tekst staat naast de ring, nooit alleen de ring.</div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 387,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "qr-code",
+  "naam": "QrCode",
+  "categorie": "Meerstapsformulieren",
+  "wat": "Een echte QR-code als SVG uit een tekst (qrcode-generator, in de browser gemaakt), altijd zwart op wit met een witte stille zone van vier modules, ook in het donkere thema. Beschrijvende naam voor een schermlezer; past de tekst niet (meer dan 2.331 bytes), dan staat er een melding. Gebouwd voor het sleutelscherm (ONTWERP-REGIE-1, 30-11-2026).",
+  "props": "waarde, label, grootte, className; hulpfuncties maakQrModules, qrPad",
+  "immersief": {
+    "standaard": "Koppelverloop met stappen",
+    "accent": null,
+    "familie": "toestand",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Koppelverloop met stappen",
+      "familie": "toestand",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Lichtrand",
+        "familie": "aandacht",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Zoeker met hoekmarkeringen",
+        "familie": "invoerhulp",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Aftellen met verlopen-stand",
+        "familie": "vulling",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Vergroten voor het scannen",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Koppelverloop met stappen",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Handmatige code onthullen",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Stille zone zichtbaar maken",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Koppelkaart met glans",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo__rij\" style=\"gap:.75rem\">\n      <div data-qr></div>\n      <div style=\"display:grid;gap:.15rem\">\n        <span style=\"font-size:.78rem;font-weight:600\">Scan met de app</span>\n        <span class=\"veld__hulp\">De code bevat alleen een sleutel, geen gegevens.</span>\n      </div>\n    </div>",
+    "init": "const vak = root.querySelector('[data-qr]');\n      if (!vak) return;\n      const grootte = 21;\n      const zaad = 'DecaUI-2026';\n      let hash = 2166136261;\n      for (let c = 0; c < zaad.length; c++) {\n        hash ^= zaad.charCodeAt(c);\n        hash = Math.imul(hash, 16777619);\n      }\n      const rand = () => {\n        hash ^= hash << 13;\n        hash ^= hash >>> 17;\n        hash ^= hash << 5;\n        return (hash >>> 0) / 4294967296;\n      };\n      let cellen = '';\n      const vind = (r, k, offR, offK) => {\n        if (r < 7 && k < 7) {\n          const rand2 = r === 0 || r === 6 || k === 0 || k === 6;\n          const kern = r >= 2 && r <= 4 && k >= 2 && k <= 4;\n          return rand2 || kern;\n        }\n        return null;\n      };\n      for (let r = 0; r < grootte; r++) {\n        for (let k = 0; k < grootte; k++) {\n          let aan = rand() > 0.52;\n          const a = vind(r, k);\n          if (a !== null) aan = a;\n          const b = vind(grootte - 1 - r, grootte - 1 - k);\n          if (b !== null) aan = b;\n          cellen += `<i data-aan=\"${aan ? 'ja' : 'nee'}\"></i>`;\n        }\n      }\n      vak.innerHTML = `<div class=\"qr\" role=\"img\" aria-label=\"QR-code met een herstelsleutel\">${cellen}</div>`;",
+    "heeftGedrag": true,
+    "bron": null
+  },
+  "aantallen": {
+    "htmlBytes": 303,
+    "initBytes": 1223,
+    "varianten": 8
+  }
+}

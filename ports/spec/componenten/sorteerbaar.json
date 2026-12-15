@@ -1,0 +1,94 @@
+{
+  "id": "sorteerbaar",
+  "naam": "Sorteerbaar",
+  "categorie": "Lijsten, tabellen en paginering",
+  "wat": "Hangt sortering en een optioneel zoekfilter aan één tabel; zonder zoek geen werkbalk.",
+  "props": "rijen, kolommen, begin, zoek, zoekLabel, filters, actieveFilters, afdrukken",
+  "immersief": {
+    "standaard": "FLIP-sortering",
+    "accent": null,
+    "familie": "ordenen",
+    "rol": "ondersteunend",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "FLIP-sortering",
+      "familie": "ordenen",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "FLIP-sortering",
+        "familie": "ordenen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Verschoven rijen lichten op",
+        "familie": "ordenen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Kolomband volgt de sortering",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Rangnummers tellen opnieuw",
+        "familie": "ordenen",
+        "rol": "ondersteunend",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Staafjes maken de volgorde zichtbaar",
+        "familie": "vulling",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Zoekfilter klapt rijen weg",
+        "familie": "ordenen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Segmentknop met kaarten",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Omkeren met draai",
+        "familie": "ordenen",
+        "rol": "decoratief",
+        "sterkte": "duidelijk",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\" style=\"max-width:16rem\">\n      <div class=\"veld\">\n        <label class=\"veld__label\" for=\"sr-op\">Sorteren op</label>\n        <select class=\"select\" id=\"sr-op\">\n          <option value=\"datum\">Datum, nieuwste eerst</option>\n          <option value=\"bedrag\">Bedrag, hoogste eerst</option>\n          <option value=\"naam\">Naam, A–Z</option>\n        </select>\n      </div>\n      <ol data-lijst style=\"display:grid;gap:.25rem;font-size:.78rem;list-style:none\"></ol>\n    </div>",
+    "init": "const lijst = root.querySelector('[data-lijst]');\n      const keuze = root.querySelector('#sr-op');\n      if (!lijst || !keuze) return;\n      const rijen = [\n        { naam: 'Bakkerij De Vries', datum: '14-03', bedrag: 84.5 },\n        { naam: 'Van Dijk Installaties', datum: '11-03', bedrag: 2180 },\n        { naam: 'Studio Noord', datum: '13-03', bedrag: 1250 },\n      ];\n      const teken = () => {\n        const k = keuze.value;\n        const gesorteerd = [...rijen].sort((a, b) => {\n          if (k === 'bedrag') return b.bedrag - a.bedrag;\n          if (k === 'naam') return a.naam.localeCompare(b.naam, 'nl');\n          return b.datum.localeCompare(a.datum);\n        });\n        lijst.innerHTML = gesorteerd\n          .map((r) => `<li style=\"display:flex;justify-content:space-between;gap:.5rem;padding:.3rem .4rem;background:var(--surface-low);border-radius:5px\"><span>${r.naam}</span><span class=\"bedrag\">${euro(r.bedrag)}</span></li>`)\n          .join('');\n      };\n      keuze.addEventListener('change', teken);\n      teken();",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-b.js"
+  },
+  "aantallen": {
+    "htmlBytes": 500,
+    "initBytes": 1036,
+    "varianten": 8
+  }
+}

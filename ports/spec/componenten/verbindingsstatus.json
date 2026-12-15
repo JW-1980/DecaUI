@@ -1,0 +1,94 @@
+{
+  "id": "verbindingsstatus",
+  "naam": "Verbindingsstatus",
+  "categorie": "Statusbalkonderdelen",
+  "wat": "Online of offline (netwerkmelding van de browser) en de vier standen van de Hub-verbinding.",
+  "props": "stand, tekst, live",
+  "immersief": {
+    "standaard": "Toestand vloeit over",
+    "accent": null,
+    "familie": "toestand",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Toestand vloeit over",
+      "familie": "toestand",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Toestand vloeit over",
+        "familie": "toestand",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Balk kleurt mee",
+        "familie": "toestand",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Signaalbalkjes",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Ring sluit zich",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Weer online bevestigd",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Uitleg schuift open",
+        "familie": "uitklappen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Golven bij verbinden",
+        "familie": "sfeer",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Netwerk en Hub in één pil",
+        "familie": "toestand",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\">\n      <div class=\"statusbalk\" style=\"border-radius:8px;width:100%\">\n        <span class=\"statusitem\" data-verbinding><span class=\"statusitem__stip\"></span><span data-tekst>Online</span></span>\n        <button class=\"knop knop--tekst\" style=\"font-size:.68rem;min-height:1.8rem\" data-wissel>Simuleer offline</button>\n      </div>\n      <div class=\"veld__hulp\">Offline verandert de status, niet de inhoud: u kunt blijven werken.</div>\n    </div>",
+    "init": "const knop = root.querySelector('[data-wissel]');\n      const item = root.querySelector('[data-verbinding]');\n      if (!knop || !item) return;\n      knop.addEventListener('click', () => {\n        const offline = item.classList.toggle('statusitem--fout');\n        item.querySelector('[data-tekst]').textContent = offline ? 'Offline' : 'Online';\n        knop.textContent = offline ? 'Simuleer online' : 'Simuleer offline';\n      });",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 471,
+    "initBytes": 431,
+    "varianten": 8
+  }
+}

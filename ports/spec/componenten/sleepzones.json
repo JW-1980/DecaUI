@@ -1,0 +1,108 @@
+{
+  "id": "sleepzones",
+  "naam": "SleepZones",
+  "categorie": "Visualisatie en indeling",
+  "wat": "Twee sleepgebieden met maxima en een toetsenbordalternatief.",
+  "props": "items, geplaatst, max, onWijzig, renderItem",
+  "immersief": {
+    "standaard": "Oppakken en verzinken",
+    "accent": null,
+    "familie": "ordenen",
+    "rol": "ondersteunend",
+    "sterkte": "subtiel",
+    "aantal": 10,
+    "standaardFiguur": {
+      "naam": "Oppakken en verzinken",
+      "familie": "ordenen",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Ademende zone",
+        "familie": "aandacht",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Aantrekkend spotlicht",
+        "familie": "aanwijzen",
+        "rol": "decoratief",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Bezig met uploaden",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Klaar",
+        "familie": "geslaagd",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Volgorde met het toetsenbord",
+        "familie": "ordenen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Slepen tussen twee zones",
+        "familie": "ordenen",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Volle zone met zachte weigering",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Toetsen die meedrukken",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Oppakken en verzinken",
+        "familie": "ordenen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Lade met verzonken plekken",
+        "familie": "optillen",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"sleepzones\" style=\"width:100%\">\n      <div class=\"sleepzone\" data-zone=\"bron\">\n        <div class=\"sleepzone__kop\"><span>Niet gekoppeld</span><span data-tel>2</span></div>\n        <div class=\"sleepitem\" draggable=\"true\" data-item=\"a\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"7\" r=\"1\"/><circle cx=\"15\" cy=\"7\" r=\"1\"/><circle cx=\"9\" cy=\"12\" r=\"1\"/><circle cx=\"15\" cy=\"12\" r=\"1\"/><circle cx=\"9\" cy=\"17\" r=\"1\"/><circle cx=\"15\" cy=\"17\" r=\"1\"/></svg>Factuur 2026-0412 <button class=\"knop--tekst\" data-naar=\"doel\" aria-label=\"Naar gekoppeld\" style=\"margin-left:auto;min-height:1.6rem;padding:0 .3rem\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 6 6 6-6 6\"/></svg></button></div>\n        <div class=\"sleepitem\" draggable=\"true\" data-item=\"b\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"7\" r=\"1\"/><circle cx=\"15\" cy=\"7\" r=\"1\"/><circle cx=\"9\" cy=\"12\" r=\"1\"/><circle cx=\"15\" cy=\"12\" r=\"1\"/><circle cx=\"9\" cy=\"17\" r=\"1\"/><circle cx=\"15\" cy=\"17\" r=\"1\"/></svg>Bon 12 maart <button class=\"knop--tekst\" data-naar=\"doel\" aria-label=\"Naar gekoppeld\" style=\"margin-left:auto;min-height:1.6rem;padding:0 .3rem\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 6 6 6-6 6\"/></svg></button></div>\n      </div>\n      <div class=\"sleepzone\" data-zone=\"doel\">\n        <div class=\"sleepzone__kop\"><span>Gekoppeld</span><span data-tel>1</span></div>\n        <div class=\"sleepitem\" draggable=\"true\" data-item=\"c\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"7\" r=\"1\"/><circle cx=\"15\" cy=\"7\" r=\"1\"/><circle cx=\"9\" cy=\"12\" r=\"1\"/><circle cx=\"15\" cy=\"12\" r=\"1\"/><circle cx=\"9\" cy=\"17\" r=\"1\"/><circle cx=\"15\" cy=\"17\" r=\"1\"/></svg>Bankmutatie 0412 <button class=\"knop--tekst\" data-naar=\"bron\" aria-label=\"Terug naar niet gekoppeld\" style=\"margin-left:auto;min-height:1.6rem;padding:0 .3rem\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 6-6 6 6 6\"/></svg></button></div>\n      </div>\n    </div>",
+    "init": "const zones = [...root.querySelectorAll('[data-zone]')];\n      let gesleept = null;\n      const tel = () => zones.forEach((z) => (z.querySelector('[data-tel]').textContent = z.querySelectorAll('.sleepitem').length));\n      root.querySelectorAll('.sleepitem').forEach((item) => {\n        item.addEventListener('dragstart', () => (gesleept = item));\n        item.addEventListener('dragend', () => (gesleept = null));\n        item.addEventListener('click', (ev) => {\n          const naar = ev.target.closest('[data-naar]');\n          if (!naar) return;\n          const doel = root.querySelector(`[data-zone=\"${naar.dataset.naar}\"]`);\n          doel.appendChild(item);\n          naar.dataset.naar = naar.dataset.naar === 'doel' ? 'bron' : 'doel';\n          naar.innerHTML = naar.dataset.naar === 'doel' ? i('chevronRechts') : i('chevronLinks');\n          naar.setAttribute('aria-label', naar.dataset.naar === 'doel' ? 'Naar gekoppeld' : 'Terug naar niet gekoppeld');\n          tel();\n        });\n      });\n      zones.forEach((z) => {\n        z.addEventListener('dragover', (ev) => {\n          ev.preventDefault();\n          z.classList.add('is-over');\n        });\n        z.addEventListener('dragleave', () => z.classList.remove('is-over'));\n        z.addEventListener('drop', (ev) => {\n          ev.preventDefault();\n          z.classList.remove('is-over');\n          if (gesleept) z.appendChild(gesleept);\n          tel();\n        });\n      });\n      tel();",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-c.js"
+  },
+  "aantallen": {
+    "htmlBytes": 2560,
+    "initBytes": 1456,
+    "varianten": 10
+  }
+}

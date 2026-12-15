@@ -1,0 +1,30 @@
+/* Gegenereerd door ports/tools/bouw-vanille.mjs.
+   Port van de gestandaardiseerde DecaUI-component; bron: ports/spec/componenten/<id>.json. */
+(function (global) {
+  'use strict';
+  const META = {
+  "id": "tabel",
+  "naam": "Tabel / TabelKop / TabelRij / TabelCel / TabelScroller / TabelSkelet",
+  "categorie": "Lijsten, tabellen en paginering",
+  "wat": "Standaard voor handgebouwde tabellen: caption, semantische koppen, zebra, scrollgebied en skeletregels.",
+  "props": "caption, bedrag, sorteer, gemarkeerd, variant, label, regels, kolommen",
+  "standaard": "Rij en kolom lichten op",
+  "accent": null,
+  "heeftGedrag": true
+};
+  const HTML = "<div class=\"tabelscroller\" style=\"width:100%\">\n      <table class=\"tabel\" data-tabel>\n        <thead><tr>\n          <th><button class=\"tabel__sorteer\" data-sorteer=\"naam\">Relatie <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button></th>\n          <th><button class=\"tabel__sorteer\" data-sorteer=\"datum\">Datum <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button></th>\n          <th class=\"num\"><button class=\"tabel__sorteer\" data-sorteer=\"bedrag\">Bedrag <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button></th>\n        </tr></thead>\n        <tbody>\n          <tr><td>Bakkerij De Vries</td><td>14-03-2026</td><td class=\"num\">€ 84,50</td></tr>\n          <tr><td>Studio Noord</td><td>13-03-2026</td><td class=\"num\">€ 1.250,00</td></tr>\n          <tr><td>Gemeente Groningen</td><td>12-03-2026</td><td class=\"num\">€ 312,40</td></tr>\n          <tr><td>Van Dijk Installaties</td><td>11-03-2026</td><td class=\"num\">€ 2.180,00</td></tr>\n        </tbody>\n      </table>\n    </div>";
+
+  /** Zet de canonieke markup in `root` en start het gedrag. */
+  function maak(root) {
+    if (!root) return null;
+    root.innerHTML = HTML;
+    const gedrag = global.DecaGedrag;
+    if (gedrag) {
+      gedrag.opnieuw(META.id, root);
+    }
+    return root;
+  }
+
+  global.DecaVanille = global.DecaVanille || {};
+  global.DecaVanille[META.id] = Object.assign({}, META, { html: HTML, maak });
+})(window);

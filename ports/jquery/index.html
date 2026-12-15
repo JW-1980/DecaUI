@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jQuery — DecaUI-poorten</title>
+<link rel="stylesheet" href="../css/deca.css">
+<link rel="stylesheet" href="../css/port.css">
+</head>
+<body class="port-body">
+<div class="port-app">
+  <header class="port-kop">
+    <div>
+      <a class="port-kop__merk" href="../index.html"><span aria-hidden="true">◆</span>DecaUI-poorten</a>
+      <h1 class="port-kop__titel">jQuery</h1>
+      <p class="port-kop__onder">Alle 88 componenten als jQuery-plug-in: <code>$('.x').decaKnop()</code>.</p>
+    </div>
+    <div class="port-kop__acties"><a class="port-knop" href="../index.html">Alle poorten</a></div>
+  </header>
+  <div class="port-grid">
+      <article class="port-kaart" data-id="aantal">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Aantal</h2>
+          <p class="port-kaart__categorie">Weergave van getallen</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="actiedialoog">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Actiedialoog</h2>
+          <p class="port-kaart__categorie">Vensters en context</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="adresveld">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Adresveld</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="afbeelding">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Afbeelding</h2>
+          <p class="port-kaart__categorie">Formulier- en weergavebouwstenen</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="aftelling">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Aftelling</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="ai-knoppen">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">AiKnop</h2>
+          <p class="port-kaart__categorie">AI en begeleiding</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="ai-statusitem">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">AiStatusitem</h2>
+          <p class="port-kaart__categorie">Statusbalkonderdelen</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="bannerkaart">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">BannerKaart</h2>
+          <p class="port-kaart__categorie">AI en begeleiding</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="bedrag">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Bedrag</h2>
+          <p class="port-kaart__categorie">Weergave van getallen</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="bedragveld">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Bedragveld</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="bestandskiezer">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Bestandskiezer</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="bewaarstatus">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Bewaarstatus</h2>
+          <p class="port-kaart__categorie">Statusbalkonderdelen</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="briefdocument">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">BriefDocument</h2>
+          <p class="port-kaart__categorie">Documenten en rapporten</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="bronfilter">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Bronfilter</h2>
+          <p class="port-kaart__categorie">Register van handelingen: revisie, ongedaan maken en terugdraaien</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="codeblok">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Codeblok</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="codeveld">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Codeveld</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="datatabel">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">DataTabel</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="datumbereik">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Datumbereik</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="datumveld">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Datumveld</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="dialoog">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Dialoog</h2>
+          <p class="port-kaart__categorie">Vensters en context</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="documentviewer">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Documentviewer</h2>
+          <p class="port-kaart__categorie">Documenten en rapporten</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="formuliervoet">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">FormulierVoet</h2>
+          <p class="port-kaart__categorie">Basisbediening</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="formulierwerkvlak">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Formulierwerkvlak / FormulierSectie</h2>
+          <p class="port-kaart__categorie">Basisbediening</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="gegevenslijst">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Gegevenslijst</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="getalveld">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Getalveld</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="grafiek">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Grafiek</h2>
+          <p class="port-kaart__categorie">Visualisatie en indeling</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="handelingregel">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Handelingregel</h2>
+          <p class="port-kaart__categorie">Register van handelingen: revisie, ongedaan maken en terugdraaien</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="herkomstlabel">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Herkomstlabel</h2>
+          <p class="port-kaart__categorie">Register van handelingen: revisie, ongedaan maken en terugdraaien</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="herstelsleutel">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">HerstelsleutelBlok</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="hulp">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">HulpPaneel</h2>
+          <p class="port-kaart__categorie">Vensters en context</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="hulpknop">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">HulpKnop</h2>
+          <p class="port-kaart__categorie">Vensters en context</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="ibanveld">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">IbanVeld / IbanWeergave</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="invoerraster">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Invoerraster</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="invoerveld">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Invoerveld</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="kaart">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Kaart</h2>
+          <p class="port-kaart__categorie">Basisbediening</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="kalender">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Kalender</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="kbd">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Kbd</h2>
+          <p class="port-kaart__categorie">Basisbediening</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="kerncijfer">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Kerncijfer / Kerncijfers</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="keuzekaarten">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Keuzekaarten</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="keuzelijst">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Keuzelijst</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="kleurkiezer">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">KleurKiezer</h2>
+          <p class="port-kaart__categorie">Visualisatie en indeling</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="kleurveld">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Kleurveld</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="knop">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Knop</h2>
+          <p class="port-kaart__categorie">Basisbediening</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="knoppengroep">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Knoppengroep / Knoppenrij</h2>
+          <p class="port-kaart__categorie">Formulier- en weergavebouwstenen</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="laadindicator">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Laadindicator</h2>
+          <p class="port-kaart__categorie">Formulier- en weergavebouwstenen</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="lijstregel">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Lijstregel</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="maskerveld">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Maskerveld</h2>
+          <p class="port-kaart__categorie">Formulier- en weergavebouwstenen</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="meer-uitleg">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">MeerUitleg</h2>
+          <p class="port-kaart__categorie">Basisbediening</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="melding">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Melding</h2>
+          <p class="port-kaart__categorie">Status, meldingen en toestanden</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="paginakop">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Paginakop</h2>
+          <p class="port-kaart__categorie">Basisbediening</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="paginering">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Paginering</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="percentage">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Percentage</h2>
+          <p class="port-kaart__categorie">Weergave van getallen</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="periodekiezer">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Periodekiezer</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="qr-code">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">QrCode</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="rapportcontainer">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">RapportContainer</h2>
+          <p class="port-kaart__categorie">Documenten en rapporten</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="reactiedraad">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Reactiedraad</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="regeltabel">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Regeltabel / regelLabel</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="revisiehistorie">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Revisiehistorie</h2>
+          <p class="port-kaart__categorie">Revisiehistorie</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="schakelaar">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Schakelaar</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="sectiekop-met-acties">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Sectiekop</h2>
+          <p class="port-kaart__categorie">Basisbediening</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="selectievakje">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Selectievakje</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="sleepzones">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">SleepZones</h2>
+          <p class="port-kaart__categorie">Visualisatie en indeling</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="sorteerbaar">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Sorteerbaar</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="stapper">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Stapper</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="statusitem">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Statusitem</h2>
+          <p class="port-kaart__categorie">Statusbalkonderdelen</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="statuslabel">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Statuslabel</h2>
+          <p class="port-kaart__categorie">Status, meldingen en toestanden</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="syncstatus">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Syncstatus</h2>
+          <p class="port-kaart__categorie">Statusbalkonderdelen</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="tabel">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Tabel / TabelKop / TabelRij / TabelCel / TabelScroller / TabelSkelet</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="tabelhulp">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">SorteerKop / TabelWerkbalk / TabelGeenResultaat</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="takenlijst">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Takenlijst / Taak</h2>
+          <p class="port-kaart__categorie">Lijsten, tabellen en paginering</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="terugdraaidialoog">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Terugdraaidialoog</h2>
+          <p class="port-kaart__categorie">Register van handelingen: revisie, ongedaan maken en terugdraaien</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="tijdlijn">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Tijdlijn</h2>
+          <p class="port-kaart__categorie">Register van handelingen: revisie, ongedaan maken en terugdraaien</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="tijdveld">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Tijdveld</h2>
+          <p class="port-kaart__categorie">Formulier- en weergavebouwstenen</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="tipprompt">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">TipPromptKaart</h2>
+          <p class="port-kaart__categorie">AI en begeleiding</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="toestanden">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">LegeToestand / Skelet / Laden / LaadSkelet</h2>
+          <p class="port-kaart__categorie">Status, meldingen en toestanden</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="trendlijn">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Trendlijn</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="uitklapper">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Uitklapper</h2>
+          <p class="port-kaart__categorie">Basisbediening</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="veldfout">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">VeldFout</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="veldgroep">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Veldgroep</h2>
+          <p class="port-kaart__categorie">Formulier- en weergavebouwstenen</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="velduitleg">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">VeldUitleg</h2>
+          <p class="port-kaart__categorie">Vensters en context</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="verbindingsstatus">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Verbindingsstatus</h2>
+          <p class="port-kaart__categorie">Statusbalkonderdelen</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="vergelijkcode">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Vergelijkcode</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="vingerafdruk">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">VingerafdrukBlok</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="voortgangsbalk">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Voortgangsbalk</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="watermerk">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Watermerk</h2>
+          <p class="port-kaart__categorie">Documenten en rapporten</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="wizard">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Wizard</h2>
+          <p class="port-kaart__categorie">Meerstapsformulieren</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="zoekkeuze">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Zoekkeuze</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+      <article class="port-kaart" data-id="zoekveld">
+        <header class="port-kaart__kop">
+          <div><h2 class="port-kaart__naam">Zoekveld</h2>
+          <p class="port-kaart__categorie">Formulieren en invoer</p></div>
+        </header>
+        <div class="port-kaart__vak"><div data-jq-vak></div></div>
+      </article>
+  </div>
+</div>
+<script src="../js/helpers.js"></script>
+<script src="../js/gedrag.js"></script>
+<script src="../vendor/jquery.min.js"></script>
+<script src="bundel.js"></script>
+<script>
+  (function ($) {
+    $('[data-id]').each(function () {
+      var kaart = $(this);
+      var id = kaart.data('id');
+      if (window.DecaJQuery[id]) window.DecaJQuery[id].maak(kaart.find('[data-jq-vak]'));
+    });
+  })(jQuery);
+</script>
+</body>
+</html>

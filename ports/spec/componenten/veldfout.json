@@ -1,0 +1,94 @@
+{
+  "id": "veldfout",
+  "naam": "VeldFout",
+  "categorie": "Formulieren en invoer",
+  "wat": "Gedeelde foutweergave: badge Ongeldige invoer, inline melding (role=\"alert\") met foutpictogram en uitleg-popover met hover, focus, klik en Escape.",
+  "props": "id, fout; hulponderdedel VeldFoutBadge",
+  "immersief": {
+    "standaard": "Rustig controleren",
+    "accent": null,
+    "familie": "fout",
+    "rol": "functioneel",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Rustig controleren",
+      "familie": "fout",
+      "rol": "functioneel",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Schudden en getypte melding",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "duidelijk",
+        "let_op": null
+      },
+      {
+        "naam": "Opgelost",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Badge schuift in",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Uitleg als popover",
+        "familie": "overlay",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Invoergroep met fout",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Samenvatting met sprong",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Fout deel gemarkeerd",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Rustig controleren",
+        "familie": "fout",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"veld veld--fout\" style=\"width:100%;max-width:20rem\">\n      <label class=\"veld__label\" for=\"vf-mail\">E-mailadres</label>\n      <input class=\"invoer\" id=\"vf-mail\" value=\"jan@\" aria-invalid=\"true\" aria-describedby=\"vf-fout\">\n      <div class=\"veldfout\" id=\"vf-fout\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 8v5M12 16h.01\"/></svg>Er ontbreekt een domein, bijvoorbeeld @voorbeeld.nl.</div>\n    </div>",
+    "init": "",
+    "heeftGedrag": false,
+    "bron": "assets/js/demos-a.js"
+  },
+  "aantallen": {
+    "htmlBytes": 554,
+    "initBytes": 0,
+    "varianten": 8
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "paginering",
+  "naam": "Paginering",
+  "categorie": "Lijsten, tabellen en paginering",
+  "wat": "Eén pagineringsbalk: Vorige, teller, Volgende, optioneel pagina-grootte.",
+  "props": "pagina, aantalPaginas, onPagina, tekst, samenvatting, grootte, groottes",
+  "immersief": {
+    "standaard": "Verschuivende pil",
+    "accent": null,
+    "familie": "actieve-plek",
+    "rol": "ondersteunend",
+    "sterkte": "subtiel",
+    "aantal": 8,
+    "standaardFiguur": {
+      "naam": "Verschuivende pil",
+      "familie": "actieve-plek",
+      "rol": "ondersteunend",
+      "sterkte": "subtiel",
+      "let_op": null,
+      "standaard": true,
+      "accent": false
+    },
+    "accentFiguur": null,
+    "varianten": [
+      {
+        "naam": "Verschuivende pil",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Teller die meerolt",
+        "familie": "getal",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Compact voor telefoon",
+        "familie": "actieve-plek",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Ga naar pagina",
+        "familie": "invoerhulp",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Meer laden",
+        "familie": "bezig",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Rijen per pagina met samenvatting",
+        "familie": "getal",
+        "rol": "functioneel",
+        "sterkte": "subtiel",
+        "let_op": null
+      },
+      {
+        "naam": "Paginanummers met weglating",
+        "familie": "actieve-plek",
+        "rol": "functioneel",
+        "sterkte": "geen",
+        "let_op": null
+      },
+      {
+        "naam": "Ring rond de teller",
+        "familie": "vulling",
+        "rol": "ondersteunend",
+        "sterkte": "subtiel",
+        "let_op": null
+      }
+    ]
+  },
+  "demonstratie": {
+    "html": "<div class=\"demo demo--vol\">\n      <div class=\"paginering\" data-pager role=\"navigation\" aria-label=\"Paginering\">\n        <button data-stap=\"-1\" aria-label=\"Vorige pagina\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 6-6 6 6 6\"/></svg></button>\n        <button data-pagina=\"1\" aria-current=\"page\">1</button><button data-pagina=\"2\" aria-current=\"false\">2</button><button data-pagina=\"3\" aria-current=\"false\">3</button><button data-pagina=\"4\" aria-current=\"false\">4</button><button data-pagina=\"5\" aria-current=\"false\">5</button>\n        <button data-stap=\"1\" aria-label=\"Volgende pagina\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 6 6 6-6 6\"/></svg></button>\n      </div>\n      <div class=\"veld__hulp\" data-paginakop>Pagina 1 van 5 · 24 rijen</div>\n    </div>",
+    "init": "const pager = root.querySelector('[data-pager]');\n      const kop = root.querySelector('[data-paginakop]');\n      if (!pager) return;\n      const knoppen = [...pager.querySelectorAll('[data-pagina]')];\n      let huidig = 1;\n      const zet = (n) => {\n        huidig = Math.min(5, Math.max(1, n));\n        knoppen.forEach((b) => b.setAttribute('aria-current', Number(b.dataset.pagina) === huidig ? 'page' : 'false'));\n        if (kop) kop.textContent = `Pagina ${huidig} van 5 · 24 rijen`;\n      };\n      knoppen.forEach((b) => b.addEventListener('click', () => zet(Number(b.dataset.pagina))));\n      pager.querySelectorAll('[data-stap]').forEach((b) =>\n        b.addEventListener('click', () => zet(huidig + Number(b.dataset.stap)))\n      );",
+    "heeftGedrag": true,
+    "bron": "assets/js/demos-b.js"
+  },
+  "aantallen": {
+    "htmlBytes": 983,
+    "initBytes": 742,
+    "varianten": 8
+  }
+}

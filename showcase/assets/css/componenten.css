@@ -1,0 +1,4868 @@
+/* ==========================================================================
+   DecaUI — showcasesite
+   Laag 2 van 2: de componenten zelf + de galerijlayout.
+   Elke klasse is de Nederlandse componentnaam uit packages/ui/src/componenten.
+   ========================================================================== */
+
+/* ---------- Werkvlak van een demo ---------- */
+.demo {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+  justify-items: start;
+  min-width: 0;
+}
+
+.demo--vol {
+  justify-items: stretch;
+}
+
+.demo__rij {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.demo__kleur {
+  padding: 0.85rem;
+  border-radius: var(--d-radius-klein);
+  background: var(--d-oppervlak-2);
+  border: 1px solid var(--d-lijn);
+  width: 100%;
+}
+
+/* ==========================================================================
+   1. BASISBEDIENING
+   ========================================================================== */
+
+/* --- Knop --- */
+.knop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 0.95rem;
+  border-radius: var(--knop-radius, 8px);
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  background: transparent;
+  color: var(--on-surface);
+  transition: background-color var(--anim-snel) ease, border-color var(--anim-snel) ease,
+    color var(--anim-snel) ease, transform 100ms var(--anim-uit), box-shadow var(--anim-snel) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.knop svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+}
+
+.knop:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.knop--primair {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.knop--primair:hover {
+  background: var(--primary-container);
+}
+
+.knop--secundair {
+  background: var(--surface-lowest);
+  color: var(--on-surface);
+  border-color: var(--outline-variant);
+}
+.knop--secundair:hover {
+  border-color: var(--outline);
+  background: var(--surface-low);
+}
+
+.knop--tekst {
+  color: var(--primary);
+}
+.knop--tekst:hover {
+  background: var(--surface-low);
+}
+
+.knop--gevaar {
+  background: var(--surface-lowest);
+  color: var(--kritiek-tekst);
+  border-color: var(--kritiek-rand);
+}
+.knop--gevaar:hover {
+  background: var(--kritiek-vlak);
+}
+
+.knop--link {
+  min-height: 2rem;
+  padding: 0;
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--primary) 35%, transparent);
+  text-underline-offset: 3px;
+}
+.knop--link:hover {
+  text-decoration-color: currentColor;
+}
+
+.knop--rij {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: 8px;
+}
+.knop--rij:hover {
+  background: var(--surface-low);
+}
+
+.knop--tegel {
+  border: 2px solid var(--outline-variant);
+  background: var(--surface-lowest);
+  padding: 0.75rem;
+}
+.knop--tegel:hover {
+  border-color: var(--primary);
+  background: var(--surface-low);
+}
+
+.knop:disabled {
+  background: var(--disabled-vlak);
+  color: var(--on-disabled);
+  border-color: transparent;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.knop--breed {
+  width: 100%;
+}
+
+.knop[aria-pressed="true"] {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface-lowest));
+}
+
+.knop__spinner {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: draai 700ms linear infinite;
+}
+
+@keyframes draai {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Kbd --- */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7rem;
+  min-height: 1.6rem;
+  padding: 0 0.4rem;
+  border-radius: 5px;
+  border: 1px solid var(--outline-variant);
+  border-bottom-width: 2px;
+  background: var(--surface-lowest);
+  color: var(--on-surface);
+  font-family: var(--d-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.kbd--groot {
+  min-width: 2.1rem;
+  min-height: 2rem;
+  font-size: 0.8125rem;
+}
+
+.kbd--tekst {
+  border-bottom-width: 1px;
+  background: transparent;
+  font-family: var(--d-sans);
+}
+
+/* --- Kaart --- */
+.kaart {
+  display: block;
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: 12px;
+  padding: 1rem;
+  min-width: 0;
+  position: relative;
+  transition: border-color var(--anim-normaal) ease, box-shadow var(--anim-normaal) ease,
+    transform var(--anim-normaal) var(--anim-uit);
+}
+
+.kaart--plat {
+  box-shadow: none;
+}
+
+.kaart--gekozen {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+a.kaart:hover,
+button.kaart:hover,
+.kaart[data-klikbaar="ja"]:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--d-schaduw-2);
+  border-color: color-mix(in srgb, var(--outline) 60%, transparent);
+}
+
+.kaart__kop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.kaart__titel {
+  font-size: 0.9375rem;
+  font-weight: 640;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+}
+
+.kaart__meta {
+  font-family: var(--d-mono);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--on-surface-variant);
+}
+
+.kaart__icoon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--primary) 9%, transparent);
+  color: var(--primary);
+  flex: none;
+}
+
+.kaart__icoon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.kaart__voet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--outline-variant);
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+
+/* --- Paginakop --- */
+.paginakop {
+  display: grid;
+  gap: 0.35rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.paginakop__terug {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  min-height: 2rem;
+}
+.paginakop__terug:hover {
+  color: var(--primary);
+}
+
+.paginakop__rij {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.paginakop__titel {
+  font-size: 1.15rem;
+  font-weight: 660;
+  letter-spacing: -0.02em;
+}
+
+.paginakop__onder {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+}
+
+/* --- Sectiekop met acties --- */
+.sectiekop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.sectiekop__titel {
+  font-size: 0.9375rem;
+  font-weight: 640;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sectiekop__acties {
+  display: flex;
+  gap: 0.3rem;
+}
+
+/* --- Meer uitleg --- */
+.meer-uitleg {
+  display: grid;
+  gap: 0.4rem;
+  border-left: 2px solid var(--outline-variant);
+  padding-left: 0.7rem;
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+}
+
+.meer-uitleg__knop {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  color: var(--primary);
+  font-size: 0.8125rem;
+  font-weight: 560;
+  cursor: pointer;
+  min-height: 2rem;
+}
+
+.meer-uitleg__knop svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  transition: transform var(--anim-normaal) var(--anim-uit);
+}
+
+.meer-uitleg__knop[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* --- Uitklapper --- */
+.uitklapper {
+  border: 1px solid var(--outline-variant);
+  border-radius: 10px;
+  background: var(--surface-lowest);
+  overflow: hidden;
+}
+
+.uitklapper__kop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.6rem 0.85rem;
+  background: none;
+  border: 0;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.uitklapper__kop:hover {
+  background: var(--surface-low);
+}
+
+.uitklapper__kop svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--on-surface-variant);
+  transition: transform var(--anim-normaal) var(--anim-uit);
+  flex: none;
+}
+
+.uitklapper__kop[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.uitklapper__vlak {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--anim-traag) var(--anim-uit);
+}
+
+.uitklapper__vlak > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.uitklapper__kop[aria-expanded="true"] + .uitklapper__vlak {
+  grid-template-rows: 1fr;
+}
+
+.uitklapper__inhoud {
+  padding: 0 0.85rem 0.85rem;
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  border-top: 1px solid var(--outline-variant);
+  margin-top: 0;
+  padding-top: 0.7rem;
+}
+
+/* --- Formulierwerkvlak en voet --- */
+.werkvlak {
+  display: grid;
+  gap: 1rem;
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: 12px;
+  padding: clamp(0.9rem, 3vw, 1.35rem);
+  box-shadow: var(--d-schaduw-1);
+}
+
+.werkvlak__kop {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.werkvlak__titel {
+  font-size: 1rem;
+  font-weight: 640;
+}
+
+.werkvlak__voet {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--outline-variant);
+}
+
+/* ==========================================================================
+   2. FORMULIEREN EN INVOER
+   ========================================================================== */
+
+.veld {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.veld__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.veld__label--verplicht::after {
+  content: "*";
+  color: var(--kritiek-tekst);
+}
+
+.veld__hulp {
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+
+.invoer,
+.select,
+.tekstvak {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--outline);
+  background: var(--surface-lowest);
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  transition: border-color var(--anim-snel) ease, box-shadow var(--anim-snel) ease;
+}
+
+.tekstvak {
+  min-height: 5.5rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.invoer::placeholder,
+.tekstvak::placeholder {
+  color: color-mix(in srgb, var(--on-surface-variant) 70%, transparent);
+}
+
+.invoer:hover,
+.select:hover,
+.tekstvak:hover {
+  border-color: color-mix(in srgb, var(--outline) 70%, var(--on-surface));
+}
+
+.invoer:focus,
+.select:focus,
+.tekstvak:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--secondary) 20%, transparent);
+}
+
+.invoer[aria-invalid="true"],
+.select[aria-invalid="true"],
+.tekstvak[aria-invalid="true"] {
+  border-color: var(--kritiek-tekst);
+}
+
+.invoer[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--kritiek-tekst) 18%, transparent);
+}
+
+.invoer:disabled,
+.select:disabled,
+.tekstvak:disabled {
+  background: var(--disabled-vlak);
+  color: var(--on-disabled);
+  cursor: not-allowed;
+}
+
+.invoer--met-icoon {
+  padding-left: 2.2rem;
+}
+
+.veld__omhulsel {
+  position: relative;
+  display: grid;
+  align-items: center;
+}
+
+.veld__omhulsel > svg {
+  position: absolute;
+  left: 0.65rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--on-surface-variant);
+  pointer-events: none;
+}
+
+.veld__eenheid {
+  position: absolute;
+  right: 0.7rem;
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  pointer-events: none;
+}
+
+.select {
+  appearance: none;
+  padding-right: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23757684' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+}
+
+.veldfout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--kritiek-tekst);
+  line-height: 1.4;
+}
+
+.veldfout svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-top: 0.1rem;
+  flex: none;
+}
+
+.veld--fout .invoer {
+  border-color: var(--kritiek-tekst);
+}
+
+/* --- Keuzelijst met zoeken --- */
+.zoekkeuze {
+  position: relative;
+}
+
+.zoekkeuze__lijst {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: 10px;
+  box-shadow: var(--d-schaduw-3);
+  padding: 0.25rem;
+  max-height: 13rem;
+  overflow: auto;
+  list-style: none;
+}
+
+.zoekkeuze__lijst[hidden] {
+  display: none !important;
+}
+
+.zoekkeuze__optie {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.4rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.zoekkeuze__optie:hover,
+.zoekkeuze__optie[aria-selected="true"] {
+  background: var(--surface-low);
+}
+
+.zoekkeuze__optie[aria-selected="true"] {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* --- Keuzekaarten --- */
+.keuzekaarten {
+  display: grid;
+  gap: 0.5rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+@media (min-width: 420px) {
+  .keuzekaarten {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.keuzekaart {
+  position: relative;
+  display: flex;
+  gap: 0.55rem;
+  padding: 0.7rem;
+  border: 2px solid var(--outline-variant);
+  border-radius: 10px;
+  background: var(--surface-lowest);
+  cursor: pointer;
+  transition: border-color var(--anim-snel) ease, background-color var(--anim-snel) ease;
+}
+
+.keuzekaart:hover {
+  border-color: var(--outline);
+}
+
+.keuzekaart:has(input:checked) {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 5%, var(--surface-lowest));
+}
+
+.keuzekaart input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.keuzekaart__tekst {
+  display: grid;
+  gap: 0.1rem;
+  font-size: 0.8125rem;
+}
+
+.keuzekaart__tekst b {
+  font-weight: 620;
+}
+
+.keuzekaart__tekst span {
+  color: var(--on-surface-variant);
+  font-size: 0.75rem;
+}
+
+.keuzekaart__icon {
+  color: var(--primary);
+  flex: none;
+}
+
+.keuzekaart__icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* --- Datumveld --- */
+.invoer--datum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Kalender --- */
+.kalender {
+  border: 1px solid var(--outline-variant);
+  border-radius: 10px;
+  background: var(--surface-lowest);
+  padding: 0.6rem;
+  max-width: 20rem;
+}
+
+.kalender__kop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.kalender__titel {
+  font-size: 0.8125rem;
+  font-weight: 640;
+}
+
+.kalender__nav {
+  display: flex;
+  gap: 0.1rem;
+}
+
+.kalender__nav button {
+  width: 1.9rem;
+  height: 1.9rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--on-surface-variant);
+}
+
+.kalender__nav button:hover {
+  background: var(--surface-low);
+  color: var(--on-surface);
+}
+
+.kalender__nav svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.kalender__dagen,
+.kalender__raster {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+}
+
+.kalender__dagen span {
+  font-family: var(--d-mono);
+  font-size: 0.5625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--on-surface-variant);
+  text-align: center;
+  padding-bottom: 0.2rem;
+}
+
+.kalender__dag {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  cursor: pointer;
+}
+
+.kalender__dag:hover {
+  background: var(--surface-low);
+}
+
+.kalender__dag--buiten {
+  color: color-mix(in srgb, var(--on-surface-variant) 55%, transparent);
+}
+
+.kalender__dag--vandaag {
+  box-shadow: inset 0 0 0 1px var(--outline);
+}
+
+.kalender__dag[aria-selected="true"],
+.kalender__dag[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 620;
+}
+
+/* --- Selectievakje --- */
+.selectievakje {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  min-height: 1.75rem;
+  line-height: 1.35;
+}
+
+.selectievakje input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.1rem 0 0;
+  border: 1.5px solid var(--outline);
+  border-radius: 4px;
+  background: var(--surface-lowest);
+  display: grid;
+  place-items: center;
+  flex: none;
+  cursor: pointer;
+  transition: background-color var(--anim-snel) ease, border-color var(--anim-snel) ease;
+}
+
+.selectievakje input:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.selectievakje input:checked::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.3rem;
+  border-left: 2px solid var(--on-primary);
+  border-bottom: 2px solid var(--on-primary);
+  transform: rotate(-45deg) translateY(-1px);
+}
+
+.selectievakje input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.selectievakje input:disabled {
+  background: var(--disabled-vlak);
+  border-color: var(--outline-variant);
+}
+
+.selectievakje--onbepaald input {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.selectievakje--onbepaald input::after {
+  content: "";
+  width: 0.55rem;
+  height: 2px;
+  background: var(--on-primary);
+  border: 0;
+  transform: none;
+}
+
+.selectievakje__tekst {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.selectievakje__tekst small {
+  color: var(--on-surface-variant);
+  font-size: 0.72rem;
+}
+
+/* --- Keuzerondje (in de keuzekaarten) --- */
+.keuzerondje {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--outline);
+  background: var(--surface-lowest);
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-top: 0.1rem;
+}
+
+.keuzekaart input:checked ~ .keuzerondje {
+  border-color: var(--primary);
+  border-width: 4px;
+}
+
+/* --- Kleurveld --- */
+.kleurveld {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.kleurveld__vak {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--outline-variant);
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--primary);
+  position: relative;
+}
+
+.kleurveld__vak input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.kleurveld__waarde {
+  font-family: var(--d-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.kleurstaal {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.kleurstaal button {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, #000 12%, transparent);
+  cursor: pointer;
+  padding: 0;
+  transition: transform var(--anim-snel) var(--anim-uit);
+}
+
+.kleurstaal button:hover {
+  transform: scale(1.12);
+}
+
+.kleurstaal button[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--surface-lowest), 0 0 0 4px var(--primary);
+}
+
+/* --- Schakelaar --- */
+.schakelaar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  min-height: 2.75rem;
+  font-size: 0.8125rem;
+  position: relative;
+}
+
+.schakelaar input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.schakelaar__spoor {
+  width: 2.9rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  border: 2px solid var(--outline);
+  background: var(--surface-high);
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  flex: none;
+  transition: background-color var(--anim-snel) ease, border-color var(--anim-snel) ease;
+}
+
+.schakelaar__knop {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--on-surface-variant);
+  transition: translate var(--anim-normaal) var(--anim-uit), background-color var(--anim-snel) ease;
+}
+
+.schakelaar input:checked + .schakelaar__spoor {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.schakelaar input:checked + .schakelaar__spoor .schakelaar__knop {
+  translate: 1.35rem 0;
+  background: var(--on-primary);
+}
+
+.schakelaar input:focus-visible + .schakelaar__spoor {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.schakelaar__stand {
+  font-family: var(--d-mono);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+  min-width: 2.2rem;
+}
+
+/* --- Bestandskiezer --- */
+.bestandskiezer {
+  display: grid;
+  gap: 0.5rem;
+  place-items: center;
+  padding: 1.1rem;
+  border: 1.5px dashed var(--outline);
+  border-radius: 10px;
+  background: var(--surface-low);
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: border-color var(--anim-snel) ease, background-color var(--anim-snel) ease;
+}
+
+.bestandskiezer:hover,
+.bestandskiezer.is-over {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 5%, var(--surface-low));
+  color: var(--primary);
+}
+
+.bestandskiezer svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.bestandskiezer input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* --- Codeveld --- */
+.codeveld {
+  font-family: var(--d-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.9375rem;
+}
+
+/* --- Codeblok --- */
+.codeblok {
+  border-radius: 10px;
+  background: #12162e;
+  color: #e7e9f8;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, #fff 10%, transparent);
+  font-family: var(--d-mono);
+  font-size: 0.75rem;
+  line-height: 1.65;
+  width: 100%;
+}
+
+:root[data-theme="contrast"] .codeblok {
+  background: #000;
+  border-color: #fff;
+}
+
+.codeblok__kop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.7rem;
+  border-bottom: 1px solid color-mix(in srgb, #fff 10%, transparent);
+  color: #a8b0d8;
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.codeblok pre {
+  margin: 0;
+  padding: 0.7rem;
+  overflow-x: auto;
+  font: inherit;
+}
+
+.codeblok__rij {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.codeblok__nr {
+  color: #5a6392;
+  text-align: right;
+  min-width: 1.2rem;
+  user-select: none;
+}
+
+.codeblok .tok-sleutel { color: #ffb4ab; }
+.codeblok .tok-functie { color: #9aa8ff; }
+.codeblok .tok-tekenreeks { color: #6ee7b7; }
+
+/* --- Lijstregel --- */
+.lijstregel {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  width: 100%;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.lijstregel:last-child {
+  border-bottom: 0;
+}
+
+.lijstregel:hover {
+  background: var(--surface-low);
+}
+
+.lijstregel__bol {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface-container);
+  font-size: 0.6875rem;
+  font-weight: 620;
+  flex: none;
+  color: var(--on-surface-variant);
+}
+
+.lijstregel__tekst {
+  display: grid;
+  gap: 0.05rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.lijstregel__tekst b {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lijstregel__tekst span {
+  color: var(--on-surface-variant);
+  font-size: 0.72rem;
+}
+
+.lijstregel__waarde {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+/* --- Periodekiezer / datumbereik --- */
+.periodekiezer {
+  display: inline-flex;
+  border: 1px solid var(--outline-variant);
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--surface-lowest);
+}
+
+.periodekiezer button {
+  min-height: 2.4rem;
+  padding: 0 0.7rem;
+  border: 0;
+  background: transparent;
+  font-size: 0.78rem;
+  font-weight: 560;
+  cursor: pointer;
+  color: var(--on-surface-variant);
+  border-right: 1px solid var(--outline-variant);
+}
+
+.periodekiezer button:last-child {
+  border-right: 0;
+}
+
+.periodekiezer button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.datumbereik {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.datumbereik .invoer {
+  width: auto;
+  flex: 1;
+  min-width: 7.5rem;
+}
+
+.datumbereik__tot {
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+
+/* --- Adresveld --- */
+.adresveld {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: minmax(0, 1fr) 6rem;
+}
+
+.adresveld__straat {
+  grid-column: 1 / -1;
+}
+
+/* --- Invoerraster --- */
+.invoerraster {
+  display: grid;
+  gap: 0.4rem 0.6rem;
+}
+
+@media (min-width: 480px) {
+  .invoerraster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* --- Iban --- */
+.iban {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.iban__waarde {
+  font-family: var(--d-mono);
+  font-size: 0.9375rem;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 0.5rem;
+  background: var(--surface-low);
+  border-radius: 6px;
+  border: 1px solid var(--outline-variant);
+}
+
+.iban__controle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--succes-tekst);
+}
+
+.iban__controle svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* --- Maskerveld --- */
+.maskerveld {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.maskerveld__vak {
+  width: 2.2rem;
+  height: 2.6rem;
+  border-radius: 7px;
+  border: 1px solid var(--outline);
+  background: var(--surface-lowest);
+  text-align: center;
+  font-family: var(--d-mono);
+  font-size: 1rem;
+  text-transform: uppercase;
+  min-height: 0;
+  padding: 0;
+}
+
+.maskerveld__vak:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--secondary) 20%, transparent);
+}
+
+/* ==========================================================================
+   3. GETALLEN
+   ========================================================================== */
+
+.bedrag {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.bedrag__valuta {
+  color: var(--on-surface-variant);
+  font-weight: 500;
+  margin-right: 0.15rem;
+}
+
+.bedrag--negatief {
+  color: var(--kritiek-tekst);
+}
+
+.bedrag--groot {
+  font-size: 1.6rem;
+}
+
+.aantal {
+  font-variant-numeric: tabular-nums;
+  font-weight: 560;
+}
+
+.aantal__eenheid {
+  color: var(--on-surface-variant);
+  font-size: 0.85em;
+  margin-left: 0.25em;
+}
+
+.percentage {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.percentage--op {
+  color: var(--succes-tekst);
+}
+
+.percentage--neer {
+  color: var(--kritiek-tekst);
+}
+
+/* ==========================================================================
+   4. STATUS EN TOESTANDEN
+   ========================================================================== */
+
+.statuslabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.5rem 0.1rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.statuslabel__stip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.statuslabel--succes {
+  color: var(--succes-tekst);
+  background: var(--succes-vlak);
+  border-color: var(--succes-rand);
+}
+
+.statuslabel--aandacht {
+  color: var(--aandacht-tekst);
+  background: var(--aandacht-vlak);
+  border-color: var(--aandacht-rand);
+}
+
+.statuslabel--kritiek {
+  color: var(--kritiek-tekst);
+  background: var(--kritiek-vlak);
+  border-color: var(--kritiek-rand);
+}
+
+.statuslabel--info {
+  color: var(--info-tekst);
+  background: var(--info-vlak);
+  border-color: var(--info-rand);
+}
+
+.statuslabel--neutraal {
+  color: var(--on-surface-variant);
+  background: var(--surface-low);
+  border-color: var(--outline-variant);
+}
+
+.statuslabel__teller {
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 999px;
+  padding: 0 0.3rem;
+  font-size: 0.66rem;
+}
+
+/* --- Melding --- */
+.melding {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 9px;
+  border: 1px solid;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.melding__icoon {
+  flex: none;
+  margin-top: 0.05rem;
+}
+
+.melding__icoon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.melding__tekst {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.melding__tekst b {
+  font-weight: 640;
+}
+
+.melding__sluit {
+  border: 0;
+  background: none;
+  padding: 0.15rem;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.75;
+  border-radius: 4px;
+  flex: none;
+}
+
+.melding__sluit:hover {
+  opacity: 1;
+}
+
+.melding__sluit svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.melding--info {
+  background: var(--info-vlak);
+  border-color: var(--info-rand);
+  color: var(--info-tekst);
+}
+
+.melding--succes {
+  background: var(--succes-vlak);
+  border-color: var(--succes-rand);
+  color: var(--succes-tekst);
+}
+
+.melding--aandacht {
+  background: var(--aandacht-vlak);
+  border-color: var(--aandacht-rand);
+  color: var(--aandacht-tekst);
+}
+
+.melding--kritiek {
+  background: var(--kritiek-vlak);
+  border-color: var(--kritiek-rand);
+  color: var(--kritiek-tekst);
+}
+
+/* --- Toestanden: leeg, skelet, fout --- */
+.leegte {
+  display: grid;
+  gap: 0.4rem;
+  place-items: center;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border: 1px dashed var(--outline-variant);
+  border-radius: 10px;
+  background: var(--surface-low);
+  color: var(--on-surface-variant);
+  font-size: 0.8125rem;
+}
+
+.leegte svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--outline);
+}
+
+.leegte b {
+  color: var(--on-surface);
+  font-size: 0.875rem;
+}
+
+.skelet {
+  border-radius: 6px;
+  background: var(--surface-container);
+  position: relative;
+  overflow: hidden;
+  min-height: 0.9rem;
+}
+
+/* Glans over het skelet: alleen transform, en het stopt als de animaties uit staan. */
+.skelet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--surface-lowest) 70%, transparent), transparent);
+  animation: skelet-glans 1.5s ease-in-out infinite;
+}
+
+@keyframes skelet-glans {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* In de galerij staan meerdere skeletten naast elkaar; alleen de eerste leeft,
+   zodat de catalogus zelf binnen het bewegingsbudget blijft. */
+.skelet--stil::after {
+  display: none;
+}
+
+:root.animaties-uit .skelet::after {
+  animation: none;
+  transform: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skelet::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.skelet--regel {
+  height: 0.8rem;
+}
+
+.skelet--titel {
+  height: 1.1rem;
+  width: 55%;
+}
+
+.skelet--vlak {
+  height: 3.5rem;
+}
+
+.laadindicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+}
+
+.laadindicator__ring {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: 2px solid var(--surface-container);
+  border-top-color: var(--primary);
+  animation: draai 800ms linear infinite;
+  flex: none;
+}
+
+/* ==========================================================================
+   5. LIJSTEN, TABELLEN, PAGINERING
+   ========================================================================== */
+
+.tabel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.tabel th {
+  text-align: left;
+  font-family: var(--d-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  font-weight: 500;
+  padding: 0 0.5rem 0.4rem;
+  border-bottom: 1px solid var(--outline-variant);
+  white-space: nowrap;
+}
+
+.tabel td {
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: middle;
+}
+
+.tabel tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tabel tbody tr:hover {
+  background: var(--surface-low);
+}
+
+.tabel .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabel th.num {
+  text-align: right;
+}
+
+.tabel--zebra tbody tr:nth-child(even) {
+  background: var(--zebra);
+}
+
+.tabel__sorteer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.tabel__sorteer:hover {
+  color: var(--primary);
+}
+
+.tabel__sorteer svg {
+  width: 0.7rem;
+  height: 0.7rem;
+  opacity: 0.5;
+}
+
+.tabel__sorteer[aria-sort="ascending"] svg,
+.tabel__sorteer[data-stand="op"] svg {
+  opacity: 1;
+  color: var(--primary);
+  transform: rotate(180deg);
+}
+
+.tabelscroller {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--outline-variant);
+  border-radius: 10px;
+  background: var(--surface-lowest);
+  padding: 0.5rem;
+}
+
+/* --- Regeltabel --- */
+.regeltabel {
+  display: grid;
+  gap: 0;
+  font-size: 0.8125rem;
+}
+
+.regeltabel__regel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px dotted var(--outline-variant);
+}
+
+.regeltabel__regel:last-child {
+  border-bottom: 0;
+}
+
+.regeltabel__label {
+  color: var(--on-surface-variant);
+}
+
+.regeltabel__regel--totaal {
+  border-top: 1px solid var(--outline);
+  border-bottom: 0;
+  margin-top: 0.3rem;
+  padding-top: 0.6rem;
+  font-weight: 660;
+}
+
+.regeltabel__regel--totaal .regeltabel__label {
+  color: var(--on-surface);
+}
+
+/* --- Tabelhulp --- */
+.tabelhulp {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+
+.tabelhulp__filters {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.filterchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 1.9rem;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-lowest);
+  font-size: 0.72rem;
+  font-weight: 560;
+  cursor: pointer;
+  color: var(--on-surface-variant);
+}
+
+.filterchip[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--primary) 10%, var(--surface-lowest));
+  border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+  color: var(--primary);
+}
+
+/* --- Paginering --- */
+.paginering {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.paginering button {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  color: var(--on-surface-variant);
+  display: grid;
+  place-items: center;
+}
+
+.paginering button:hover:not(:disabled) {
+  background: var(--surface-low);
+  color: var(--on-surface);
+}
+
+.paginering button[aria-current="page"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  font-weight: 620;
+}
+
+.paginering button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.paginering svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.paginering__stippen {
+  color: var(--on-surface-variant);
+  padding: 0 0.2rem;
+}
+
+/* --- Takenlijst --- */
+.takenlijst {
+  display: grid;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.taak {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 9px;
+  background: var(--surface-lowest);
+  font-size: 0.8125rem;
+  transition: border-color var(--anim-snel) ease, background-color var(--anim-snel) ease;
+}
+
+.taak--klaar {
+  background: var(--surface-low);
+}
+
+.taak--klaar .taak__titel {
+  text-decoration: line-through;
+  color: var(--on-surface-variant);
+}
+
+.taak__tekst {
+  display: grid;
+  gap: 0.15rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.taak__titel {
+  font-weight: 560;
+}
+
+.taak__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--on-surface-variant);
+  flex-wrap: wrap;
+}
+
+.taak__prioriteit {
+  font-family: var(--d-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  background: var(--surface-container);
+}
+
+.taak__prioriteit--hoog {
+  background: var(--kritiek-vlak);
+  color: var(--kritiek-tekst);
+}
+
+.taak__greep {
+  color: var(--outline);
+  cursor: grab;
+  align-self: center;
+}
+
+.taak__greep svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* --- Reactiedraad --- */
+.reactiedraad {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.reactie {
+  display: grid;
+  grid-template-columns: 1.9rem minmax(0, 1fr);
+  gap: 0.55rem;
+}
+
+.reactie__bol {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  font-weight: 640;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+}
+
+.reactie--eigen .reactie__bol {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.reactie__vlak {
+  background: var(--surface-low);
+  border-radius: 4px 10px 10px 10px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.8125rem;
+  display: grid;
+  gap: 0.2rem;
+  border: 1px solid var(--outline-variant);
+}
+
+.reactie--eigen .reactie__vlak {
+  background: color-mix(in srgb, var(--primary) 7%, var(--surface-lowest));
+  border-color: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+.reactie__kop {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+}
+
+.reactie__kop b {
+  font-weight: 640;
+}
+
+.reactie__kop span {
+  color: var(--on-surface-variant);
+}
+
+.reactie__invoer {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+/* --- Gegevenslijst --- */
+.gegevenslijst {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--outline-variant);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-lowest);
+}
+
+.gegevenslijst__rij {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--outline-variant);
+  font-size: 0.8125rem;
+}
+
+.gegevenslijst__rij:last-child {
+  border-bottom: 0;
+}
+
+.gegevenslijst__label {
+  color: var(--on-surface-variant);
+  font-size: 0.75rem;
+}
+
+.gegevenslijst__waarde {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   6. MEERSTAPSFORMULIEREN
+   ========================================================================== */
+
+.stapper {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  list-style: none;
+}
+
+.stapper__stap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+
+.stapper__bol {
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--outline);
+  font-size: 0.68rem;
+  font-weight: 660;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.stapper__stap--klaar .stapper__bol {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.stapper__stap--actief .stapper__bol {
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+.stapper__stap--actief {
+  color: var(--on-surface);
+  font-weight: 620;
+}
+
+.stapper__lijn {
+  width: 1.1rem;
+  height: 1px;
+  background: var(--outline-variant);
+  flex: none;
+}
+
+.wizard {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.wizard__vlak {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 10px;
+  background: var(--surface-lowest);
+}
+
+.wizard__voet {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* --- Trendlijn --- */
+.trendlijn {
+  width: 100%;
+  height: 2.6rem;
+  overflow: visible;
+}
+
+.trendlijn path.lijn {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trendlijn path.vlak {
+  fill: color-mix(in srgb, var(--primary) 12%, transparent);
+  stroke: none;
+}
+
+.trendlijn circle {
+  fill: var(--surface-lowest);
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+/* --- Kerncijfer --- */
+.kerncijfer {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.kerncijfer__label {
+  font-family: var(--d-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.kerncijfer__waarde {
+  font-size: 1.75rem;
+  font-weight: 660;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kerncijfer__rij {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--on-surface-variant);
+}
+
+.kerncijfers {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .kerncijfers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* --- Herstelsleutel --- */
+.herstelsleutel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.7rem;
+  background: var(--surface-low);
+  border: 1px dashed var(--outline);
+  border-radius: 9px;
+  font-family: var(--d-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+
+.herstelsleutel span {
+  padding: 0.2rem 0.4rem;
+  background: var(--surface-lowest);
+  border-radius: 4px;
+  border: 1px solid var(--outline-variant);
+}
+
+/* --- Vingerafdruk --- */
+.vingerafdruk {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.vingerafdruk svg {
+  width: 3.2rem;
+  height: 3.2rem;
+  color: var(--primary);
+  flex: none;
+}
+
+.vingerafdruk__code {
+  font-family: var(--d-mono);
+  font-size: 1.05rem;
+  letter-spacing: 0.16em;
+}
+
+.vingerafdruk__meta {
+  font-size: 0.72rem;
+  color: var(--on-surface-variant);
+}
+
+/* --- QR-code --- */
+.qr {
+  width: 7rem;
+  height: 7rem;
+  padding: 0.4rem;
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: 6px;
+  display: grid;
+  grid-template-columns: repeat(21, 1fr);
+  gap: 0;
+  flex: none;
+}
+
+.qr i {
+  background: transparent;
+  aspect-ratio: 1;
+}
+
+.qr i[data-aan="ja"] {
+  background: var(--on-surface);
+}
+
+/* --- Vergelijkcode --- */
+.vergelijkcode {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.vergelijkcode__groep {
+  font-family: var(--d-mono);
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.5rem;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: 7px;
+}
+
+.vergelijkcode__groep--afwijkend {
+  border-color: var(--kritiek-tekst);
+  color: var(--kritiek-tekst);
+  background: var(--kritiek-vlak);
+}
+
+/* --- Aftelling --- */
+.aftelling {
+  display: flex;
+  gap: 0.4rem;
+  align-items: baseline;
+}
+
+.aftelling__deel {
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  min-width: 2.6rem;
+}
+
+.aftelling__getal {
+  font-family: var(--d-mono);
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.aftelling__label {
+  font-family: var(--d-mono);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+}
+
+.aftelling__scheiding {
+  font-family: var(--d-mono);
+  font-size: 1.4rem;
+  color: var(--outline);
+}
+
+/* --- Voortgangsbalk --- */
+.voortgang {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.voortgang__kop {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--on-surface-variant);
+}
+
+.voortgang__spoor {
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--surface-container);
+  overflow: hidden;
+}
+
+.voortgang__vulling {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+  transition: width var(--anim-traag) var(--anim-uit);
+}
+
+.voortgang__vulling--succes {
+  background: var(--succes-tekst);
+}
+
+/* ==========================================================================
+   7. VENSTERS EN CONTEXT
+   ========================================================================== */
+
+.dialoog[open] {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(30rem, calc(100vw - 2rem));
+  width: 100%;
+  margin: auto;
+}
+
+.dialoog::backdrop {
+  background: color-mix(in srgb, #0b1038 45%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+.dialoog__vlak {
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: 14px;
+  padding: 1.15rem;
+  display: grid;
+  gap: 0.75rem;
+  box-shadow: var(--d-schaduw-4);
+  animation: dialoog-in 220ms var(--anim-uit);
+}
+
+@keyframes dialoog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+.dialoog__kop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dialoog__titel {
+  font-size: 1.0625rem;
+  font-weight: 660;
+  letter-spacing: -0.02em;
+}
+
+.dialoog__voet {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding-top: 0.25rem;
+}
+
+.sluitknop {
+  border: 0;
+  background: transparent;
+  color: var(--on-surface-variant);
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+}
+
+.sluitknop:hover {
+  background: var(--surface-low);
+  color: var(--on-surface);
+}
+
+.sluitknop svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* --- Hulpknop en paneel --- */
+.hulpknop {
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  border: 1px solid var(--outline);
+  background: var(--surface-lowest);
+  color: var(--on-surface-variant);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+  padding: 0;
+}
+
+.hulpknop:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.hulp {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--info-rand);
+  border-radius: 9px;
+  background: var(--info-vlak);
+  color: var(--info-tekst);
+  font-size: 0.8125rem;
+  max-width: 22rem;
+}
+
+.velduitleg {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+
+.velduitleg__term {
+  font-weight: 640;
+  color: var(--on-surface);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* --- Melding/toast en actiedialoog --- */
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 9px;
+  background: var(--inverse-surface, #1f2340);
+  color: var(--inverse-on-surface, #eceeff);
+  font-size: 0.8125rem;
+  box-shadow: var(--d-schaduw-3);
+}
+
+.toast__vink {
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: var(--succes-tekst);
+  color: #04120c;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.toast__vink svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+/* --- Actiedialoog (gevaar) --- */
+.actiedialoog__vlak {
+  border-top: 3px solid var(--kritiek-tekst);
+}
+
+.actiedialoog__lijst {
+  text-align: left;
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+/* ==========================================================================
+   8. AI EN BEGELEIDING
+   ========================================================================== */
+
+.ai-knop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--tertiary) 40%, transparent);
+  background: color-mix(in srgb, var(--tertiary) 9%, var(--surface-lowest));
+  color: var(--tertiary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:root[data-theme="donker"] .ai-knop,
+:root[data-theme="contrast"] .ai-knop {
+  color: var(--tertiary);
+}
+
+.ai-knop:hover {
+  background: color-mix(in srgb, var(--tertiary) 16%, var(--surface-lowest));
+}
+
+.ai-knop svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ai-knop--tover {
+  background: var(--tertiary);
+  border-color: var(--tertiary);
+  color: var(--on-tertiary);
+}
+
+.ai-knop--tover:hover {
+  filter: brightness(1.06);
+}
+
+.tipprompt {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border-radius: 11px;
+  border: 1px solid color-mix(in srgb, var(--tertiary) 30%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--tertiary) 10%, var(--surface-lowest)),
+    var(--surface-lowest)
+  );
+}
+
+.tipprompt__kop {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 640;
+  color: var(--tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: var(--d-mono);
+}
+
+.tipprompt__kop svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.tipprompt__tekst {
+  font-size: 0.875rem;
+  font-weight: 560;
+  line-height: 1.4;
+}
+
+.bannerkaart {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.1rem;
+  border-radius: 13px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--primary) 20%, transparent), transparent 60%),
+    var(--surface-lowest);
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+}
+
+.bannerkaart__titel {
+  font-size: 1rem;
+  font-weight: 660;
+  letter-spacing: -0.02em;
+}
+
+.bannerkaart__tekst {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  max-width: 34ch;
+}
+
+/* ==========================================================================
+   9. DOCUMENTEN
+   ========================================================================== */
+
+.rapport {
+  border: 1px solid var(--outline-variant);
+  border-radius: 11px;
+  background: var(--surface-lowest);
+  overflow: hidden;
+}
+
+.rapport__kop {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--outline-variant);
+  background: var(--surface-low);
+  font-size: 0.72rem;
+  font-family: var(--d-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+
+.rapport__vlak {
+  padding: 0.85rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.document {
+  position: relative;
+  background: #fffdf8;
+  color: #1a1c2c;
+  border: 1px solid #d9d4c9;
+  border-radius: 4px;
+  padding: clamp(0.9rem, 3vw, 1.4rem);
+  box-shadow: var(--d-schaduw-2);
+  overflow: hidden;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.document__kop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid #d9d4c9;
+  margin-bottom: 0.7rem;
+}
+
+.document__afzender {
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: -0.01em;
+}
+
+.document__meta {
+  text-align: right;
+  font-family: var(--d-mono);
+  font-size: 0.58rem;
+  color: #6a6c7c;
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.document__titel {
+  font-weight: 660;
+  margin-bottom: 0.4rem;
+}
+
+.document__alinea {
+  margin-bottom: 0.45rem;
+  color: #3b3d4d;
+}
+
+.document__watermerk {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--d-mono);
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  letter-spacing: 0.14em;
+  color: color-mix(in srgb, #2b3bc4 16%, transparent);
+  transform: rotate(-28deg);
+  pointer-events: none;
+  user-select: none;
+  font-weight: 700;
+}
+
+.watermerk {
+  position: relative;
+  border: 1px solid var(--outline-variant);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow: hidden;
+  background: var(--surface-lowest);
+  min-height: 5.5rem;
+  display: grid;
+  place-items: center;
+}
+
+.watermerk__tekst {
+  font-family: var(--d-mono);
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  color: color-mix(in srgb, var(--primary) 22%, transparent);
+  transform: rotate(-18deg);
+  font-weight: 700;
+  user-select: none;
+}
+
+.documentviewer {
+  border: 1px solid var(--outline-variant);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-low);
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.documentviewer__balk {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--outline-variant);
+  background: var(--surface-lowest);
+  font-size: 0.72rem;
+  color: var(--on-surface-variant);
+}
+
+.documentviewer__balk span {
+  margin-right: auto;
+  font-family: var(--d-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.documentviewer__balk button {
+  width: 1.9rem;
+  height: 1.9rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--outline-variant);
+  border-radius: 5px;
+  background: var(--surface-lowest);
+  cursor: pointer;
+  color: var(--on-surface-variant);
+}
+
+.documentviewer__balk button:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.documentviewer__balk svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.documentviewer__pagina {
+  padding: 0.9rem;
+  display: grid;
+  place-items: center;
+  min-height: 9rem;
+  overflow: hidden;
+}
+
+.documentviewer__vel {
+  background: #fffdf8;
+  border: 1px solid #d9d4c9;
+  border-radius: 2px;
+  width: 7.5rem;
+  height: 9.5rem;
+  padding: 0.5rem;
+  display: grid;
+  gap: 0.22rem;
+  align-content: start;
+  transform-origin: center;
+  transition: transform var(--anim-traag) var(--anim-uit);
+  position: relative;
+}
+
+.documentviewer__vel i {
+  display: block;
+  height: 3px;
+  border-radius: 1px;
+  background: #c9c4b8;
+}
+
+.documentviewer__vel i:first-child {
+  height: 5px;
+  width: 60%;
+  background: #9a958a;
+}
+
+.documentviewer__markering {
+  position: absolute;
+  border: 1.5px solid var(--primary);
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   10. VISUALISATIE
+   ========================================================================== */
+
+.grafiek {
+  width: 100%;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.grafiek__vlak {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(0.35rem, 2.5vw, 0.9rem);
+  height: 8.5rem;
+  padding-top: 0.5rem;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.grafiek__vlak::before {
+  content: "";
+  position: absolute;
+  inset: 0.5rem 0 0;
+  background-image: repeating-linear-gradient(
+    to top,
+    var(--outline-variant) 0,
+    var(--outline-variant) 1px,
+    transparent 1px,
+    transparent 25%
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.grafiek__staaf {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: var(--primary);
+  border-radius: 3px 3px 0 0;
+  height: calc(var(--waarde, 50) * 1%);
+  transform-origin: bottom;
+  transition: height 400ms var(--anim-uit), filter var(--anim-snel) ease;
+  z-index: 1;
+}
+
+.grafiek__staaf:hover {
+  filter: brightness(1.15);
+}
+
+.grafiek__staaf--zacht {
+  background: color-mix(in srgb, var(--primary) 32%, transparent);
+}
+
+.grafiek__labels {
+  display: flex;
+  gap: clamp(0.35rem, 2.5vw, 0.9rem);
+}
+
+.grafiek__labels span {
+  flex: 1;
+  text-align: center;
+  font-family: var(--d-mono);
+  font-size: 0.58rem;
+  color: var(--on-surface-variant);
+  letter-spacing: 0.02em;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grafiek__lijn {
+  width: 100%;
+  height: 9rem;
+  overflow: visible;
+}
+
+.grafiek__lijn .as {
+  stroke: var(--outline-variant);
+  stroke-width: 1;
+}
+
+.grafiek__lijn .reeks {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.grafiek__lijn .band {
+  fill: color-mix(in srgb, var(--primary) 12%, transparent);
+  stroke: none;
+}
+
+.grafiek__donut {
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--primary) 0 var(--deel-1, 40%),
+    color-mix(in srgb, var(--primary) 55%, var(--surface-container)) var(--deel-1, 40%) var(--deel-2, 70%),
+    color-mix(in srgb, var(--primary) 28%, var(--surface-container)) var(--deel-2, 70%) 100%
+  );
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.grafiek__donut::after {
+  content: "";
+  width: 58%;
+  height: 58%;
+  border-radius: 50%;
+  background: var(--surface-lowest);
+}
+
+.grafiek__legenda {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  color: var(--on-surface-variant);
+}
+
+.grafiek__legenda div {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.grafiek__legenda i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 2px;
+  background: var(--primary);
+  flex: none;
+}
+
+.grafiek__meter {
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--surface-container);
+  overflow: hidden;
+  width: 100%;
+}
+
+.grafiek__meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+  width: var(--waarde, 60%);
+}
+
+/* --- Kleurkiezer --- */
+.kleurkiezer {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.kleurkiezer__rij {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+}
+
+.kleurkiezer__rij input[type="color"] {
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 1px solid var(--outline-variant);
+  border-radius: 5px;
+  background: none;
+  cursor: pointer;
+}
+
+.kleurkiezer__contrast {
+  font-family: var(--d-mono);
+  font-size: 0.62rem;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.kleurkiezer__contrast--goed {
+  background: var(--succes-vlak);
+  color: var(--succes-tekst);
+}
+
+.kleurkiezer__contrast--matig {
+  background: var(--aandacht-vlak);
+  color: var(--aandacht-tekst);
+}
+
+/* --- Sleepzones --- */
+.sleepzones {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (min-width: 420px) {
+  .sleepzones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sleepzone {
+  border: 1.5px dashed var(--outline-variant);
+  border-radius: 9px;
+  padding: 0.5rem;
+  min-height: 6rem;
+  background: var(--surface-low);
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  transition: border-color var(--anim-snel) ease, background-color var(--anim-snel) ease;
+}
+
+.sleepzone.is-over {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 6%, var(--surface-low));
+}
+
+.sleepzone__kop {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--d-mono);
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+
+.sleepitem {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+  font-size: 0.75rem;
+  cursor: grab;
+  min-height: 2.1rem;
+}
+
+.sleepitem:active {
+  cursor: grabbing;
+}
+
+.sleepitem svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  color: var(--outline);
+}
+
+/* ==========================================================================
+   11. REVISIE EN REGISTER
+   ========================================================================== */
+
+.revisiehistorie {
+  display: grid;
+  gap: 0;
+}
+
+.revisie {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+  gap: 0.6rem;
+  padding-bottom: 0.85rem;
+  position: relative;
+}
+
+.revisie__stip {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--surface-lowest);
+  border: 2px solid var(--outline);
+  margin-top: 0.35rem;
+  z-index: 1;
+}
+
+.revisie:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 0.26rem;
+  top: 1rem;
+  bottom: 0;
+  width: 1px;
+  background: var(--outline-variant);
+}
+
+.revisie--nu .revisie__stip {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.revisie__kop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+}
+
+.revisie__kop b {
+  font-weight: 620;
+}
+
+.revisie__kop span {
+  font-size: 0.7rem;
+  color: var(--on-surface-variant);
+}
+
+.revisie__diff {
+  font-family: var(--d-mono);
+  font-size: 0.68rem;
+  margin-top: 0.3rem;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.revisie__diff del {
+  color: var(--kritiek-tekst);
+  background: var(--kritiek-vlak);
+  text-decoration: none;
+  padding: 0.05rem 0.3rem;
+  border-radius: 3px;
+  justify-self: start;
+}
+
+.revisie__diff ins {
+  color: var(--succes-tekst);
+  background: var(--succes-vlak);
+  text-decoration: none;
+  padding: 0.05rem 0.3rem;
+  border-radius: 3px;
+  justify-self: start;
+}
+
+/* --- Tijdlijn --- */
+.tijdlijn {
+  display: grid;
+  gap: 0.55rem;
+  list-style: none;
+}
+
+.tijdlijn li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.78rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.tijdlijn li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.tijdlijn__tijd {
+  font-family: var(--d-mono);
+  font-size: 0.62rem;
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+}
+
+.tijdlijn__dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--outline);
+}
+
+.tijdlijn__dot--nu {
+  background: var(--teal);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 20%, transparent);
+}
+
+/* --- Herkomstlabel --- */
+.herkomstlabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  color: var(--on-surface-variant);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: var(--surface-container);
+}
+
+.herkomstlabel svg {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+.handelingregel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 7px;
+  background: var(--surface-lowest);
+  font-size: 0.78rem;
+}
+
+.handelingregel__tekst {
+  flex: 1;
+  min-width: 0;
+}
+
+.handelingregel__tekst span {
+  color: var(--on-surface-variant);
+  font-size: 0.7rem;
+}
+
+/* --- Bronfilter --- */
+.bronfilter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+/* ==========================================================================
+   12. STATUSBALK
+   ========================================================================== */
+
+.statusbalk {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.3rem 0.6rem;
+  border-top: 1px solid var(--outline-variant);
+  background: var(--surface-low);
+  font-size: 0.68rem;
+  color: var(--on-surface-variant);
+  border-radius: 0 0 8px 8px;
+}
+
+.statusitem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 1.6rem;
+}
+
+.statusitem svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.statusitem__stip {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--succes-tekst);
+}
+
+.statusitem--bezig .statusitem__stip {
+  background: var(--aandacht-tekst);
+}
+
+.statusitem--fout .statusitem__stip {
+  background: var(--kritiek-tekst);
+}
+
+.ai-statusitem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--tertiary);
+  font-size: 0.68rem;
+  font-weight: 560;
+}
+
+.ai-statusitem svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.syncstatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.syncstatus__pijl {
+  display: inline-grid;
+  place-items: center;
+}
+
+.syncstatus--bezig .syncstatus__pijl svg {
+  animation: draai 1.6s linear infinite;
+}
+
+.syncstatus svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+/* ==========================================================================
+   13. OVERIGE BOUWSTENEN
+   ========================================================================== */
+
+.knoppengroep {
+  display: inline-flex;
+  border: 1px solid var(--outline-variant);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface-lowest);
+}
+
+.knoppengroep > button {
+  min-height: 2.3rem;
+  padding: 0 0.6rem;
+  border: 0;
+  border-right: 1px solid var(--outline-variant);
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 560;
+  cursor: pointer;
+  color: var(--on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.knoppengroep > button:last-child {
+  border-right: 0;
+}
+
+.knoppengroep > button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.knoppenrij {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.veldgroep {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 520px) {
+  .veldgroep--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.afbeelding {
+  position: relative;
+  border-radius: 9px;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--primary) 18%, var(--surface-container)), var(--surface-container));
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--primary) 55%, var(--on-surface-variant));
+  border: 1px solid var(--outline-variant);
+}
+
+.afbeelding svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.afbeelding figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.65rem;
+  background: color-mix(in srgb, var(--surface-lowest) 88%, transparent);
+  border-top: 1px solid var(--outline-variant);
+  color: var(--on-surface-variant);
+}
+
+/* ==========================================================================
+   14. GALERIJ
+   ========================================================================== */
+
+.g-kop {
+  padding-block: clamp(2rem, 5vw, 3.5rem) 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.g-werkblad {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+  padding-bottom: 4rem;
+}
+
+@media (min-width: 980px) {
+  .g-werkblad {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+.g-zij {
+  display: none;
+}
+
+@media (min-width: 980px) {
+  .g-zij {
+    display: block;
+    position: sticky;
+    top: 4.75rem;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+    padding-bottom: 2rem;
+    scrollbar-width: thin;
+  }
+}
+
+.g-zij__kop {
+  font-family: var(--d-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  padding: 0.5rem 0.6rem;
+}
+
+.g-zij__lijst {
+  list-style: none;
+  display: grid;
+  gap: 1px;
+}
+
+.g-zij__lijst a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.35rem;
+  padding: 0 0.6rem;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  border-left: 2px solid transparent;
+  transition: background-color var(--anim-snel) ease, color var(--anim-snel) ease;
+}
+
+.g-zij__lijst a:hover {
+  background: var(--surface-low);
+  color: var(--on-surface);
+}
+
+.g-zij__lijst a[aria-current="true"] {
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 7%, transparent);
+  border-left-color: var(--primary);
+  font-weight: 600;
+}
+
+.g-zij__telling {
+  font-family: var(--d-mono);
+  font-size: 0.625rem;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.g-balk {
+  position: sticky;
+  top: 3.75rem;
+  z-index: 30;
+  background: color-mix(in srgb, var(--d-pagina) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--d-lijn);
+  padding-block: 0.55rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.g-zoek {
+  position: relative;
+  flex: 1;
+  min-width: 10rem;
+  display: flex;
+  align-items: center;
+}
+
+.g-zoek svg {
+  position: absolute;
+  left: 0.6rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--on-surface-variant);
+  pointer-events: none;
+}
+
+.g-zoek input {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0 0.7rem 0 2rem;
+  border-radius: 8px;
+  border: 1px solid var(--outline);
+  background: var(--surface-lowest);
+  font-size: 0.8125rem;
+}
+
+.g-zoek input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--secondary) 18%, transparent);
+}
+
+.g-filter {
+  display: flex;
+  gap: 0.3rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.g-filter::-webkit-scrollbar {
+  display: none;
+}
+
+.g-filter button {
+  min-height: 2.6rem;
+  padding: 0 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-lowest);
+  font-size: 0.75rem;
+  font-weight: 560;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.g-filter button[aria-pressed="true"] {
+  background: var(--on-surface);
+  border-color: var(--on-surface);
+  color: var(--surface);
+}
+
+.g-sectie {
+  margin-bottom: 2.75rem;
+  scroll-margin-top: 8rem;
+}
+
+.g-sectie__kop {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--d-lijn);
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.g-sectie__titel {
+  font-size: 1.05rem;
+  font-weight: 660;
+  letter-spacing: -0.02em;
+}
+
+.g-sectie__telling {
+  font-family: var(--d-mono);
+  font-size: 0.625rem;
+  color: var(--on-surface-variant);
+  margin-left: auto;
+}
+
+.g-raster {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 700px) {
+  .g-raster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.g-kaart {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: 12px;
+  min-width: 0;
+  transition: border-color var(--anim-normaal) ease, box-shadow var(--anim-normaal) ease;
+}
+
+/* Een open keuzelijst of menu moet over de kaart heen kunnen vallen;
+   daarom knippen de kaart en het demovlak niet. De radius blijft op de kop en voet. */
+.g-kaart:has(.zoekkeuze__lijst:not([hidden])),
+.g-kaart:has(.fm-overlay[data-open="ja"]) {
+  z-index: 5;
+}
+
+.g-kaart:hover {
+  border-color: color-mix(in srgb, var(--outline) 55%, transparent);
+  box-shadow: var(--d-schaduw-2);
+}
+
+.g-kaart__kop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.75rem 0.85rem 0.5rem;
+}
+
+.g-kaart__naam {
+  font-size: 0.9375rem;
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.g-kaart__id {
+  font-family: var(--d-mono);
+  font-size: 0.6rem;
+  color: var(--on-surface-variant);
+  background: var(--surface-low);
+  padding: 0.05rem 0.3rem;
+  border-radius: 3px;
+  letter-spacing: 0;
+}
+
+.g-kaart__wat {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--on-surface-variant);
+  margin-top: 0.2rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.g-kaart__demo {
+  padding: 0.85rem;
+  background:
+    radial-gradient(var(--d-raster) 0.75px, transparent 0.75px) 0 0 / 12px 12px,
+    var(--surface);
+  border-top: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--outline-variant);
+  min-height: 7.5rem;
+  display: grid;
+  align-content: center;
+  position: relative;
+}
+
+.g-kaart__demo > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.g-kaart__voet {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.5rem 0.4rem 0.85rem;
+  flex-wrap: wrap;
+}
+
+.g-kaart__immersief {
+  font-family: var(--d-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.01em;
+  color: var(--on-surface-variant);
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.g-kaart__immersief i {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--teal);
+  flex: none;
+}
+
+.g-kaart__immersief span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+a.g-kaart__immersief:hover {
+  color: var(--teal);
+}
+
+a.g-kaart__immersief:hover span {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.g-kaart__details {
+  border: 0;
+  background: none;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 2.75rem;
+}
+
+.g-kaart__naamlink:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.g-kaart__staten {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 2.75rem;
+  padding: 0 0.45rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 620;
+  color: var(--teal);
+  white-space: nowrap;
+}
+
+.g-kaart__staten:hover {
+  background: var(--teal-vlak);
+}
+
+.g-kaart__staten svg {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+.g-kaart__details:hover {
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+.g-kaart__details svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  transition: transform var(--anim-normaal) var(--anim-uit);
+}
+
+.g-kaart__details[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.g-details {
+  grid-column: 1 / -1;
+  padding: 0 0.85rem 0.85rem;
+  font-size: 0.75rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.g-details__rij {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--outline-variant);
+}
+
+.g-details__label {
+  font-family: var(--d-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  padding-top: 0.15rem;
+}
+
+.g-details__waarde {
+  color: var(--on-surface);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.g-details__waarde code {
+  font-family: var(--d-mono);
+  font-size: 0.68rem;
+  background: var(--surface-low);
+  padding: 0.05rem 0.25rem;
+  border-radius: 3px;
+}
+
+.g-leeg {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--on-surface-variant);
+  border: 1px dashed var(--outline-variant);
+  border-radius: 12px;
+}
+
+/* Mobiele index */
+.g-mobielindex {
+  display: flex;
+  gap: 0.3rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 0.5rem;
+}
+
+.g-mobielindex::-webkit-scrollbar {
+  display: none;
+}
+
+.g-mobielindex a {
+  white-space: nowrap;
+  font-size: 0.72rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 999px;
+  background: var(--surface-lowest);
+  color: var(--on-surface-variant);
+  min-height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (min-width: 980px) {
+  .g-mobielindex {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   15. IMMERSIEVE FAMILIES
+   ========================================================================== */
+
+.familie {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 11px;
+  background: var(--surface-lowest);
+  min-width: 0;
+}
+
+/* Een overlay komt uit zijn knop en moet over de kaart eronder kunnen vallen. */
+.familie:has(.fm-overlay[data-open="ja"]) {
+  z-index: 5;
+}
+
+.familie__kop {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.familie__naam {
+  font-size: 0.875rem;
+  font-weight: 640;
+  letter-spacing: -0.012em;
+}
+
+.familie__id {
+  font-family: var(--d-mono);
+  font-size: 0.58rem;
+  color: var(--on-surface-variant);
+}
+
+.familie__uitleg {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--on-surface-variant);
+  min-height: 3.2em;
+}
+
+.familie__demo {
+  border-radius: 8px;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+  padding: 0.7rem;
+  min-height: 5rem;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.familie__demo > * {
+  max-width: 100%;
+}
+
+.familie__voet {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.familie__rol {
+  font-family: var(--d-mono);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  border: 1px solid var(--outline-variant);
+  color: var(--on-surface-variant);
+}
+
+.familie__rol--functioneel {
+  color: var(--info-tekst);
+  border-color: var(--info-rand);
+  background: var(--info-vlak);
+}
+
+.familie__rol--ondersteunend {
+  color: var(--tertiary);
+  border-color: color-mix(in srgb, var(--tertiary) 35%, transparent);
+}
+
+.familie__rol--decoratief {
+  color: var(--aandacht-tekst);
+  border-color: var(--aandacht-rand);
+  background: var(--aandacht-vlak);
+}
+
+/* ---- Demonstraties van de families (alleen transform/opacity) ---- */
+
+/* focus: groeiende onderlijn */
+.fm-focus {
+  position: relative;
+  width: 100%;
+}
+
+.fm-focus input {
+  width: 100%;
+  min-height: 2.6rem;
+  border: 1px solid var(--outline);
+  border-radius: 7px;
+  padding: 0 0.6rem;
+  background: var(--surface-lowest);
+  font-size: 0.8125rem;
+}
+
+.fm-focus input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--secondary) 18%, transparent);
+}
+
+.fm-focus::after {
+  content: "";
+  position: absolute;
+  left: 0.35rem;
+  right: 0.35rem;
+  bottom: 0;
+  height: 2px;
+  background: var(--primary);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--anim-uit);
+}
+
+.fm-focus:focus-within::after {
+  transform: scaleX(1);
+}
+
+/* aanwijzen: indruk */
+.fm-druk {
+  transition: transform 110ms var(--anim-uit), background-color 110ms ease;
+}
+.fm-druk:active {
+  transform: scale(0.965);
+}
+
+/* optillen */
+.fm-tillen {
+  transition: transform 180ms var(--anim-uit), box-shadow 180ms ease;
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: 9px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  width: 100%;
+}
+.fm-tillen:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--d-schaduw-2);
+}
+
+/* overlay uit de knop */
+.fm-overlay {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.fm-overlay__vlak {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 11rem;
+  padding: 0.45rem;
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: 8px;
+  box-shadow: var(--d-schaduw-3);
+  transform-origin: top left;
+  transform: translateY(-4px) scale(0.97);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 200ms var(--anim-uit), opacity 200ms var(--anim-uit);
+  z-index: 3;
+  font-size: 0.75rem;
+}
+
+.fm-overlay[data-open="ja"] .fm-overlay__vlak {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* bezig */
+.fm-bezig {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--on-surface-variant);
+}
+
+/* vulling */
+.fm-vulling {
+  width: 100%;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.7rem;
+  color: var(--on-surface-variant);
+}
+.fm-vulling__spoor {
+  height: 0.45rem;
+  background: var(--surface-container);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.fm-vulling__vlak {
+  height: 100%;
+  background: var(--primary);
+  border-radius: inherit;
+  width: 0;
+  transition: width 500ms var(--anim-uit);
+}
+.fm-vulling[data-gestart="ja"] .fm-vulling__vlak {
+  width: var(--doel, 72%);
+}
+
+/* geslaagd */
+.fm-geslaagd {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--succes-vlak);
+  border: 1px solid var(--succes-rand);
+  color: var(--succes-tekst);
+}
+
+.fm-geslaagd svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  transition: stroke-dashoffset 320ms var(--anim-uit);
+}
+
+.fm-geslaagd[data-aan="ja"] svg {
+  stroke-dashoffset: 0;
+}
+
+/* fout */
+.fm-fout {
+  width: 100%;
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.72rem;
+  color: var(--kritiek-tekst);
+}
+.fm-fout__veld {
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  padding: 0 0.6rem;
+  border: 1px solid var(--outline);
+  border-radius: 7px;
+  background: var(--surface-lowest);
+  font-size: 0.8125rem;
+  color: var(--on-surface);
+}
+.fm-fout[data-fout="ja"] .fm-fout__veld {
+  border-color: var(--kritiek-tekst);
+}
+
+/* toestand */
+.fm-toestand {
+  transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease;
+}
+
+/* getal */
+.fm-getal {
+  font-size: 1.5rem;
+  font-weight: 660;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  display: inline-block;
+  transition: opacity 180ms ease, transform 180ms var(--anim-uit);
+}
+
+.fm-getal.is-wissel {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+/* selecteren */
+.fm-select {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 8px;
+  background: var(--surface-lowest);
+  font-size: 0.78rem;
+  cursor: pointer;
+  width: 100%;
+  min-height: 2.75rem;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.fm-select[data-aan="ja"] {
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface-lowest));
+  border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+/* actieve plek */
+.fm-plek {
+  position: relative;
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border-radius: 9px;
+  background: var(--surface-container);
+  width: 100%;
+}
+.fm-plek button {
+  position: relative;
+  flex: 1;
+  min-height: 2.2rem;
+  border: 0;
+  background: none;
+  font-size: 0.75rem;
+  font-weight: 560;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  z-index: 1;
+  border-radius: 7px;
+}
+.fm-plek button[aria-pressed="true"] {
+  color: var(--on-surface);
+}
+.fm-plek__markering {
+  position: absolute;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  left: 0.2rem;
+  width: calc((100% - 0.4rem) / 3);
+  border-radius: 7px;
+  background: var(--surface-lowest);
+  box-shadow: var(--d-schaduw-1);
+  transition: translate 220ms var(--anim-uit);
+  z-index: 0;
+}
+
+/* ordenen */
+.fm-ordenen {
+  display: grid;
+  gap: 0.3rem;
+  list-style: none;
+  width: 100%;
+}
+.fm-ordenen li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.5rem;
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  transition: transform 200ms var(--anim-uit);
+}
+.fm-ordenen li.is-nieuw {
+  border-color: var(--primary);
+}
+
+/* uitklappen */
+.fm-uitklap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms var(--anim-uit);
+  width: 100%;
+}
+.fm-uitklap[data-open="ja"] {
+  grid-template-rows: 1fr;
+}
+.fm-uitklap > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.fm-uitklap p {
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+  padding-top: 0.35rem;
+}
+
+/* ai-voorstel */
+.fm-ai {
+  border-left: 2px solid var(--tertiary);
+  padding: 0.35rem 0.6rem;
+  background: color-mix(in srgb, var(--tertiary) 7%, transparent);
+  border-radius: 0 6px 6px 0;
+  font-size: 0.75rem;
+  width: 100%;
+}
+.fm-ai strong {
+  display: block;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tertiary);
+  font-family: var(--d-mono);
+  margin-bottom: 0.15rem;
+}
+
+/* lege toestand */
+.fm-leeg {
+  display: grid;
+  place-items: center;
+  gap: 0.25rem;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--on-surface-variant);
+  padding: 0.6rem;
+  border: 1px dashed var(--outline-variant);
+  border-radius: 8px;
+  width: 100%;
+}
+.fm-leeg svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* aandacht */
+.fm-aandacht {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--aandacht-tekst);
+  background: var(--aandacht-vlak);
+  border: 1px solid var(--aandacht-rand);
+  border-radius: 7px;
+  padding: 0.4rem 0.6rem;
+}
+.fm-aandacht__punt {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.fm-aandacht[data-puls="ja"] .fm-aandacht__punt {
+  animation: fm-puls 1.4s ease-out 2;
+}
+@keyframes fm-puls {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 50%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+/* inhoud verschijnt */
+.fm-inhoud {
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+}
+.fm-inhoud span {
+  height: 0.5rem;
+  border-radius: 3px;
+  background: var(--surface-container);
+  opacity: 0;
+  transform: translateY(6px);
+}
+.fm-inhoud[data-aan="ja"] span {
+  opacity: 1;
+  transform: none;
+  transition: opacity 300ms var(--anim-uit), transform 300ms var(--anim-uit);
+}
+.fm-inhoud[data-aan="ja"] span:nth-child(2) {
+  transition-delay: 70ms;
+}
+.fm-inhoud[data-aan="ja"] span:nth-child(3) {
+  transition-delay: 140ms;
+}
+
+/* zware handeling */
+.fm-zwaar {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+  font-size: 0.7rem;
+  color: var(--on-surface-variant);
+  width: 100%;
+}
+.fm-zwaar button {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: 2px solid var(--teal);
+  background: var(--teal-vlak);
+  color: var(--teal);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.fm-zwaar button svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* invoerhulp */
+.fm-hulp {
+  width: 100%;
+  display: grid;
+  gap: 0.25rem;
+}
+.fm-hulp input {
+  min-height: 2.5rem;
+  border: 1px solid var(--outline);
+  border-radius: 7px;
+  padding: 0 0.6rem;
+  font-size: 0.8125rem;
+  background: var(--surface-lowest);
+}
+.fm-hulp output {
+  font-size: 0.72rem;
+  color: var(--on-surface-variant);
+}
+
+/* sfeer */
+.fm-sfeer {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  padding: 0.8rem;
+  font-size: 0.75rem;
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+  background: var(--surface-lowest);
+}
+.fm-sfeer::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(
+    circle at 30% 20%,
+    color-mix(in srgb, var(--primary) 22%, transparent),
+    transparent 55%
+  );
+  animation: fm-aurora 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.fm-sfeer span {
+  position: relative;
+  z-index: 1;
+  font-weight: 600;
+}
+
+@keyframes fm-aurora {
+  from {
+    transform: translate3d(-6%, -4%, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(8%, 6%, 0) rotate(8deg);
+  }
+}
+
+/* Herhaalbaar: één druk op de knop start de demonstratie opnieuw. */
+.familie__demo [data-herhaal] {
+  font-size: 0.65rem;
+  color: var(--on-surface-variant);
+  background: none;
+  border: 1px solid var(--outline-variant);
+  border-radius: 5px;
+  padding: 0.2rem 0.4rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 1.9rem;
+}
+
+/* ---------- Raster van de families ---------- */
+.familie-raster {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 680px) {
+  .familie-raster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .familie-raster {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Keuring ---------- */
+.keurregel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--outline-variant);
+}
+
+.keurregel:last-of-type {
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.keurregel__vraag {
+  font-size: 0.8125rem;
+  font-weight: 560;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.keurregel__regel {
+  font-family: var(--d-mono);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+  border: 1px solid var(--outline-variant);
+  border-radius: 3px;
+  padding: 0.05rem 0.25rem;
+}
+
+.keurregel__merk {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  color: var(--succes-tekst);
+  background: var(--succes-vlak);
+}
+
+.keurregel__merk svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.keurregel[data-ok="nee"] .keurregel__merk {
+  color: var(--kritiek-tekst);
+  background: var(--kritiek-vlak);
+}
+
+.keurregel select {
+  grid-column: 1 / -1;
+  min-height: 2.6rem;
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .keurregel {
+    grid-template-columns: minmax(0, 1fr) 10.5rem auto;
+  }
+  .keurregel select {
+    grid-column: auto;
+  }
+}
+
+.keur-uitslag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 9px;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+  font-size: 0.8125rem;
+  margin-top: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.keur-uitslag b {
+  font-variant-numeric: tabular-nums;
+}
+
+.keur-uitslag[data-ok="ja"] {
+  background: var(--succes-vlak);
+  border-color: var(--succes-rand);
+  color: var(--succes-tekst);
+}
+
+/* ---------- Regel 11-demonstratie ---------- */
+.uitprobeer {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 12px;
+  background: var(--surface-lowest);
+}
+
+.uitprobeer__rij {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--on-surface-variant);
+}
+
+/* ==========================================================================
+   16. FUNDAMENT: tokens, letterschaal, maat, diepte, thema's
+   ========================================================================== */
+
+.tok-raster {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 620px) {
+  .tok-raster {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .tok-raster {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.tok {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0;
+  border: 1px solid var(--outline-variant);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-lowest);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--anim-snel) ease, transform var(--anim-snel) var(--anim-uit);
+}
+
+.tok:hover {
+  border-color: var(--outline);
+  transform: translateY(-1px);
+}
+
+.tok__staal {
+  display: block;
+  height: 3.1rem;
+  border-bottom: 1px solid var(--outline-variant);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #000 6%, transparent);
+}
+
+.tok__naam {
+  font-family: var(--d-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.02em;
+  padding: 0 0.5rem;
+  color: var(--on-surface);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tok__waarde {
+  font-family: var(--d-mono);
+  font-size: 0.58rem;
+  padding: 0 0.5rem;
+  color: var(--on-surface-variant);
+}
+
+.tok__contrast {
+  font-family: var(--d-mono);
+  font-size: 0.53rem;
+  letter-spacing: 0.02em;
+  margin: 0.15rem 0.4rem 0.45rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 3px;
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.tok__contrast--hoog {
+  background: var(--succes-vlak);
+  color: var(--succes-tekst);
+}
+
+.tok__contrast--goed {
+  background: var(--info-vlak);
+  color: var(--info-tekst);
+}
+
+.tok__contrast--grafisch {
+  background: var(--aandacht-vlak);
+  color: var(--aandacht-tekst);
+}
+
+.tok__contrast--laag {
+  background: var(--surface-low);
+  color: var(--on-surface-variant);
+}
+
+/* Letterschaal */
+.spec-lijst {
+  border-top: 1px solid var(--d-lijn);
+}
+
+.spec {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--d-lijn);
+  flex-wrap: wrap;
+}
+
+.spec__staal {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.spec__meta {
+  font-family: var(--d-mono);
+  font-size: 0.58rem;
+  color: var(--on-surface-variant);
+  text-align: right;
+  display: grid;
+  gap: 0.1rem;
+  white-space: nowrap;
+}
+
+.spec__meta b {
+  color: var(--on-surface);
+  font-weight: 500;
+  font-size: 0.62rem;
+}
+
+.tok-code {
+  font-family: var(--d-mono);
+  font-size: 0.68rem;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: 4px;
+  padding: 0.05rem 0.3rem;
+  white-space: nowrap;
+}
+
+/* Maatladder */
+.maat-lijst {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.9rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 10px;
+  background: var(--surface-lowest);
+}
+
+.maat-lijst div {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.maat-lijst span {
+  width: 4rem;
+  flex: none;
+  font-size: 0.58rem;
+}
+
+.maat-lijst i {
+  display: block;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+/* Diepte */
+.diepte-raster {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 700px) {
+  .diepte-raster {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.diepte {
+  display: grid;
+  gap: 0.15rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+}
+
+.diepte b {
+  font-size: 0.9375rem;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+}
+
+/* Themaladder */
+.thema-strook {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 720px) {
+  .thema-strook {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .thema-strook {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.thema-kaart {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.5rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 9px;
+  background: var(--surface-lowest);
+  min-width: 0;
+}
+
+.thema-kaart__staal {
+  display: grid;
+  place-items: center;
+  height: 2.6rem;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, #000 10%, transparent);
+  margin-bottom: 0.3rem;
+}
+
+.thema-kaart__staal i {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  display: block;
+  box-shadow: 0 0 0 2px color-mix(in srgb, #fff 55%, transparent);
+}
+
+.thema-kaart b {
+  font-family: var(--d-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  text-transform: none;
+}
+
+.thema-kaart .d-klein {
+  font-size: 0.62rem;
+  overflow-wrap: anywhere;
+}
+
+/* Toestanden */
+.stand-raster {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 760px) {
+  .stand-raster {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.stand {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.7rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 9px;
+  background: var(--surface-low);
+  align-content: start;
+  min-width: 0;
+}
+
+.stand > .d-mono {
+  font-size: 0.55rem;
+}
+
+.stand .knop,
+.stand .invoer {
+  width: 100%;
+}
