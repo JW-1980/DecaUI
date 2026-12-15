@@ -1,7 +1,8 @@
 /* DecaUI — Pasmodellen
-   Vijftien Nederlandse betaal- en creditcardpassen als 3D-model. Vul naam, IBAN,
-   pasnummer en vervaldatum in via de velden, via URL-parameters of via
-   window.Pasmodellen. Een CVC wordt nooit gevraagd. Gegevens blijven in de pagina. */
+   Zevenentwintig Nederlandse betaal- en creditcardpassen van veertien banken
+   als 3D-model. Vul naam, IBAN, pasnummer en vervaldatum in via de velden, via
+   URL-parameters of via window.Pasmodellen. Een CVC wordt nooit gevraagd.
+   Gegevens blijven in de pagina. */
 (() => {
   'use strict';
 
@@ -257,10 +258,177 @@
       },
       opties: [],
     },
+    {
+      id: 'regio',
+      naam: 'RegioBank',
+      meta: 'Visa Debit / Debit Mastercard',
+      stand: 'liggend',
+      netwerkStandaard: 'visa',
+      vlag: ['#ffffff', '#ca031a', '#2b2b2b'],
+      gloed: ['#e31732', '#7a0514'],
+      rand: ['#f5e3e5', '#a8071b'],
+      achter: { bg: '#b20a1e', bg2: '#7d0614', ink: '#fff6f3', licht: false },
+      info:
+        'De RegioBank Betaalpas in de rode RegioBank-huisstijl: een witte kaart met de rode beeldmerk-ringen en een diagonaal rood vlak. Sinds 1 juli 2025 valt RegioBank onder ASN Bank en ontvangen klanten bij vernieuwing een ASN Betaalpas; dit model bewaart het vertrouwde RegioBank-ontwerp.',
+      feiten: [
+        ['Netwerk', 'Visa Debit of Debit Mastercard'],
+        ['Oriëntatie', 'Liggend'],
+        ['Huisstijl', 'Wit en rood (#ca031a)'],
+        ['Let op', 'Nieuwe passen sinds 2025 via ASN Bank'],
+      ],
+      bron: {
+        url: 'https://www.regiobank.nl/service/betalen/uw-betaalpas-van-regiobank.html',
+        label: 'RegioBank — Je betaalpas',
+      },
+      opties: [
+        {
+          sleutel: 'netwerk',
+          titel: 'Netwerk',
+          waarden: [
+            ['visa', 'Visa Debit'],
+            ['mc', 'Debit Mastercard'],
+          ],
+          standaard: 'visa',
+        },
+      ],
+    },
+    {
+      id: 'sns',
+      naam: 'SNS Bank',
+      meta: 'Visa / Debit Mastercard',
+      stand: 'liggend',
+      netwerkStandaard: 'visa',
+      vlag: ['#f5effb', '#562772', '#f0533d'],
+      gloed: ['#6d3ba6', '#f0533d'],
+      rand: ['#e6dcf3', '#4a2164'],
+      achter: { bg: '#3a1c55', bg2: '#201030', ink: '#fbf6ff', licht: false },
+      info:
+        'De SNS Betaalpas: een lichte kaart met grote paarse SNS-omtrekletters en een koraalrode accentbaan. Het beeldmerk draagt de overgangsnaam "ASN Bank voorheen SNS". SNS Bank gaat sinds 1 juli 2025 verder onder de naam ASN Bank; nieuwe passen worden als ASN Betaalpas uitgegeven. Dit model toont het laatste eigen SNS-ontwerp.',
+      feiten: [
+        ['Netwerk', 'Visa Debit of Debit Mastercard'],
+        ['Oriëntatie', 'Liggend'],
+        ['Huisstijl', 'Paars #562772 en koraal #f0533d'],
+        ['Let op', 'Nieuwe passen sinds 2025 via ASN Bank'],
+      ],
+      bron: {
+        url: 'https://www.snsbank.nl/particulier/betalen/debit-mastercard-en-visa-debit-betaalpas.html',
+        label: 'SNS Bank — Debit Mastercard en Visa Debit betaalpas',
+      },
+      opties: [
+        {
+          sleutel: 'netwerk',
+          titel: 'Netwerk',
+          waarden: [
+            ['visa', 'Visa Debit'],
+            ['mc', 'Debit Mastercard'],
+          ],
+          standaard: 'visa',
+        },
+      ],
+    },
+    {
+      id: 'vlk',
+      naam: 'Van Lanschot Kempen',
+      meta: 'Mastercard',
+      stand: 'liggend',
+      netwerkStandaard: 'mc',
+      vlag: ['#0b2222', '#00585a', '#c8a45a'],
+      gloed: ['#00585a', '#c8a45a'],
+      rand: ['#e2d2ad', '#0b3c3c'],
+      achter: { bg: '#084344', bg2: '#052829', ink: '#f6eedc', licht: false },
+      info:
+        'De Van Lanschot Kempen Wereldpas: een diep groen-zwarte Debit Mastercard met fijn linnenreliëf, een goudkleurige lijnvoering en het teal woordmerk (#00585a). Private banking in een ingetogen, zwaar uitgevoerde kaart.',
+      feiten: [
+        ['Netwerk', 'Mastercard Debit'],
+        ['Oriëntatie', 'Liggend'],
+        ['Sinds', '2023 (Debit Mastercard)'],
+        ['Uitstraling', 'Diepgroen, linnenreliëf, goudaccent'],
+      ],
+      bron: {
+        url: 'https://www.vanlanschotkempen.com/nl-nl/private-banking/betalen',
+        label: 'Van Lanschot Kempen — Betalen',
+      },
+      opties: [],
+    },
+    {
+      id: 'nn',
+      naam: 'Nationale-Nederlanden',
+      meta: 'Mastercard Debit',
+      stand: 'liggend',
+      netwerkStandaard: 'mc',
+      vlag: ['#ffffff', '#ea650d', '#0e3350'],
+      gloed: ['#ff7a1a', '#0e3350'],
+      rand: ['#f7d9c4', '#0e3350'],
+      achter: { bg: '#0f3350', bg2: '#082036', ink: '#fff7ef', licht: false },
+      info:
+        'De NN Debit Mastercard van Nationale-Nederlanden Bank: een witte kaart met een oranje baan die overgaat in diep donkerblauw. De combinatie van oranje #ea650d en navy is de herkenbare NN-huisstijl.',
+      feiten: [
+        ['Netwerk', 'Debit Mastercard'],
+        ['Oriëntatie', 'Liggend'],
+        ['Huisstijl', 'Oranje #ea650d en donkerblauw'],
+        ['Bank', 'NN Bank'],
+      ],
+      bron: {
+        url: 'https://www.nn.nl/betalen/debit-mastercard',
+        label: 'NN — Debit Mastercard',
+      },
+      opties: [],
+    },
+    {
+      id: 'n26',
+      naam: 'N26',
+      meta: 'Mastercard',
+      stand: 'liggend',
+      netwerkStandaard: 'mc',
+      vlag: ['#d9dadc', '#1b1b1b', '#c7775a'],
+      gloed: ['#b8bdc4', '#1b1b1b'],
+      rand: ['#d9dadc', '#7b8087'],
+      achter: { bg: '#1c1d20', bg2: '#0c0d0f', ink: '#ffffff', licht: false },
+      info:
+        'De N26 Debit Mastercard (Standard): een zilveren kaart met een zwarte bovenband en een koperkleurige boog langs de rand. De N26-letters staan in de band; de kaart is van mat kunststof met een lichte metaalglans.',
+      feiten: [
+        ['Netwerk', 'Debit Mastercard'],
+        ['Oriëntatie', 'Liggend'],
+        ['Plan', 'Standard'],
+        ['Materiaal', 'Mat kunststof'],
+      ],
+      bron: {
+        url: 'https://n26.com/en-eu/mastercard',
+        label: 'N26 — Debit Mastercard',
+      },
+      opties: [],
+    },
+    {
+      id: 'bitsafe',
+      naam: 'Bitsafe',
+      meta: 'Visa Debit / Mastercard',
+      stand: 'liggend',
+      netwerkStandaard: 'visa',
+      vlag: ['#f8fbff', '#0aa6e9', '#223a86'],
+      gloed: ['#0aa6e9', '#223a86'],
+      rand: ['#e3eef9', '#1d367c'],
+      achter: { bg: '#0b4d99', bg2: '#062e61', ink: '#f4faff', licht: false },
+      info:
+        'Bitsafe is een handelsnaam van Yoursafe B.V. (voorheen Bitsafe). De kaart wordt nu als Yoursafe Visa Debit uitgegeven: een witte kaart met cyaan beeldmerk, reliëfnummer en het Visa Debit-logo. Dit model draagt het Bitsafe-woordmerk en dezelfde Yoursafe-huisstijl.',
+      feiten: [
+        ['Netwerk', 'Visa Debit'],
+        ['Oriëntatie', 'Liggend'],
+        ['Uitgever', 'Yoursafe B.V.'],
+        ['Type', 'Debitkaart bij EMI-rekening'],
+      ],
+      bron: {
+        url: 'https://www.yoursafe.com/en/debitcard.html',
+        label: 'Yoursafe — Debit Card',
+      },
+      opties: [],
+    },
   ];
 
   /* Creditcards per bank. Triodos Bank geeft geen creditcards uit en staat er
-     daarom bewust niet in. De configuratie vult de gedeelde bankgegevens aan. */
+     daarom bewust niet in. Voor NN (geen eigen creditcard), N26 (Metal is een
+     Debit Mastercard) en Bitsafe (prepaid) staat er een duidelijk gelabeld
+     creditcardmodel, net als Revolut Ultra. De configuratie vult de gedeelde
+     bankgegevens aan. */
   const CREDIT_CONFIG = {
     abn: {
       netwerkStandaard: 'mc',
@@ -419,6 +587,120 @@
       },
       opties: [],
     },
+    regio: {
+      netwerkStandaard: 'visa',
+      gloed: ['#e31732', '#7a0514'],
+      rand: ['#f5e3e5', '#a8071b'],
+      achter: { bg: '#b20a1e', bg2: '#7d0614', ink: '#fff6f3', licht: false },
+      info:
+        'De RegioBank Creditcard (Visa), uitgegeven door ICS: een dieprode kaart met witte RegioBank-ringen, een zachte glans en het Visa-logo in wit. De kaart hoort bij een RegioBank-betaalrekening; sinds 2025 worden nieuwe creditcards via ASN Bank aangeboden.',
+      feiten: [
+        ['Netwerk', 'Visa'],
+        ['Soort', 'Creditcard'],
+        ['Uitgever', 'ICS'],
+        ['Materiaal', 'Hoogglans kunststof'],
+      ],
+      bron: {
+        url: 'https://www.regiobank.nl/betalen/regiobank-creditcard.html',
+        label: 'RegioBank — Overal betalen met de RegioBank Creditcard',
+      },
+      opties: [],
+    },
+    sns: {
+      netwerkStandaard: 'visa',
+      gloed: ['#6d3ba6', '#f0533d'],
+      rand: ['#e6dcf3', '#4a2164'],
+      achter: { bg: '#3a1c55', bg2: '#201030', ink: '#fbf6ff', licht: false },
+      info:
+        'De SNS Visa Creditcard: een paars-blauw verloop met grote, doorschijnende SNS-omtrekletters en het SNS-beeldmerk in wit. De creditcard wordt uitgegeven door ICS. SNS Bank gaat verder als ASN Bank; deze kaart bewaart het eigen SNS-creditcardontwerp.',
+      feiten: [
+        ['Netwerk', 'Visa'],
+        ['Soort', 'Creditcard'],
+        ['Uitgever', 'ICS'],
+        ['Ontwerp', 'Grote SNS-omtrekletters'],
+      ],
+      bron: {
+        url: 'https://www.snsbank.nl/particulier/betalen/sns-visa-credit-card.html',
+        label: 'SNS Bank — Een creditcard aanvragen',
+      },
+      opties: [],
+    },
+    vlk: {
+      netwerkStandaard: 'mc',
+      gloed: ['#d8b76a', '#8a6a30'],
+      rand: ['#f2dfa9', '#9b7736'],
+      achter: { bg: '#c9a85c', bg2: '#9c7b3d', ink: '#1e1a12', licht: true },
+      info:
+        'De Van Lanschot Kempen Creditcard Gold (MasterCard): een metallic gouden kaart met fijne guilloche, het teal woordmerk en een verzwaarde metalen kern. De Gold-creditcard is verkrijgbaar bij een BetaalRekening Particulier.',
+      feiten: [
+        ['Netwerk', 'Mastercard'],
+        ['Soort', 'Creditcard Gold'],
+        ['Uitgever', 'Van Lanschot Kempen'],
+        ['Materiaal', 'Metaal-look, guilloche'],
+      ],
+      bron: {
+        url: 'https://www.vanlanschotkempen.com/nl-nl/private-banking/betalen/creditcards',
+        label: 'Van Lanschot Kempen — Creditcards',
+      },
+      opties: [],
+    },
+    nn: {
+      netwerkStandaard: 'mc',
+      gloed: ['#ff7a1a', '#0e3350'],
+      rand: ['#f7d9c4', '#0e3350'],
+      achter: { bg: '#0f3350', bg2: '#082036', ink: '#fff7ef', licht: false },
+      info:
+        'NN Bank geeft geen eigen creditcard uit; dit 3D-ontwerpmodel laat zien hoe een NN-creditcard in de huisstijl (oranje baan, diep donkerblauw en wit reliëf) eruit kan zien. De echte NN-kaart is de Debit Mastercard.',
+      feiten: [
+        ['Netwerk', 'Mastercard (ontwerpmodel)'],
+        ['Soort', 'Creditcard (concept)'],
+        ['Status', 'Geen echt NN-product'],
+        ['Huisstijl', 'Oranje #ea650d, donkerblauw, wit'],
+      ],
+      bron: {
+        url: 'https://www.nn.nl/betalen/debit-mastercard',
+        label: 'NN — Debit Mastercard',
+      },
+      opties: [],
+    },
+    n26: {
+      netwerkStandaard: 'mc',
+      gloed: ['#70757b', '#1b1b1b'],
+      rand: ['#d7dade', '#6f747a'],
+      achter: { bg: '#1b1c1f', bg2: '#090a0b', ink: '#ffffff', licht: false },
+      info:
+        'N26 Metal: een roestvrijstalen kaart met fijne verticale borsteling, gegraveerde N26-letters en een donker metalen Mastercard-logo. N26 noemt dit officieel een Debit Mastercard; net als Revolut Ultra staat deze premiumkaart hier als creditcardmodel.',
+      feiten: [
+        ['Netwerk', 'Mastercard'],
+        ['Soort', 'Metaal-debitkaart (creditmodel)'],
+        ['Materiaal', 'Roestvrij staal, geborsteld'],
+        ['Plan', 'N26 Metal'],
+      ],
+      bron: {
+        url: 'https://n26.com/en-eu/metal',
+        label: 'N26 — Metal',
+      },
+      opties: [],
+    },
+    bitsafe: {
+      netwerkStandaard: 'mc',
+      gloed: ['#0aa6e9', '#223a86'],
+      rand: ['#e3eef9', '#1d367c'],
+      achter: { bg: '#0b4d99', bg2: '#062e61', ink: '#f4faff', licht: false },
+      info:
+        'Bitsafe Prepaid Mastercard: de prepaidkaart uit de Bitsafe/Yoursafe-huisstijl. Het saldo staat vooraf op de kaart; er is geen kredietlimiet. Bitsafe is een handelsnaam van Yoursafe B.V.; de huidige kaart wordt als Yoursafe Visa Debit uitgegeven. Dit is daarom een prepaid creditcardmodel.',
+      feiten: [
+        ['Netwerk', 'Mastercard'],
+        ['Soort', 'Prepaid (creditmodel)'],
+        ['Uitgever', 'Yoursafe B.V.'],
+        ['Bijzonderheid', 'Geen kredietlimiet'],
+      ],
+      bron: {
+        url: 'https://www.dnb.nl/en/public-register/information-detail/?registerCode=WFTEG&relationNumber=F0025',
+        label: 'DNB — Yoursafe B.V. (Bitsafe)',
+      },
+      opties: [],
+    },
   };
 
   const BANK_OP_ID = Object.fromEntries(BANKEN.map((bank) => [bank.id, bank]));
@@ -432,6 +714,11 @@
 
   const logo = (bestand, extra = '') =>
     `<img class="pm-logo ${extra}" src="assets/logos/${bestand}" alt="" aria-hidden="true" draggable="false">`;
+
+  const bitsafeMerk = (wit = false) => `<span class="bitsafe-merk${wit ? ' bitsafe-merk--wit' : ''}">
+    <svg class="bitsafe-merk__teken" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.2 15.6a5.8 5.8 0 0 1 11.6 0M10.8 19h6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="14" r="2.3" fill="currentColor"/></svg>
+    <span class="bitsafe-merk__tekst">bitsafe</span>
+  </span>`;
 
   function netwerkHtml(type, opties = {}) {
     const credit = opties.credit === true;
@@ -613,6 +900,66 @@
     return lijst;
   };
 
+  /* Materiaalprofielen voor het 3D-model. Elke pas heeft een eigen
+     oppervlak: pvc met korrel, hoogglans, mat gerecycled plastic, geborsteld
+     metaal of goud met een fijne borsteling. Dikte, randmateriaal en chiptype
+     horen bij het profiel. */
+  const MATERIAAL_BASIS = {
+    ruwheid: 0.42,
+    metaal: 0.02,
+    clearcoat: 0.62,
+    clearcoatRuwheid: 0.22,
+    reflectie: 0.46,
+    env: 0.85,
+    reliëf: 0.34,
+    micro: 'korrel',
+    dikte: 0.085,
+    randRuwheid: 0.38,
+    randMetaal: 0.06,
+    chip: 'goud',
+  };
+
+  const MATERIALEN = {
+    'abn:debit': { ruwheid: 0.38, clearcoat: 0.72, env: 0.9 },
+    'abn:credit': { ruwheid: 0.32, metaal: 0.34, clearcoat: 0.55, micro: 'borstel', chip: 'zilver', randMetaal: 0.35, randRuwheid: 0.3 },
+    'ing:debit': { ruwheid: 0.36, clearcoat: 0.76, env: 0.95 },
+    'ing:credit': { ruwheid: 0.3, metaal: 0.5, clearcoat: 0.5, micro: 'borstel', chip: 'zilver', randMetaal: 0.45, randRuwheid: 0.28 },
+    'rabo:debit': { ruwheid: 0.5, clearcoat: 0.45, env: 0.72 },
+    'rabo:credit': { ruwheid: 0.28, metaal: 0.62, clearcoat: 0.4, micro: 'borstel', env: 1.0, dikte: 0.098, randMetaal: 0.5, randRuwheid: 0.28 },
+    'bunq:debit': { ruwheid: 0.4, clearcoat: 0.66 },
+    'bunq:credit': { ruwheid: 0.35, metaal: 0.9, clearcoat: 0.22, clearcoatRuwheid: 0.32, micro: 'borstel', env: 1.1, dikte: 0.108, randMetaal: 0.8, randRuwheid: 0.3 },
+    'knab:debit': { ruwheid: 0.58, clearcoat: 0.32, env: 0.65 },
+    'knab:credit': { ruwheid: 0.3, clearcoat: 0.9, clearcoatRuwheid: 0.08, env: 1.0 },
+    'revolut:debit': { ruwheid: 0.46, clearcoat: 0.5 },
+    'revolut:credit': { ruwheid: 0.25, metaal: 0.76, clearcoat: 0.45, micro: 'borstel', env: 1.15, dikte: 0.102, chip: 'zilver', randMetaal: 0.7, randRuwheid: 0.26 },
+    'asn:debit': { ruwheid: 0.56, clearcoat: 0.3, env: 0.65 },
+    'asn:credit': { ruwheid: 0.48, clearcoat: 0.4, env: 0.75 },
+    'triodos:debit': { ruwheid: 0.4, clearcoat: 0.62, env: 0.88 },
+    'regio:debit': { ruwheid: 0.42, clearcoat: 0.62 },
+    'regio:credit': { ruwheid: 0.33, clearcoat: 0.84, clearcoatRuwheid: 0.1, env: 0.95 },
+    'sns:debit': { ruwheid: 0.44, clearcoat: 0.58 },
+    'sns:credit': { ruwheid: 0.31, clearcoat: 0.86, clearcoatRuwheid: 0.1, env: 0.95 },
+    'vlk:debit': { ruwheid: 0.46, metaal: 0.3, clearcoat: 0.35, micro: 'linnen', env: 0.8, dikte: 0.094, randMetaal: 0.35, randRuwheid: 0.34 },
+    'vlk:credit': { ruwheid: 0.26, metaal: 0.78, clearcoat: 0.42, micro: 'borstel', env: 1.12, dikte: 0.108, randMetaal: 0.75, randRuwheid: 0.26 },
+    'nn:debit': { ruwheid: 0.44, clearcoat: 0.58 },
+    'nn:credit': { ruwheid: 0.36, clearcoat: 0.72 },
+    'n26:debit': { ruwheid: 0.55, clearcoat: 0.35, env: 0.7, chip: 'zilver' },
+    'n26:credit': { ruwheid: 0.34, metaal: 0.9, clearcoat: 0.24, clearcoatRuwheid: 0.3, micro: 'borstel', env: 1.08, dikte: 0.106, chip: 'zilver', randMetaal: 0.82, randRuwheid: 0.3 },
+    'bitsafe:debit': { ruwheid: 0.52, clearcoat: 0.4, env: 0.72, chip: 'zilver' },
+    'bitsafe:credit': { ruwheid: 0.38, clearcoat: 0.7, env: 0.85, chip: 'zilver' },
+  };
+
+  function materiaalVoor(bank) {
+    const profiel = { ...MATERIAAL_BASIS, ...(MATERIALEN[`${bank.id}:${bank.soort}`] || {}) };
+    if (bank.id === 'abn' && bank.soort === 'credit') {
+      const goud = optiesVoor(bank).kaartsoort === 'goud';
+      profiel.metaal = goud ? 0.72 : 0.34;
+      profiel.ruwheid = goud ? 0.27 : 0.32;
+      profiel.chip = goud ? 'goud' : 'zilver';
+    }
+    return profiel;
+  }
+
   function gezichtCredit(bank) {
     const net = huidigNetwerk(bank);
     switch (bank.id) {
@@ -629,7 +976,7 @@
 
       case 'ing':
         return `<span class="pm-vlak pm-voor pas-ing-credit" aria-hidden="true">
-          ${logo('ing.png')}
+          ${logo('ing.svg')}
           ${CHIP}
           ${CONTACT}
           ${netwerkHtml('mc', { credit: true })}
@@ -685,6 +1032,68 @@
           ${gegevens('', true)}
         </span>`;
 
+      case 'regio':
+        return `<span class="pm-vlak pm-voor pas-regio-credit" aria-hidden="true">
+          <span class="pm-kunst pm-ringen" aria-hidden="true"></span>
+          ${logo('regio.svg', 'pm-logo--wit')}
+          ${CONTACT}
+          ${CHIP}
+          ${netwerkHtml(net, { credit: true, visaLicht: true })}
+          ${gegevens('', true)}
+        </span>`;
+
+      case 'sns':
+        return `<span class="pm-vlak pm-voor pas-sns-credit" aria-hidden="true">
+          <span class="sns-letters sns-letters--credit" aria-hidden="true">SNS</span>
+          ${logo('sns.svg', 'pm-logo--wit')}
+          ${CONTACT}
+          ${CHIP}
+          ${netwerkHtml('visa', { credit: true, visaLicht: true })}
+          ${gegevens('', true)}
+        </span>`;
+
+      case 'vlk':
+        return `<span class="pm-vlak pm-voor pas-vlk-credit" aria-hidden="true">
+          <span class="pm-kunst vlk-guilloche" aria-hidden="true"></span>
+          ${logo('vlk.svg')}
+          <span class="vlk-gold-label" aria-hidden="true">Gold</span>
+          ${CONTACT}
+          ${CHIP}
+          ${netwerkHtml('mc', { credit: true })}
+          ${gegevens('', true)}
+        </span>`;
+
+      case 'nn':
+        return `<span class="pm-vlak pm-voor pas-nn-credit" aria-hidden="true">
+          <span class="nn-sweep" aria-hidden="true"></span>
+          ${logo('nn.svg', 'pm-logo--wit')}
+          ${CONTACT}
+          ${CHIP}
+          ${netwerkHtml('mc', { credit: true, mono: true })}
+          ${gegevens('', true)}
+        </span>`;
+
+      case 'n26':
+        return `<span class="pm-vlak pm-voor pas-n26-credit" aria-hidden="true">
+          <span class="pm-woordmerk pm-woordmerk--n26">N26</span>
+          <span class="n26-metal-label" aria-hidden="true">Metal</span>
+          ${CONTACT}
+          ${CHIP}
+          ${netwerkHtml('mc', { credit: true, mono: true })}
+          ${gegevens('', true)}
+        </span>`;
+
+      case 'bitsafe':
+        return `<span class="pm-vlak pm-voor pas-bitsafe-credit" aria-hidden="true">
+          ${bitsafeMerk(true)}
+          <span class="bitsafe-archen" aria-hidden="true"></span>
+          <span class="bitsafe-prepaid" aria-hidden="true">Prepaid</span>
+          ${CONTACT}
+          ${CHIP}
+          ${netwerkHtml('mc', { credit: true, mono: true })}
+          ${gegevens('', true)}
+        </span>`;
+
       default:
         return '';
     }
@@ -711,7 +1120,7 @@
 
       case 'ing':
         return `<span class="pm-vlak pm-voor pas-ing" aria-hidden="true">
-          ${logo('ing.png', 'pm-logo--wit')}
+          ${logo('ing.svg', 'pm-logo--wit')}
           ${CONTACT}
           ${CHIP}
           ${netwerkHtml(net, { visaLicht: true })}
@@ -780,6 +1189,67 @@
           ${CONTACT}
           ${CHIP}
           ${netwerkHtml('visa', { visaLicht: true })}
+          ${gegevens()}
+        </span>`;
+
+      case 'regio':
+        return `<span class="pm-vlak pm-voor pas-regio" aria-hidden="true">
+          <span class="pm-kunst pm-ringen" aria-hidden="true"></span>
+          ${logo('regio.svg')}
+          ${CONTACT}
+          ${CHIP}
+          ${netwerkHtml(net, net === 'visa' ? { visaLicht: true } : { mono: true })}
+          ${gegevens()}
+        </span>`;
+
+      case 'sns':
+        return `<span class="pm-vlak pm-voor pas-sns" aria-hidden="true">
+          ${logo('sns.svg')}
+          <span class="sns-letters" aria-hidden="true">SNS</span>
+          ${CONTACT}
+          ${CHIP}
+          ${netwerkHtml(net)}
+          ${gegevens()}
+        </span>`;
+
+      case 'vlk':
+        return `<span class="pm-vlak pm-voor pas-vlk" aria-hidden="true">
+          <span class="vlk-lijnen" aria-hidden="true"></span>
+          ${logo('vlk.svg', 'pm-logo--wit')}
+          ${CONTACT}
+          ${CHIP}
+          ${netwerkHtml('mc', { mono: true })}
+          ${gegevens()}
+        </span>`;
+
+      case 'nn':
+        return `<span class="pm-vlak pm-voor pas-nn" aria-hidden="true">
+          ${logo('nn.svg')}
+          ${CONTACT}
+          ${CHIP}
+          ${netwerkHtml('mc', { mono: true })}
+          ${gegevens()}
+        </span>`;
+
+      case 'n26':
+        return `<span class="pm-vlak pm-voor pas-n26" aria-hidden="true">
+          <span class="n26-band" aria-hidden="true"></span>
+          <span class="n26-boog" aria-hidden="true"></span>
+          <span class="pm-woordmerk pm-woordmerk--n26">N26</span>
+          <span class="n26-debit" aria-hidden="true">debit</span>
+          ${CONTACT}
+          ${CHIP}
+          ${netwerkHtml('mc', { mono: true })}
+          ${gegevens()}
+        </span>`;
+
+      case 'bitsafe':
+        return `<span class="pm-vlak pm-voor pas-bitsafe" aria-hidden="true">
+          ${bitsafeMerk(false)}
+          <span class="bitsafe-archen" aria-hidden="true"></span>
+          ${CONTACT}
+          ${CHIP}
+          ${netwerkHtml('visa')}
           ${gegevens()}
         </span>`;
 
@@ -966,7 +1436,7 @@
     zet('[data-pm-teller]', `${index + 1} / ${kaarten.length}`);
   }
 
-  /* Tekst op elke pas: front, achterkant en de vijftien miniaturen. */
+  /* Tekst op elke pas: front, achterkant en de zevenentwintig miniaturen. */
   let fitFrame = 0;
   function planFit() {
     if (fitFrame) cancelAnimationFrame(fitFrame);
@@ -1481,6 +1951,12 @@
     hertekenTimer: 0,
     laatsteTijd: 0,
     observeerder: null,
+    profiel: { ...MATERIAAL_BASIS },
+    dikte: 0.085,
+    envMap: null,
+    chipGroep: null,
+    chipTexture: {},
+    reliefs: { voor: null, achter: null },
 
     geefDisplayBreedte() {
       const land = this.stand !== 'staand';
@@ -1557,27 +2033,47 @@
       this.scene = scene;
       this.camera = camera;
 
-      scene.add(new THREE.AmbientLight(0xffffff, 0.45));
-      const key = new THREE.DirectionalLight(0xffffff, 0.5);
-      key.position.set(2.6, 4.2, 7);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.38));
+      const key = new THREE.DirectionalLight(0xffffff, 0.72);
+      key.position.set(3.2, 4.8, 6.5);
       scene.add(key);
-      const fill = new THREE.DirectionalLight(0xcfe0ff, 0.18);
-      fill.position.set(-4.5, -2.5, 4.5);
+      const fill = new THREE.DirectionalLight(0xcfe0ff, 0.28);
+      fill.position.set(-4.8, -2.2, 4.8);
       scene.add(fill);
-      const glans = new THREE.PointLight(0xffffff, 0.12, 40);
+      const glans = new THREE.PointLight(0xffffff, 0.22, 42);
       glans.position.set(-2.4, 3.6, 4.2);
       scene.add(glans);
+      const randLicht = new THREE.DirectionalLight(0xbfe3ff, 0.26);
+      randLicht.position.set(-2.2, 3.2, -5.5);
+      scene.add(randLicht);
+
+      /* Procedurele studio-omgeving: geeft metaal, blanke lak en de bevels
+         echte reflecties zonder externe HDR-bestanden. */
+      try {
+        this.envMap = this.maakOmgeving();
+        if (this.envMap) scene.environment = this.envMap;
+      } catch (_) {
+        this.envMap = null;
+      }
 
       this.frontMat = new THREE.MeshPhysicalMaterial({
         color: 0xffffff,
-        roughness: 0.5,
+        roughness: 0.42,
         metalness: 0.02,
-        clearcoat: 0.5,
-        clearcoatRoughness: 0.3,
-        reflectivity: 0.4,
+        clearcoat: 0.62,
+        clearcoatRoughness: 0.22,
+        reflectivity: 0.46,
+        envMapIntensity: 0.85,
       });
       this.backMat = this.frontMat.clone();
-      this.edgeMat = new THREE.MeshStandardMaterial({ color: 0x9aa5b8, roughness: 0.36, metalness: 0.4 });
+      this.edgeMat = new THREE.MeshPhysicalMaterial({
+        color: 0x9aa5b8,
+        roughness: 0.4,
+        metalness: 0.06,
+        clearcoat: 0.3,
+        clearcoatRoughness: 0.3,
+        envMapIntensity: 0.85,
+      });
 
       this.groep = new THREE.Group();
       this.groep.rotation.order = 'YXZ';
@@ -1646,7 +2142,7 @@
         } catch (_) {
           /* gebruik wat de browser heeft */
         }
-        const namen = ['abn.svg', 'abn-symbool.svg', 'ing.png', 'rabo-woordmerk.svg', 'knab.svg', 'asn.svg', 'asn-eekhoorn.svg', 'triodos.svg'];
+        const namen = ['abn.svg', 'abn-symbool.svg', 'ing.svg', 'rabo-woordmerk.svg', 'knab.svg', 'asn.svg', 'asn-eekhoorn.svg', 'triodos.svg', 'regio.svg', 'sns.svg', 'vlk.svg', 'nn.svg'];
         const paren = await Promise.all(
           namen.map(async (naam) => {
             const antwoord = await fetch('assets/logos/' + naam);
@@ -1662,7 +2158,7 @@
           })
         );
         this.logoData = Object.fromEntries(paren);
-        const witte = ['abn.svg', 'ing.png', 'knab.svg', 'asn.svg', 'triodos.svg'];
+        const witte = ['abn.svg', 'ing.svg', 'knab.svg', 'asn.svg', 'triodos.svg', 'regio.svg', 'sns.svg', 'vlk.svg', 'nn.svg'];
         await Promise.all(
           witte.map(async (naam) => {
             try {
@@ -1685,6 +2181,406 @@
       window.addEventListener('resize', () => this.resize());
       this.resize();
       await this.werkTexturen();
+    },
+
+    maakOmgeving() {
+      const THREE = this.THREE;
+      if (!THREE || !this.renderer) return null;
+      const c = document.createElement('canvas');
+      c.width = 768;
+      c.height = 384;
+      const x = c.getContext('2d');
+      const bg = x.createLinearGradient(0, 0, 0, c.height);
+      bg.addColorStop(0, '#222b44');
+      bg.addColorStop(0.5, '#0d1322');
+      bg.addColorStop(1, '#04060d');
+      x.fillStyle = bg;
+      x.fillRect(0, 0, c.width, c.height);
+      const softbox = (cx, cy, rx, ry, kleur, alpha) => {
+        x.save();
+        x.translate(cx, cy);
+        x.scale(rx, ry);
+        const g = x.createRadialGradient(0, 0, 0, 0, 0, 1);
+        g.addColorStop(0, kleur);
+        g.addColorStop(0.55, kleur);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        x.globalAlpha = alpha;
+        x.fillStyle = g;
+        x.beginPath();
+        x.arc(0, 0, 1, 0, Math.PI * 2);
+        x.fill();
+        x.restore();
+        x.globalAlpha = 1;
+      };
+      softbox(176, 118, 122, 58, 'rgba(255,250,240,0.98)', 0.95);
+      softbox(566, 92, 70, 102, 'rgba(210,230,255,0.9)', 0.74);
+      softbox(636, 292, 130, 44, 'rgba(255,214,170,0.85)', 0.5);
+      softbox(92, 302, 95, 36, 'rgba(150,190,255,0.7)', 0.4);
+      softbox(336, 44, 34, 26, 'rgba(255,255,255,1)', 0.85);
+      const tex = new THREE.CanvasTexture(c);
+      tex.mapping = THREE.EquirectangularReflectionMapping;
+      if ('encoding' in tex) tex.encoding = THREE.sRGBEncoding;
+      if (THREE.PMREMGenerator) {
+        const pmrem = new THREE.PMREMGenerator(this.renderer);
+        pmrem.compileEquirectangularShader();
+        const doel = pmrem.fromEquirectangular(tex);
+        tex.dispose();
+        pmrem.dispose();
+        return doel.texture;
+      }
+      return tex;
+    },
+
+    maakTex(canvas, srgb = true) {
+      const THREE = this.THREE;
+      const tex = new THREE.CanvasTexture(canvas);
+      if (srgb && 'encoding' in tex) tex.encoding = THREE.sRGBEncoding;
+      tex.generateMipmaps = true;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.wrapS = THREE.ClampToEdgeWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.anisotropy =
+        this.renderer && this.renderer.capabilities && this.renderer.capabilities.getMaxAnisotropy
+          ? Math.max(1, this.renderer.capabilities.getMaxAnisotropy())
+          : 1;
+      tex.needsUpdate = true;
+      return tex;
+    },
+
+    /* Geleidt uit de kleurtextuur een reliëf-normalmap af (gedrukte tekst,
+       logo's en patronen komen licht omhoog) en voegt een materiaalkorrel toe:
+       borstelstrepen voor metaal, linnenweefsel voor de VLK-pas of fijne
+       korrel voor kunststof. */
+    maakRelief(bron, profiel) {
+      const RW = Math.min(640, bron.width);
+      const RH = Math.max(1, Math.round((RW * bron.height) / bron.width));
+      const basis = document.createElement('canvas');
+      basis.width = RW;
+      basis.height = RH;
+      const bx = basis.getContext('2d', { willReadFrequently: true });
+      bx.imageSmoothingEnabled = true;
+      bx.imageSmoothingQuality = 'high';
+      bx.drawImage(bron, 0, 0, RW, RH);
+      const px = bx.getImageData(0, 0, RW, RH).data;
+      const lum = new Float32Array(RW * RH);
+      for (let i = 0, p = 0; i < px.length; i += 4, p++) {
+        lum[p] = (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
+      }
+      const normalCanvas = document.createElement('canvas');
+      normalCanvas.width = RW;
+      normalCanvas.height = RH;
+      const nx = normalCanvas.getContext('2d');
+      const nImg = nx.createImageData(RW, RH);
+      const nd = nImg.data;
+      const micro = profiel.micro || 'korrel';
+      const metRuw = micro === 'borstel' || micro === 'linnen';
+      const ruwCanvas = metRuw ? document.createElement('canvas') : null;
+      let ruwImg = null;
+      let rd = null;
+      if (ruwCanvas) {
+        ruwCanvas.width = RW;
+        ruwCanvas.height = RH;
+        ruwImg = ruwCanvas.getContext('2d').createImageData(RW, RH);
+        rd = ruwImg.data;
+      }
+      const hash = (a, b) => {
+        let h = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263);
+        h = Math.imul(h ^ (h >>> 13), 1274126177);
+        return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+      };
+      const schaal = 0.58;
+      for (let y = 0; y < RH; y++) {
+        const ym = y > 0 ? y - 1 : 0;
+        const yp = y < RH - 1 ? y + 1 : RH - 1;
+        for (let x = 0; x < RW; x++) {
+          const xm = x > 0 ? x - 1 : 0;
+          const xp = x < RW - 1 ? x + 1 : RW - 1;
+          const tl = lum[ym * RW + xm];
+          const tc = lum[ym * RW + x];
+          const tr = lum[ym * RW + xp];
+          const ml = lum[y * RW + xm];
+          const mr = lum[y * RW + xp];
+          const bl = lum[yp * RW + xm];
+          const bc = lum[yp * RW + x];
+          const br = lum[yp * RW + xp];
+          const gx = tr + 2 * mr + br - (tl + 2 * ml + bl);
+          const gy = bl + 2 * bc + br - (tl + 2 * tc + tr);
+          let vx = Math.max(-0.9, Math.min(0.9, -gx * schaal));
+          let vy = Math.max(-0.9, Math.min(0.9, gy * schaal));
+          if (micro === 'borstel') {
+            vx += (hash(x, (y / 5) | 0) - 0.5) * 0.11 + Math.sin(x * 1.7 + hash(0, y) * 6) * 0.03;
+            vy += (hash(x, y) - 0.5) * 0.025;
+          } else if (micro === 'linnen') {
+            vx += Math.sin(x * 0.9 + y * 0.08) * 0.035 + (hash(x, y) - 0.5) * 0.05;
+            vy += Math.sin(y * 0.85 - x * 0.05) * 0.035 + (hash(x + 17, y - 9) - 0.5) * 0.05;
+          } else if (micro === 'korrel') {
+            vx += (hash(x, y) - 0.5) * 0.045;
+            vy += (hash(x + 31, y - 17) - 0.5) * 0.045;
+          }
+          vx = Math.max(-0.98, Math.min(0.98, vx));
+          vy = Math.max(-0.98, Math.min(0.98, vy));
+          const vz = Math.sqrt(Math.max(0.06, 1 - vx * vx - vy * vy));
+          const k = (y * RW + x) * 4;
+          nd[k] = Math.round((vx * 0.5 + 0.5) * 255);
+          nd[k + 1] = Math.round((vy * 0.5 + 0.5) * 255);
+          nd[k + 2] = Math.round((vz * 0.5 + 0.5) * 255);
+          nd[k + 3] = 255;
+          if (rd) {
+            let r = 232;
+            if (micro === 'borstel') r += (hash(x, (y / 4) | 0) - 0.5) * 32 + Math.sin(x * 0.8) * 6;
+            else r += (hash(x, y) - 0.5) * 16 + Math.sin(x * 0.7 + y * 0.1) * 8;
+            r = Math.max(170, Math.min(250, r));
+            rd[k] = r;
+            rd[k + 1] = r;
+            rd[k + 2] = r;
+            rd[k + 3] = 255;
+          }
+        }
+      }
+      nx.putImageData(nImg, 0, 0);
+      let ruw = null;
+      if (ruwCanvas) {
+        ruwCanvas.getContext('2d').putImageData(ruwImg, 0, 0);
+        ruw = ruwCanvas;
+      }
+      return { normal: normalCanvas, ruw };
+    },
+
+    maakChipTextuur(type = 'goud') {
+      if (this.chipTexture[type]) return this.chipTexture[type];
+      const c = document.createElement('canvas');
+      c.width = 320;
+      c.height = 236;
+      const x = c.getContext('2d');
+      const palet =
+        type === 'zilver'
+          ? ['#f5f8fb', '#d3dbe2', '#9aa6b1', '#eff3f7', '#7e8a95', '#e6ebef']
+          : type === 'donker'
+            ? ['#8d877a', '#625b4c', '#383327', '#9f9784', '#2b271e', '#746c5b']
+            : ['#fbf0c2', '#e8cb7d', '#c79a45', '#f7e6a7', '#b18435', '#f1d88f'];
+      const bg = x.createLinearGradient(0, 0, c.width, c.height);
+      bg.addColorStop(0, palet[0]);
+      bg.addColorStop(0.28, palet[1]);
+      bg.addColorStop(0.5, palet[2]);
+      bg.addColorStop(0.72, palet[3]);
+      bg.addColorStop(1, palet[4]);
+      x.fillStyle = bg;
+      x.fillRect(0, 0, c.width, c.height);
+      for (let i = 0; i < 150; i++) {
+        const yy = (i / 150) * c.height;
+        x.strokeStyle = i % 2 ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.05)';
+        x.lineWidth = 1;
+        x.beginPath();
+        x.moveTo(0, yy + Math.sin(i) * 2);
+        x.lineTo(c.width, yy + Math.cos(i * 0.7) * 2);
+        x.stroke();
+      }
+      const rr = (ctx, pxr, pyr, pwr, phr, r) => {
+        ctx.beginPath();
+        ctx.moveTo(pxr + r, pyr);
+        ctx.lineTo(pxr + pwr - r, pyr);
+        ctx.arcTo(pxr + pwr, pyr, pxr + pwr, pyr + r, r);
+        ctx.lineTo(pxr + pwr, pyr + phr - r);
+        ctx.arcTo(pxr + pwr, pyr + phr, pxr + pwr - r, pyr + phr, r);
+        ctx.lineTo(pxr + r, pyr + phr);
+        ctx.arcTo(pxr, pyr + phr, pxr, pyr + phr - r, r);
+        ctx.lineTo(pxr, pyr + r);
+        ctx.arcTo(pxr, pyr, pxr + r, pyr, r);
+        ctx.closePath();
+      };
+      x.strokeStyle = 'rgba(30,20,5,.52)';
+      x.lineWidth = 9;
+      rr(x, 7, 7, c.width - 14, c.height - 14, 21);
+      x.stroke();
+      x.strokeStyle = 'rgba(255,255,255,.38)';
+      x.lineWidth = 2.5;
+      rr(x, 12, 12, c.width - 24, c.height - 24, 16);
+      x.stroke();
+      const grad = (x0, y0, x1, y1) => {
+        const g = x.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, palet[0]);
+        g.addColorStop(0.45, palet[2]);
+        g.addColorStop(1, palet[5]);
+        return g;
+      };
+      const pad = (pxr, pyr, pwr, phr, r, g) => {
+        x.fillStyle = g;
+        x.strokeStyle = 'rgba(36,24,7,.72)';
+        x.lineWidth = 5;
+        x.lineJoin = 'round';
+        rr(x, pxr, pyr, pwr, phr, r);
+        x.fill();
+        x.stroke();
+      };
+      const gOben = grad(0, 0, 320, 110);
+      const gMidden = grad(70, 0, 250, 236);
+      const gOnder = grad(0, 130, 320, 236);
+      pad(24, 24, 78, 68, 13, gOben);
+      pad(112, 20, 96, 62, 13, gOben);
+      pad(218, 24, 78, 68, 13, gOben);
+      pad(24, 100, 78, 40, 12, gMidden);
+      pad(218, 100, 78, 40, 12, gMidden);
+      pad(112, 92, 96, 62, 18, gMidden);
+      pad(24, 148, 78, 66, 13, gOnder);
+      pad(112, 164, 96, 52, 13, gOnder);
+      pad(218, 148, 78, 66, 13, gOnder);
+      x.strokeStyle = 'rgba(255,255,255,.3)';
+      x.lineWidth = 2;
+      rr(x, 30, 30, 66, 56, 10);
+      x.stroke();
+      rr(x, 224, 154, 66, 54, 10);
+      x.stroke();
+      const glans = x.createLinearGradient(0, 0, c.width, c.height);
+      glans.addColorStop(0, 'rgba(255,255,255,.3)');
+      glans.addColorStop(0.36, 'rgba(255,255,255,0)');
+      glans.addColorStop(0.7, 'rgba(255,255,255,.12)');
+      glans.addColorStop(1, 'rgba(0,0,0,.18)');
+      x.save();
+      x.globalCompositeOperation = 'source-atop';
+      x.fillStyle = glans;
+      x.fillRect(0, 0, c.width, c.height);
+      x.restore();
+      const tex = this.maakTex(c, true);
+      this.chipTexture[type] = tex;
+      return tex;
+    },
+
+    chipPlaats() {
+      const voor = $('[data-pm-kaart] .pm-voor');
+      const chip = voor ? voor.querySelector('.pm-chip') : null;
+      if (!voor || !chip || !voor.offsetWidth || !voor.offsetHeight) return null;
+      const land = this.stand !== 'staand';
+      const cardW = land ? 8.56 : 5.4;
+      const cardH = land ? 5.4 : 8.56;
+      const wCss = voor.offsetWidth;
+      const hCss = voor.offsetHeight;
+      const w = (chip.offsetWidth / wCss) * cardW;
+      const h = (chip.offsetHeight / hCss) * cardH;
+      const x = ((chip.offsetLeft + chip.offsetWidth / 2) / wCss - 0.5) * cardW;
+      const y = (0.5 - (chip.offsetTop + chip.offsetHeight / 2) / hCss) * cardH;
+      return { x, y, w, h };
+    },
+
+    maakChipGroep(bank, profiel) {
+      if (!this.groep) return;
+      if (this.chipGroep) {
+        this.groep.remove(this.chipGroep);
+        this.chipGroep.traverse((o) => {
+          if (o.isMesh) {
+            if (o.geometry) o.geometry.dispose();
+            const mats = Array.isArray(o.material) ? o.material : [o.material];
+            mats.forEach((m) => { if (m && m.dispose) m.dispose(); });
+          }
+        });
+        this.chipGroep = null;
+      }
+      const plaats = this.chipPlaats();
+      if (!plaats) return;
+      const THREE = this.THREE;
+      const type = profiel.chip || 'goud';
+      const palet =
+        type === 'zilver'
+          ? { rand: 0x9aa7b3, diep: 0x6f7c88 }
+          : type === 'donker'
+            ? { rand: 0x4d4639, diep: 0x2e2a22 }
+            : { rand: 0xb9903f, diep: 0x6d5019 };
+      const rond = (w, h, r) => {
+        const s = new THREE.Shape();
+        const x0 = -w / 2;
+        const y0 = -h / 2;
+        s.moveTo(x0 + r, y0);
+        s.lineTo(x0 + w - r, y0);
+        s.quadraticCurveTo(x0 + w, y0, x0 + w, y0 + r);
+        s.lineTo(x0 + w, y0 + h - r);
+        s.quadraticCurveTo(x0 + w, y0 + h, x0 + w - r, y0 + h);
+        s.lineTo(x0 + r, y0 + h);
+        s.quadraticCurveTo(x0, y0 + h, x0, y0 + h - r);
+        s.lineTo(x0, y0 + r);
+        s.quadraticCurveTo(x0, y0, x0 + r, y0);
+        return s;
+      };
+      const groep = new THREE.Group();
+      groep.position.set(plaats.x, plaats.y, this.dikte / 2 + 0.022);
+      const bedGeo = new THREE.ExtrudeGeometry(rond(plaats.w + 0.05, plaats.h + 0.05, Math.min(plaats.w, plaats.h) * 0.17), {
+        depth: 0.012,
+        bevelEnabled: true,
+        bevelThickness: 0.006,
+        bevelSize: 0.006,
+        bevelSegments: 2,
+        curveSegments: 6,
+      });
+      bedGeo.translate(0, 0, -0.002);
+      const bedMat = new THREE.MeshPhysicalMaterial({ color: palet.diep, metalness: 0.72, roughness: 0.42, clearcoat: 0.2, envMapIntensity: 1.15 });
+      groep.add(new THREE.Mesh(bedGeo, bedMat));
+      const chipGeo = new THREE.ExtrudeGeometry(rond(plaats.w, plaats.h, Math.min(plaats.w, plaats.h) * 0.15), {
+        depth: 0.034,
+        bevelEnabled: true,
+        bevelThickness: 0.011,
+        bevelSize: 0.013,
+        bevelSegments: 3,
+        curveSegments: 8,
+      });
+      chipGeo.translate(0, 0, -0.017);
+      const pos = chipGeo.attributes.position;
+      const uv = chipGeo.attributes.uv;
+      for (let i = 0; i < pos.count; i++) {
+        uv.setXY(i, pos.getX(i) / plaats.w + 0.5, pos.getY(i) / plaats.h + 0.5);
+      }
+      uv.needsUpdate = true;
+      chipGeo.computeVertexNormals();
+      const faceMat = new THREE.MeshPhysicalMaterial({
+        map: this.maakChipTextuur(type),
+        color: 0xffffff,
+        metalness: 0.68,
+        roughness: 0.27,
+        clearcoat: 0.6,
+        clearcoatRoughness: 0.13,
+        reflectivity: 0.68,
+        envMapIntensity: 1.9,
+      });
+      const kantMat = new THREE.MeshPhysicalMaterial({
+        color: palet.rand,
+        metalness: 0.8,
+        roughness: 0.31,
+        clearcoat: 0.4,
+        clearcoatRoughness: 0.2,
+        envMapIntensity: 1.55,
+      });
+      const chip = new THREE.Mesh(chipGeo, [faceMat, kantMat]);
+      chip.position.z = 0.02;
+      groep.add(chip);
+      this.chipGroep = groep;
+      this.groep.add(groep);
+    },
+
+    pasProfielToe(profiel) {
+      if (!this.frontMat || !this.backMat || !this.edgeMat) return;
+      const metRuw = profiel.micro === 'borstel' || profiel.micro === 'linnen';
+      const m = this.frontMat;
+      m.roughness = profiel.ruwheid * (metRuw ? 1.08 : 1);
+      m.metalness = profiel.metaal;
+      m.clearcoat = profiel.clearcoat;
+      m.clearcoatRoughness = profiel.clearcoatRuwheid;
+      m.reflectivity = profiel.reflectie;
+      m.envMapIntensity = profiel.env;
+      m.normalScale.set(profiel.reliëf, profiel.reliëf);
+      m.needsUpdate = true;
+      const b = this.backMat;
+      b.roughness = m.roughness;
+      b.metalness = m.metalness;
+      b.clearcoat = m.clearcoat;
+      b.clearcoatRoughness = m.clearcoatRoughness;
+      b.reflectivity = m.reflectivity;
+      b.envMapIntensity = m.envMapIntensity;
+      b.normalScale.set(profiel.reliëf, profiel.reliëf);
+      b.needsUpdate = true;
+      this.edgeMat.roughness = profiel.randRuwheid;
+      this.edgeMat.metalness = profiel.randMetaal;
+      this.edgeMat.envMapIntensity = profiel.env;
+      this.edgeMat.clearcoat = profiel.randMetaal > 0.4 ? 0.35 : 0.25;
+      this.edgeMat.clearcoatRoughness = 0.28;
+      this.edgeMat.needsUpdate = true;
     },
 
     maakWit(dataUrl) {
@@ -1710,14 +2606,14 @@
       });
     },
 
-    geometrie(stand, inkeping = 'geen') {
-      const sleutel = `${stand}:${inkeping || 'geen'}`;
+    geometrie(stand, inkeping = 'geen', dikte = 0.085) {
+      const sleutel = `${stand}:${inkeping || 'geen'}:${Number(dikte).toFixed(3)}`;
       if (this.geometrieen[sleutel]) return this.geometrieen[sleutel];
       const THREE = this.THREE;
       const land = stand !== 'staand';
       const W = land ? 8.56 : 5.4;
       const H = land ? 5.4 : 8.56;
-      const D = 0.085;
+      const D = Number(dikte) || 0.085;
       const R = 0.36;
       const shape = new THREE.Shape();
       const w = W / 2;
@@ -1756,9 +2652,9 @@
         steps: 1,
         curveSegments: 8,
         bevelEnabled: true,
-        bevelThickness: 0.022,
-        bevelSize: 0.022,
-        bevelSegments: 2,
+        bevelThickness: 0.024,
+        bevelSize: 0.024,
+        bevelSegments: 3,
       });
       ruw.translate(0, 0, -D / 2);
       ruw.computeVertexNormals();
@@ -1886,32 +2782,33 @@
           this.maakCanvas(bronAchter, W, H, klein, cssPx),
         ]);
         if (token !== this.token || !this.actief) return;
-        const THREE = this.THREE;
-        const maakTex = (canvas) => {
-          const tex = new THREE.CanvasTexture(canvas);
-          tex.encoding = THREE.sRGBEncoding;
-          tex.generateMipmaps = true;
-          tex.minFilter = THREE.LinearMipmapLinearFilter;
-          tex.magFilter = THREE.LinearFilter;
-          tex.wrapS = THREE.ClampToEdgeWrapping;
-          tex.wrapT = THREE.ClampToEdgeWrapping;
-          tex.anisotropy =
-            this.renderer.capabilities && this.renderer.capabilities.getMaxAnisotropy
-              ? Math.max(1, this.renderer.capabilities.getMaxAnisotropy())
-              : 1;
-          tex.needsUpdate = true;
-          return tex;
-        };
+        const profiel = materiaalVoor(bank);
+        const reliefVoor = this.maakRelief(voorCanvas, profiel);
+        const reliefAchter = this.maakRelief(achterCanvas, profiel);
+        if (token !== this.token || !this.actief) return;
         const oudeVoor = this.textures.voor;
         const oudeAchter = this.textures.achter;
-        this.textures.voor = maakTex(voorCanvas);
-        this.textures.achter = maakTex(achterCanvas);
+        const oudeReliefVoor = this.reliefs.voor;
+        const oudeReliefAchter = this.reliefs.achter;
+        this.textures.voor = this.maakTex(voorCanvas, true);
+        this.textures.achter = this.maakTex(achterCanvas, true);
+        this.reliefs.voor = { normal: this.maakTex(reliefVoor.normal, false), ruw: reliefVoor.ruw ? this.maakTex(reliefVoor.ruw, false) : null };
+        this.reliefs.achter = { normal: this.maakTex(reliefAchter.normal, false), ruw: reliefAchter.ruw ? this.maakTex(reliefAchter.ruw, false) : null };
         this.frontMat.map = this.textures.voor;
+        this.frontMat.normalMap = this.reliefs.voor.normal;
+        this.frontMat.roughnessMap = this.reliefs.voor.ruw;
         this.frontMat.needsUpdate = true;
         this.backMat.map = this.textures.achter;
+        this.backMat.normalMap = this.reliefs.achter.normal;
+        this.backMat.roughnessMap = this.reliefs.achter.ruw;
         this.backMat.needsUpdate = true;
         if (oudeVoor) oudeVoor.dispose();
         if (oudeAchter) oudeAchter.dispose();
+        [oudeReliefVoor, oudeReliefAchter].forEach((set) => {
+          if (!set) return;
+          if (set.normal) set.normal.dispose();
+          if (set.ruw) set.ruw.dispose();
+        });
         this.textuurBreedte = W;
         this.textuurKlein = klein;
         this.voltooid += 1;
@@ -1937,12 +2834,17 @@
     zetBank(bank) {
       if (!this.actief) return;
       const stand = bank.stand === 'staand' ? 'staand' : 'liggend';
+      const profiel = materiaalVoor(bank);
+      this.profiel = profiel;
       this.stand = stand;
-      this.mesh.geometry = this.geometrie(stand, bank.inkeping || 'geen');
+      this.dikte = profiel.dikte;
+      this.mesh.geometry = this.geometrie(stand, bank.inkeping || 'geen', profiel.dikte);
+      this.pasProfielToe(profiel);
       if (this.edgeMat) {
         this.edgeMat.color.set(bank.rand[1]);
         this.edgeMat.needsUpdate = true;
       }
+      this.maakChipGroep(bank, profiel);
       this.zetCamera();
       if (this.klaar) this.render();
     },

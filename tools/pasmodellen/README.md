@@ -1,7 +1,7 @@
 # Pasmodellen periodiek controleren
 
 De pasontwerpen in `showcase/pasmodellen.html` zijn gebaseerd op de actuele
-uitgifte van acht banken. Banken passen hun pasontwerpen, kleuren en randen
+uitgifte van de eerste acht banken. Banken passen hun pasontwerpen, kleuren en randen
 regelmatig aan. Deze map bevat een kleine, zelfstandige controle die dat
 signaleert — zonder AI en zonder pakketten.
 
