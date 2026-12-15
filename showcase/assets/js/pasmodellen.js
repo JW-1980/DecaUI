@@ -1953,6 +1953,7 @@
     observeerder: null,
     profiel: { ...MATERIAAL_BASIS },
     dikte: 0.085,
+    faceZ: 0.07,
     envMap: null,
     chipGroep: null,
     chipTexture: {},
@@ -2479,12 +2480,7 @@
       if (!plaats) return;
       const THREE = this.THREE;
       const type = profiel.chip || 'goud';
-      const palet =
-        type === 'zilver'
-          ? { rand: 0x9aa7b3, diep: 0x6f7c88 }
-          : type === 'donker'
-            ? { rand: 0x4d4639, diep: 0x2e2a22 }
-            : { rand: 0xb9903f, diep: 0x6d5019 };
+      const palet = type === 'zilver' ? { rand: 0x9aa7b3 } : type === 'donker' ? { rand: 0x4d4639 } : { rand: 0xb9903f };
       const rond = (w, h, r) => {
         const s = new THREE.Shape();
         const x0 = -w / 2;
@@ -2501,27 +2497,21 @@
         return s;
       };
       const groep = new THREE.Group();
-      groep.position.set(plaats.x, plaats.y, this.dikte / 2 + 0.022);
-      const bedGeo = new THREE.ExtrudeGeometry(rond(plaats.w + 0.05, plaats.h + 0.05, Math.min(plaats.w, plaats.h) * 0.17), {
+      /* De chip ligt direct op het kaartvlak (berekend uit de frontface van de
+         geometrie) en is dunner uitgevoerd, zodat hij niet boven de pas lijkt te
+         zweven. Er is geen aparte donkere bed meer onder de chip. */
+      const vlakZ = Number.isFinite(this.faceZ) ? this.faceZ : this.dikte / 2 + 0.024;
+      groep.position.set(plaats.x, plaats.y, vlakZ + 0.0006);
+      const chipGeo = new THREE.ExtrudeGeometry(rond(plaats.w, plaats.h, Math.min(plaats.w, plaats.h) * 0.15), {
         depth: 0.012,
         bevelEnabled: true,
         bevelThickness: 0.006,
-        bevelSize: 0.006,
-        bevelSegments: 2,
-        curveSegments: 6,
-      });
-      bedGeo.translate(0, 0, -0.002);
-      const bedMat = new THREE.MeshPhysicalMaterial({ color: palet.diep, metalness: 0.72, roughness: 0.42, clearcoat: 0.2, envMapIntensity: 1.15 });
-      groep.add(new THREE.Mesh(bedGeo, bedMat));
-      const chipGeo = new THREE.ExtrudeGeometry(rond(plaats.w, plaats.h, Math.min(plaats.w, plaats.h) * 0.15), {
-        depth: 0.034,
-        bevelEnabled: true,
-        bevelThickness: 0.011,
-        bevelSize: 0.013,
+        bevelSize: 0.008,
         bevelSegments: 3,
         curveSegments: 8,
       });
-      chipGeo.translate(0, 0, -0.017);
+      chipGeo.computeBoundingBox();
+      chipGeo.translate(0, 0, -chipGeo.boundingBox.min.z);
       const pos = chipGeo.attributes.position;
       const uv = chipGeo.attributes.uv;
       for (let i = 0; i < pos.count; i++) {
@@ -2532,23 +2522,22 @@
       const faceMat = new THREE.MeshPhysicalMaterial({
         map: this.maakChipTextuur(type),
         color: 0xffffff,
-        metalness: 0.68,
-        roughness: 0.27,
-        clearcoat: 0.6,
-        clearcoatRoughness: 0.13,
-        reflectivity: 0.68,
-        envMapIntensity: 1.9,
+        metalness: 0.5,
+        roughness: 0.28,
+        clearcoat: 0.55,
+        clearcoatRoughness: 0.12,
+        reflectivity: 0.65,
+        envMapIntensity: 1.85,
       });
       const kantMat = new THREE.MeshPhysicalMaterial({
         color: palet.rand,
-        metalness: 0.8,
-        roughness: 0.31,
+        metalness: 0.72,
+        roughness: 0.32,
         clearcoat: 0.4,
         clearcoatRoughness: 0.2,
-        envMapIntensity: 1.55,
+        envMapIntensity: 1.45,
       });
       const chip = new THREE.Mesh(chipGeo, [faceMat, kantMat]);
-      chip.position.z = 0.02;
       groep.add(chip);
       this.chipGroep = groep;
       this.groep.add(groep);
@@ -2699,6 +2688,7 @@
       geo.addGroup(nVoor, nAchter, 1);
       geo.addGroup(nVoor + nAchter, nRand, 2);
       geo.computeBoundingSphere();
+      geo.computeBoundingBox();
       ruw.dispose();
       this.geometrieen[sleutel] = geo;
       return geo;
@@ -2725,6 +2715,12 @@
       kloon.style.transform = 'none';
       kloon.style.setProperty('--pm-radius', '0px');
       if (kloon.classList.contains('pm-achter') && H > W) kloon.setAttribute('data-stand', 'staand');
+      /* De chip is in de WebGL-weergave een echt 3D-onderdeel; de platte
+         CSS-chip zou er anders als een tweede, lichtere chip onder blijven
+         staan. In de CSS-terugval en de miniaturen blijft hij wel zichtbaar. */
+      kloon.querySelectorAll('.pm-chip').forEach((chip) => {
+        chip.style.display = 'none';
+      });
       kloon.querySelectorAll('img').forEach((im) => {
         const naam = (im.getAttribute('src') || '').split('/').pop();
         const wit = im.classList.contains('pm-logo--wit');
@@ -2838,7 +2834,10 @@
       this.profiel = profiel;
       this.stand = stand;
       this.dikte = profiel.dikte;
-      this.mesh.geometry = this.geometrie(stand, bank.inkeping || 'geen', profiel.dikte);
+      const geo = this.geometrie(stand, bank.inkeping || 'geen', profiel.dikte);
+      if (!geo.boundingBox) geo.computeBoundingBox();
+      this.faceZ = geo.boundingBox ? geo.boundingBox.max.z : profiel.dikte / 2 + 0.024;
+      this.mesh.geometry = geo;
       this.pasProfielToe(profiel);
       if (this.edgeMat) {
         this.edgeMat.color.set(bank.rand[1]);
