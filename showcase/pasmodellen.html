@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pasmodellen — 3D-betaal- en creditcardpassen van acht Nederlandse banken · DecaUI</title>
-<meta name="description" content="Vijftien Nederlandse betaal- en creditcardpassen als 3D-model: ABN AMRO, ING, Rabobank, bunq, Knab, Revolut, ASN Bank en Triodos Bank. Vul naam, IBAN, pasnummer en vervaldatum in — zonder CVC.">
+<title>Pasmodellen — 3D-betaal- en creditcardpassen van veertien Nederlandse banken · DecaUI</title>
+<meta name="description" content="Zevenentwintig Nederlandse betaal- en creditcardpassen als 3D-model: ABN AMRO, ING, Rabobank, bunq, Knab, Revolut, ASN Bank, Triodos Bank, RegioBank, SNS Bank, Van Lanschot Kempen, Nationale-Nederlanden, N26 en Bitsafe. Vul naam, IBAN, pasnummer en vervaldatum in — zonder CVC.">
 <meta name="theme-color" content="#f6f2ec">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%232b3bc4'/%3E%3Cg fill='%23fff'%3E%3Crect x='5' y='12' width='1.5' height='4' rx='.75'/%3E%3Crect x='7.5' y='10' width='1.5' height='8' rx='.75'/%3E%3Crect x='10' y='8' width='1.5' height='12' rx='.75'/%3E%3Crect x='12.5' y='6' width='1.5' height='16' rx='.75'/%3E%3Crect x='15' y='6' width='1.5' height='16' rx='.75'/%3E%3Crect x='17.5' y='8' width='1.5' height='12' rx='.75'/%3E%3Crect x='20' y='10' width='1.5' height='8' rx='.75'/%3E%3Crect x='22.5' y='12' width='1.5' height='4' rx='.75'/%3E%3C/g%3E%3C/svg%3E">
 <script>
@@ -21,7 +21,7 @@
   })();
 </script>
 <link rel="stylesheet" href="assets/css/deca.css?v=c0dc91f7">
-<link rel="stylesheet" href="assets/css/pasmodellen.css?v=pm22">
+<link rel="stylesheet" href="assets/css/pasmodellen.css?v=pm38">
 </head>
 <body>
 <a class="d-skip" href="#main">Naar de inhoud</a>
@@ -91,17 +91,17 @@
   <!-- Kop -->
   <section class="d-wrap pm-kop">
     <div class="pm-kop__tekst">
-      <span class="pm-eyebrow d-mono"><span class="pm-stip" aria-hidden="true"></span> DecaUI · 8 banken · 15 passen</span>
+      <span class="pm-eyebrow d-mono"><span class="pm-stip" aria-hidden="true"></span> DecaUI · 14 banken · 27 passen</span>
       <h1 class="pm-titel">Jouw naam.<br>Jouw pas.<br><span>Elke bank.</span></h1>
-      <p class="d-lead">Acht Nederlandse banken, vijftien passen: de betaalpassen én creditcards als 3D-model. Kies je pas, draai hem rond en vul naam, pasnummer, IBAN of vervaldatum in. Een CVC vragen we nooit.</p>
+      <p class="d-lead">Veertien Nederlandse banken, zevenentwintig passen: de betaalpassen én creditcards als 3D-model. Kies je pas, draai hem rond en vul naam, pasnummer, IBAN of vervaldatum in. Een CVC vragen we nooit.</p>
       <div class="pm-hero-acties" data-onthul>
-        <a class="d-btn d-btn--groot" href="#pm-collectie-titel">Bekijk alle 15 passen</a>
+        <a class="d-btn d-btn--groot" href="#pm-collectie-titel">Bekijk alle 27 passen</a>
         <a class="d-btn d-btn--stil d-btn--groot" href="#pm-studio">Open de studio</a>
       </div>
     </div>
     <div class="pm-kop__feiten" role="list" aria-label="In cijfers">
-      <div class="pm-kop__feit" role="listitem"><b>15</b><span>passen: 8 betaalpassen en 7 creditcards</span></div>
-      <div class="pm-kop__feit" role="listitem"><b>8</b><span>banken, van ABN AMRO tot Triodos</span></div>
+      <div class="pm-kop__feit" role="listitem"><b>27</b><span>passen: 14 betaalpassen en 13 creditcards</span></div>
+      <div class="pm-kop__feit" role="listitem"><b>14</b><span>banken, van ABN AMRO tot Bitsafe</span></div>
       <div class="pm-kop__feit" role="listitem"><b>0</b><span>gegevens die de pagina verstuurt</span></div>
     </div>
   </section>
@@ -118,18 +118,19 @@
           <span class="pm-stage__type d-mono" data-pm-stage-type>Betaalpas · Debit Mastercard</span>
         </div>
 
-        <div class="pm-scene" data-pm-scene tabindex="0" role="group" aria-label="3D-betaalpas" aria-describedby="pm-hint">
+        <div class="pm-scene" data-pm-scene tabindex="0" role="group" aria-label="3D-betaalpas" aria-describedby="pm-hint pm-toegankelijk">
           <canvas class="pm-webgl" data-pm-webgl aria-hidden="true"></canvas>
           <div class="pm-kaart" data-pm-kaart data-stand="liggend"></div>
           <div class="pm-schaduw" aria-hidden="true"></div>
         </div>
+        <p class="pm-sr" id="pm-toegankelijk" data-pm-toegankelijk></p>
 
         <div class="pm-stage__voet">
           <button type="button" class="pm-pijl" data-pm-vorige aria-label="Vorige pas" title="Vorige pas">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
           </button>
           <div class="pm-stage__midden">
-            <span class="pm-teller" data-pm-teller>1 / 8</span>
+            <span class="pm-teller" data-pm-teller>1 / 27</span>
             <span class="pm-hint" id="pm-hint">Sleep om te draaien · tik om te flippen</span>
           </div>
           <button type="button" class="pm-pijl" data-pm-volgende aria-label="Volgende pas" title="Volgende pas">
@@ -162,7 +163,7 @@
         <div class="pm-blok__kop">
           <span class="pm-stap d-mono">01</span>
           <h2 id="pm-kop-bank">Kies je pas</h2>
-          <span class="pm-blok__meta d-mono">15 modellen</span>
+          <span class="pm-blok__meta d-mono">27 modellen</span>
         </div>
         <div class="pm-soort" data-pm-soortgroep role="group" aria-label="Soort pas">
           <button type="button" class="pm-soort__knop" data-pm-soort="debit" aria-pressed="true">
@@ -187,7 +188,7 @@
           <label class="pm-veld" for="pm-naam" data-pm-veld="naam">
             <span class="pm-veld__label">Naam op de pas</span>
             <input id="pm-naam" data-pm-invoer-naam type="text" name="naam" maxlength="26" placeholder="J. Jansen" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="pm-naam-hulp">
-            <span class="pm-veld__hulp" id="pm-naam-hulp">Zoals op je pas: voorinitialen en achternaam.</span>
+            <span class="pm-veld__hulp" id="pm-naam-hulp">Zoals op je pas: voorinitialen en achternaam, of je volledige naam.</span>
           </label>
           <label class="pm-veld" for="pm-iban" data-pm-veld="iban">
             <span class="pm-veld__label">IBAN</span>
@@ -241,11 +242,11 @@
     <div class="pm-sectiekop">
       <div>
         <span class="d-mono" style="color:var(--d-merk)">De collectie</span>
-        <h2 id="pm-collectie-titel">Alle vijftien op een rij.</h2>
+        <h2 id="pm-collectie-titel">Alle zevenentwintig op een rij.</h2>
       </div>
       <p>Elke pas is opgebouwd uit lagen: achtergrond, logo, chip, netwerk en jouw gegevens. Tik op een miniatuur om die betaalpas of creditcard in de studio te openen.</p>
     </div>
-    <div class="pm-rail" data-pm-rail role="group" aria-label="Alle betaalpassen"></div>
+    <div class="pm-rail" data-pm-rail role="group" aria-label="Alle pasmodellen"></div>
   </section>
 
   <!-- Gebruik en bronnen -->
@@ -294,6 +295,12 @@ Pasmodellen.draaiOm();</pre>
         <li><a href="https://www.revolut.com/en-NL/cards/" target="_blank" rel="noopener">Revolut — Cards</a> en <a href="https://www.revolut.com/en-NL/metal/" target="_blank" rel="noopener">Revolut — Metal</a> en <a href="https://cardfacedb.com/card/631?lang=en" target="_blank" rel="noopener">CardFaceDB — Revolut Ultra</a></li>
         <li><a href="https://www.asnbank.nl/bank-voor-de-toekomst/visa-debit-of-debit-mastercard-betaalpas.html" target="_blank" rel="noopener">ASN Bank — Visa Debit of Debit Mastercard</a></li>
         <li><a href="https://www.asnbank.nl/betalen/asn-creditcard.html" target="_blank" rel="noopener">ASN Bank — Creditcard aanvragen</a></li>
+        <li><a href="https://www.regiobank.nl/service/betalen/uw-betaalpas-van-regiobank.html" target="_blank" rel="noopener">RegioBank — Je betaalpas</a> en <a href="https://www.regiobank.nl/betalen/regiobank-creditcard.html" target="_blank" rel="noopener">RegioBank Creditcard</a></li>
+        <li><a href="https://www.snsbank.nl/particulier/betalen/debit-mastercard-en-visa-debit-betaalpas.html" target="_blank" rel="noopener">SNS Bank — Debit Mastercard en Visa Debit</a> en <a href="https://www.snsbank.nl/particulier/betalen/sns-visa-credit-card.html" target="_blank" rel="noopener">SNS Creditcard</a></li>
+        <li><a href="https://www.vanlanschotkempen.com/nl-nl/private-banking/betalen" target="_blank" rel="noopener">Van Lanschot Kempen — Betalen</a> en <a href="https://www.vanlanschotkempen.com/nl-nl/private-banking/betalen/creditcards" target="_blank" rel="noopener">Creditcards</a></li>
+        <li><a href="https://www.nn.nl/betalen/debit-mastercard" target="_blank" rel="noopener">NN — Debit Mastercard</a></li>
+        <li><a href="https://n26.com/en-eu/mastercard" target="_blank" rel="noopener">N26 — Debit Mastercard</a> en <a href="https://n26.com/en-eu/metal" target="_blank" rel="noopener">N26 Metal</a></li>
+        <li><a href="https://www.yoursafe.com/en/debitcard.html" target="_blank" rel="noopener">Yoursafe — Debit Card</a> en <a href="https://www.dnb.nl/en/public-register/information-detail/?registerCode=WFTEG&amp;relationNumber=F0025" target="_blank" rel="noopener">DNB — Yoursafe B.V. (Bitsafe)</a></li>
         <li><a href="https://www.abnamro.nl/nl/prive/betalen/creditcards/credit-card/index.html" target="_blank" rel="noopener">ABN AMRO — Credit Card</a></li>
         <li><a href="https://www.ing.nl/particulier/betalen/creditcards/vernieuwde-creditcard" target="_blank" rel="noopener">ING — Het nieuwe uiterlijk van je ING Creditcard</a></li>
         <li><a href="https://www.rabobank.nl/particulieren/betalen/creditcard/rabo-goldcard" target="_blank" rel="noopener">Rabobank — Rabo GoldCard</a></li>
@@ -306,7 +313,8 @@ Pasmodellen.draaiOm();</pre>
         <li><a href="https://www.handwrittensign.com/post/initial-signature-a-simple-guide-for-beginners-with-examples" target="_blank" rel="noopener">Handwritten Sign — Initial Signature (inspiratie voor de handtekening)</a></li>
         <li><a href="https://nl.wikipedia.org/wiki/ASN_Bank" target="_blank" rel="noopener">Wikipedia — ASN Bank (fusie met SNS en RegioBank, 2025)</a></li>
         <li><a href="https://threejs.org/" target="_blank" rel="noopener">Three.js — MIT-licentie (3D-model en WebGL-weergave)</a></li>
-        <li><a href="https://fonts.google.com/specimen/Caveat" target="_blank" rel="noopener">Caveat — handschriftfont voor de initialen (SIL OFL, lokaal meegeleverd)</a></li>
+        <li><a href="https://fonts.google.com/specimen/Mr+De+Haviland" target="_blank" rel="noopener">Mr De Haviland — signatuurfont voor de handtekening op de achterkant (SIL OFL, lokaal meegeleverd)</a></li>
+        <li><a href="https://www.jetbrains.com/lp/mono/" target="_blank" rel="noopener">JetBrains Mono — vaste font voor de IBAN op klein formaat (SIL OFL, lokaal meegeleverd)</a></li>
       </ul>
       <p class="pm-disclaimer">Ontwerpstudie, geen officiële website van een bank. Banknamen, merken en logo’s zijn eigendom van de betreffende banken. De passen zijn niet geldig. Er wordt nergens een CVC gevraagd of getoond. Gebruik deze pagina niet voor echte kaartgegevens.</p>
     </div>
@@ -352,6 +360,6 @@ Pasmodellen.draaiOm();</pre>
 
 <script src="assets/js/site.js?v=c0dc91f7"></script>
 <script src="assets/vendor/three.min.js?v=3"></script>
-<script src="assets/js/pasmodellen.js?v=pm22"></script>
+<script src="assets/js/pasmodellen.js?v=pm38"></script>
 </body>
 </html>

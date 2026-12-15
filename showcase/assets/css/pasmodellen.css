@@ -1,8 +1,9 @@
 /* ==========================================================================
    DecaUI — Pasmodellen
-   Acht Nederlandse betaalpassen als 3D-model, met open naam- en IBAN-velden.
-   Laag 2 naast deca.css. De kaarten gebruiken container-units (cqw), zodat
-   elke pas op elke maat klopt — van collectie-rail tot grote 3D-pas.
+   Veertien Nederlandse banken, zevenentwintig passen als 3D-model, met open
+   naam- en IBAN-velden. Laag 2 naast deca.css. De kaarten gebruiken
+   container-units (cqw), zodat elke pas op elke maat klopt — van collectie-
+   rail tot grote 3D-pas.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -175,8 +176,13 @@
 
 .pm-stage__type {
   margin-left: auto;
+  min-width: 0;
+  max-width: 100%;
   color: #b4bce0;
   text-align: right;
+  font-size: clamp(0.61rem, 2.9vw, 0.6875rem);
+  letter-spacing: 0.075em;
+  overflow-wrap: anywhere;
 }
 
 .pm-stage__watermerk {
@@ -979,27 +985,10 @@
   z-index: 1;
 }
 
-.pm-achter::after {
-  content: "SPECIMEN";
-  position: absolute;
-  left: 50%;
-  top: 58%;
-  z-index: 0;
-  transform: translate(-50%, -50%) rotate(-17deg);
-  color: var(--back-ink, #fff);
-  font-size: 10.5cqw;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  line-height: 1;
-  white-space: nowrap;
-  opacity: 0.06;
-  pointer-events: none;
-}
-
 .pm-achter__kop {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 2cqw;
 }
 
@@ -1008,15 +997,6 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
-  white-space: nowrap;
-}
-
-.pm-achter__type {
-  font-family: var(--d-mono);
-  font-size: 2.1cqw;
-  letter-spacing: 0.075em;
-  text-transform: uppercase;
-  opacity: 0.72;
   white-space: nowrap;
 }
 
@@ -1171,11 +1151,6 @@
   font-size: 5.2cqw;
 }
 
-.pm-kaart[data-stand="staand"] .pm-achter__type,
-.pm-achter[data-stand="staand"] .pm-achter__type {
-  font-size: 2.35cqw;
-}
-
 .pm-kaart[data-stand="staand"] .pm-magneet,
 .pm-achter[data-stand="staand"] .pm-magneet {
   height: 16cqw;
@@ -1193,11 +1168,6 @@
 .pm-achter[data-stand="staand"] .pm-handtekening,
 .pm-achter[data-stand="staand"] .pm-cvc {
   height: 15cqw;
-}
-
-.pm-kaart[data-stand="staand"] .pm-handtekening__naam,
-.pm-achter[data-stand="staand"] .pm-handtekening__naam {
-  font-size: 4.4cqw;
 }
 
 .pm-kaart[data-stand="staand"] .pm-achter__uitleg,
@@ -3172,13 +3142,13 @@
    9.7 Kleur-, patroon- en randverfijning (na controle tegen de referenties)
    ========================================================================== */
 
-/* Handsigatuurfont (SIL Open Font License, zie assets/fonts/Caveat-OFL.txt) */
+/* Handtekeningfont (SIL Open Font License, zie assets/fonts/MrDeHaviland-OFL.txt) */
 @font-face {
-  font-family: "Caveat";
+  font-family: "Mr De Haviland";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400;
   font-display: swap;
-  src: url("../fonts/caveat-latin.woff2") format("woff2");
+  src: url("../fonts/mr-de-haviland-latin.woff2") format("woff2");
 }
 
 /* Herkenningsinkepingen: rond voor de betaalpas, vierkant voor de creditcard.
@@ -3267,100 +3237,102 @@
   box-shadow: inset 0 0 0 0.15cqw rgba(255, 255, 255, 0.16), 0 0.2cqw 0.4cqw rgba(0, 0, 0, 0.5);
 }
 
-/* Handtekening: initialen in Caveat met een deterministische krabbel erdoor. */
+/* Handtekening: volledige naam in Mr De Haviland met een deterministische
+   paraaf. De naam vult het handtekeningvak zoveel mogelijk; de paraaf
+   eronder is voor dezelfde naam altijd gelijk. */
 .pm-handtekening {
-  padding: 0.55cqw 1.4cqw 0.6cqw;
+  height: 15.4cqw;
+  padding: 0.72cqw 1.6cqw 0.78cqw;
   justify-content: flex-start;
+  gap: 0.25cqw;
 }
 
 .pm-handtekening__label {
   flex: none;
-  font-size: 1.35cqw;
+  font-size: 1.45cqw;
 }
 
 .pm-signatuur {
   position: relative;
   flex: 1;
   min-height: 0;
-  height: 7.4cqw;
+  height: auto;
+  width: 100%;
   display: flex;
   align-items: center;
-  margin-top: 0.1cqw;
+  margin-top: 0.15cqw;
+  overflow: visible;
 }
 
 .pm-signatuur.is-leeg {
-  opacity: 0.62;
+  opacity: 0.78;
 }
 
-.pm-initialen {
-  position: relative;
-  z-index: 1;
-  display: inline-block;
-  padding-left: 1.1cqw;
-  font-family: "Caveat", "Segoe Script", "Bradley Hand", "Snell Roundhand", cursive;
-  font-size: 7.4cqw;
-  font-weight: 600;
-  line-height: 0.7;
-  letter-spacing: 0.025em;
-  color: #171a22;
-  white-space: nowrap;
-  transform: rotate(-5deg) translateY(-0.2cqw);
-  transform-origin: left center;
-}
-
-.pm-krabbel {
+.pm-signatuur__paraaf {
   position: absolute;
-  left: 0;
-  top: 50%;
-  z-index: 2;
-  width: 36cqw;
-  height: 9.2cqw;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
-  transform: translateY(-48%);
+  color: #171a22;
   pointer-events: none;
+  z-index: 1;
 }
 
-.pm-krabbel path {
+.pm-signatuur__paraaf path {
   fill: none;
-  stroke: #171a22;
-  stroke-width: 1.35;
+  stroke: currentColor;
+  stroke-width: 0.42cqw;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.9;
+  opacity: 0.84;
+  vector-effect: non-scaling-stroke;
+}
+
+.pm-handtekening__naam {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  margin-left: 0.5cqw;
+  font-family: "Mr De Haviland", "Segoe Script", "Bradley Hand", "Snell Roundhand", cursive;
+  font-size: calc(1cqw * var(--sig-grootte, 10.5));
+  font-weight: 400;
+  line-height: 0.72;
+  letter-spacing: 0.006em;
+  color: #171a22;
+  white-space: nowrap;
+  transform: scaleX(var(--sig-breed, 1)) rotate(-2.2deg);
+  transform-origin: left center;
+  -webkit-text-stroke: 0.04cqw #171a22;
+  paint-order: stroke fill;
 }
 
 /* Achterkant passend maken: compactere verticale maten, kleiner netwerklogo
-   en de handtekening binnen het strookje. */
+   en ruimte voor de grote handtekening. */
 .pm-achter {
   padding: 4.7cqw 7cqw 4.3cqw;
 }
 
 .pm-magneet {
-  height: 10.5cqw;
-  margin-top: 3.2cqw;
+  height: 9.8cqw;
+  margin-top: 2.9cqw;
 }
 
 .pm-achter__rij {
-  margin-top: 3.6cqw;
+  margin-top: 3.1cqw;
 }
 
 .pm-achter__uitleg {
   max-width: 82cqw;
-  padding-top: 2.2cqw;
+  padding-top: 1.8cqw;
 }
 
 .pm-achter__voet {
-  margin-top: 1.9cqw;
+  margin-top: 1.6cqw;
 }
 
 .pm-achter__net {
   width: 11.5cqw;
-}
-
-.pm-krabbel {
-  width: 30cqw;
-  height: 7.2cqw;
-  transform: translateY(-50%);
 }
 
 /* Knoppen in de kop */
@@ -3373,6 +3345,1106 @@
 
 .pm-hero-acties .d-btn {
   flex: 1 1 auto;
+}
+
+/* ==========================================================================
+   9.8 Zes banken erbij: RegioBank, SNS, Van Lanschot Kempen, NN, N26, Bitsafe
+   ========================================================================== */
+
+/* ---------- RegioBank · Betaalpas (wit met rode beeldmerk-ringen) ---------- */
+.pas-regio {
+  background-color: #fbf8f8;
+  background-image:
+    radial-gradient(60% 80% at 8% 8%, rgba(255, 255, 255, 0.96) 0%, transparent 65%),
+    linear-gradient(140deg, #ffffff 0%, #f6f1f1 56%, #eadfe0 100%);
+  color: #2a2126;
+}
+
+.pas-regio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(112deg, transparent 64%, #ca031a 64.3% 75%, #9d0517 75.2% 100%),
+    repeating-radial-gradient(circle at 84% 62%, transparent 0 2.7cqw, rgba(202, 3, 26, 0.16) 2.7cqw 3.1cqw);
+}
+
+.pas-regio::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 66%, rgba(255, 255, 255, 0.3) 66.2% 68%, transparent 68.2%);
+}
+
+.pas-regio .pm-ringen {
+  display: none;
+}
+
+.pas-regio .pm-logo {
+  left: 7.6cqw;
+  top: 6.8cqw;
+  width: 27cqw;
+}
+
+.pas-regio .pm-chip {
+  left: 8.8cqw;
+  top: 21.8cqw;
+}
+
+.pas-regio .pm-contactloos {
+  left: 22.2cqw;
+  top: 23.9cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #2a2126;
+}
+
+.pas-regio .pm-gegevens {
+  left: 8cqw;
+  bottom: 7.3cqw;
+  width: 53cqw;
+}
+
+.pas-regio .pm-fit > span {
+  text-shadow: 0 0.1cqw 0.2cqw rgba(255, 255, 255, 0.55);
+}
+
+.pas-regio .pm-net {
+  right: 6.8cqw;
+  bottom: 7.2cqw;
+  top: auto;
+  width: 17.5cqw;
+  color: #ffffff;
+}
+
+/* ---------- RegioBank · Creditcard (dieprood met witte ringen) ---------- */
+.pas-regio-credit {
+  background-color: #a30717;
+  background-image:
+    radial-gradient(70% 95% at 12% 8%, rgba(255, 115, 125, 0.55) 0%, transparent 60%),
+    linear-gradient(132deg, #d0182b 0%, #a6081b 48%, #5c0410 100%);
+  color: #fff5f2;
+}
+
+.pas-regio-credit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    repeating-radial-gradient(circle at 88% 24%, transparent 0 4.4cqw, rgba(255, 255, 255, 0.2) 4.4cqw 5cqw),
+    linear-gradient(115deg, transparent 72%, rgba(255, 180, 170, 0.16) 72.2% 100%);
+}
+
+.pas-regio-credit .pm-ringen {
+  display: none;
+}
+
+.pas-regio-credit .pm-logo {
+  left: 7.6cqw;
+  top: 6.5cqw;
+  width: 28cqw;
+}
+
+.pas-regio-credit .pm-chip {
+  left: 8.7cqw;
+  top: 21.7cqw;
+}
+
+.pas-regio-credit .pm-contactloos {
+  left: 22.2cqw;
+  top: 23.8cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #fff1ed;
+}
+
+.pas-regio-credit .pm-gegevens {
+  left: 8cqw;
+  bottom: 7.2cqw;
+  width: 62cqw;
+  color: #fff5f2;
+}
+
+.pas-regio-credit .pm-fit > span,
+.pas-regio-credit .pm-verval__label {
+  text-shadow: 0 0.12cqw 0.3cqw rgba(60, 0, 6, 0.55);
+}
+
+.pas-regio-credit .pm-net {
+  right: 7.2cqw;
+  top: 7.1cqw;
+  width: 19cqw;
+  color: #ffffff;
+}
+
+/* ---------- SNS Bank · Betaalpas (licht met paarse SNS-omtrekletters) ---------- */
+.pas-sns {
+  background-color: #f8f4fc;
+  background-image:
+    radial-gradient(70% 95% at 6% 4%, rgba(255, 255, 255, 0.98) 0%, transparent 62%),
+    linear-gradient(128deg, #fbf7ff 0%, #efe5f8 55%, #e2d2f0 100%);
+  color: #2c183f;
+}
+
+.pas-sns::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(112deg, transparent 67%, rgba(240, 83, 61, 0.95) 67.3% 84%, #d63d28 84.2% 100%),
+    linear-gradient(180deg, transparent 78%, rgba(86, 39, 114, 0.16) 100%);
+}
+
+.pas-sns .sns-letters {
+  position: absolute;
+  right: 7cqw;
+  top: 15.5cqw;
+  z-index: 1;
+  font-family: var(--d-sans);
+  font-size: 29cqw;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+  color: rgba(86, 39, 114, 0.07);
+  -webkit-text-stroke: 0.42cqw rgba(86, 39, 114, 0.5);
+  pointer-events: none;
+  white-space: nowrap;
+  transform: skewX(-6deg);
+}
+
+.pas-sns .pm-logo {
+  left: 7.8cqw;
+  top: 6.6cqw;
+  width: 25cqw;
+}
+
+.pas-sns .pm-chip {
+  left: 8.8cqw;
+  top: 21.7cqw;
+}
+
+.pas-sns .pm-contactloos {
+  left: 22.2cqw;
+  top: 23.8cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #562772;
+}
+
+.pas-sns .pm-gegevens {
+  left: 8cqw;
+  bottom: 7.2cqw;
+  width: 55cqw;
+}
+
+.pas-sns .pm-fit--naam {
+  color: #2c183f;
+}
+
+.pas-sns .pm-fit--iban {
+  color: #3d2a55;
+}
+
+.pas-sns .pm-fit > span {
+  text-shadow: 0 0.08cqw 0.16cqw rgba(255, 255, 255, 0.6);
+}
+
+.pas-sns .pm-net {
+  right: 6.6cqw;
+  bottom: 7.2cqw;
+  top: auto;
+  width: 18.5cqw;
+  color: #ffffff;
+}
+
+.pas-sns .pm-net--visa {
+  color: #ffffff;
+}
+
+/* ---------- SNS Bank · Visa Creditcard (paars-blauw met grote SNS-letters) ---------- */
+.pas-sns-credit {
+  background-color: #3a1670;
+  background-image:
+    radial-gradient(60% 90% at 92% 12%, rgba(101, 170, 255, 0.62) 0%, transparent 62%),
+    linear-gradient(118deg, #2a0b4e 0%, #4a1d79 30%, #3d3fa5 58%, #2e86d8 100%);
+  color: #ffffff;
+}
+
+.pas-sns-credit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(118deg, transparent 54%, rgba(255, 255, 255, 0.16) 54.3% 58%, transparent 58.3%),
+    repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 9px),
+    linear-gradient(180deg, transparent 60%, rgba(10, 5, 45, 0.3) 100%);
+}
+
+.pas-sns-credit .sns-letters {
+  position: absolute;
+  left: 8cqw;
+  top: 5.6cqw;
+  z-index: 1;
+  font-family: var(--d-sans);
+  font-size: 43cqw;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.085em;
+  color: rgba(255, 255, 255, 0.04);
+  -webkit-text-stroke: 0.6cqw rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+  white-space: nowrap;
+  transform: skewX(-4deg);
+}
+
+.pas-sns-credit .pm-logo {
+  left: 7.6cqw;
+  top: 6.2cqw;
+  width: 24cqw;
+}
+
+.pas-sns-credit .pm-chip {
+  left: 8.8cqw;
+  top: 21.7cqw;
+}
+
+.pas-sns-credit .pm-contactloos {
+  left: 22.2cqw;
+  top: 23.8cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #ffffff;
+}
+
+.pas-sns-credit .pm-gegevens {
+  left: 8cqw;
+  bottom: 7.2cqw;
+  width: 62cqw;
+  color: #ffffff;
+}
+
+.pas-sns-credit .pm-fit > span,
+.pas-sns-credit .pm-verval__label {
+  text-shadow: 0 0.14cqw 0.32cqw rgba(10, 5, 45, 0.55);
+}
+
+.pas-sns-credit .pm-net {
+  right: 7cqw;
+  top: 6.8cqw;
+  width: 18.5cqw;
+  color: #ffffff;
+}
+
+/* ---------- Van Lanschot Kempen · Wereldpas (diepgroen, linnenreliëf) ---------- */
+.pas-vlk {
+  background-color: #082a2a;
+  background-image:
+    radial-gradient(70% 90% at 88% 6%, rgba(0, 118, 116, 0.65) 0%, transparent 62%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 4px),
+    linear-gradient(132deg, #0e2f2f 0%, #092323 48%, #041212 100%);
+  color: #f4ecd9;
+}
+
+.pas-vlk::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 68%,
+      rgba(200, 164, 90, 0.22) 68.2% 68.7%,
+      transparent 68.9% 70.5%,
+      rgba(200, 164, 90, 0.14) 70.7% 71.1%,
+      transparent 71.3%
+    ),
+    radial-gradient(40% 70% at 8% 100%, rgba(0, 0, 0, 0.35), transparent 70%);
+}
+
+.pas-vlk .vlk-lijnen {
+  display: none;
+}
+
+.pas-vlk .pm-logo {
+  left: 7.8cqw;
+  top: 6.8cqw;
+  width: 33cqw;
+}
+
+.pas-vlk .pm-chip {
+  left: 8.8cqw;
+  top: 21.7cqw;
+}
+
+.pas-vlk .pm-contactloos {
+  left: 22.1cqw;
+  top: 23.8cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #d8c08a;
+}
+
+.pas-vlk .pm-gegevens {
+  left: 8cqw;
+  bottom: 7.2cqw;
+  width: 63cqw;
+}
+
+.pas-vlk .pm-fit--naam {
+  color: #f8f1e2;
+}
+
+.pas-vlk .pm-fit--iban {
+  color: #eadfca;
+}
+
+.pas-vlk .pm-fit > span {
+  text-shadow: 0 0.12cqw 0.3cqw rgba(0, 0, 0, 0.55);
+}
+
+.pas-vlk .pm-net {
+  right: 7.2cqw;
+  bottom: 7.2cqw;
+  top: auto;
+  width: 18cqw;
+  color: #f1e8d5;
+}
+
+/* ---------- Van Lanschot Kempen · Creditcard Gold (guilloche) ---------- */
+.pas-vlk-credit {
+  background-color: #c9a55b;
+  background-image:
+    radial-gradient(70% 90% at 84% 8%, rgba(255, 251, 230, 0.85) 0%, transparent 58%),
+    repeating-linear-gradient(112deg, rgba(255, 255, 255, 0.1) 0 1px, transparent 1px 8px),
+    linear-gradient(134deg, #f2dfab 0%, #d2ae64 22%, #b48a42 46%, #ead08f 64%, #a47b36 84%, #d6b56b 100%);
+  color: #1a2724;
+}
+
+.pas-vlk-credit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    repeating-radial-gradient(circle at 76% 34%, transparent 0 2.6cqw, rgba(80, 58, 22, 0.13) 2.6cqw 2.8cqw),
+    radial-gradient(60% 80% at 10% 96%, rgba(255, 250, 230, 0.34), transparent 70%);
+  opacity: 0.9;
+}
+
+.pas-vlk-credit::after {
+  content: "";
+  position: absolute;
+  inset: 1.1cqw;
+  z-index: 1;
+  border: 0.16cqw solid rgba(255, 247, 220, 0.45);
+  border-radius: 3.4cqw / 5.5cqw;
+  pointer-events: none;
+}
+
+.pas-vlk-credit .vlk-guilloche {
+  display: none;
+}
+
+.pas-vlk-credit .pm-logo {
+  left: 7.8cqw;
+  top: 6.6cqw;
+  width: 32cqw;
+}
+
+.pas-vlk-credit .vlk-gold-label {
+  position: absolute;
+  right: 7.8cqw;
+  top: 19.7cqw;
+  z-index: 5;
+  font-family: var(--d-mono);
+  font-size: 2.3cqw;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #0b3b3b;
+  opacity: 0.8;
+}
+
+.pas-vlk-credit .pm-chip {
+  left: 8.8cqw;
+  top: 21.7cqw;
+}
+
+.pas-vlk-credit .pm-contactloos {
+  left: 22.2cqw;
+  top: 23.8cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #0d3c3c;
+}
+
+.pas-vlk-credit .pm-gegevens {
+  left: 8cqw;
+  bottom: 7.2cqw;
+  width: 63cqw;
+  color: #1a2724;
+}
+
+.pas-vlk-credit .pm-fit--naam {
+  color: #1a2724;
+}
+
+.pas-vlk-credit .pm-fit--iban {
+  color: #283832;
+}
+
+.pas-vlk-credit .pm-fit > span,
+.pas-vlk-credit .pm-verval__label {
+  text-shadow: 0 0.08cqw 0.12cqw rgba(255, 247, 218, 0.45);
+}
+
+.pas-vlk-credit .pm-net {
+  right: 7.3cqw;
+  top: 7.2cqw;
+  width: 19cqw;
+  color: #0c3333;
+}
+
+/* ---------- Nationale-Nederlanden · Debit Mastercard (wit, oranje, navy) ---------- */
+.pas-nn {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(70% 95% at 8% 4%, #ffffff 0%, transparent 68%),
+    linear-gradient(135deg, #ffffff 0%, #f5f6f8 52%, #e9edf2 100%);
+  color: #112f4b;
+}
+
+.pas-nn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(104deg, transparent 63%, #ea650d 63.3% 74%, #0e3350 74.3% 100%),
+    linear-gradient(104deg, transparent 60%, rgba(234, 101, 13, 0.16) 60.2% 63%, transparent 63.2%);
+}
+
+.pas-nn .pm-logo {
+  left: 7.8cqw;
+  top: 6.8cqw;
+  width: 31cqw;
+}
+
+.pas-nn .pm-chip {
+  left: 8.7cqw;
+  top: 21.7cqw;
+}
+
+.pas-nn .pm-contactloos {
+  left: 22.3cqw;
+  top: 23.8cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #112f4b;
+}
+
+.pas-nn .pm-gegevens {
+  left: 8cqw;
+  bottom: 7.2cqw;
+  width: 53cqw;
+}
+
+.pas-nn .pm-fit--naam {
+  color: #112f4b;
+}
+
+.pas-nn .pm-fit--iban {
+  color: #33465a;
+}
+
+.pas-nn .pm-fit > span {
+  text-shadow: 0 0.08cqw 0.14cqw rgba(255, 255, 255, 0.7);
+}
+
+.pas-nn .pm-net {
+  right: 6.9cqw;
+  bottom: 7.2cqw;
+  top: auto;
+  width: 18cqw;
+  color: #ffffff;
+}
+
+/* ---------- Nationale-Nederlanden · Creditcard (ontwerpmodel, navy + oranje) ---------- */
+.pas-nn-credit {
+  background-color: #0e3350;
+  background-image:
+    radial-gradient(65% 90% at 90% 8%, rgba(28, 92, 140, 0.75) 0%, transparent 60%),
+    linear-gradient(132deg, #123f63 0%, #0c2f4b 48%, #061c2f 100%);
+  color: #fff7ef;
+}
+
+.pas-nn-credit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(118deg, transparent 55%, #ea650d 55.3% 66%, rgba(255, 138, 42, 0.85) 66.2% 68.5%, transparent 68.8%),
+    linear-gradient(118deg, transparent 78%, rgba(234, 101, 13, 0.28) 78.2% 80.5%, transparent 80.7%);
+}
+
+.pas-nn-credit .nn-sweep {
+  display: none;
+}
+
+.pas-nn-credit .pm-logo {
+  left: 7.8cqw;
+  top: 6.6cqw;
+  width: 32cqw;
+}
+
+.pas-nn-credit .pm-chip {
+  left: 8.7cqw;
+  top: 21.7cqw;
+}
+
+.pas-nn-credit .pm-contactloos {
+  left: 22.2cqw;
+  top: 23.8cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #fff3e6;
+}
+
+.pas-nn-credit .pm-gegevens {
+  left: 8cqw;
+  bottom: 7.2cqw;
+  width: 63cqw;
+  color: #fff7ef;
+}
+
+.pas-nn-credit .pm-fit > span,
+.pas-nn-credit .pm-verval__label {
+  text-shadow: 0 0.13cqw 0.32cqw rgba(0, 8, 18, 0.55);
+}
+
+.pas-nn-credit .pm-net {
+  right: 7.2cqw;
+  top: 7.1cqw;
+  width: 19cqw;
+  color: #ffffff;
+}
+
+/* ---------- N26 · Debit Mastercard Standard (zilver, zwarte band, koperboog) ---------- */
+.pas-n26 {
+  background-color: #c8cacd;
+  background-image: linear-gradient(128deg, #e7e8ea 0%, #cfd1d4 24%, #f1f2f3 42%, #b7b9bd 64%, #d6d8da 82%, #aeb1b5 100%);
+  color: #1a1c1f;
+}
+
+.pas-n26::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 0;
+  height: 18cqw;
+  background: linear-gradient(120deg, #151517 0%, #232326 58%, #0b0b0c 100%);
+  box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.22);
+}
+
+.pas-n26::after {
+  content: "";
+  position: absolute;
+  right: -9cqw;
+  top: 5cqw;
+  z-index: 0;
+  width: 19cqw;
+  height: 82cqw;
+  border: 0.7cqw solid #c7775a;
+  border-radius: 50%;
+  transform: rotate(8deg);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.pas-n26 .n26-band,
+.pas-n26 .n26-boog {
+  display: none;
+}
+
+.pas-n26 .pm-woordmerk--n26 {
+  left: 7.6cqw;
+  top: 5.2cqw;
+  z-index: 5;
+  color: #ffffff;
+  font-family: var(--d-sans);
+  font-size: 8.8cqw;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.pas-n26 .n26-debit {
+  position: absolute;
+  left: 8.2cqw;
+  top: 14.4cqw;
+  z-index: 5;
+  font-family: var(--d-mono);
+  font-size: 2.15cqw;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.pas-n26 .pm-chip {
+  left: 8.8cqw;
+  top: 21.7cqw;
+}
+
+.pas-n26 .pm-contactloos {
+  left: 22.2cqw;
+  top: 23.8cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #1a1c1f;
+}
+
+.pas-n26 .pm-gegevens {
+  left: 8cqw;
+  bottom: 7.2cqw;
+  width: 62cqw;
+  color: #17191c;
+}
+
+.pas-n26 .pm-fit--naam {
+  color: #17191c;
+}
+
+.pas-n26 .pm-fit--iban {
+  color: #2b2e33;
+}
+
+.pas-n26 .pm-fit > span {
+  text-shadow: 0 0.08cqw 0.12cqw rgba(255, 255, 255, 0.55);
+}
+
+.pas-n26 .pm-net {
+  right: 7.2cqw;
+  bottom: 7.2cqw;
+  top: auto;
+  width: 18cqw;
+  color: #1a1c1f;
+}
+
+/* ---------- N26 · Metal (roestvrij staal, verticale borsteling) ---------- */
+.pas-n26-credit {
+  background-color: #1b1c1f;
+  background-image:
+    radial-gradient(70% 95% at 86% 6%, rgba(122, 128, 136, 0.45) 0%, transparent 58%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 2.4px),
+    linear-gradient(118deg, #3a3d42 0%, #1a1b1e 24%, #2b2e32 44%, #0d0e10 66%, #23262a 84%, #121315 100%);
+  color: #f3f4f6;
+}
+
+.pas-n26-credit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(118deg, transparent 54%, rgba(255, 255, 255, 0.08) 54.2% 60%, transparent 60.2%),
+    linear-gradient(180deg, transparent 62%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+.pas-n26-credit .pm-woordmerk--n26 {
+  left: 7.8cqw;
+  top: 6.2cqw;
+  color: #f3f4f6;
+  font-family: var(--d-sans);
+  font-size: 8.6cqw;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.pas-n26-credit .n26-metal-label {
+  position: absolute;
+  right: 7.9cqw;
+  top: 19.8cqw;
+  z-index: 5;
+  font-family: var(--d-mono);
+  font-size: 2.1cqw;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(243, 244, 246, 0.75);
+}
+
+.pas-n26-credit .pm-chip {
+  left: 8.8cqw;
+  top: 21.7cqw;
+}
+
+.pas-n26-credit .pm-contactloos {
+  left: 22.2cqw;
+  top: 23.8cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #e7e9ec;
+}
+
+.pas-n26-credit .pm-gegevens {
+  left: 8cqw;
+  bottom: 7.2cqw;
+  width: 62cqw;
+  color: #f3f4f6;
+}
+
+.pas-n26-credit .pm-fit--naam {
+  color: #ffffff;
+}
+
+.pas-n26-credit .pm-fit--nummer {
+  color: #e3e5e8;
+}
+
+.pas-n26-credit .pm-fit > span,
+.pas-n26-credit .pm-verval__label {
+  text-shadow: 0 0.14cqw 0.34cqw rgba(0, 0, 0, 0.6);
+}
+
+.pas-n26-credit .pm-net {
+  right: 7.2cqw;
+  top: 7.1cqw;
+  width: 18.5cqw;
+  color: #f1f2f4;
+}
+
+/* ---------- Bitsafe / Yoursafe · Debit (wit met cyaan archen) ---------- */
+.bitsafe-merk {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2cqw;
+  color: #223a86;
+}
+
+.bitsafe-merk--wit {
+  color: #ffffff;
+}
+
+.bitsafe-merk__teken {
+  flex: none;
+  width: 8.2cqw;
+  height: 8.2cqw;
+  color: #0aa6e9;
+}
+
+.bitsafe-merk--wit .bitsafe-merk__teken {
+  color: #4fd0ff;
+}
+
+.bitsafe-merk__tekst {
+  font-family: var(--d-sans);
+  font-size: 8.4cqw;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.pas-bitsafe {
+  background-color: #fbfdff;
+  background-image:
+    radial-gradient(70% 95% at 8% 4%, #ffffff 0%, transparent 65%),
+    linear-gradient(135deg, #ffffff 0%, #f3f9ff 58%, #e4f1fc 100%);
+  color: #12305f;
+}
+
+.pas-bitsafe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    repeating-radial-gradient(circle at 96% 38%, transparent 0 3.3cqw, rgba(10, 166, 233, 0.11) 3.3cqw 4.1cqw),
+    linear-gradient(200deg, transparent 62%, rgba(10, 166, 233, 0.08) 62.2% 78%, rgba(34, 58, 134, 0.07) 78.2% 100%);
+}
+
+.pas-bitsafe .bitsafe-archen {
+  display: none;
+}
+
+.pas-bitsafe .bitsafe-merk {
+  position: absolute;
+  left: 7.8cqw;
+  top: 6.6cqw;
+  z-index: 5;
+}
+
+.pas-bitsafe .pm-chip {
+  left: 8.8cqw;
+  top: 21.7cqw;
+}
+
+.pas-bitsafe .pm-contactloos {
+  left: 22.2cqw;
+  top: 23.8cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #223a86;
+}
+
+.pas-bitsafe .pm-gegevens {
+  left: 8cqw;
+  bottom: 7.2cqw;
+  width: 62cqw;
+  color: #102c5a;
+}
+
+.pas-bitsafe .pm-fit--naam {
+  color: #102c5a;
+}
+
+.pas-bitsafe .pm-fit--iban {
+  color: #2a3f6c;
+}
+
+.pas-bitsafe .pm-fit > span {
+  text-shadow: 0 0.08cqw 0.12cqw rgba(255, 255, 255, 0.85);
+}
+
+.pas-bitsafe .pm-net {
+  right: 7.2cqw;
+  bottom: 7.2cqw;
+  top: auto;
+  width: 19cqw;
+  color: #1a1f71;
+}
+
+.pas-bitsafe .pm-net--mc {
+  color: #1a1c20;
+}
+
+/* ---------- Bitsafe · Prepaid Mastercard (diep oceaanblauw) ---------- */
+.pas-bitsafe-credit {
+  background-color: #083372;
+  background-image:
+    radial-gradient(65% 95% at 92% 10%, rgba(34, 156, 233, 0.55) 0%, transparent 60%),
+    repeating-linear-gradient(132deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 9px),
+    linear-gradient(134deg, #0b4d99 0%, #083372 48%, #041c44 100%);
+  color: #f4faff;
+}
+
+.pas-bitsafe-credit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-radial-gradient(circle at 95% 56%, transparent 0 4.2cqw, rgba(90, 205, 255, 0.24) 4.2cqw 5.2cqw);
+}
+
+.pas-bitsafe-credit .bitsafe-archen {
+  display: none;
+}
+
+.pas-bitsafe-credit .bitsafe-merk {
+  position: absolute;
+  left: 7.8cqw;
+  top: 6.4cqw;
+  z-index: 5;
+}
+
+.pas-bitsafe-credit .bitsafe-prepaid {
+  position: absolute;
+  right: 7.8cqw;
+  top: 20cqw;
+  z-index: 5;
+  font-family: var(--d-mono);
+  font-size: 2.1cqw;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244, 250, 255, 0.8);
+}
+
+.pas-bitsafe-credit .pm-chip {
+  left: 8.8cqw;
+  top: 21.7cqw;
+}
+
+.pas-bitsafe-credit .pm-contactloos {
+  left: 22.2cqw;
+  top: 23.8cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #eaf6ff;
+}
+
+.pas-bitsafe-credit .pm-gegevens {
+  left: 8cqw;
+  bottom: 7.2cqw;
+  width: 62cqw;
+  color: #f4faff;
+}
+
+.pas-bitsafe-credit .pm-fit > span,
+.pas-bitsafe-credit .pm-verval__label {
+  text-shadow: 0 0.13cqw 0.32cqw rgba(0, 10, 32, 0.55);
+}
+
+.pas-bitsafe-credit .pm-net {
+  right: 7.2cqw;
+  top: 7.1cqw;
+  width: 18.5cqw;
+  color: #f4faff;
+}
+
+/* ==========================================================================
+   10. Kleine pas (onder 320 px): leesbare naam en IBAN
+   ========================================================================== */
+
+/* Vaste mono-font voor de IBAN in de kleine stand: de nul is gedot, de 1 en I
+   hebben duidelijke voetjes. Zo ziet de IBAN er op elke computer hetzelfde uit.
+   (SIL Open Font License, zie assets/fonts/JetBrainsMono-OFL.txt) */
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+
+.pm-klein .pm-fit--naam {
+  font-weight: 700;
+}
+
+.pm-klein .pm-fit--iban {
+  font-family: "JetBrains Mono", var(--d-mono);
+  font-size: 4cqw;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+}
+
+/* Op klein formaat is er geen ruimte om de plaatshouder te dimmen. */
+.pm-klein .pm-fit > .is-leeg {
+  opacity: 1;
+}
+
+/* Zachte lichtlaag achter de gegevens, alleen op klein formaat. De gradients
+   per pas staan hieronder; de laag ligt boven de achtergrond en onder de
+   logo's, chip en gegevens, zodat er geen zichtbaar kader ontstaat. */
+.pm-leeslicht {
+  display: none;
+}
+
+.pm-klein .pm-leeslicht {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Witte tekst op een felle pas: een zachte donkere voet, alsof het licht
+   van onderen wegvalt. Alleen op klein formaat. */
+.pas-abn .pm-leeslicht,
+.pas-bunq .pm-leeslicht,
+.pas-knab-credit .pm-leeslicht,
+.pas-triodos .pm-leeslicht {
+  background: linear-gradient(
+    to top,
+    rgba(2, 30, 28, 0.58) 0%,
+    rgba(2, 30, 28, 0.5) 24%,
+    rgba(2, 30, 28, 0.3) 42%,
+    rgba(2, 30, 28, 0) 64%
+  );
+}
+
+.pas-ing .pm-leeslicht {
+  background: linear-gradient(
+    to top,
+    rgba(92, 32, 0, 0.56) 0%,
+    rgba(92, 32, 0, 0.48) 24%,
+    rgba(92, 32, 0, 0.28) 42%,
+    rgba(92, 32, 0, 0) 64%
+  );
+}
+
+.pas-knab-credit .pm-leeslicht {
+  background: linear-gradient(
+    to top,
+    rgba(2, 34, 44, 0.62) 0%,
+    rgba(2, 34, 44, 0.54) 24%,
+    rgba(2, 34, 44, 0.32) 42%,
+    rgba(2, 34, 44, 0) 64%
+  );
+}
+
+.pas-asn-credit .pm-leeslicht {
+  background: linear-gradient(
+    to top,
+    rgba(92, 18, 20, 0.5) 0%,
+    rgba(92, 18, 20, 0.44) 24%,
+    rgba(92, 18, 20, 0.26) 42%,
+    rgba(92, 18, 20, 0) 64%
+  );
+}
+
+/* Donkere tekst op een lichte pas: een zachte lichte glans achter de gegevens
+   in plaats van een donkere voet. */
+.pas-rabo .pm-leeslicht {
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.8) 34%,
+    rgba(255, 255, 255, 0.4) 52%,
+    rgba(255, 255, 255, 0) 72%
+  );
+}
+
+.pas-revolut-credit .pm-leeslicht {
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.64) 0%,
+    rgba(255, 255, 255, 0.52) 30%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 68%
+  );
+}
+
+/* Nieuwe banken: waar nodig een zachte lichtlaag op klein formaat. */
+.pas-regio .pm-leeslicht {
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(255, 255, 255, 0.58) 34%,
+    rgba(255, 255, 255, 0.2) 54%,
+    rgba(255, 255, 255, 0) 72%
+  );
+}
+
+.pas-nn-credit .pm-leeslicht {
+  background: linear-gradient(
+    to top,
+    rgba(2, 12, 26, 0.58) 0%,
+    rgba(2, 12, 26, 0.46) 30%,
+    rgba(2, 12, 26, 0.14) 52%,
+    rgba(2, 12, 26, 0) 68%
+  );
 }
 
 /* Einde pasmodellen.css */
