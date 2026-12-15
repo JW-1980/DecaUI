@@ -176,8 +176,13 @@
 
 .pm-stage__type {
   margin-left: auto;
+  min-width: 0;
+  max-width: 100%;
   color: #b4bce0;
   text-align: right;
+  font-size: clamp(0.61rem, 2.9vw, 0.6875rem);
+  letter-spacing: 0.075em;
+  overflow-wrap: anywhere;
 }
 
 .pm-stage__watermerk {
@@ -3534,14 +3539,14 @@
 
 .pas-sns .sns-letters {
   position: absolute;
-  right: -4cqw;
-  top: 16.5cqw;
+  right: 7cqw;
+  top: 15.5cqw;
   z-index: 1;
   font-family: var(--d-sans);
-  font-size: 31cqw;
+  font-size: 29cqw;
   font-weight: 800;
   line-height: 0.8;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.07em;
   color: rgba(86, 39, 114, 0.07);
   -webkit-text-stroke: 0.42cqw rgba(86, 39, 114, 0.5);
   pointer-events: none;
