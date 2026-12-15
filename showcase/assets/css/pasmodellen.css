@@ -985,27 +985,10 @@
   z-index: 1;
 }
 
-.pm-achter::after {
-  content: "SPECIMEN";
-  position: absolute;
-  left: 50%;
-  top: 58%;
-  z-index: 0;
-  transform: translate(-50%, -50%) rotate(-17deg);
-  color: var(--back-ink, #fff);
-  font-size: 10.5cqw;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  line-height: 1;
-  white-space: nowrap;
-  opacity: 0.06;
-  pointer-events: none;
-}
-
 .pm-achter__kop {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 2cqw;
 }
 
@@ -1014,15 +997,6 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
-  white-space: nowrap;
-}
-
-.pm-achter__type {
-  font-family: var(--d-mono);
-  font-size: 2.1cqw;
-  letter-spacing: 0.075em;
-  text-transform: uppercase;
-  opacity: 0.72;
   white-space: nowrap;
 }
 
@@ -1177,11 +1151,6 @@
   font-size: 5.2cqw;
 }
 
-.pm-kaart[data-stand="staand"] .pm-achter__type,
-.pm-achter[data-stand="staand"] .pm-achter__type {
-  font-size: 2.35cqw;
-}
-
 .pm-kaart[data-stand="staand"] .pm-magneet,
 .pm-achter[data-stand="staand"] .pm-magneet {
   height: 16cqw;
@@ -1199,11 +1168,6 @@
 .pm-achter[data-stand="staand"] .pm-handtekening,
 .pm-achter[data-stand="staand"] .pm-cvc {
   height: 15cqw;
-}
-
-.pm-kaart[data-stand="staand"] .pm-handtekening__naam,
-.pm-achter[data-stand="staand"] .pm-handtekening__naam {
-  font-size: 4.4cqw;
 }
 
 .pm-kaart[data-stand="staand"] .pm-achter__uitleg,
@@ -3178,13 +3142,13 @@
    9.7 Kleur-, patroon- en randverfijning (na controle tegen de referenties)
    ========================================================================== */
 
-/* Handsigatuurfont (SIL Open Font License, zie assets/fonts/Caveat-OFL.txt) */
+/* Handtekeningfont (SIL Open Font License, zie assets/fonts/MrDeHaviland-OFL.txt) */
 @font-face {
-  font-family: "Caveat";
+  font-family: "Mr De Haviland";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400;
   font-display: swap;
-  src: url("../fonts/caveat-latin.woff2") format("woff2");
+  src: url("../fonts/mr-de-haviland-latin.woff2") format("woff2");
 }
 
 /* Herkenningsinkepingen: rond voor de betaalpas, vierkant voor de creditcard.
@@ -3273,100 +3237,102 @@
   box-shadow: inset 0 0 0 0.15cqw rgba(255, 255, 255, 0.16), 0 0.2cqw 0.4cqw rgba(0, 0, 0, 0.5);
 }
 
-/* Handtekening: initialen in Caveat met een deterministische krabbel erdoor. */
+/* Handtekening: volledige naam in Mr De Haviland met een deterministische
+   paraaf. De naam vult het handtekeningvak zoveel mogelijk; de paraaf
+   eronder is voor dezelfde naam altijd gelijk. */
 .pm-handtekening {
-  padding: 0.55cqw 1.4cqw 0.6cqw;
+  height: 15.4cqw;
+  padding: 0.72cqw 1.6cqw 0.78cqw;
   justify-content: flex-start;
+  gap: 0.25cqw;
 }
 
 .pm-handtekening__label {
   flex: none;
-  font-size: 1.35cqw;
+  font-size: 1.45cqw;
 }
 
 .pm-signatuur {
   position: relative;
   flex: 1;
   min-height: 0;
-  height: 7.4cqw;
+  height: auto;
+  width: 100%;
   display: flex;
   align-items: center;
-  margin-top: 0.1cqw;
+  margin-top: 0.15cqw;
+  overflow: visible;
 }
 
 .pm-signatuur.is-leeg {
-  opacity: 0.62;
+  opacity: 0.78;
 }
 
-.pm-initialen {
-  position: relative;
-  z-index: 1;
-  display: inline-block;
-  padding-left: 1.1cqw;
-  font-family: "Caveat", "Segoe Script", "Bradley Hand", "Snell Roundhand", cursive;
-  font-size: 7.4cqw;
-  font-weight: 600;
-  line-height: 0.7;
-  letter-spacing: 0.025em;
-  color: #171a22;
-  white-space: nowrap;
-  transform: rotate(-5deg) translateY(-0.2cqw);
-  transform-origin: left center;
-}
-
-.pm-krabbel {
+.pm-signatuur__paraaf {
   position: absolute;
-  left: 0;
-  top: 50%;
-  z-index: 2;
-  width: 36cqw;
-  height: 9.2cqw;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
-  transform: translateY(-48%);
+  color: #171a22;
   pointer-events: none;
+  z-index: 1;
 }
 
-.pm-krabbel path {
+.pm-signatuur__paraaf path {
   fill: none;
-  stroke: #171a22;
-  stroke-width: 1.35;
+  stroke: currentColor;
+  stroke-width: 0.42cqw;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.9;
+  opacity: 0.84;
+  vector-effect: non-scaling-stroke;
+}
+
+.pm-handtekening__naam {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  margin-left: 0.5cqw;
+  font-family: "Mr De Haviland", "Segoe Script", "Bradley Hand", "Snell Roundhand", cursive;
+  font-size: calc(1cqw * var(--sig-grootte, 10.5));
+  font-weight: 400;
+  line-height: 0.72;
+  letter-spacing: 0.006em;
+  color: #171a22;
+  white-space: nowrap;
+  transform: scaleX(var(--sig-breed, 1)) rotate(-2.2deg);
+  transform-origin: left center;
+  -webkit-text-stroke: 0.04cqw #171a22;
+  paint-order: stroke fill;
 }
 
 /* Achterkant passend maken: compactere verticale maten, kleiner netwerklogo
-   en de handtekening binnen het strookje. */
+   en ruimte voor de grote handtekening. */
 .pm-achter {
   padding: 4.7cqw 7cqw 4.3cqw;
 }
 
 .pm-magneet {
-  height: 10.5cqw;
-  margin-top: 3.2cqw;
+  height: 9.8cqw;
+  margin-top: 2.9cqw;
 }
 
 .pm-achter__rij {
-  margin-top: 3.6cqw;
+  margin-top: 3.1cqw;
 }
 
 .pm-achter__uitleg {
   max-width: 82cqw;
-  padding-top: 2.2cqw;
+  padding-top: 1.8cqw;
 }
 
 .pm-achter__voet {
-  margin-top: 1.9cqw;
+  margin-top: 1.6cqw;
 }
 
 .pm-achter__net {
   width: 11.5cqw;
-}
-
-.pm-krabbel {
-  width: 30cqw;
-  height: 7.2cqw;
-  transform: translateY(-50%);
 }
 
 /* Knoppen in de kop */

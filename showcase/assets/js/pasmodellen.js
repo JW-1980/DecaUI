@@ -1269,15 +1269,14 @@
     return `<span class="pm-vlak pm-achter pm-achter--${bank.id}${bank.soort === 'credit' ? ' pm-achter--credit' : ''}${extraKlasse}" data-licht="${licht ? 'ja' : 'nee'}" aria-hidden="true" style="--back-bg:${bank.achter.bg};--back-bg2:${bank.achter.bg2};--back-ink:${bank.achter.ink}">
       <span class="pm-achter__kop">
         <span class="pm-achter__merk">${esc(bank.naam)}</span>
-        <span class="pm-achter__type">${esc(netLabel(net, bank.soort))}${credit ? ' · creditcard' : ''}</span>
       </span>
       <span class="pm-magneet" aria-hidden="true"></span>
       <span class="pm-achter__rij">
         <span class="pm-handtekening">
           <span class="pm-handtekening__label">Handtekening</span>
           <span class="pm-signatuur" data-pm-signatuur>
-            <span class="pm-initialen" data-pm-initialen>J.J.</span>
-            <svg class="pm-krabbel" data-pm-krabbel viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <svg class="pm-signatuur__paraaf" data-pm-paraaf viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <span class="pm-handtekening__naam" data-pm-handtekening>J. Jansen</span>
           </span>
         </span>
       </span>
@@ -1467,32 +1466,81 @@
     });
   }
 
-  /* Handtekening: alleen de initialen, in een handschriftfont, met een
-     deterministische krabbel erdoorheen (dezelfde naam geeft dezelfde krabbel). */
-  function initialenVan(naam) {
+  /* Handtekening: de volledige naam van de kaarthouder in een echt
+     signatuurlettertype (Mr De Haviland, SIL OFL), aangevuld met een
+     deterministische paraaf. De naam wordt zo groot mogelijk gezet en past
+     zich aan de breedte van het handtekeningvak aan; de paraaf volgt de naam
+     en is voor dezelfde naam altijd gelijk. */
+  const TUSSENVOEGSELS = new Set([
+    'van', 'de', 'der', 'den', 'ten', 'ter', 'te', 'in', 'op', 'tot', 'bij', 'uit', 'voor', 'aan',
+    'en', 'over', 'onder', 'achter', 'zonder', 'het',
+  ]);
+  let signatuurMeetctx = null;
+
+  function mooieNaam(naam) {
     const schoon = String(naam || '')
-      .replace(/[^\p{L}\s'’-]/gu, ' ')
+      .replace(/[^\p{L}\s'’.-]/gu, ' ')
       .replace(/\s+/g, ' ')
       .trim();
-    if (!schoon) return 'J.J.';
-    const tussenvoegsels = new Set([
-      'van', 'de', 'der', 'den', 'ten', 'ter', 'te', 'in', 'op', 'tot', 'bij', 'uit', 'voor', 'aan',
-      'en', 'over', 'onder', 'achter', 'zonder', 'het',
-    ]);
-    const woorden = schoon.split(' ').filter(Boolean);
-    const letters = [];
-    woorden.forEach((woord, index) => {
-      if (index > 0 && tussenvoegsels.has(woord.toLowerCase())) return;
-      const eerste = woord.match(/\p{L}/u);
-      if (eerste) letters.push(eerste[0].toUpperCase());
-    });
-    if (!letters.length) return 'J.J.';
-    return letters.slice(0, 4).map((letter) => `${letter}.`).join('');
+    if (!schoon) return '';
+    return schoon
+      .split(' ')
+      .map((woord, woordIndex) =>
+        woord
+          .split('-')
+          .map((deel, deelIndex) => {
+            const kern = deel.replace(/\.+$/, '');
+            if (woordIndex > 0 && deelIndex === 0 && TUSSENVOEGSELS.has(kern.toLowerCase())) return deel.toLowerCase();
+            const letters = deel.match(/\p{L}+/u);
+            if (!letters) return deel;
+            const netjes = letters[0].charAt(0).toUpperCase() + letters[0].slice(1).toLowerCase();
+            return deel.replace(letters[0], netjes);
+          })
+          .join('-')
+      )
+      .join(' ');
   }
 
-  function krabbelHtml(zaadTekst) {
+  function naamBreedteEm(tekst) {
+    if (!signatuurMeetctx) signatuurMeetctx = document.createElement('canvas').getContext('2d');
+    signatuurMeetctx.font = '400 100px "Mr De Haviland", "Segoe Script", "Bradley Hand", cursive';
+    return Math.max(0.6, signatuurMeetctx.measureText(tekst).width / 100);
+  }
+
+  function containerCqw(kaart) {
+    if (!kaart) return 1;
+    let probe = kaart.querySelector('[data-pm-cqw-probe]');
+    if (!probe) {
+      probe = document.createElement('span');
+      probe.setAttribute('data-pm-cqw-probe', '');
+      probe.setAttribute('aria-hidden', 'true');
+      probe.style.cssText = 'position:absolute;left:0;top:0;width:100cqw;height:0;visibility:hidden;pointer-events:none;';
+      kaart.appendChild(probe);
+    }
+    return probe.offsetWidth || kaart.clientWidth || 1;
+  }
+
+  function signatuurParameters(naam, kaart) {
+    const cqw = containerCqw(kaart);
+    const vak = kaart ? kaart.querySelector('[data-pm-signatuur]') : null;
+    const beschikbaar = vak && vak.clientWidth > 0 ? (vak.clientWidth / cqw) * 100 : 82;
+    const ratio = naamBreedteEm(naam);
+    const doel = Math.max(30, beschikbaar * 0.86);
+    let grootte = Math.min(13.6, Math.max(4.8, doel / ratio));
+    let natuurlijk = grootte * ratio;
+    if (natuurlijk > beschikbaar * 0.96) {
+      grootte = Math.max(3.4, (beschikbaar * 0.96) / ratio);
+      natuurlijk = grootte * ratio;
+    }
+    let breedte = 1;
+    if (natuurlijk < doel) breedte = Math.min(1.18, doel / natuurlijk);
+    if (natuurlijk * breedte > beschikbaar * 0.97) breedte = (beschikbaar * 0.97) / natuurlijk;
+    return { grootte, breedte };
+  }
+
+  function paraafHtml(zaadTekst) {
     let zaad = 2166136261;
-    for (const teken of String(zaadTekst || 'J.J.')) {
+    for (const teken of String(zaadTekst || 'J. Jansen')) {
       zaad ^= teken.charCodeAt(0);
       zaad = Math.imul(zaad, 16777619) >>> 0;
     }
@@ -1502,28 +1550,42 @@
     };
     const n = (waarde) => waarde.toFixed(1);
     const paden = [];
-    const y = 16 + rnd() * 6;
-    let hoofd = `M${n(4 + rnd() * 5)} ${n(y + 8 + rnd() * 4)}`;
-    hoofd += ` C${n(10 + rnd() * 8)} ${n(y - 12 - rnd() * 5)}, ${n(20 + rnd() * 8)} ${n(y + 11 + rnd() * 5)}, ${n(32 + rnd() * 8)} ${n(y + 1 + rnd() * 4)}`;
-    hoofd += ` S${n(58 + rnd() * 8)} ${n(y - 12 - rnd() * 5)}, ${n(76 + rnd() * 8)} ${n(y + 2 + rnd() * 4)}`;
-    hoofd += ` S${n(102 + rnd() * 6)} ${n(y - 8 - rnd() * 5)}, ${n(112 + rnd() * 5)} ${n(y + 8 + rnd() * 5)}`;
-    paden.push(hoofd);
-    const yo = 29 + rnd() * 3;
-    paden.push(`M${n(3 + rnd() * 6)} ${n(yo - 4 + rnd() * 3)} C${n(24 + rnd() * 9)} ${n(yo + 4)}, ${n(44 + rnd() * 9)} ${n(yo - 6)}, ${n(68 + rnd() * 10)} ${n(yo + 1)} S${n(102 + rnd() * 8)} ${n(yo - 5)}, ${n(113 + rnd() * 4)} ${n(yo + 1)}`);
-    if (rnd() > 0.25) paden.push(`M${n(40 + rnd() * 12)} ${n(4 + rnd() * 3)} C${n(54 + rnd() * 9)} ${n(1 + rnd() * 3)}, ${n(67 + rnd() * 10)} ${n(8 + rnd() * 2)}, ${n(84 + rnd() * 10)} ${n(4 + rnd() * 4)}`);
-    if (rnd() > 0.4) paden.push(`M${n(22 + rnd() * 8)} ${n(24 + rnd() * 4)} C${n(40 + rnd() * 8)} ${n(12 + rnd() * 4)}, ${n(52 + rnd() * 8)} ${n(28 + rnd() * 3)}, ${n(72 + rnd() * 8)} ${n(15 + rnd() * 4)}`);
+    const startX = 18 + rnd() * 22;
+    const yBasis = 118 + rnd() * 8;
+    const dip = 12 + rnd() * 8;
+    const golf = 7 + rnd() * 7;
+    let d = `M${n(startX)} ${n(yBasis)}`;
+    d += ` C${n(90 + rnd() * 30)} ${n(yBasis + dip)}, ${n(170 + rnd() * 30)} ${n(yBasis - golf)}, ${n(290 + rnd() * 35)} ${n(yBasis + rnd() * 6)}`;
+    d += ` S${n(450 + rnd() * 40)} ${n(yBasis + golf)}, ${n(590 + rnd() * 40)} ${n(yBasis + rnd() * 5)}`;
+    d += ` S${n(770 + rnd() * 35)} ${n(yBasis + golf + 4)}, ${n(886 + rnd() * 25)} ${n(yBasis - 4 - rnd() * 8)}`;
+    d += ` C${n(930 + rnd() * 15)} ${n(yBasis - 20 - rnd() * 10)}, ${n(962 + rnd() * 12)} ${n(86 + rnd() * 18)}, ${n(976 + rnd() * 8)} ${n(48 + rnd() * 22)}`;
+    paden.push(d);
+    if (rnd() > 0.28) {
+      let t = `M${n(966 + rnd() * 8)} ${n(74 + rnd() * 18)}`;
+      t += ` C${n(922 + rnd() * 16)} ${n(138 + rnd() * 10)}, ${n(848 + rnd() * 22)} ${n(146 + rnd() * 8)}, ${n(760 + rnd() * 30)} ${n(140 + rnd() * 8)}`;
+      t += ` S${n(640 + rnd() * 30)} ${n(132 + rnd() * 8)}, ${n(560 + rnd() * 30)} ${n(138 + rnd() * 6)}`;
+      paden.push(t);
+    }
+    if (rnd() > 0.45) {
+      paden.push(`M${n(6 + rnd() * 16)} ${n(104 + rnd() * 14)} C${n(42 + rnd() * 18)} ${n(122 + rnd() * 8)}, ${n(64 + rnd() * 18)} ${n(134 + rnd() * 6)}, ${n(88 + rnd() * 22)} ${n(136 + rnd() * 5)}`);
+    }
+    if (rnd() > 0.62) paden.push(`M${n(968 + rnd() * 12)} ${n(26 + rnd() * 14)} l0.8 0`);
     return paden.map((pad) => `<path d="${pad}"/>`).join('');
   }
 
   function werkSignatuurBij(naam) {
-    const schoon = (naam || '').replace(/\s+/g, ' ').trim();
-    const initialen = initialenVan(schoon);
-    const krabbel = krabbelHtml((schoon || 'J. Jansen').toLowerCase());
-    $$('[data-pm-initialen]').forEach((el) => {
-      el.textContent = initialen;
+    const schoon = mooieNaam(naam);
+    const weergave = schoon || 'J. Jansen';
+    const kaart = $('[data-pm-kaart]');
+    const params = signatuurParameters(weergave, kaart);
+    const paraaf = paraafHtml(weergave.toLowerCase());
+    $$('[data-pm-handtekening]').forEach((el) => {
+      el.textContent = weergave;
+      el.style.setProperty('--sig-grootte', params.grootte.toFixed(2));
+      el.style.setProperty('--sig-breed', params.breedte.toFixed(3));
     });
-    $$('[data-pm-krabbel]').forEach((svg) => {
-      svg.innerHTML = krabbel;
+    $$('[data-pm-paraaf]').forEach((svg) => {
+      svg.innerHTML = paraaf;
     });
     $$('[data-pm-signatuur]').forEach((el) => el.classList.toggle('is-leeg', !schoon));
   }
@@ -1941,7 +2003,7 @@
     hoogte: 0,
     cssBron: '',
     cssPx: '',
-    fontDatas: { caveat: '', jetbrains: '' },
+    fontDatas: { signatuur: '', jetbrains: '' },
     logoData: {},
     logoWit: {},
     token: 0,
@@ -1996,13 +2058,16 @@
     cssVoorBreedte(W) {
       const k = W / 100;
       let css = (this.cssBron || '').replace(/([0-9]*\.?[0-9]+)cqw/g, (_, getal) => (parseFloat(getal) * k).toFixed(3) + 'px');
-      if (this.fontDatas.caveat) {
-        css = css.replace(/url\((["']?)\.\.\/fonts\/caveat-latin\.woff2\1\)/g, () => `url("${this.fontDatas.caveat}")`);
+      if (this.fontDatas.signatuur) {
+        css = css.replace(/url\((["']?)\.\.\/fonts\/mr-de-haviland-latin\.woff2\1\)/g, () => `url("${this.fontDatas.signatuur}")`);
       }
       if (this.fontDatas.jetbrains) {
         css = css.replace(/url\((["']?)\.\.\/fonts\/jetbrains-mono-latin\.woff2\1\)/g, () => `url("${this.fontDatas.jetbrains}")`);
       }
-      return css;
+      /* De showroom-CSS zet alles op border-box; de textuur-CSS heeft geen
+         deca.css en moet die basisregel daarom zelf meenemen. Zonder deze
+         regel valt de achterkant (met padding) rechts buiten het doek. */
+      return `*,*::before,*::after{box-sizing:border-box}\n${css}`;
     },
 
     async start() {
@@ -2025,7 +2090,7 @@
       this.canvas = canvas;
       this.renderer = renderer;
       renderer.setClearColor(0x000000, 0);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
       if ('outputEncoding' in renderer) renderer.outputEncoding = THREE.sRGBEncoding;
 
       const scene = new THREE.Scene();
@@ -2110,10 +2175,10 @@
         this.cssBron = await cssAntwoord.text();
         /* Beide fonts moeten ook in de SVG-textuur beschikbaar zijn; daarom
            zetten we ze als data-URL in de CSS die bij de textuur hoort. */
-        const fontDatas = { caveat: '', jetbrains: '' };
+        const fontDatas = { signatuur: '', jetbrains: '' };
         await Promise.all(
           [
-            ['caveat', 'caveat-latin.woff2'],
+            ['signatuur', 'mr-de-haviland-latin.woff2'],
             ['jetbrains', 'jetbrains-mono-latin.woff2'],
           ].map(async ([sleutel, bestand]) => {
             try {
@@ -2135,7 +2200,7 @@
         try {
           if (document.fonts && document.fonts.load) {
             await Promise.all([
-              document.fonts.load('400 16px "Caveat"'),
+              document.fonts.load('400 16px "Mr De Haviland"'),
               document.fonts.load('500 16px "JetBrains Mono"'),
               document.fonts.load('600 16px "JetBrains Mono"'),
             ]);
@@ -2765,6 +2830,7 @@
       const weergaveBreedte = this.geefDisplayBreedte();
       const klein = this.isKlein(weergaveBreedte);
       werkKleinStand(klein);
+      werkSignatuurBij(staat.naam);
       pasAlleFitsToe();
       const W = this.gewensteTextuurBreedte(weergaveBreedte);
       const H = land ? Math.round((W * 540) / 856) : Math.round((W * 856) / 540);
@@ -2878,7 +2944,7 @@
       if (!w || !h) return;
       this.breedte = w;
       this.hoogte = h;
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
       this.renderer.setSize(w, h, false);
       this.zetCamera();
       const weergaveBreedte = this.geefDisplayBreedte();
@@ -3437,6 +3503,7 @@
     setTimeout(bijFormaat, 80);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
+        werkSignatuurBij(staat.naam);
         pasAlleFitsToe();
         if (threeScene && threeScene.actief) threeScene.planTextuurHerteken(60);
       });
