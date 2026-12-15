@@ -1,5 +1,5 @@
 import { CircleHelp, X } from "lucide-react";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode, type RefObject } from "react";
 import { Tip } from "../animaties/premium";
 import { HulpPaneel, type HulpGerelateerd, type HulpMeta, type HulpTerugkoppeling } from "./HulpPaneel";
 import type { Schermhulpinhoud } from "./Schermhulp";
@@ -50,6 +50,10 @@ export interface HulpKnopProps {
   gerelateerdLabel?: string;
   /** "Was deze uitleg nuttig?" (HULP-8). */
   terugkoppeling?: HulpTerugkoppeling;
+  /** Laat het paneel zelf weg wanneer de schil (zoals `Frame`) het als ingebedde kolom monteert. */
+  zonderPaneel?: boolean;
+  /** Externe referentie op de knop, zodat een elders gemonteerd paneel de focus bij sluiten kan teruggeven. */
+  knopRef?: RefObject<HTMLButtonElement | null>;
 }
 
 /**
@@ -83,6 +87,8 @@ export function HulpKnop({
   gerelateerd,
   gerelateerdLabel,
   terugkoppeling,
+  zonderPaneel = false,
+  knopRef,
 }: HulpKnopProps) {
   const [eigenOpen, setEigenOpen] = useState(false);
   const open = gestuurdOpen ?? eigenOpen;
@@ -90,21 +96,26 @@ export function HulpKnop({
     if (gestuurdOpen === undefined) setEigenOpen(nieuw);
     onOpenChange?.(nieuw);
   };
-  const knop = useRef<HTMLButtonElement>(null);
+  const eigenKnop = useRef<HTMLButtonElement>(null);
+  const knop = knopRef ?? eigenKnop;
   if (onzichtbaar) return null;
   const mobiel = aanraakdoel === "mobiel";
   const grootteKlasse = compact ? (mobiel ? "size-12" : "size-11") : mobiel ? "min-h-12 border border-outline px-3 text-title-md" : "min-h-11 border border-outline px-3 text-title-md";
 
+  const actieveStijl = open
+    ? "bg-primary-tint text-on-primary-tint hover:bg-primary-tint-strong"
+    : "text-on-surface-variant hover:bg-surface-container-low";
+
   return (
     <>
-      <Tip tekst={ariaLabel}><button
+      <Tip tekst={open && compact ? sluitLabel : ariaLabel}><button
         ref={knop}
         type="button"
         onClick={() => setOpen(!open)}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={ariaLabel}
-        className={`anim-druk inline-flex items-center justify-center gap-2 rounded-md text-on-surface-variant hover:bg-surface-container-low ${grootteKlasse} ${className}`.trim()}
+        className={`anim-druk inline-flex items-center justify-center gap-2 rounded-md ${actieveStijl} ${grootteKlasse} ${className}`.trim()}
       >
         <span
           aria-hidden="true"
@@ -124,25 +135,27 @@ export function HulpKnop({
         </span>
         {compact ? null : <span>{label}</span>}
       </button></Tip>
-      <HulpPaneel
-        open={open}
-        onOpenChange={setOpen}
-        titel={titel}
-        ondertitel={ondertitel}
-        kort={kort}
-        uitgebreid={uitgebreid}
-        inhoud={inhoud}
-        sluitLabel={sluitLabel}
-        meerLabel={meerLabel}
-        minderLabel={minderLabel}
-        terugNaar={knop}
-        zoekbaar={zoekbaar}
-        beginBijAlinea={beginBijAlinea}
-        meta={meta}
-        gerelateerd={gerelateerd}
-        gerelateerdLabel={gerelateerdLabel}
-        terugkoppeling={terugkoppeling}
-      />
+      {zonderPaneel ? null : (
+        <HulpPaneel
+          open={open}
+          onOpenChange={setOpen}
+          titel={titel}
+          ondertitel={ondertitel}
+          kort={kort}
+          uitgebreid={uitgebreid}
+          inhoud={inhoud}
+          sluitLabel={sluitLabel}
+          meerLabel={meerLabel}
+          minderLabel={minderLabel}
+          terugNaar={knop}
+          zoekbaar={zoekbaar}
+          beginBijAlinea={beginBijAlinea}
+          meta={meta}
+          gerelateerd={gerelateerd}
+          gerelateerdLabel={gerelateerdLabel}
+          terugkoppeling={terugkoppeling}
+        />
+      )}
     </>
   );
 }

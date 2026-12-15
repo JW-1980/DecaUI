@@ -14,6 +14,8 @@ import {
   useAnimatieVoorkeur,
 } from "./animaties/voorkeur";
 import { KERNCIJFER_TELDUUR_MS, TelCijfer, interpoleerDecimaal, uitRijProps, useTelAnimatie, useVerdwijnendeRijen } from "./animaties/hooks";
+import { Bedrag } from "./componenten/Bedrag";
+import { Voortgangsbalk } from "./componenten/Voortgangsbalk";
 
 function TelProef({ doel }: { doel: string }) {
   return <span>{useTelAnimatie(doel)}</span>;
@@ -116,10 +118,32 @@ describe("animatievoorkeur", () => {
     expect(leesAnimatieVoorkeur()).toEqual(standaardAnimatieVoorkeur());
   });
 
-  it("hook volgt prefers-reduced-motion NIET (besluit operator 09-11-2026), alleen de eigen schakelaar", () => {
-    zetMinderBeweging(true);
+  it("hook volgt zowel prefers-reduced-motion als de eigen schakelaar, terwijl boekhouder.animaties onafhankelijk blijft", () => {
+    const luisteraars = new Set<() => void>();
+    let reduce = true;
+    const mq = {
+      get matches() {
+        return reduce;
+      },
+      media: "(prefers-reduced-motion: reduce)",
+      addEventListener: (_: string, fn: () => void) => luisteraars.add(fn),
+      removeEventListener: (_: string, fn: () => void) => luisteraars.delete(fn),
+    };
+    vi.stubGlobal("matchMedia", () => mq);
+    window.matchMedia = globalThis.matchMedia;
+
     render(<Proef />);
+    expect(screen.getByText("stil")).toBeTruthy();
+    // De handmatige voorkeur en de html-klasse blijven onafhankelijk van het OS.
+    expect(leesAnimatieVoorkeur().aan).toBe(true);
+    expect(document.documentElement.classList.contains("animaties-uit")).toBe(false);
+
+    act(() => {
+      reduce = false;
+      luisteraars.forEach((fn) => fn());
+    });
     expect(screen.getByText("beweegt")).toBeTruthy();
+
     act(() => {
       bewaarAnimatieVoorkeur({ ...standaardAnimatieVoorkeur(), aan: false });
     });
@@ -231,6 +255,22 @@ describe("kerncijfers samen en in 600 ms (KEUZE-1-A7)", () => {
     }
   });
 
+  it("met prefers-reduced-motion: reduce tonen useTelAnimatie en Bedrag (kerncijfer) op het eerste frame direct het eindbedrag zonder rAF", () => {
+    zetMinderBeweging(true);
+    const raf = vi.fn();
+    vi.stubGlobal("requestAnimationFrame", raf);
+    render(
+      <>
+        <Twee />
+        <Bedrag waarde="1000.10" variant="kerncijfer" />
+      </>,
+    );
+    expect(screen.getByTestId("a").textContent).toBe("1000.00");
+    expect(screen.getByTestId("b").textContent).toBe("-250.00");
+    expect(document.querySelector('[data-bedrag="1000.10"]')?.textContent).toBe("€\u00a01.000,10");
+    expect(raf).not.toHaveBeenCalled();
+  });
+
   it("TelCijfer geeft schermlezers altijd direct de exacte eindwaarde", () => {
     const stuur = stuurFrames();
     try {
@@ -246,20 +286,27 @@ describe("kerncijfers samen en in 600 ms (KEUZE-1-A7)", () => {
 
 describe("CSS-contract", () => {
   const css = readFileSync(resolve(__dirname, "animaties.css"), "utf8");
-  it("bevat de uitzetregels voor de klasse en geen categorieën meer (KEUZE-1-A6/B2)", () => {
+  it("bevat de uitzetregels voor zowel html.animaties-uit als prefers-reduced-motion en geen categorieën meer", () => {
     expect(css).toContain("html.animaties-uit");
     expect(css).not.toMatch(/data-anim-/);
-    // Geen automatische OS-koppeling meer; wel de basisregel voor de hoofdschakelaar in tokens.css.
-    expect(css).not.toMatch(/@media \(prefers-reduced-motion/);
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)/);
     const tokens = readFileSync(resolve(__dirname, "tokens.css"), "utf8");
     expect(tokens).toMatch(/html\.animaties-uit \*,[\s\S]*?transition-duration: 0\.01ms !important;/);
+    expect(tokens).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?transition-duration: 0\.01ms !important;/);
   });
   it("animeert in keyframes alleen opacity, transform en stroke-dashoffset", () => {
     const blokken = [...css.matchAll(/@keyframes [\w-]+ \{([\s\S]*?\})\s*\}/g)].map((m) => m[1] ?? "");
     expect(blokken.length).toBeGreaterThan(5);
     for (const b of blokken) {
-      for (const eig of b.matchAll(/([a-z-]+):/g)) expect(["opacity", "transform", "stroke-dashoffset", "outline-offset"]).toContain(eig[1]);
+      for (const eig of b.matchAll(/([a-z-]+):/g)) expect(["opacity", "transform", "stroke-dashoffset"]).toContain(eig[1]);
     }
+  });
+  it("animeert Voortgangsbalk met transform: scaleX(...) in plaats van width", () => {
+    const { container } = render(<Voortgangsbalk label="Upload" percentage={40} />);
+    const vulling = container.querySelector('[role="progressbar"] > div') as HTMLElement;
+    expect(vulling.style.transform).toBe("scaleX(0.4)");
+    expect(vulling.style.width).toBe("");
+    expect(vulling.className).toContain("transition-transform");
   });
 });
 

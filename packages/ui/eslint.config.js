@@ -13,5 +13,9 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
     },
+  },  {
+    // Tests mogen een niet-nul-bewering gebruiken: een ontbrekend element laat de test dan juist falen.
+    files: ["**/*.test.{ts,tsx}"],
+    rules: { "@typescript-eslint/no-non-null-assertion": "off" },
   },
 );

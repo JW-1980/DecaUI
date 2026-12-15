@@ -21,6 +21,17 @@ export * from "./kleur";
 export * from "./brief-indeling";
 export * from "./regio";
 
+/**
+ * De naam en het logo van het product, voor de merkbalk van `PodiumSchil` en `PodiumKaartPagina`.
+ * Overgenomen uit boekhouderv3 `packages/contracts/product.json` (alleen de velden die de componenten lezen);
+ * een afnemer geeft zijn eigen `merkNaam` en `ondertitel` mee. `logo` is een data-URI of `null`.
+ */
+export const PRODUCT = {
+  naam: "Boekhouder 360",
+  ondertitel: "Boekhouding",
+  logo: null as string | null,
+} as const;
+
 export type AiBestemmingLabel = "lokaal" | "europa" | "vs" | "china" | "eigen_server" | "onbekend";
 
 export type AiFunctieCode =
@@ -356,6 +367,8 @@ export interface ZakelijkeBrief {
   openstaandBedrag?: string;
   /** Opgemaakt bedrag; alleen meegeven als de kern het verschuldigd verklaart. */
   incassokostenBedrag?: string;
+  /** Opgemaakt bedrag aan opgebouwde wettelijke (handels)rente; alleen meegeven als de kern dit berekent. */
+  renteBedrag?: string;
 }
 
 /**
@@ -370,6 +383,8 @@ export interface ActieveHuisstijl {
   margeMm: number;
   kopLayout: "standaard" | "gecentreerd" | "links" | "samen";
   voetnoot: string | null;
+  /** De kopregel boven het briefhoofd, als de gebruiker die meegaf. */
+  kopregel?: string | null;
   logoDataUrl: string | null;
   toonKvk?: boolean;
   regioProfiel?: SjabloonRegio | null;

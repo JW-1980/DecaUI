@@ -217,7 +217,7 @@ gelden ook in het product.
 
 ## 7. Per component: waar het staat, waar het wordt gebruikt en wat overnemen vraagt
 
-De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve varianten.
+De catalogus telt 170 componenten (100 bestaand, 70 kandidaat) en 1352 immersieve varianten.
 
 **Hoe dit deel is afgeleid.**
 
@@ -231,80 +231,85 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 
 | Id | Naam | Soort | Bron | Gebruikende bestanden | Varianten | Standaard (voorstel) | Accent (voorstel) |
 |---|---|---|---|---|---|---|---|
-| [`knop`](#knop) | Knop | bestaand | [`componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx) | 540 | 8 | Fysieke druk | Zwevende primaire actie |
-| [`kaart`](#kaart) | Kaart | bestaand | [`componenten/Kaart.tsx`](../packages/ui/src/componenten/Kaart.tsx) | 406 | 8 | Hoogteniveaus | geen |
-| [`invoerveld`](#invoerveld) | Invoerveld | bestaand | [`componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx) | 327 | 8 | Groeiende onderlijn | Verloopring bij focus |
-| [`keuzelijst`](#keuzelijst) | Keuzelijst | bestaand | [`componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx) | 271 | 8 | Draaiende pijl | geen |
-| [`veldfout`](#veldfout) | VeldFout | bestaand | [`componenten/VeldFout.tsx`](../packages/ui/src/componenten/VeldFout.tsx) | 2 | 8 | Rustig controleren | geen |
-| [`bedragveld`](#bedragveld) | Bedragveld | bestaand | [`componenten/Bedragveld.tsx`](../packages/ui/src/componenten/Bedragveld.tsx) | 6 | 8 | Duizendtallen tijdens typen | geen |
-| [`getalveld`](#getalveld) | Getalveld | bestaand | [`componenten/Bedragveld.tsx`](../packages/ui/src/componenten/Bedragveld.tsx) | 2 | 8 | Pijltoetsen met tik | geen |
-| [`bedrag`](#bedrag) | Bedrag | bestaand | [`componenten/Bedrag.tsx`](../packages/ui/src/componenten/Bedrag.tsx) | 63 | 8 | Oplichten bij wijziging | geen |
+| [`knop`](#knop) | Knop | bestaand | [`componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx) | 0 | 8 | Fysieke druk | Zwevende primaire actie |
+| [`kaart`](#kaart) | Kaart | bestaand | [`componenten/Kaart.tsx`](../packages/ui/src/componenten/Kaart.tsx) | 0 | 8 | Hoogteniveaus | geen |
+| [`invoerveld`](#invoerveld) | Invoerveld | bestaand | [`componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx) | 0 | 8 | Groeiende onderlijn | Verloopring bij focus |
+| [`keuzelijst`](#keuzelijst) | Keuzelijst | bestaand | [`componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx) | 0 | 8 | Draaiende pijl | geen |
+| [`veldfout`](#veldfout) | VeldFout | bestaand | [`componenten/VeldFout.tsx`](../packages/ui/src/componenten/VeldFout.tsx) | 0 | 8 | Rustig controleren | geen |
+| [`bedragveld`](#bedragveld) | Bedragveld | bestaand | [`componenten/Bedragveld.tsx`](../packages/ui/src/componenten/Bedragveld.tsx) | 0 | 8 | Duizendtallen tijdens typen | geen |
+| [`getalveld`](#getalveld) | Getalveld | bestaand | [`componenten/Bedragveld.tsx`](../packages/ui/src/componenten/Bedragveld.tsx) | 0 | 8 | Pijltoetsen met tik | geen |
+| [`bedrag`](#bedrag) | Bedrag | bestaand | [`componenten/Bedrag.tsx`](../packages/ui/src/componenten/Bedrag.tsx) | 0 | 8 | Oplichten bij wijziging | geen |
 | [`aantal`](#aantal) | Aantal | bestaand | [`componenten/Getal.tsx`](../packages/ui/src/componenten/Getal.tsx) | 0 | 8 | Plus één | geen |
-| [`percentage`](#percentage) | Percentage | bestaand | [`componenten/Getal.tsx`](../packages/ui/src/componenten/Getal.tsx) | 1 | 8 | Met minibalk | geen |
-| [`statuslabel`](#statuslabel) | Statuslabel | bestaand | [`componenten/Status.tsx`](../packages/ui/src/componenten/Status.tsx) | 273 | 8 | Statuswissel | geen |
-| [`melding`](#melding) | Melding | bestaand | [`componenten/Status.tsx`](../packages/ui/src/componenten/Status.tsx) | 490 | 8 | Stil bijwerkend | Succes met vonkjes |
-| [`toestanden`](#toestanden) | LegeToestand, Skelet, Laden en LaadSkelet | bestaand | [`componenten/Toestanden.tsx`](../packages/ui/src/componenten/Toestanden.tsx), [`componenten/LaadSkelet.tsx`](../packages/ui/src/componenten/LaadSkelet.tsx) | 160 (+168 via omhulsel) | 8 | Skelet naar inhoud | Gelukt |
-| [`paginakop`](#paginakop) | Paginakop | bestaand | [`componenten/Paginakop.tsx`](../packages/ui/src/componenten/Paginakop.tsx) | 0 (+137 via omhulsel) | 8 | Kop die bij scrollen loskomt | geen |
-| [`tabel`](#tabel) | Tabel, TabelKop, TabelRij, TabelCel, TabelScroller, TabelSkelet | bestaand | [`componenten/Tabel.tsx`](../packages/ui/src/componenten/Tabel.tsx) | 227 | 8 | Rij en kolom lichten op | geen |
-| [`regeltabel`](#regeltabel) | Regeltabel, regelLabel | bestaand | [`componenten/Regeltabel.tsx`](../packages/ui/src/componenten/Regeltabel.tsx) | 9 | 8 | Nieuwe regel schuift in | geen |
-| [`tabelhulp`](#tabelhulp) | SorteerKop, TabelWerkbalk, TabelGeenResultaat | bestaand | [`componenten/Tabelhulp.tsx`](../packages/ui/src/componenten/Tabelhulp.tsx) | 14 | 8 | Sorteerkop in drie standen | geen |
-| [`paginering`](#paginering) | Paginering | bestaand | [`componenten/Paginering.tsx`](../packages/ui/src/componenten/Paginering.tsx) | 3 | 8 | Verschuivende pil | geen |
-| [`sorteerbaar`](#sorteerbaar) | Sorteerbaar | bestaand | [`componenten/Tabelhulp.tsx`](../packages/ui/src/componenten/Tabelhulp.tsx) | 90 | 8 | FLIP-sortering | geen |
-| [`datatabel`](#datatabel) | DataTabel | bestaand | [`tabel/DataTabel.tsx`](../packages/ui/src/tabel/DataTabel.tsx) | 1 | 8 | Selectie met lopende som | geen |
-| [`takenlijst`](#takenlijst) | Takenlijst en Taak | bestaand | [`componenten/Takenlijst.tsx`](../packages/ui/src/componenten/Takenlijst.tsx) | 3 | 8 | Afvinken met getekend vinkje | geen |
-| [`revisiehistorie`](#revisiehistorie) | Revisiehistorie | bestaand | [`componenten/Revisiehistorie.tsx`](../packages/ui/src/componenten/Revisiehistorie.tsx) | 1 | 8 | Tijdlijn met uitklapbare versies | geen |
-| [`wizard`](#wizard) | Wizard, WizardVenster en FormulierVoet | bestaand | [`componenten/Wizard.tsx`](../packages/ui/src/componenten/Wizard.tsx) | 1 | 8 | Panelen schuiven met de richting | Voltooien met bevestiging |
-| [`stapper`](#stapper) | Stapper | bestaand | [`componenten/Stapper.tsx`](../packages/ui/src/componenten/Stapper.tsx) | 19 | 8 | Vloeiende verbindingslijn | geen |
-| [`voortgangsbalk`](#voortgangsbalk) | Voortgangsbalk | bestaand | [`componenten/Voortgangsbalk.tsx`](../packages/ui/src/componenten/Voortgangsbalk.tsx) | 26 | 8 | Aandacht bij bijna vol | geen |
-| [`kerncijfer`](#kerncijfer) | Kerncijfer | bestaand | [`componenten/Kerncijfer.tsx`](../packages/ui/src/componenten/Kerncijfer.tsx) | 4 | 8 | Tegels die optillen | Uitgelichte tegel |
-| [`vingerafdruk`](#vingerafdruk) | Vingerafdruk | bestaand | [`componenten/Vingerafdruk.tsx`](../packages/ui/src/componenten/Vingerafdruk.tsx) | 4 | 8 | Rustig met focusrand | Groep onder de aanwijzer |
-| [`herstelsleutel`](#herstelsleutel) | Herstelsleutel | bestaand | [`componenten/Herstelsleutel.tsx`](../packages/ui/src/componenten/Herstelsleutel.tsx) | 1 | 8 | Rustig met focusrand | Groep onder de aanwijzer |
-| [`trendlijn`](#trendlijn) | Trendlijn | bestaand | [`componenten/Trendlijn.tsx`](../packages/ui/src/componenten/Trendlijn.tsx) | 1 | 8 | Rustig met focusrand | Lijn die zichzelf tekent |
-| [`formuliervoet`](#formuliervoet) | FormulierVoet | bestaand | [`componenten/Wizard.tsx`](../packages/ui/src/componenten/Wizard.tsx) | 1 | 8 | Opslaan wordt bevestiging | geen |
-| [`formulierwerkvlak`](#formulierwerkvlak) | Formulierwerkvlak en FormulierSectie | bestaand | [`componenten/Formulierwerkvlak.tsx`](../packages/ui/src/componenten/Formulierwerkvlak.tsx) | 9 | 8 | Sectie met focus tint zacht | geen |
-| [`dialoog`](#dialoog) | Dialoog | bestaand | [`componenten/Dialoog.tsx`](../packages/ui/src/componenten/Dialoog.tsx) | 122 | 8 | Schalen vanuit de knop | Gestapelde vensters |
-| [`zoekkeuze`](#zoekkeuze) | Zoekkeuze | bestaand | [`componenten/Zoekkeuze.tsx`](../packages/ui/src/componenten/Zoekkeuze.tsx) | 12 | 8 | Zwevende lijst met contactschaduw | geen |
-| [`keuzekaarten`](#keuzekaarten) | Keuzekaarten | bestaand | [`componenten/Keuzekaarten.tsx`](../packages/ui/src/componenten/Keuzekaarten.tsx) | 16 | 8 | Vinkje dat zich tekent | Gekozen kaart naar voren |
-| [`ai-knoppen`](#ai-knoppen) | AiKnop en AiToverknop | bestaand | [`componenten/AiKnop.tsx`](../packages/ui/src/componenten/AiKnop.tsx), [`componenten/AiToverknop.tsx`](../packages/ui/src/componenten/AiToverknop.tsx) | 12 | 8 | Glinsterend pictogram | Voorstel klaar met teller |
-| [`tipprompt`](#tipprompt) | TipPromptKaart | bestaand | [`componenten/TipPromptKaart.tsx`](../packages/ui/src/componenten/TipPromptKaart.tsx) | 1 | 8 | Waarom zie ik dit, vloeiend | geen |
-| [`bannerkaart`](#bannerkaart) | BannerKaart | bestaand | [`componenten/BannerKaart.tsx`](../packages/ui/src/componenten/BannerKaart.tsx) | 1 | 8 | Uitleg die openvouwt | geen |
-| [`hulp`](#hulp) | HulpPaneel en Schermhulp | bestaand | [`componenten/HulpPaneel.tsx`](../packages/ui/src/componenten/HulpPaneel.tsx), [`componenten/Schermhulp.tsx`](../packages/ui/src/componenten/Schermhulp.tsx) | 231 | 8 | Paneel dat inschuift | geen |
-| [`hulpknop`](#hulpknop) | HulpKnop | bestaand | [`componenten/HulpKnop.tsx`](../packages/ui/src/componenten/HulpKnop.tsx) | 1 (+1 via omhulsel) | 8 | Vraagteken wordt sluitkruis | geen |
-| [`velduitleg`](#velduitleg) | VeldUitleg | bestaand | [`componenten/VeldUitleg.tsx`](../packages/ui/src/componenten/VeldUitleg.tsx) | 1 | 8 | Rustig met focusrand | Zachte opkomst |
-| [`rapportcontainer`](#rapportcontainer) | RapportContainer | bestaand | [`componenten/RapportContainer.tsx`](../packages/ui/src/componenten/RapportContainer.tsx) | 1 | 8 | Leesliniaal | geen |
-| [`watermerk`](#watermerk) | Watermerk | bestaand | [`componenten/Watermerk.tsx`](../packages/ui/src/componenten/Watermerk.tsx) | 5 | 8 | Conceptwatermerk | Van concept naar vastgesteld |
-| [`briefdocument`](#briefdocument) | BriefDocument | bestaand | [`componenten/BriefDocument.tsx`](../packages/ui/src/componenten/BriefDocument.tsx) | 4 | 8 | Verzenden vraagt bevestiging | geen |
-| [`grafiek`](#grafiek) | Grafiek | bestaand | [`grafiek/Grafiek.tsx`](../packages/ui/src/grafiek/Grafiek.tsx) | 3 (+2 via omhulsel) | 8 | Groeiende staven | geen |
-| [`kleurkiezer`](#kleurkiezer) | KleurKiezer | bestaand | [`grafiek/KleurKiezer.tsx`](../packages/ui/src/grafiek/KleurKiezer.tsx) | 1 | 8 | Contrast dat meerekent | geen |
-| [`sleepzones`](#sleepzones) | SleepZones | bestaand | [`componenten/SleepZones.tsx`](../packages/ui/src/componenten/SleepZones.tsx) | 3 | 8 | Oppakken en verzinken | geen |
-| [`knop-varianten`](#knop-varianten) | Knop: link, alleen-icoon, gedrukt en rij | bestaand | [`componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx) | 540 | 8 | Fysieke druk | geen |
-| [`uitklapkop`](#uitklapkop) | Uitklapkop | bestaand | [`componenten/Uitklapkop.tsx`](../packages/ui/src/componenten/Uitklapkop.tsx) | 9 | 8 | Zachte hoogte | geen |
-| [`keuzevelden`](#keuzevelden) | Selectievakje, Keuzerondje en Schakelaar | bestaand | [`componenten/Selectievakje.tsx`](../packages/ui/src/componenten/Selectievakje.tsx), [`componenten/Keuzevelden.tsx`](../packages/ui/src/componenten/Keuzevelden.tsx), [`componenten/Schakelaar.tsx`](../packages/ui/src/componenten/Schakelaar.tsx) | 242 | 8 | Vinkje, punt en standtekst | geen |
-| [`tabs`](#tabs) | Tabs | bestaand | [`componenten/Tabs.tsx`](../packages/ui/src/componenten/Tabs.tsx) | 33 | 8 | Glijdende onderstreping | geen |
-| [`kbd`](#kbd) | Kbd | bestaand | [`componenten/Kbd.tsx`](../packages/ui/src/componenten/Kbd.tsx) | 4 | 8 | Rustige toets | geen |
-| [`uitbreidingen-ronde2`](#uitbreidingen-ronde2) | Kleinere uitbreidingen (ronde 2) | bestaand | [`componenten/Status.tsx`](../packages/ui/src/componenten/Status.tsx), [`componenten/Tabel.tsx`](../packages/ui/src/componenten/Tabel.tsx), [`componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx) | 532 | 8 | Wisknop verschijnt bij tekst | geen |
-| [`kleurveld`](#kleurveld) | Kleurveld | bestaand | [`componenten/Kleurveld.tsx`](../packages/ui/src/componenten/Kleurveld.tsx) | 2 | 8 | Rustig kiezer en code | Met vaste keuzes |
-| [`uitbreidingen-ronde4`](#uitbreidingen-ronde4) | Uitbreidingen (ronde 4) | bestaand | [`componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx), [`componenten/Tabs.tsx`](../packages/ui/src/componenten/Tabs.tsx), [`componenten/MeerUitleg.tsx`](../packages/ui/src/componenten/MeerUitleg.tsx), [`componenten/Uitklapper.tsx`](../packages/ui/src/componenten/Uitklapper.tsx), [`componenten/Keuzevelden.tsx`](../packages/ui/src/componenten/Keuzevelden.tsx), [`componenten/Selectievakje.tsx`](../packages/ui/src/componenten/Selectievakje.tsx), [`componenten/Schakelaar.tsx`](../packages/ui/src/componenten/Schakelaar.tsx), [`componenten/Gegevenslijst.tsx`](../packages/ui/src/componenten/Gegevenslijst.tsx), [`componenten/Wachtwoordveld.tsx`](../packages/ui/src/componenten/Wachtwoordveld.tsx), [`componenten/Paginakop.tsx`](../packages/ui/src/componenten/Paginakop.tsx), [`componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx), [`componenten/Documentviewer.tsx`](../packages/ui/src/componenten/Documentviewer.tsx) | 314 (+137 via omhulsel) | 8 | Keuzerondjes horizontaal | geen |
-| [`uitbreidingen-ronde5`](#uitbreidingen-ronde5) | Uitbreidingen (ronde 5) | bestaand | [`componenten/Keuzevelden.tsx`](../packages/ui/src/componenten/Keuzevelden.tsx), [`componenten/Keuzekaarten.tsx`](../packages/ui/src/componenten/Keuzekaarten.tsx), [`componenten/Tabs.tsx`](../packages/ui/src/componenten/Tabs.tsx), [`componenten/Gegevenslijst.tsx`](../packages/ui/src/componenten/Gegevenslijst.tsx), [`componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx), [`componenten/Afbeelding.tsx`](../packages/ui/src/componenten/Afbeelding.tsx), [`componenten/Veldgroep.tsx`](../packages/ui/src/componenten/Veldgroep.tsx), [`componenten/Bestandskiezer.tsx`](../packages/ui/src/componenten/Bestandskiezer.tsx), [`componenten/Zoekveld.tsx`](../packages/ui/src/componenten/Zoekveld.tsx), [`componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx), [`componenten/Kleurveld.tsx`](../packages/ui/src/componenten/Kleurveld.tsx), [`componenten/Dialoog.tsx`](../packages/ui/src/componenten/Dialoog.tsx) | 556 | 8 | Keuzerondjes als kaarten | geen |
+| [`percentage`](#percentage) | Percentage | bestaand | [`componenten/Getal.tsx`](../packages/ui/src/componenten/Getal.tsx) | 0 | 8 | Met minibalk | geen |
+| [`statuslabel`](#statuslabel) | Statuslabel | bestaand | [`componenten/Status.tsx`](../packages/ui/src/componenten/Status.tsx) | 0 | 8 | Statuswissel | geen |
+| [`melding`](#melding) | Melding | bestaand | [`componenten/Status.tsx`](../packages/ui/src/componenten/Status.tsx) | 0 | 8 | Stil bijwerkend | Succes met vonkjes |
+| [`toestanden`](#toestanden) | LegeToestand, Skelet, Laden, LaadSkelet en Laadwissel | bestaand | [`componenten/Toestanden.tsx`](../packages/ui/src/componenten/Toestanden.tsx), [`componenten/LaadSkelet.tsx`](../packages/ui/src/componenten/LaadSkelet.tsx), [`componenten/Laadwissel.tsx`](../packages/ui/src/componenten/Laadwissel.tsx) | 0 | 8 | Skelet naar inhoud | Gelukt |
+| [`paginakop`](#paginakop) | Paginakop | bestaand | [`componenten/Paginakop.tsx`](../packages/ui/src/componenten/Paginakop.tsx) | 0 | 8 | Kop die bij scrollen loskomt | geen |
+| [`tabel`](#tabel) | Tabel, TabelKop, TabelRij, TabelCel, TabelScroller, TabelSkelet | bestaand | [`componenten/Tabel.tsx`](../packages/ui/src/componenten/Tabel.tsx) | 0 | 8 | Rij en kolom lichten op | geen |
+| [`regeltabel`](#regeltabel) | Regeltabel, regelLabel | bestaand | [`componenten/Regeltabel.tsx`](../packages/ui/src/componenten/Regeltabel.tsx) | 0 | 8 | Nieuwe regel schuift in | geen |
+| [`tabelhulp`](#tabelhulp) | SorteerKop, TabelWerkbalk, TabelGeenResultaat | bestaand | [`componenten/Tabelhulp.tsx`](../packages/ui/src/componenten/Tabelhulp.tsx) | 0 | 8 | Sorteerkop in drie standen | geen |
+| [`paginering`](#paginering) | Paginering | bestaand | [`componenten/Paginering.tsx`](../packages/ui/src/componenten/Paginering.tsx) | 0 | 8 | Verschuivende pil | geen |
+| [`sorteerbaar`](#sorteerbaar) | Sorteerbaar | bestaand | [`componenten/Tabelhulp.tsx`](../packages/ui/src/componenten/Tabelhulp.tsx) | 0 | 8 | FLIP-sortering | geen |
+| [`datatabel`](#datatabel) | DataTabel | bestaand | [`tabel/DataTabel.tsx`](../packages/ui/src/tabel/DataTabel.tsx) | 0 | 8 | Selectie met lopende som | geen |
+| [`takenlijst`](#takenlijst) | Takenlijst en Taak | bestaand | [`componenten/Takenlijst.tsx`](../packages/ui/src/componenten/Takenlijst.tsx) | 0 | 8 | Afvinken met getekend vinkje | geen |
+| [`revisiehistorie`](#revisiehistorie) | Revisiehistorie | bestaand | [`componenten/Revisiehistorie.tsx`](../packages/ui/src/componenten/Revisiehistorie.tsx) | 0 | 8 | Tijdlijn met uitklapbare versies | geen |
+| [`wizard`](#wizard) | Wizard, WizardVenster en FormulierVoet | bestaand | [`componenten/Wizard.tsx`](../packages/ui/src/componenten/Wizard.tsx) | 0 | 8 | Panelen schuiven met de richting | Voltooien met bevestiging |
+| [`stapper`](#stapper) | Stapper | bestaand | [`componenten/Stapper.tsx`](../packages/ui/src/componenten/Stapper.tsx) | 0 | 8 | Vloeiende verbindingslijn | geen |
+| [`voortgangsbalk`](#voortgangsbalk) | Voortgangsbalk | bestaand | [`componenten/Voortgangsbalk.tsx`](../packages/ui/src/componenten/Voortgangsbalk.tsx) | 0 | 8 | Aandacht bij bijna vol | geen |
+| [`lijstregel`](#lijstregel) | Lijstregel | bestaand | [`componenten/Lijstregel.tsx`](../packages/ui/src/componenten/Lijstregel.tsx) | 0 | 8 | Zijstreep bij aanwijzen | geen |
+| [`onderbalk`](#onderbalk) | Onderbalk | bestaand | [`componenten/Onderbalk.tsx`](../packages/ui/src/componenten/Onderbalk.tsx) | 0 | 8 | Fysieke druk | geen |
+| [`kerncijfer`](#kerncijfer) | Kerncijfer | bestaand | [`componenten/Kerncijfer.tsx`](../packages/ui/src/componenten/Kerncijfer.tsx) | 0 | 8 | Tegels die optillen | Uitgelichte tegel |
+| [`vingerafdruk`](#vingerafdruk) | Vingerafdruk | bestaand | [`componenten/Vingerafdruk.tsx`](../packages/ui/src/componenten/Vingerafdruk.tsx) | 0 | 8 | Rustig met focusrand | Groep onder de aanwijzer |
+| [`herstelsleutel`](#herstelsleutel) | Herstelsleutel | bestaand | [`componenten/Herstelsleutel.tsx`](../packages/ui/src/componenten/Herstelsleutel.tsx) | 0 | 8 | Rustig met focusrand | Groep onder de aanwijzer |
+| [`trendlijn`](#trendlijn) | Trendlijn | bestaand | [`componenten/Trendlijn.tsx`](../packages/ui/src/componenten/Trendlijn.tsx) | 0 | 8 | Rustig met focusrand | Lijn die zichzelf tekent |
+| [`formuliervoet`](#formuliervoet) | FormulierVoet | bestaand | [`componenten/Wizard.tsx`](../packages/ui/src/componenten/Wizard.tsx) | 0 | 8 | Opslaan wordt bevestiging | geen |
+| [`formulierwerkvlak`](#formulierwerkvlak) | Formulierwerkvlak en FormulierSectie | bestaand | [`componenten/Formulierwerkvlak.tsx`](../packages/ui/src/componenten/Formulierwerkvlak.tsx) | 0 | 8 | Sectie met focus tint zacht | geen |
+| [`dialoog`](#dialoog) | Dialoog | bestaand | [`componenten/Dialoog.tsx`](../packages/ui/src/componenten/Dialoog.tsx) | 0 | 8 | Schalen vanuit de knop | Gestapelde vensters |
+| [`deklaag`](#deklaag) | Deklaag | bestaand | [`componenten/Deklaag.tsx`](../packages/ui/src/componenten/Deklaag.tsx) | 0 | 0 | nog niet bepaald | geen |
+| [`zoekkeuze`](#zoekkeuze) | Zoekkeuze | bestaand | [`componenten/Zoekkeuze.tsx`](../packages/ui/src/componenten/Zoekkeuze.tsx) | 0 | 8 | Zwevende lijst met contactschaduw | geen |
+| [`keuzekaarten`](#keuzekaarten) | Keuzekaarten | bestaand | [`componenten/Keuzekaarten.tsx`](../packages/ui/src/componenten/Keuzekaarten.tsx) | 0 | 8 | Vinkje dat zich tekent | Gekozen kaart naar voren |
+| [`ai-knoppen`](#ai-knoppen) | AiToverknop | bestaand | [`componenten/AiKnop.tsx`](../packages/ui/src/componenten/AiKnop.tsx), [`componenten/AiToverknop.tsx`](../packages/ui/src/componenten/AiToverknop.tsx) | 0 | 8 | Glinsterend pictogram | Voorstel klaar met teller |
+| [`tipprompt`](#tipprompt) | TipPromptKaart | bestaand | [`componenten/TipPromptKaart.tsx`](../packages/ui/src/componenten/TipPromptKaart.tsx) | 0 | 8 | Waarom zie ik dit, vloeiend | geen |
+| [`bannerkaart`](#bannerkaart) | BannerKaart | bestaand | [`componenten/BannerKaart.tsx`](../packages/ui/src/componenten/BannerKaart.tsx) | 0 | 8 | Uitleg die openvouwt | geen |
+| [`hulp`](#hulp) | HulpPaneel en Schermhulp | bestaand | [`componenten/HulpPaneel.tsx`](../packages/ui/src/componenten/HulpPaneel.tsx), [`componenten/Schermhulp.tsx`](../packages/ui/src/componenten/Schermhulp.tsx) | 0 | 8 | Paneel dat inschuift | geen |
+| [`hulpknop`](#hulpknop) | HulpKnop | bestaand | [`componenten/HulpKnop.tsx`](../packages/ui/src/componenten/HulpKnop.tsx) | 0 | 8 | Vraagteken wordt sluitkruis | geen |
+| [`velduitleg`](#velduitleg) | VeldUitleg | bestaand | [`componenten/VeldUitleg.tsx`](../packages/ui/src/componenten/VeldUitleg.tsx) | 0 | 8 | Rustig met focusrand | Zachte opkomst |
+| [`rapportcontainer`](#rapportcontainer) | RapportContainer | bestaand | [`componenten/RapportContainer.tsx`](../packages/ui/src/componenten/RapportContainer.tsx) | 0 | 8 | Leesliniaal | geen |
+| [`watermerk`](#watermerk) | Watermerk | bestaand | [`componenten/Watermerk.tsx`](../packages/ui/src/componenten/Watermerk.tsx) | 0 | 8 | Conceptwatermerk | Van concept naar vastgesteld |
+| [`briefdocument`](#briefdocument) | BriefDocument | bestaand | [`componenten/BriefDocument.tsx`](../packages/ui/src/componenten/BriefDocument.tsx) | 0 | 8 | Verzenden vraagt bevestiging | geen |
+| [`grafiek`](#grafiek) | Grafiek | bestaand | [`grafiek/Grafiek.tsx`](../packages/ui/src/grafiek/Grafiek.tsx) | 0 | 8 | Groeiende staven | geen |
+| [`kleurkiezer`](#kleurkiezer) | KleurKiezer | bestaand | [`grafiek/KleurKiezer.tsx`](../packages/ui/src/grafiek/KleurKiezer.tsx) | 0 | 8 | Contrast dat meerekent | geen |
+| [`sleepzones`](#sleepzones) | SleepZones | bestaand | [`componenten/SleepZones.tsx`](../packages/ui/src/componenten/SleepZones.tsx) | 0 | 8 | Oppakken en verzinken | geen |
+| [`knop-varianten`](#knop-varianten) | Knop: link, alleen-icoon, gedrukt en rij | bestaand | [`componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx) | 0 | 8 | Fysieke druk | geen |
+| [`uitklapkop`](#uitklapkop) | Uitklapkop | bestaand | [`componenten/Uitklapkop.tsx`](../packages/ui/src/componenten/Uitklapkop.tsx) | 0 | 8 | Zachte hoogte | geen |
+| [`keuzevelden`](#keuzevelden) | Selectievakje, Keuzerondje en Schakelaar | bestaand | [`componenten/Selectievakje.tsx`](../packages/ui/src/componenten/Selectievakje.tsx), [`componenten/Keuzevelden.tsx`](../packages/ui/src/componenten/Keuzevelden.tsx), [`componenten/Schakelaar.tsx`](../packages/ui/src/componenten/Schakelaar.tsx) | 0 | 8 | Vinkje, punt en standtekst | geen |
+| [`werkomgevingwisselaar`](#werkomgevingwisselaar) | Werkomgevingwisselaar | bestaand | [`componenten/Werkomgevingwisselaar.tsx`](../packages/ui/src/componenten/Werkomgevingwisselaar.tsx) | 0 | 8 | Rustige reactie op aanwijzen | Naam vloeit over na wisselen |
+| [`flyout`](#flyout) | Flyout | bestaand | [`componenten/Flyout.tsx`](../packages/ui/src/componenten/Flyout.tsx) | 0 | 8 | Ontvouwen vanuit de knop | Rand aan de kant van de opener |
+| [`tabs`](#tabs) | Tabs | bestaand | [`componenten/Tabs.tsx`](../packages/ui/src/componenten/Tabs.tsx) | 0 | 8 | Glijdende onderstreping | geen |
+| [`kbd`](#kbd) | Kbd | bestaand | [`componenten/Kbd.tsx`](../packages/ui/src/componenten/Kbd.tsx) | 0 | 8 | Rustige toets | geen |
+| [`uitbreidingen-ronde2`](#uitbreidingen-ronde2) | Kleinere uitbreidingen (ronde 2) | bestaand | [`componenten/Status.tsx`](../packages/ui/src/componenten/Status.tsx), [`componenten/Tabel.tsx`](../packages/ui/src/componenten/Tabel.tsx), [`componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx) | 0 | 8 | Wisknop verschijnt bij tekst | geen |
+| [`kleurveld`](#kleurveld) | Kleurveld | bestaand | [`componenten/Kleurveld.tsx`](../packages/ui/src/componenten/Kleurveld.tsx) | 0 | 8 | Rustig kiezer en code | Met vaste keuzes |
+| [`uitbreidingen-ronde4`](#uitbreidingen-ronde4) | Uitbreidingen (ronde 4) | bestaand | [`componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx), [`componenten/Tabs.tsx`](../packages/ui/src/componenten/Tabs.tsx), [`componenten/MeerUitleg.tsx`](../packages/ui/src/componenten/MeerUitleg.tsx), [`componenten/Uitklapper.tsx`](../packages/ui/src/componenten/Uitklapper.tsx), [`componenten/Keuzevelden.tsx`](../packages/ui/src/componenten/Keuzevelden.tsx), [`componenten/Selectievakje.tsx`](../packages/ui/src/componenten/Selectievakje.tsx), [`componenten/Schakelaar.tsx`](../packages/ui/src/componenten/Schakelaar.tsx), [`componenten/Gegevenslijst.tsx`](../packages/ui/src/componenten/Gegevenslijst.tsx), [`componenten/Wachtwoordveld.tsx`](../packages/ui/src/componenten/Wachtwoordveld.tsx), [`componenten/Paginakop.tsx`](../packages/ui/src/componenten/Paginakop.tsx), [`componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx), [`componenten/Documentviewer.tsx`](../packages/ui/src/componenten/Documentviewer.tsx) | 0 | 8 | Keuzerondjes horizontaal | geen |
+| [`uitbreidingen-ronde5`](#uitbreidingen-ronde5) | Uitbreidingen (ronde 5) | bestaand | [`componenten/Keuzevelden.tsx`](../packages/ui/src/componenten/Keuzevelden.tsx), [`componenten/Keuzekaarten.tsx`](../packages/ui/src/componenten/Keuzekaarten.tsx), [`componenten/Tabs.tsx`](../packages/ui/src/componenten/Tabs.tsx), [`componenten/Gegevenslijst.tsx`](../packages/ui/src/componenten/Gegevenslijst.tsx), [`componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx), [`componenten/Afbeelding.tsx`](../packages/ui/src/componenten/Afbeelding.tsx), [`componenten/Veldgroep.tsx`](../packages/ui/src/componenten/Veldgroep.tsx), [`componenten/Bestandskiezer.tsx`](../packages/ui/src/componenten/Bestandskiezer.tsx), [`componenten/Zoekveld.tsx`](../packages/ui/src/componenten/Zoekveld.tsx), [`componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx), [`componenten/Kleurveld.tsx`](../packages/ui/src/componenten/Kleurveld.tsx), [`componenten/Dialoog.tsx`](../packages/ui/src/componenten/Dialoog.tsx) | 0 | 8 | Keuzerondjes als kaarten | geen |
 | [`tabbladen`](#tabbladen) | Tabbladen | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Glijdende onderstreping | geen |
-| [`schakelaar`](#schakelaar) | Schakelaar | bestaand | [`componenten/Schakelaar.tsx`](../packages/ui/src/componenten/Schakelaar.tsx) | 35 | 8 | Standtekst die meeschuift | geen |
-| [`actiedialoog`](#actiedialoog) | Actiedialoog | bestaand | [`componenten/Actiedialoog.tsx`](../packages/ui/src/componenten/Actiedialoog.tsx) | 5 | 8 | Venster uit zijn knop | geen |
+| [`schakelaar`](#schakelaar) | Schakelaar | bestaand | [`componenten/Schakelaar.tsx`](../packages/ui/src/componenten/Schakelaar.tsx) | 0 | 8 | Standtekst die meeschuift | geen |
+| [`actiedialoog`](#actiedialoog) | Actiedialoog | bestaand | [`componenten/Actiedialoog.tsx`](../packages/ui/src/componenten/Actiedialoog.tsx) | 0 | 8 | Venster uit zijn knop | geen |
 | [`adresveld`](#adresveld) | Adresveld | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Live envelopvoorbeeld | geen |
-| [`afbeelding`](#afbeelding) | Afbeelding, figuur en logo | bestaand | [`componenten/Afbeelding.tsx`](../packages/ui/src/componenten/Afbeelding.tsx) | 8 | 8 | Terugval met herstel | geen |
+| [`afbeelding`](#afbeelding) | Afbeelding, figuur en logo | bestaand | [`componenten/Afbeelding.tsx`](../packages/ui/src/componenten/Afbeelding.tsx) | 0 | 8 | Terugval met herstel | geen |
 | [`aftelling`](#aftelling) | Aftelling | bestaand | [`componenten/Aftelling.tsx`](../packages/ui/src/componenten/Aftelling.tsx) | 0 | 8 | Laatste minuut in aandacht | geen |
 | [`ai-geheugenvraag`](#ai-geheugenvraag) | AI-geheugenvraag (onthouden?) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Rustige vraag met herkomst | geen |
 | [`ai-label`](#ai-label) | AI-herkomstlabel | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Herkomst die uitklapt | geen |
 | [`ai-ronde`](#ai-ronde) | AI-ronde | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Herkomst en open acties herkenbaar | Tegenboeking schuift onder de boeking |
-| [`ai-statusitem`](#ai-statusitem) | AI-stand in de statusbalk | bestaand | [`componenten/AiStatusitem.tsx`](../packages/ui/src/componenten/AiStatusitem.tsx) | 2 | 8 | Vullende chip | Klaar-moment |
+| [`ai-statusitem`](#ai-statusitem) | AI-stand in de statusbalk | bestaand | [`componenten/AiStatusitem.tsx`](../packages/ui/src/componenten/AiStatusitem.tsx) | 0 | 8 | Vullende chip | Klaar-moment |
 | [`ai-taakregel`](#ai-taakregel) | AI-taakregel | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Herkomst in de regel | Bevestigen wat er wordt vastgelegd |
-| [`ai-voorstel`](#ai-voorstel) | AI-voorstel ter beoordeling | bestaand | [`componenten/AiToverknop.tsx`](../packages/ui/src/componenten/AiToverknop.tsx) | 2 | 8 | Verschil: nu en voorstel | geen |
+| [`ai-voorstel`](#ai-voorstel) | AI-voorstel ter beoordeling | bestaand | [`componenten/AiToverknop.tsx`](../packages/ui/src/componenten/AiToverknop.tsx) | 0 | 8 | Verschil: nu en voorstel | geen |
 | [`appschil`](#appschil) | Appschil (vaste indeling van het scherm) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Lade en paneel uit hun rand | geen |
 | [`avatar`](#avatar) | Avatar | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Groep in ringen | geen |
 | [`beoordeling`](#beoordeling) | Beoordeling (sterren) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Woord bij de score | geen |
 | [`beoordelingssamenvatting`](#beoordelingssamenvatting) | Beoordelingssamenvatting (gemiddelde met aantal) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Getal rolt bij wijziging | geen |
-| [`bestandskiezer`](#bestandskiezer) | Bestandskiezer | bestaand | [`componenten/Bestandskiezer.tsx`](../packages/ui/src/componenten/Bestandskiezer.tsx) | 18 | 8 | Voortgangsring om het bestandsicoon | geen |
+| [`bestandskiezer`](#bestandskiezer) | Bestandskiezer | bestaand | [`componenten/Bestandskiezer.tsx`](../packages/ui/src/componenten/Bestandskiezer.tsx) | 0 | 8 | Voortgangsring om het bestandsicoon | geen |
 | [`bestandstegel`](#bestandstegel) | Bestandstegel (met miniatuur) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Voortgangsring om de miniatuur | geen |
-| [`bewaarstatus`](#bewaarstatus) | Bewaarstatus | bestaand | [`componenten/Bewaarstatus.tsx`](../packages/ui/src/componenten/Bewaarstatus.tsx) | 1 | 8 | Stand vloeit over | Vinkje na opslaan |
+| [`bewaarstatus`](#bewaarstatus) | Bewaarstatus | bestaand | [`componenten/Bewaarstatus.tsx`](../packages/ui/src/componenten/Bewaarstatus.tsx) | 0 | 8 | Stand vloeit over | Vinkje na opslaan |
 | [`binnenvak`](#binnenvak) | Binnenvak | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Titel op de rand | geen |
 | [`boomtabel`](#boomtabel) | Boomtabel | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Lijnen per niveau | geen |
 | [`boomweergave`](#boomweergave) | Boomweergave | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Hulplijnen met het pad | geen |
@@ -314,43 +319,43 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 | [`carrousel`](#carrousel) | Carrousel | bestaand | [`componenten/BannerKaart.tsx`](../packages/ui/src/componenten/BannerKaart.tsx) | 0 | 8 | Zacht overvloeien | geen |
 | [`chatbericht`](#chatbericht) | Chatbericht en berichtinvoer | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Verzendspoor | geen |
 | [`chip`](#chip) | Chip en filterlabel | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Vinkje dat inspringt | geen |
-| [`codeblok`](#codeblok) | Codeblok | bestaand | [`componenten/Codeblok.tsx`](../packages/ui/src/componenten/Codeblok.tsx) | 3 | 8 | Rustig met focusrand | Groep onder de aanwijzer |
+| [`codeblok`](#codeblok) | Codeblok | bestaand | [`componenten/Codeblok.tsx`](../packages/ui/src/componenten/Codeblok.tsx) | 0 | 8 | Rustig met focusrand | Groep onder de aanwijzer |
 | [`codetekst`](#codetekst) | Codetekst en codeblok | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Tikbare inline code | geen |
-| [`codeveld`](#codeveld) | Codeveld | bestaand | [`componenten/Codeveld.tsx`](../packages/ui/src/componenten/Codeveld.tsx) | 23 | 8 | Controle met status | geen |
+| [`codeveld`](#codeveld) | Codeveld | bestaand | [`componenten/Codeveld.tsx`](../packages/ui/src/componenten/Codeveld.tsx) | 0 | 8 | Controle met status | geen |
 | [`commandobalk`](#commandobalk) | Commandobalk | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Overlays uit hun knop | Bewaren wordt een vinkje |
 | [`commandopalet`](#commandopalet) | Commandopalet | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Glijdende markering | geen |
 | [`contextmenu`](#contextmenu) | Contextmenu (rechtsklik) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Ontvouwen uit de aanwijzer | geen |
 | [`controleoverzicht`](#controleoverzicht) | Controleoverzicht vóór verzenden | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Vingerafdruk en verse code | Verzendmoment als tijdlijn |
 | [`datumbereik`](#datumbereik) | Datumbereik | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Dagenteller met periode in woorden | geen |
-| [`datumveld`](#datumveld) | Datumveld | bestaand | [`componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx) | 165 | 8 | Lezing in gewone taal | geen |
+| [`datumveld`](#datumveld) | Datumveld | bestaand | [`componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx) | 0 | 8 | Lezing in gewone taal | geen |
 | [`datumweergave`](#datumweergave) | Datum- en tijdweergave | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Details bij aantikken | geen |
 | [`detailpaneel`](#detailpaneel) | Detailpaneel (rechterpaneel) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Schuift van de rand | Skelet wordt inhoud |
-| [`documentviewer`](#documentviewer) | Documentviewer (pdf en beeld) | bestaand | [`componenten/Documentviewer.tsx`](../packages/ui/src/componenten/Documentviewer.tsx) | 1 | 8 | Herkomst van de velden | geen |
+| [`documentviewer`](#documentviewer) | Documentviewer (pdf en beeld) | bestaand | [`componenten/Documentviewer.tsx`](../packages/ui/src/componenten/Documentviewer.tsx) | 0 | 8 | Herkomst van de velden | geen |
 | [`expertkaart`](#expertkaart) | Expertkaart (aanbod van een expert) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Optillen als geheel klikbaar | geen |
 | [`expertprofiel`](#expertprofiel) | Expertprofiel (detail van een vermelding) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Skelet in de vorm van het profiel | geen |
 | [`focusring`](#focusring) | Focusring | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Ring met onderlijn in velden | geen |
 | [`gebruikersmenu`](#gebruikersmenu) | Gebruikersmenu | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Ontvouwen vanuit de initiaal | geen |
-| [`gegevenslijst`](#gegevenslijst) | Gegevenslijst | bestaand | [`componenten/Gegevenslijst.tsx`](../packages/ui/src/componenten/Gegevenslijst.tsx) | 82 | 8 | Meer tonen | geen |
+| [`gegevenslijst`](#gegevenslijst) | Gegevenslijst | bestaand | [`componenten/Gegevenslijst.tsx`](../packages/ui/src/componenten/Gegevenslijst.tsx) | 0 | 8 | Meer tonen | geen |
 | [`geplande-ai-taak`](#geplande-ai-taak) | Geplande AI-taak | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Voorstel dat zich aandient | geen |
 | [`gidsvermelding`](#gidsvermelding) | Gidsvermelding (praktijk in de gids) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Optillen bij aanwijzen en focus | Skelet in de maat van de tegel |
 | [`handelingregel`](#handelingregel) | Handelingregel | bestaand | [`componenten/Handelingregel.tsx`](../packages/ui/src/componenten/Handelingregel.tsx) | 0 | 8 | Regel die openklapt | Compensatie schuift onder de handeling |
 | [`herkomstlabel`](#herkomstlabel) | Herkomstlabel | bestaand | [`componenten/Herkomstlabel.tsx`](../packages/ui/src/componenten/Herkomstlabel.tsx) | 0 | 8 | Herkomst die uitklapt | geen |
 | [`hulpklassen`](#hulpklassen) | Hulpklassen voor tekst en zichtbaarheid | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Meer tonen met zachte hoogte | geen |
-| [`ibanveld`](#ibanveld) | IBAN-veld en IBAN-weergave | bestaand | [`componenten/IbanVeld.tsx`](../packages/ui/src/componenten/IbanVeld.tsx) | 5 (+1 via omhulsel) | 8 | Plakken en opschonen | Vergelijken met de administratie |
+| [`ibanveld`](#ibanveld) | IBAN-veld en IBAN-weergave | bestaand | [`componenten/IbanVeld.tsx`](../packages/ui/src/componenten/IbanVeld.tsx) | 0 | 8 | Plakken en opschonen | Vergelijken met de administratie |
 | [`inhoudsopgave`](#inhoudsopgave) | Inhoudsopgave (ankernavigatie) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Glijdende markering | geen |
 | [`instellingenrij`](#instellingenrij) | Instellingenrij (label, uitleg en bediening) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Vinkje op de plek van de handeling | geen |
 | [`invoerraster`](#invoerraster) | Invoerraster (bewerkbare regels) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Focusrij en kolomlicht | geen |
 | [`kalender`](#kalender) | Kalender (maandweergave) | bestaand | [`componenten/Kalender.tsx`](../packages/ui/src/componenten/Kalender.tsx) | 0 | 8 | Gekozen dag groeit in | Maand schuift in de bladerrichting |
 | [`keuzerondjes`](#keuzerondjes) | Keuzerondjes | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Tegels met vinkpunt | geen |
-| [`knoppengroep`](#knoppengroep) | Knoppengroep en segmentknop | bestaand | [`componenten/Knoppengroep.tsx`](../packages/ui/src/componenten/Knoppengroep.tsx) | 1 | 8 | Glijdende pil | geen |
+| [`knoppengroep`](#knoppengroep) | Knoppengroep en segmentknop | bestaand | [`componenten/Knoppengroep.tsx`](../packages/ui/src/componenten/Knoppengroep.tsx) | 0 | 8 | Glijdende pil | geen |
 | [`kop`](#kop) | Kop en tekst | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Ankerlink bij de kop | Verloop in de tekst |
-| [`kopieerknop`](#kopieerknop) | Kopieerknop | bestaand | [`componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx) | 540 | 8 | Vinkje tekenen | geen |
+| [`kopieerknop`](#kopieerknop) | Kopieerknop | bestaand | [`componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx) | 0 | 8 | Vinkje tekenen | geen |
 | [`koppeling`](#koppeling) | Koppeling | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Uitgroeiende streep | geen |
-| [`laadindicator`](#laadindicator) | Laadindicator | bestaand | [`componenten/Laadindicator.tsx`](../packages/ui/src/componenten/Laadindicator.tsx) | 20 | 8 | Zachte staart | geen |
+| [`laadindicator`](#laadindicator) | Laadindicator | bestaand | [`componenten/Laadindicator.tsx`](../packages/ui/src/componenten/Laadindicator.tsx) | 0 | 8 | Zachte staart | geen |
 | [`lijst-detail`](#lijst-detail) | Lijst-detailweergave | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Glijdende markering | geen |
 | [`lijst`](#lijst) | Lijst | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Gestaffeld inschuiven | geen |
-| [`maskerveld`](#maskerveld) | Maskerveld (nummerveld met vaste notatie) | bestaand | [`componenten/Maskerveld.tsx`](../packages/ui/src/componenten/Maskerveld.tsx) | 2 | 8 | Spookmasker met resterende tekens | geen |
-| [`meer-uitleg`](#meer-uitleg) | Korte uitleg met ‘meer…’ | bestaand | [`componenten/MeerUitleg.tsx`](../packages/ui/src/componenten/MeerUitleg.tsx) | 20 | 8 | Pijltje dat meedraait | geen |
+| [`maskerveld`](#maskerveld) | Maskerveld (nummerveld met vaste notatie) | bestaand | [`componenten/Maskerveld.tsx`](../packages/ui/src/componenten/Maskerveld.tsx) | 0 | 8 | Spookmasker met resterende tekens | geen |
+| [`meer-uitleg`](#meer-uitleg) | Korte uitleg met ‘meer…’ | bestaand | [`componenten/MeerUitleg.tsx`](../packages/ui/src/componenten/MeerUitleg.tsx) | 0 | 8 | Pijltje dat meedraait | geen |
 | [`meldingencentrum`](#meldingencentrum) | Meldingenbel en -centrum | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Rollende teller | geen |
 | [`menu`](#menu) | Menu (dropdown) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Ontvouwen vanuit de knop | geen |
 | [`onbekend-waarde`](#onbekend-waarde) | Onbekende waarde | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Waarom-uitklap | geen |
@@ -360,42 +365,42 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 | [`pictogram`](#pictogram) | Pictogram (maat en toegankelijkheid) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Pictogramwissel in een tekstregel | geen |
 | [`pictogramknop`](#pictogramknop) | Pictogramknop | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Tooltip met sneltoets | geen |
 | [`privacylabel`](#privacylabel) | Privacylabel van een uitbreiding | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Blokken klappen zacht uit | Gegevensstroom naar de bestemming |
-| [`qr-code`](#qr-code) | QR-code met alternatieve tekst | bestaand | [`componenten/QrCode.tsx`](../packages/ui/src/componenten/QrCode.tsx) | 2 | 8 | Koppelverloop met stappen | geen |
+| [`qr-code`](#qr-code) | QR-code met alternatieve tekst | bestaand | [`componenten/QrCode.tsx`](../packages/ui/src/componenten/QrCode.tsx) | 0 | 8 | Koppelverloop met stappen | geen |
 | [`raster`](#raster) | Raster, container en stapel (layouthulpen) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Plakkende kop die bij scrollen loskomt | Tegels glijden naar de nieuwe indeling |
 | [`rasterweergave`](#rasterweergave) | Rasterweergave (tegels in een raster) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Tegel tilt op | Skelet gaat over in tegels |
 | [`reactiedraad`](#reactiedraad) | Reactiedraad | bestaand | [`componenten/Reactiedraad.tsx`](../packages/ui/src/componenten/Reactiedraad.tsx) | 0 | 8 | Antwoordveld klapt uit | Telefoon: draad als volgend scherm |
 | [`recensie`](#recensie) | Recensie (één beoordeling met tekst) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Melden klapt open met de vaste redenen | geen |
-| [`scheidingslijn`](#scheidingslijn) | Scheidingslijn | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Afsluitlijnen: enkel en dubbel | geen |
+| [`scheidingslijn`](#scheidingslijn) | Scheidingslijn | bestaand | [`componenten/Scheidingslijn.tsx`](../packages/ui/src/componenten/Scheidingslijn.tsx) | 0 | 8 | Afsluitlijnen: enkel en dubbel | geen |
 | [`schermvullende-kaartpagina`](#schermvullende-kaartpagina) | Schermvullende kaartpagina | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Kaart boven een getinte achtergrond | geen |
 | [`schuifregelaar`](#schuifregelaar) | Schuifregelaar | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Vulling volgt de greep | Waardebel boven de greep |
-| [`sectiekop-met-acties`](#sectiekop-met-acties) | Sectiekop met acties of status rechts | bestaand | [`componenten/Sectiekop.tsx`](../packages/ui/src/componenten/Sectiekop.tsx) | 6 | 8 | Inklapbare sectie | geen |
-| [`selectievakje`](#selectievakje) | Selectievakje | bestaand | [`componenten/Selectievakje.tsx`](../packages/ui/src/componenten/Selectievakje.tsx) | 191 | 8 | Tekenend vinkje | geen |
+| [`sectiekop-met-acties`](#sectiekop-met-acties) | Sectiekop met acties of status rechts | bestaand | [`componenten/Sectiekop.tsx`](../packages/ui/src/componenten/Sectiekop.tsx) | 0 | 8 | Inklapbare sectie | geen |
+| [`selectievakje`](#selectievakje) | Selectievakje | bestaand | [`componenten/Selectievakje.tsx`](../packages/ui/src/componenten/Selectievakje.tsx) | 0 | 8 | Tekenend vinkje | geen |
 | [`sla-over-link`](#sla-over-link) | Sla-over-link (naar de inhoud) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Dubbele focusring | geen |
 | [`statusbalk`](#statusbalk) | Statusbalk | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Offline-overgang | geen |
-| [`statusitem`](#statusitem) | Statusitem (onderdeel van de statusbalk) | bestaand | [`componenten/Statusitem.tsx`](../packages/ui/src/componenten/Statusitem.tsx) | 4 | 8 | Toestand vloeit over | geen |
+| [`statusitem`](#statusitem) | Statusitem (onderdeel van de statusbalk) | bestaand | [`componenten/Statusitem.tsx`](../packages/ui/src/componenten/Statusitem.tsx) | 0 | 8 | Toestand vloeit over | geen |
 | [`statusregel`](#statusregel) | Statusregel (inline uitkomst van een handeling) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Bezig wordt klaar | geen |
 | [`syncstatus`](#syncstatus) | Syncstatus | bestaand | [`componenten/Syncstatus.tsx`](../packages/ui/src/componenten/Syncstatus.tsx) | 0 | 8 | Stand vloeit over | Aandacht, twee keer |
 | [`systeembalk`](#systeembalk) | Systeembalk | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Toonwissel | geen |
 | [`tagveld`](#tagveld) | Tagveld (meerdere waarden als chips) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Chips glijden in en krimpen weg | geen |
-| [`tekstvak`](#tekstvak) | Tekstvak | bestaand | [`componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx) | 71 | 8 | Groeiende focuslijn | geen |
+| [`tekstvak`](#tekstvak) | Tekstvak | bestaand | [`componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx) | 0 | 8 | Groeiende focuslijn | geen |
 | [`teller`](#teller) | Teller-badge | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Rollend getal | geen |
 | [`terugdraaidialoog`](#terugdraaidialoog) | Terugdraaidialoog | bestaand | [`componenten/Terugdraaibereik.tsx`](../packages/ui/src/componenten/Terugdraaibereik.tsx) | 0 | 8 | Bevestiging noemt elke handeling | geen |
 | [`themakiezer`](#themakiezer) | Themakiezer (licht, donker en meer) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Stip groeit | Markering glijdt mee |
 | [`tijdlijn`](#tijdlijn) | Tijdlijn | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Uitklapbare details | geen |
-| [`tijdveld`](#tijdveld) | Tijdveld | bestaand | [`componenten/Tijdveld.tsx`](../packages/ui/src/componenten/Tijdveld.tsx) | 7 | 8 | Uitgesproken tijd | geen |
+| [`tijdveld`](#tijdveld) | Tijdveld | bestaand | [`componenten/Tijdveld.tsx`](../packages/ui/src/componenten/Tijdveld.tsx) | 0 | 8 | Uitgesproken tijd | geen |
 | [`toast`](#toast) | Toast | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Stapel met diepte | geen |
 | [`toestemmingsblok`](#toestemmingsblok) | Toestemmingsblok | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Vinkje dat zich tekent | Installeren met ring en vinkje |
-| [`toets`](#toets) | Toetsaanduiding | bestaand | [`componenten/Kbd.tsx`](../packages/ui/src/componenten/Kbd.tsx) | 4 | 8 | Windows of Mac | geen |
+| [`toets`](#toets) | Toetsaanduiding | bestaand | [`componenten/Kbd.tsx`](../packages/ui/src/componenten/Kbd.tsx) | 0 | 8 | Windows of Mac | geen |
 | [`tooltip`](#tooltip) | Tooltip en uitlegpopover | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Uitgroeien uit de trigger | geen |
 | [`uitbreidingskop`](#uitbreidingskop) | Detailkop van een uitbreiding | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Kop die bij scrollen loskomt | Slot dat opengaat |
 | [`uitbreidingstegel`](#uitbreidingstegel) | Uitbreidingstegel (winkel) | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Optillen bij aanwijzen en focus | geen |
-| [`uitklapper`](#uitklapper) | Uitklapper | bestaand | [`componenten/Uitklapper.tsx`](../packages/ui/src/componenten/Uitklapper.tsx) | 44 | 8 | Zachte hoogte | geen |
+| [`uitklapper`](#uitklapper) | Uitklapper | bestaand | [`componenten/Uitklapper.tsx`](../packages/ui/src/componenten/Uitklapper.tsx) | 0 | 8 | Zachte hoogte | geen |
 | [`veldgroep`](#veldgroep) | Veldgroep | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Inklapbare groep | geen |
-| [`verbindingsstatus`](#verbindingsstatus) | Verbindingsstatus (online, offline, verbinden) | bestaand | [`componenten/Verbindingsstatus.tsx`](../packages/ui/src/componenten/Verbindingsstatus.tsx) | 1 (+3 via omhulsel) | 8 | Toestand vloeit over | geen |
+| [`verbindingsstatus`](#verbindingsstatus) | Verbindingsstatus (online, offline, verbinden) | bestaand | [`componenten/Verbindingsstatus.tsx`](../packages/ui/src/componenten/Verbindingsstatus.tsx) | 0 | 8 | Toestand vloeit over | geen |
 | [`vergelijkcode`](#vergelijkcode) | Vergelijkcode | bestaand | [`componenten/Vergelijkcode.tsx`](../packages/ui/src/componenten/Vergelijkcode.tsx) | 0 | 8 | Rustig raster | Groep onder de aanwijzer |
-| [`wachtwoordveld`](#wachtwoordveld) | Wachtwoordveld | bestaand | [`componenten/Wachtwoordveld.tsx`](../packages/ui/src/componenten/Wachtwoordveld.tsx) | 37 | 8 | Vloeiende sterktebalk | geen |
+| [`wachtwoordveld`](#wachtwoordveld) | Wachtwoordveld | bestaand | [`componenten/Wachtwoordveld.tsx`](../packages/ui/src/componenten/Wachtwoordveld.tsx) | 0 | 8 | Vloeiende sterktebalk | geen |
 | [`zijmenu`](#zijmenu) | Zijmenu | kandidaat | bestaat nog niet in packages/ui | n.v.t. | 8 | Glijdende markering | geen |
-| [`zoekveld`](#zoekveld) | Zoekveld | bestaand | [`componenten/Zoekveld.tsx`](../packages/ui/src/componenten/Zoekveld.tsx) | 9 | 8 | Aantal als pil in het veld | geen |
+| [`zoekveld`](#zoekveld) | Zoekveld | bestaand | [`componenten/Zoekveld.tsx`](../packages/ui/src/componenten/Zoekveld.tsx) | 0 | 8 | Aantal als pil in het veld | geen |
 
 <a id="knop"></a>
 
@@ -405,12 +410,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#knop`](componenten.html#knop).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx): `Knop`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 540 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/Scannen.tsx`](../apps/mobiel/src/Scannen.tsx) (71 treffers)
-  - [`apps/mobiel/src/Instellingen.tsx`](../apps/mobiel/src/Instellingen.tsx) (59 treffers)
-  - [`apps/mobiel/src/Gemeenschap.tsx`](../apps/mobiel/src/Gemeenschap.tsx) (58 treffers)
-  - [`apps/mobiel/src/Postvak.tsx`](../apps/mobiel/src/Postvak.tsx) (58 treffers)
-  - [`apps/mobiel/src/Codes.tsx`](../apps/mobiel/src/Codes.tsx) (53 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Knop` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`, `tools/componenten/immersief/extra/knop.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Fysieke druk*; accent *Zwevende primaire actie*. Indrukken met een korte contactschaduw is de rustigste terugkoppeling die bij elke knop past (familie aanwijzen). Nog gelijk te trekken: Indrukken in 120 ms zoals de bestaande .anim-druk; de toestand bezig volgt variant 'Bezig en opgeslagen' (familie bezig).
 
@@ -442,12 +442,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#kaart`](componenten.html#kaart).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Kaart.tsx`](../packages/ui/src/componenten/Kaart.tsx): `Kaart`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 406 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/MeerSchermen.tsx`](../apps/mobiel/src/MeerSchermen.tsx) (50 treffers)
-  - [`apps/mobiel/src/Instellingen.tsx`](../apps/mobiel/src/Instellingen.tsx) (27 treffers)
-  - [`apps/mobiel/src/Overzicht.tsx`](../apps/mobiel/src/Overzicht.tsx) (20 treffers)
-  - [`apps/web/src/paginas/JaarrekeningPagina.tsx`](../apps/web/src/paginas/JaarrekeningPagina.tsx) (15 treffers)
-  - [`apps/web/src/paginas/InkoopScanPagina.tsx`](../apps/web/src/paginas/InkoopScanPagina.tsx) (14 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Kaart` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`, `tools/componenten/immersief/extra/kaart.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Hoogteniveaus*; geen accent. Een kaart ligt in rust op niveau 1 en tilt alleen op als zij klikbaar is (familie optillen). Nog gelijk te trekken: Optillen alleen bij een klikbare kaart (zoals 'Klikbare kaart'); de accentrand van die variant vervalt.
 
@@ -479,12 +474,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#invoerveld`](componenten.html#invoerveld).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx): `Invoerveld`, `Tekstvak`, `Datumveld`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 327 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/IbWizardPagina.tsx`](../apps/web/src/paginas/IbWizardPagina.tsx) (76 treffers)
-  - [`apps/web/src/paginas/SalarisPaginas.tsx`](../apps/web/src/paginas/SalarisPaginas.tsx) (28 treffers)
-  - [`apps/web/src/paginas/CrmPagina.tsx`](../apps/web/src/paginas/CrmPagina.tsx) (25 treffers)
-  - [`apps/web/src/paginas/VerkoopkanalenPagina.tsx`](../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (25 treffers)
-  - [`apps/web/src/paginas/VpbVoorbereidingPagina.tsx`](../apps/web/src/paginas/VpbVoorbereidingPagina.tsx) (25 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Invoerveld`, `Tekstvak`, `Datumveld` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`, `tools/componenten/immersief/extra/invoerveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Groeiende onderlijn*; accent *Verloopring bij focus*. De groeiende onderlijn is de rustigste focus die naast de verplichte focusrand past; alle velden erven haar (familie focus). Nog gelijk te trekken: Naast de onderlijn blijft de zichtbare focusrand (.anim-focus) staan.
 
@@ -509,12 +499,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#keuzelijst`](componenten.html#keuzelijst).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx): `Keuzelijst`, `MeervoudigeKeuzelijst`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 271 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/VerkoopkanalenPagina.tsx`](../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (19 treffers)
-  - [`apps/web/src/paginas/RapportbouwerPagina.tsx`](../apps/web/src/paginas/RapportbouwerPagina.tsx) (14 treffers)
-  - [`apps/web/src/paginas/VerplichtingenPagina.tsx`](../apps/web/src/paginas/VerplichtingenPagina.tsx) (12 treffers)
-  - [`apps/web/src/paginas/PrijslijstenPagina.tsx`](../apps/web/src/paginas/PrijslijstenPagina.tsx) (11 treffers)
-  - [`apps/web/src/paginas/wbso/WbsoUren.tsx`](../apps/web/src/paginas/wbso/WbsoUren.tsx) (11 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Keuzelijst`, `MeervoudigeKeuzelijst` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`, `tools/componenten/immersief/extra/keuzelijst.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Draaiende pijl*; geen accent. Een native keuzelijst houdt alle toegankelijkheid; alleen de pijl reageert op focus. Nog gelijk te trekken: Focus erft de groeiende onderlijn van Invoerveld; een geopende eigen lijst zweeft zoals 'Zwevende lijst op een eigen laag'.
 
@@ -546,9 +531,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#veldfout`](componenten.html#veldfout).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/VeldFout.tsx`](../packages/ui/src/componenten/VeldFout.tsx): `VeldFout`, `VeldFoutBadge`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 2 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/RollenPagina.tsx`](../apps/web/src/paginas/RollenPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/dossier/OntvangerChips.tsx`](../apps/web/src/paginas/dossier/OntvangerChips.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `VeldFout`, `VeldFoutBadge` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`, `tools/componenten/immersief/extra/veldfout.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustig controleren*; geen accent. Geen fout tijdens het typen en een zacht invallende melding daarna is de rustigste foutbegeleiding (familie fout). Nog gelijk te trekken: De melding komt bij het verlaten van het veld (zoals 'Badge schuift in'), niet na een pauze van 0,7 s; herstel bevestigt met het vinkje van 'Opgelost'.
 
@@ -573,12 +556,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#bedragveld`](componenten.html#bedragveld).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Bedragveld.tsx`](../packages/ui/src/componenten/Bedragveld.tsx): `Bedragveld`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 6 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/MeerSchermen.tsx`](../apps/mobiel/src/MeerSchermen.tsx) (2 treffers)
-  - [`apps/web/src/paginas/DividendPagina.tsx`](../apps/web/src/paginas/DividendPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/InkoopPagina.tsx`](../apps/web/src/paginas/InkoopPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/InvoerPagina.tsx`](../apps/web/src/paginas/InvoerPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/ParticulierPaginas.tsx`](../apps/web/src/paginas/ParticulierPaginas.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Bedragveld` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/extra/bedragveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Duizendtallen tijdens typen*; geen accent. Duizendtallen tijdens het typen helpen elke invoer van een bedrag zonder extra handeling (familie invoerhulp). Nog gelijk te trekken: De veeg vervalt in invoer- en boekschermen (budgetregel 7); focus erft Invoerveld.
 
@@ -603,9 +581,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#getalveld`](componenten.html#getalveld).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Bedragveld.tsx`](../packages/ui/src/componenten/Bedragveld.tsx): `Getalveld`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 2 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/Werkbonplanning.tsx`](../apps/mobiel/src/Werkbonplanning.tsx) (1 treffer)
-  - [`apps/web/src/paginas/ValutaPagina.tsx`](../apps/web/src/paginas/ValutaPagina.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Getalveld` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/extra/getalveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Pijltoetsen met tik*; geen accent. De korte tik in de richting van de wijziging laat zien wat de pijltoetsen deden (familie getal). Nog gelijk te trekken: Verschuiving hoogstens 2 px zonder kleur; een afgeleide waarde licht op zoals Bedrag 'Oplichten bij wijziging'.
 
@@ -630,12 +606,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#bedrag`](componenten.html#bedrag).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Bedrag.tsx`](../packages/ui/src/componenten/Bedrag.tsx): `Bedrag`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 63 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/VerkoopkanalenPagina.tsx`](../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (29 treffers)
-  - [`apps/web/src/paginas/VasteActivaPagina.tsx`](../apps/web/src/paginas/VasteActivaPagina.tsx) (20 treffers)
-  - [`apps/web/src/widgets/catalogus.tsx`](../apps/web/src/widgets/catalogus.tsx) (16 treffers)
-  - [`apps/web/src/paginas/InkoopPagina.tsx`](../apps/web/src/paginas/InkoopPagina.tsx) (13 treffers)
-  - [`apps/web/src/paginas/BtwOverzichtPagina.tsx`](../apps/web/src/paginas/BtwOverzichtPagina.tsx) (11 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Bedrag` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/extra/bedrag.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Oplichten bij wijziging*; geen accent. Een bedrag dat verandert licht kort op en rolt niet: de cijfers blijven op hun plaats leesbaar (familie getal). Nog gelijk te trekken: Optellen hoort niet bij het bedrag zelf maar bij Kerncijfer (budgetregel 9).
 
@@ -685,8 +656,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#percentage`](componenten.html#percentage).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Getal.tsx`](../packages/ui/src/componenten/Getal.tsx): `Percentage`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/CrmPagina.tsx`](../apps/web/src/paginas/CrmPagina.tsx) (2 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Percentage` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Met minibalk*; geen accent. Een balkje dat eenmaal tot de waarde groeit, past in tabel en tekst zonder lus (familie vulling).
 
@@ -711,12 +681,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#statuslabel`](componenten.html#statuslabel).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Status.tsx`](../packages/ui/src/componenten/Status.tsx): `Statuslabel`, `Domeinstatus`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 273 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/controle/Acc60Jaarwerk.tsx`](../apps/web/src/paginas/controle/Acc60Jaarwerk.tsx) (20 treffers)
-  - [`apps/mobiel/src/MeerSchermen.tsx`](../apps/mobiel/src/MeerSchermen.tsx) (19 treffers)
-  - [`apps/web/src/paginas/controle/Acc60Controlespoor.tsx`](../apps/web/src/paginas/controle/Acc60Controlespoor.tsx) (15 treffers)
-  - [`apps/web/src/paginas/CryptoPagina.tsx`](../apps/web/src/paginas/CryptoPagina.tsx) (12 treffers)
-  - [`apps/web/src/paginas/VerkoopkanalenPagina.tsx`](../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (12 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Statuslabel`, `Domeinstatus` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`, `tools/componenten/immersief/extra/statuslabel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Statuswissel*; geen accent. Een status die verandert, vloeit op dezelfde plek over in kleur, pictogram en tekst (familie toestand).
 
@@ -741,12 +706,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#melding`](componenten.html#melding).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Status.tsx`](../packages/ui/src/componenten/Status.tsx): `Melding`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 490 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/BackupPagina.tsx`](../apps/web/src/paginas/BackupPagina.tsx) (33 treffers)
-  - [`apps/web/src/paginas/ApparatenKaart.tsx`](../apps/web/src/paginas/ApparatenKaart.tsx) (24 treffers)
-  - [`apps/web/src/paginas/SalarisPaginas.tsx`](../apps/web/src/paginas/SalarisPaginas.tsx) (18 treffers)
-  - [`apps/web/src/paginas/FiscaleEenhedenPagina.tsx`](../apps/web/src/paginas/FiscaleEenhedenPagina.tsx) (16 treffers)
-  - [`apps/web/src/paginas/ReservesFondsenPagina.tsx`](../apps/web/src/paginas/ReservesFondsenPagina.tsx) (16 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Melding` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`, `tools/componenten/immersief/extra/melding.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Stil bijwerkend*; accent *Succes met vonkjes*. Een melding die van uitkomst verandert, kleurt zacht om op dezelfde plek (familie toestand). Nog gelijk te trekken: De vonkjes van het accent alleen bij een echte afronding (aangifte ingediend, jaar afgesloten), nooit bij een fout.
 
@@ -765,20 +725,15 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 
 <a id="toestanden"></a>
 
-### LegeToestand, Skelet, Laden en LaadSkelet (`toestanden`)
+### LegeToestand, Skelet, Laden, LaadSkelet en Laadwissel (`toestanden`)
 
 - **Soort:** bestaand component in `packages/ui`.
 - **Catalogus:** [`componenten.html#toestanden`](componenten.html#toestanden).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Toestanden.tsx`](../packages/ui/src/componenten/Toestanden.tsx): `LegeToestand`, `TabelLeeg`, `FoutToestand`, `Skelet`, `Laden`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/LaadSkelet.tsx`](../packages/ui/src/componenten/LaadSkelet.tsx): `LaadSkelet`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 160 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/PrivacyTellingen.tsx`](../apps/web/src/paginas/PrivacyTellingen.tsx) (10 treffers)
-  - [`apps/web/src/paginas/medewerkerportaal/PortaalInhoud.tsx`](../apps/web/src/paginas/medewerkerportaal/PortaalInhoud.tsx) (9 treffers)
-  - [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx) (8 treffers)
-  - [`apps/web/src/paginas/RechtsvormWizard.tsx`](../apps/web/src/paginas/RechtsvormWizard.tsx) (7 treffers)
-  - [`apps/web/src/paginas/medewerkerportaal/WerkgeverPagina.tsx`](../apps/web/src/paginas/medewerkerportaal/WerkgeverPagina.tsx) (7 treffers)
-- **Omhulsel in de app:** [`apps/web/src/paginas/gedeeld.tsx`](../apps/web/src/paginas/gedeeld.tsx) voert een eigen `LaadSkelet` uit rond die van `@boekhouder/ui`; 168 bestanden gebruiken dat omhulsel (niet meegeteld hierboven).
+  - [`packages/ui/src/componenten/Laadwissel.tsx`](../packages/ui/src/componenten/Laadwissel.tsx): `Laadwissel`; uitgevoerd via `packages/ui/src/index.ts`.
+- **Gebruik in het product:** 0 bestanden importeren `LegeToestand`, `TabelLeeg`, `FoutToestand`, `Skelet`, `Laden`, `LaadSkelet`, `Laadwissel` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-a.mjs`, `tools/componenten/immersief/extra/toestanden.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Skelet naar inhoud*; accent *Gelukt*. Een skelet in de maat van de inhoud dat zacht overgaat in de inhoud, voorkomt verspringen (familie bezig). Nog gelijk te trekken: De lege toestand zweeft niet (vorm zoals 'Lege tabel'); de springende stippen van 'Laden met skelet' vervallen naast de glans.
 
@@ -804,7 +759,6 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Paginakop.tsx`](../packages/ui/src/componenten/Paginakop.tsx): `Paginakop`; uitgevoerd via `packages/ui/src/index.ts`.
 - **Gebruik in het product:** 0 bestanden importeren `Paginakop` uit `@boekhouder/ui`.
-- **Omhulsel in de app:** [`apps/web/src/paginas/gedeeld.tsx`](../apps/web/src/paginas/gedeeld.tsx) voert een eigen `Paginakop` uit rond die van `@boekhouder/ui`; 137 bestanden gebruiken dat omhulsel (niet meegeteld hierboven).
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/paginakop.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Kop die bij scrollen loskomt*; geen accent. In rust beweegt de kop niet; pas bij scrollen komt hij los, wat oriëntatie geeft (familie optillen). Nog gelijk te trekken: Hetzelfde gedrag als Bovenbalk 'Balk die bij scrollen loskomt'.
 
@@ -836,12 +790,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#tabel`](componenten.html#tabel).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Tabel.tsx`](../packages/ui/src/componenten/Tabel.tsx): `Tabel`, `TabelKop`, `TabelRij`, `TabelCel`, `TabelScroller`, `TabelSkelet`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 227 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/VerkoopkanalenPagina.tsx`](../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (110 treffers)
-  - [`apps/web/src/paginas/controle/Acc60Controlespoor.tsx`](../apps/web/src/paginas/controle/Acc60Controlespoor.tsx) (110 treffers)
-  - [`apps/web/src/paginas/ValutaPagina.tsx`](../apps/web/src/paginas/ValutaPagina.tsx) (107 treffers)
-  - [`apps/web/src/paginas/SalarisPaginas.tsx`](../apps/web/src/paginas/SalarisPaginas.tsx) (97 treffers)
-  - [`apps/web/src/paginas/LedenContributiePagina.tsx`](../apps/web/src/paginas/LedenContributiePagina.tsx) (92 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Tabel`, `TabelKop`, `TabelRij`, `TabelCel`, `TabelScroller`, `TabelSkelet` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/tabel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rij en kolom lichten op*; geen accent. Een zachte tint op rij en kolom helpt het oog in een dichte tabel zonder te bewegen (familie aanwijzen). Nog gelijk te trekken: Alleen de rij kleurt in compacte weergave; geen cascade bij laden of filteren (budgetregel 5).
 
@@ -866,12 +815,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#regeltabel`](componenten.html#regeltabel).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Regeltabel.tsx`](../packages/ui/src/componenten/Regeltabel.tsx): `Regeltabel`, `regelLabel`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 9 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/FactuurPagina.tsx`](../apps/web/src/paginas/FactuurPagina.tsx) (4 treffers)
-  - [`apps/web/src/paginas/BoekenPagina.tsx`](../apps/web/src/paginas/BoekenPagina.tsx) (0 treffers)
-  - [`apps/web/src/paginas/BriefEnMemoPagina.tsx`](../apps/web/src/paginas/BriefEnMemoPagina.tsx) (0 treffers)
-  - [`apps/web/src/paginas/InkooporderPagina.tsx`](../apps/web/src/paginas/InkooporderPagina.tsx) (0 treffers)
-  - [`apps/web/src/paginas/OpeningsbalansPagina.tsx`](../apps/web/src/paginas/OpeningsbalansPagina.tsx) (0 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Regeltabel`, `regelLabel` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/extra/regeltabel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Nieuwe regel schuift in*; geen accent. Toevoegen is de kernhandeling van een regeltabel: de nieuwe regel komt zacht op zijn plek en de focus staat meteen in het eerste veld (familie ordenen). Nog gelijk te trekken: Verwijderen volgt 'Verwijderen met ongedaan maken' (familie ordenen); een gewijzigd totaal licht op zoals Bedrag 'Oplichten bij wijziging'.
 
@@ -896,12 +840,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#tabelhulp`](componenten.html#tabelhulp).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Tabelhulp.tsx`](../packages/ui/src/componenten/Tabelhulp.tsx): `SorteerKop`, `TabelWerkbalk`, `TabelGeenResultaat`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 14 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/PraktijkKlantPagina.tsx`](../apps/web/src/paginas/PraktijkKlantPagina.tsx) (9 treffers)
-  - [`apps/web/src/paginas/dossier/DossierLijst.tsx`](../apps/web/src/paginas/dossier/DossierLijst.tsx) (7 treffers)
-  - [`apps/web/src/paginas/AiWerkvoorraadPagina.tsx`](../apps/web/src/paginas/AiWerkvoorraadPagina.tsx) (6 treffers)
-  - [`apps/web/src/paginas/McpClientsPagina.tsx`](../apps/web/src/paginas/McpClientsPagina.tsx) (6 treffers)
-  - [`apps/web/src/paginas/TerugkerendeKostenKaart.tsx`](../apps/web/src/paginas/TerugkerendeKostenKaart.tsx) (6 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `SorteerKop`, `TabelWerkbalk`, `TabelGeenResultaat` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/extra/tabelhulp.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Sorteerkop in drie standen*; geen accent. De sorteerrichting moet in één oogopslag zichtbaar zijn; dat doet de kop in drie standen (familie sorteren).
 
@@ -926,10 +865,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#paginering`](componenten.html#paginering).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Paginering.tsx`](../packages/ui/src/componenten/Paginering.tsx): `Paginering`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 3 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/BankMutatiesPagina.tsx`](../apps/web/src/paginas/BankMutatiesPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BeleggingenPagina.tsx`](../apps/web/src/paginas/BeleggingenPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/VoorraadPagina.tsx`](../apps/web/src/paginas/VoorraadPagina.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Paginering` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/paginering.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Verschuivende pil*; geen accent. De markering glijdt naar de gekozen pagina, net als elke andere actieve plek (familie actieve plek).
 
@@ -954,12 +890,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#sorteerbaar`](componenten.html#sorteerbaar).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Tabelhulp.tsx`](../packages/ui/src/componenten/Tabelhulp.tsx): `Sorteerbaar`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 90 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/VerkoopkanalenPagina.tsx`](../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (8 treffers)
-  - [`apps/web/src/paginas/AiCentrum.tsx`](../apps/web/src/paginas/AiCentrum.tsx) (4 treffers)
-  - [`apps/web/src/paginas/OverstappenPagina.tsx`](../apps/web/src/paginas/OverstappenPagina.tsx) (4 treffers)
-  - [`apps/web/src/paginas/SalarisPaginas.tsx`](../apps/web/src/paginas/SalarisPaginas.tsx) (4 treffers)
-  - [`apps/web/src/paginas/VasteActivaPagina.tsx`](../apps/web/src/paginas/VasteActivaPagina.tsx) (4 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Sorteerbaar` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/sorteerbaar.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *FLIP-sortering*; geen accent. Rijen die naar hun nieuwe plek glijden laten zien wat verschoof (familie sorteren). Nog gelijk te trekken: Hoogstens 250 ms en alleen bij een sortering die de gebruiker zelf kiest.
 
@@ -984,8 +915,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#datatabel`](componenten.html#datatabel).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/tabel/DataTabel.tsx`](../packages/ui/src/tabel/DataTabel.tsx): `DataTabel`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/RapportbouwerPagina.tsx`](../apps/web/src/paginas/RapportbouwerPagina.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `DataTabel` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/datatabel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Selectie met lopende som*; geen accent. Selectie met een lopende som is de kern van bank, betaalrun en journaal: zij vertelt wat geselecteerd is en wat het samen is (familie selecteren). Nog gelijk te trekken: Aanwijzen van een rij erft Tabel 'Rij en kolom lichten op'; de som licht op zoals Bedrag 'Oplichten bij wijziging'.
 
@@ -1018,10 +948,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Takenlijst.tsx`](../packages/ui/src/componenten/Takenlijst.tsx): `Takenlijst`; uitgevoerd via `packages/ui/src/index.ts`.
   - `Taak` is een interne functie in `Takenlijst.tsx` en wordt niet uit `@boekhouder/ui` uitgevoerd; een taak komt binnen als `TaakItem` in de prop `taken`.
-- **Gebruik in het product:** 3 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/AfsluitlijstAi.tsx`](../apps/web/src/paginas/AfsluitlijstAi.tsx) (1 treffer)
-  - [`apps/web/src/paginas/RechtsvormWizard.tsx`](../apps/web/src/paginas/RechtsvormWizard.tsx) (1 treffer)
-  - [`apps/web/src/paginas/TijdvakAfsluitlijstKaart.tsx`](../apps/web/src/paginas/TijdvakAfsluitlijstKaart.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Takenlijst` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/takenlijst.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Afvinken met getekend vinkje*; geen accent. Afvinken tekent het vinkje zoals elk selectievakje (familie selecteren). Nog gelijk te trekken: Zelfde vinkje als Selectievakje 'Tekenend vinkje'.
 
@@ -1053,8 +980,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#revisiehistorie`](componenten.html#revisiehistorie).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Revisiehistorie.tsx`](../packages/ui/src/componenten/Revisiehistorie.tsx): `Revisiehistorie`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/GeschiedenisPaneel.tsx`](../apps/web/src/paginas/GeschiedenisPaneel.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Revisiehistorie` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/revisiehistorie.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Tijdlijn met uitklapbare versies*; geen accent. Een tijdlijn die per versie openklapt houdt het auditspoor rustig en volledig (familie uitklappen). Nog gelijk te trekken: Uitklappen zoals Uitklapper 'Zachte hoogte'.
 
@@ -1079,8 +1005,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#wizard`](componenten.html#wizard).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Wizard.tsx`](../packages/ui/src/componenten/Wizard.tsx): `Wizard`, `FormulierVoet`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/VasteActivaWizard.tsx`](../apps/web/src/paginas/VasteActivaWizard.tsx) (2 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Wizard`, `FormulierVoet` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/wizard.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Panelen schuiven met de richting*; accent *Voltooien met bevestiging*. Panelen die met de richting meeschuiven, laten zien of de gebruiker vooruit of terug gaat (familie actieve plek).
 
@@ -1112,12 +1037,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#stapper`](componenten.html#stapper).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Stapper.tsx`](../packages/ui/src/componenten/Stapper.tsx): `Stapper`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 19 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/AdministratieFormulier.tsx`](../apps/web/src/paginas/AdministratieFormulier.tsx) (1 treffer)
-  - [`apps/web/src/paginas/AiCloudWizard.tsx`](../apps/web/src/paginas/AiCloudWizard.tsx) (1 treffer)
-  - [`apps/web/src/paginas/AiLokaalWizard.tsx`](../apps/web/src/paginas/AiLokaalWizard.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BtwWizardStap.tsx`](../apps/web/src/paginas/BtwWizardStap.tsx) (1 treffer)
-  - [`apps/web/src/paginas/CrmPagina.tsx`](../apps/web/src/paginas/CrmPagina.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Stapper` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/stapper.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vloeiende verbindingslijn*; geen accent. De verbindingslijn vult zich met de voortgang, zonder decor (familie actieve plek).
 
@@ -1142,12 +1062,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#voortgangsbalk`](componenten.html#voortgangsbalk).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Voortgangsbalk.tsx`](../packages/ui/src/componenten/Voortgangsbalk.tsx): `Voortgangsbalk`, `Downloadvoortgang`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 26 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/dossier/DossierSamensteller.tsx`](../apps/web/src/paginas/dossier/DossierSamensteller.tsx) (3 treffers)
-  - [`apps/web/src/paginas/ApparatenKaart.tsx`](../apps/web/src/paginas/ApparatenKaart.tsx) (2 treffers)
-  - [`apps/web/src/paginas/PraktijkKlantenPagina.tsx`](../apps/web/src/paginas/PraktijkKlantenPagina.tsx) (2 treffers)
-  - [`apps/web/src/gemeenschap/experthulp/TranscriptiePaneel.tsx`](../apps/web/src/gemeenschap/experthulp/TranscriptiePaneel.tsx) (1 treffer)
-  - [`apps/web/src/gemeenschap/organisatie/AanbodStap.tsx`](../apps/web/src/gemeenschap/organisatie/AanbodStap.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Voortgangsbalk`, `Downloadvoortgang` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/voortgangsbalk.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Aandacht bij bijna vol*; geen accent. Een vloeiende vulling zonder glans, met een aandachtstoon boven 90%, vertelt alleen wat nodig is (familie vulling). Nog gelijk te trekken: Een duur die onbekend is, gebruikt 'Onbepaald' (familie bezig).
 
@@ -1164,6 +1079,56 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 | `voortgangsbalk·7` | Aandacht bij bijna vol **(standaard)** | eigen script (noemt `[role=progressbar]`, `data-gb`, `data-im-x-voortgangsbalk-delta`, `data-im-x-voortgangsbalk-opslag`, `data-p`, `im-x-voortgangsbalk-w`) | `immersief/extra/voortgangsbalk.mjs` | Boven 90% gaat de balk vloeiend over naar de aandachtstoon en verschijnt er een waarschuwing in tekst; daaronder kleurt hij terug. Voeg een paar scans toe. |
 | `voortgangsbalk·8` | Groot met streepjes | eigen script (noemt `[role=progressbar]`, `data-im-x-voortgangsbalk-pauze`, `data-schatting`, `im-x-voortgangsbalk-w`) | `immersief/extra/voortgangsbalk.mjs` | De grote balk (24 px) met de prop streepjes: schuine strepen lopen rustig over de vulling zolang er gewerkt wordt, en staan stil bij pauze of bij de voorkeur voor minder beweging. |
 
+<a id="lijstregel"></a>
+
+### Lijstregel (`lijstregel`)
+
+- **Soort:** bestaand component in `packages/ui`.
+- **Catalogus:** [`componenten.html#lijstregel`](componenten.html#lijstregel).
+- **Bron in `packages/ui`:**
+  - [`packages/ui/src/componenten/Lijstregel.tsx`](../packages/ui/src/componenten/Lijstregel.tsx): `Lijstregel`; uitgevoerd via `packages/ui/src/index.ts`.
+- **Gebruik in het product:** 0 bestanden importeren `Lijstregel` uit `@boekhouder/ui`.
+- **Modules met eigen script:** geen.
+- **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Zijstreep bij aanwijzen*; geen accent. Een subtiele aanwijsmarkering verbindt het label links met het getal of statuslabel rechts zonder onrust in kaartlijsten (familie aanwijzen). Nog gelijk te trekken: De optionele voortgangsbalk erft Voortgangsbalk met scaleX.
+
+**Varianten (8).**
+
+| Code | Variant | Overnemen vraagt | Bron | Wat het doet |
+|---|---|---|---|---|
+| `lijstregel·1` | Zijstreep bij aanwijzen **(standaard)** | alleen CSS | `immersief/extra/lijstregel.mjs` | Bij aanwijzen licht de regel subtiel op en groeit links een smalle accentstreep met scaleY, zodat oog en getal op één lijn blijven. |
+| `lijstregel·2` | Voortgang met scaleX | alleen CSS | `immersief/extra/lijstregel.mjs` | De voortgangsbalk onder de regel vult met scaleX vanuit links zonder herberekening van de breedte. |
+| `lijstregel·3` | Getal tikt bij wijziging | alleen CSS | `immersief/extra/lijstregel.mjs` | Verandert de teller, dan schuift het nieuwe getal kort op zijn plek met tabular-nums. |
+| `lijstregel·4` | Statuswissel op de regel | alleen CSS | `immersief/extra/lijstregel.mjs` | Het statuslabel wisselt op dezelfde plek van aandacht naar sluitend met behoud van tekst én icoon. |
+| `lijstregel·5` | Getrapt verschijnen | alleen CSS | `immersief/extra/lijstregel.mjs` | Nieuwe werkvoorraadregels schuiven kort na elkaar binnen bij de eerste weergave. |
+| `lijstregel·6` | Doorklikregel met pijl | alleen CSS | `immersief/extra/lijstregel.mjs` | Is de hele regel een koppeling naar een werklijst, dan schuift de pijl 3 px mee bij aanwijzen. |
+| `lijstregel·7` | Toelichting klapt open | alleen CSS | `immersief/extra/lijstregel.mjs` | Een korte toelichting onder de regel toont de onderliggende posten zonder het scherm te verlaten. |
+| `lijstregel·8` | Compacte dichtheid | alleen CSS | `immersief/extra/lijstregel.mjs` | Stille, rustige rijen zonder versiering voor lange termijnkalenders in compacte modus. |
+
+<a id="onderbalk"></a>
+
+### Onderbalk (`onderbalk`)
+
+- **Soort:** bestaand component in `packages/ui`.
+- **Catalogus:** [`componenten.html#onderbalk`](componenten.html#onderbalk).
+- **Bron in `packages/ui`:**
+  - [`packages/ui/src/componenten/Onderbalk.tsx`](../packages/ui/src/componenten/Onderbalk.tsx): `Onderbalk`; uitgevoerd via `packages/ui/src/index.ts`.
+- **Gebruik in het product:** 0 bestanden importeren `Onderbalk` uit `@boekhouder/ui`.
+- **Modules met eigen script:** geen.
+- **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Fysieke druk*; geen accent. Navigatie die vaak wordt bediend krijgt alleen de rustige drukterugkoppeling van PodiumNext; geen beweging die blijft lopen. Nog gelijk te trekken: Het gevulde vlak van het huidige scherm volgt de stip-en-vlakregel van de zijbalk.
+
+**Varianten (8).**
+
+| Code | Variant | Overnemen vraagt | Bron | Wat het doet |
+|---|---|---|---|---|
+| `onderbalk·1` | Groeiend vlak | alleen CSS | `immersief/extra/onderbalk.mjs` | Het vlak van het huidige scherm groeit vanuit het midden open bij het wisselen; bij minder beweging staat het meteen goed. |
+| `onderbalk·2` | Optillen bij aanwijzen | alleen CSS | `immersief/extra/onderbalk.mjs` | Het pictogram tilt 2 px op onder de aanwijzer; alleen op apparaten met een aanwijzer zichtbaar. |
+| `onderbalk·3` | Fysieke druk **(standaard)** | alleen CSS | `immersief/extra/onderbalk.mjs` | Het vlak zakt 1 px bij indrukken, zoals de knop van PodiumNext. |
+| `onderbalk·4` | Zacht vlak bij aanwijzen | alleen CSS | `immersief/extra/onderbalk.mjs` | Een licht vlak achter het doel onder de aanwijzer; het huidige scherm houdt zijn gevulde vlak. |
+| `onderbalk·5` | Teller op Scannen | alleen CSS | `immersief/extra/onderbalk.mjs` | Een teller van wachtende scans; in het product ook als tekst voor schermlezers. |
+| `onderbalk·6` | Gloed op Code | alleen CSS | `immersief/extra/onderbalk.mjs` | De rand van Code licht één keer op bij het openen; geen blijvende animatie. |
+| `onderbalk·7` | Rustige labels | alleen CSS | `immersief/extra/onderbalk.mjs` | Labels iets zachter, zodat het huidige scherm sterker opvalt; het contrast blijft boven 4,5:1. |
+| `onderbalk·8` | Veilige zone | alleen CSS | `immersief/extra/onderbalk.mjs` | Extra ruimte onderaan voor de veilige zone van een telefoon zonder thuisknop. |
+
 <a id="kerncijfer"></a>
 
 ### Kerncijfer (`kerncijfer`)
@@ -1172,11 +1137,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#kerncijfer`](componenten.html#kerncijfer).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Kerncijfer.tsx`](../packages/ui/src/componenten/Kerncijfer.tsx): `Kerncijfer`, `Kerncijfers`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 4 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/LiquiditeitVooruitblikPagina.tsx`](../apps/web/src/paginas/LiquiditeitVooruitblikPagina.tsx) (4 treffers)
-  - [`apps/web/src/paginas/MaandrapportPagina.tsx`](../apps/web/src/paginas/MaandrapportPagina.tsx) (3 treffers)
-  - [`apps/web/src/widgets/catalogus.tsx`](../apps/web/src/widgets/catalogus.tsx) (2 treffers)
-  - [`apps/web/src/paginas/DashboardHero.tsx`](../apps/web/src/paginas/DashboardHero.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Kerncijfer`, `Kerncijfers` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/extra/kerncijfer.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Tegels die optillen*; accent *Uitgelichte tegel*. Elk kerncijfer is klikbaar (UI-spec §5.1) en tilt daarom bij aanwijzen een stap op (familie optillen). Nog gelijk te trekken: Het bedrag telt bij het eerste tonen op zoals Bedrag 'Optellen' (bestaand TelBedrag).
 
@@ -1208,11 +1169,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#vingerafdruk`](componenten.html#vingerafdruk).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Vingerafdruk.tsx`](../packages/ui/src/componenten/Vingerafdruk.tsx): `VingerafdrukBlok`, `vingerafdrukGroepen`, `vingerafdrukRegels`, `vingerafdrukEenRegel`, `base64urlNaarHex`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 4 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/data/apparaten-poort.ts`](../apps/web/src/data/apparaten-poort.ts) (6 treffers)
-  - [`apps/web/src/paginas/ApparatenKaart.tsx`](../apps/web/src/paginas/ApparatenKaart.tsx) (5 treffers)
-  - [`apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx`](../apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx) (4 treffers)
-  - [`apps/web/src/paginas/medewerkerportaal/WerkgeverBeveiliging.tsx`](../apps/web/src/paginas/medewerkerportaal/WerkgeverBeveiliging.tsx) (3 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `VingerafdrukBlok`, `vingerafdrukGroepen`, `vingerafdrukRegels`, `vingerafdrukEenRegel`, `base64urlNaarHex` uit `@boekhouder/ui`.
 - **Modules met eigen script:** geen.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustig met focusrand*; accent *Groep onder de aanwijzer*. Vergelijken vraagt dat niets verschuift; daarom geen beweging als standaard. Het accent helpt het oog de plek vast te houden bij een lange code (familie aanwijzen).
 
@@ -1237,8 +1194,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#herstelsleutel`](componenten.html#herstelsleutel).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Herstelsleutel.tsx`](../packages/ui/src/componenten/Herstelsleutel.tsx): `HerstelsleutelBlok`, `herstelsleutelGroepen`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/ApparatenKaart.tsx`](../apps/web/src/paginas/ApparatenKaart.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `HerstelsleutelBlok`, `herstelsleutelGroepen` uit `@boekhouder/ui`.
 - **Modules met eigen script:** geen.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustig met focusrand*; accent *Groep onder de aanwijzer*. Overtypen vanaf papier vraagt dat niets verschuift; daarom geen beweging als standaard. Het accent helpt het oog de plek vast te houden bij het overschrijven (familie aanwijzen).
 
@@ -1263,8 +1219,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#trendlijn`](componenten.html#trendlijn).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Trendlijn.tsx`](../packages/ui/src/componenten/Trendlijn.tsx): `Trendlijn`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/DashboardHero.tsx`](../apps/web/src/paginas/DashboardHero.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Trendlijn` uit `@boekhouder/ui`.
 - **Modules met eigen script:** geen.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustig met focusrand*; accent *Lijn die zichzelf tekent*. Het verloop is de boodschap, niet de beweging; daarom geen beweging als standaard. Als accent tekent de lijn zich eenmaal bij het eerste tonen (familie inhoud verschijnt, hoogstens 1,1 s, zoals de lijn van Grafiek).
 
@@ -1289,8 +1244,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#formuliervoet`](componenten.html#formuliervoet).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Wizard.tsx`](../packages/ui/src/componenten/Wizard.tsx): `FormulierVoet`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/VasteActivaWizard.tsx`](../apps/web/src/paginas/VasteActivaWizard.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `FormulierVoet` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/formuliervoet.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Opslaan wordt bevestiging*; geen accent. Opslaan wordt op dezelfde plek een bevestiging; geen aparte toast nodig (familie geslaagd). Nog gelijk te trekken: Tijdens opslaan het gedrag van 'Bezig schakelt alles uit'.
 
@@ -1315,12 +1269,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#formulierwerkvlak`](componenten.html#formulierwerkvlak).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Formulierwerkvlak.tsx`](../packages/ui/src/componenten/Formulierwerkvlak.tsx): `Formulierwerkvlak`, `FormulierSectie`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 9 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/RekeningschemaPagina.tsx`](../apps/web/src/paginas/RekeningschemaPagina.tsx) (6 treffers)
-  - [`apps/web/src/paginas/BoekenPagina.tsx`](../apps/web/src/paginas/BoekenPagina.tsx) (3 treffers)
-  - [`apps/web/src/paginas/ProjectenPagina.tsx`](../apps/web/src/paginas/ProjectenPagina.tsx) (3 treffers)
-  - [`apps/web/src/paginas/VoorraadPagina.tsx`](../apps/web/src/paginas/VoorraadPagina.tsx) (3 treffers)
-  - [`apps/web/src/paginas/BtwCodesPagina.tsx`](../apps/web/src/paginas/BtwCodesPagina.tsx) (2 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Formulierwerkvlak`, `FormulierSectie` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/extra/formulierwerkvlak.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Sectie met focus tint zacht*; geen accent. De toestand 'Sectie met focus' is het eigen gedrag van het werkvlak: een rustige tint en accentlijn tonen waar je in een lang formulier bent, zonder het veld zelf te veranderen (familie focus). Nog gelijk te trekken: Opslaan volgt FormulierVoet 'Opslaan wordt bevestiging'; tijdens opslaan 'Bezig schakelt alles uit'.
 
@@ -1345,12 +1294,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#dialoog`](componenten.html#dialoog).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Dialoog.tsx`](../packages/ui/src/componenten/Dialoog.tsx): `Dialoog`, `useBevestigDialoog`, `Afschermlaag`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 122 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/InkoopaanvraagPagina.tsx`](../apps/web/src/paginas/InkoopaanvraagPagina.tsx) (9 treffers)
-  - [`apps/web/src/paginas/VasteActivaPagina.tsx`](../apps/web/src/paginas/VasteActivaPagina.tsx) (7 treffers)
-  - [`apps/web/src/paginas/VerhuurPagina.tsx`](../apps/web/src/paginas/VerhuurPagina.tsx) (7 treffers)
-  - [`apps/web/src/paginas/RetourenPagina.tsx`](../apps/web/src/paginas/RetourenPagina.tsx) (6 treffers)
-  - [`apps/web/src/paginas/WerkbonnenPagina.tsx`](../apps/web/src/paginas/WerkbonnenPagina.tsx) (6 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Dialoog`, `useBevestigDialoog`, `Afschermlaag` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-b.mjs`, `tools/componenten/immersief/extra/dialoog.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Schalen vanuit de knop*; accent *Gestapelde vensters*. Een venster groeit uit de knop die het opende, zodat zichtbaar is waar het vandaan komt (familie overlay). Nog gelijk te trekken: Schaduw van het hoogste niveau en de sluier zoals Actiedialoog 'Venster uit zijn knop'.
 
@@ -1374,6 +1318,22 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 | `dialoog·D1` | Gestapelde vensters **(accent)** | `immersief/diepte/dialoog.mjs` | Het memoriaal ligt als vel op een tweede vel. Het venster komt naar voren met de schaduw van een venster; kies je een rekening, dan opent een tweede venster een laag hoger: het eerste wijkt iets terug en verdwijnt achter een tweede, lichtere sluier, en de kop van het nieuwe venster zegt waarboven het ligt. Esc sluit alleen de bovenste laag en de focus gaat terug naar de knop die hem opende; Annuleren, Esc of de sluier zet de rekening terug, alleen Opslaan houdt haar. Gebruik een tweede laag alleen voor een korte keuze binnen een venster, nooit een derde. |
 | `dialoog·D2` | Zijpaneel, pagina wijkt terug | `immersief/diepte/dialoog.mjs` | De rijen tillen op bij aanwijzen of focus en zakken terug bij klikken. Het modale zijpaneel schuift over de pagina, die kleiner wordt, licht kantelt en achter een sluier verdwijnt: zo blijft zichtbaar waar je vandaan komt. Esc, de sluier of Sluiten brengt de pagina terug naar voren en de focus naar de rij. Voor details van één regel uit een lijst, zonder de lijst te verlaten. |
 
+<a id="deklaag"></a>
+
+### Deklaag (`deklaag`)
+
+- **Soort:** bestaand component in `packages/ui`.
+- **Catalogus:** [`componenten.html#deklaag`](componenten.html#deklaag).
+- **Bron in `packages/ui`:**
+  - [`packages/ui/src/componenten/Deklaag.tsx`](../packages/ui/src/componenten/Deklaag.tsx): `Deklaag`, `deklaagKlassen`; uitgevoerd via `packages/ui/src/index.ts`.
+- **Gebruik in het product:** 0 bestanden importeren `Deklaag`, `deklaagKlassen` uit `@boekhouder/ui`.
+- **Modules met eigen script:** geen.
+- **Keuze:** nog niet bepaald (geen regel in `tools/componenten/immersief/keuze.json`).
+
+**Varianten (0).**
+
+Geen varianten gevonden.
+
 <a id="zoekkeuze"></a>
 
 ### Zoekkeuze (`zoekkeuze`)
@@ -1382,12 +1342,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#zoekkeuze`](componenten.html#zoekkeuze).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Zoekkeuze.tsx`](../packages/ui/src/componenten/Zoekkeuze.tsx): `Zoekkeuze`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 12 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/FactuurEditor.tsx`](../apps/web/src/paginas/FactuurEditor.tsx) (6 treffers)
-  - [`apps/web/src/paginas/BankMutatieVerwerking.tsx`](../apps/web/src/paginas/BankMutatieVerwerking.tsx) (4 treffers)
-  - [`apps/web/src/paginas/InkoopPagina.tsx`](../apps/web/src/paginas/InkoopPagina.tsx) (4 treffers)
-  - [`apps/web/src/paginas/TerugkerendeFacturenKaart.tsx`](../apps/web/src/paginas/TerugkerendeFacturenKaart.tsx) (3 treffers)
-  - [`apps/web/src/paginas/BinnengekomenVerkopenPagina.tsx`](../apps/web/src/paginas/BinnengekomenVerkopenPagina.tsx) (2 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Zoekkeuze` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/zoekkeuze.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Zwevende lijst met contactschaduw*; geen accent. De lijst zweeft op een eigen laag boven het formulier, zoals elke uitklaplijst (familie overlay). Nog gelijk te trekken: De markering in de lijst glijdt zoals 'Glijdende selectie in groepen'; focus erft Invoerveld.
 
@@ -1419,12 +1374,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#keuzekaarten`](componenten.html#keuzekaarten).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Keuzekaarten.tsx`](../packages/ui/src/componenten/Keuzekaarten.tsx): `Keuzekaarten`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 16 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/SalarisCorrectieKeuzesKaart.tsx`](../apps/web/src/paginas/SalarisCorrectieKeuzesKaart.tsx) (3 treffers)
-  - [`apps/web/src/paginas/SalarisInstellingenPagina.tsx`](../apps/web/src/paginas/SalarisInstellingenPagina.tsx) (3 treffers)
-  - [`apps/web/src/paginas/OverstappenPagina.tsx`](../apps/web/src/paginas/OverstappenPagina.tsx) (2 treffers)
-  - [`apps/web/src/paginas/AiCloudWizard.tsx`](../apps/web/src/paginas/AiCloudWizard.tsx) (1 treffer)
-  - [`apps/web/src/paginas/IbWizardPagina.tsx`](../apps/web/src/paginas/IbWizardPagina.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Keuzekaarten` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/keuzekaarten.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vinkje dat zich tekent*; accent *Gekozen kaart naar voren*. Kiezen tekent het vinkje in de kaart zelf, net als in elk selectievakje (familie selecteren).
 
@@ -1450,19 +1400,14 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 
 <a id="ai-knoppen"></a>
 
-### AiKnop en AiToverknop (`ai-knoppen`)
+### AiToverknop (`ai-knoppen`)
 
 - **Soort:** bestaand component in `packages/ui`.
 - **Catalogus:** [`componenten.html#ai-knoppen`](componenten.html#ai-knoppen).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/AiKnop.tsx`](../packages/ui/src/componenten/AiKnop.tsx): `AiKnop`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/AiToverknop.tsx`](../packages/ui/src/componenten/AiToverknop.tsx): `AiToverknop`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 12 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/BriefEnMemoPagina.tsx`](../apps/web/src/paginas/BriefEnMemoPagina.tsx) (2 treffers)
-  - [`apps/web/src/assistent/AssistentAppPagina.tsx`](../apps/web/src/assistent/AssistentAppPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/AangifteVoorbereidingAi.tsx`](../apps/web/src/paginas/AangifteVoorbereidingAi.tsx) (1 treffer)
-  - [`apps/web/src/paginas/AfsluitlijstAi.tsx`](../apps/web/src/paginas/AfsluitlijstAi.tsx) (1 treffer)
-  - [`apps/web/src/paginas/AiTaakKnop.tsx`](../apps/web/src/paginas/AiTaakKnop.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `AiKnop`, `AiToverknop` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Glinsterend pictogram*; accent *Voorstel klaar met teller*. De AI-knop uit het ontwerp herkent men aan het pictogram; beweging alleen bij aanwijzen (familie AI). Nog gelijk te trekken: Bezig met de stippen van 'Bezig met denken', gelijk aan Laadindicator 'Stippen in een assistentbel'.
 
@@ -1487,8 +1432,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#tipprompt`](componenten.html#tipprompt).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/TipPromptKaart.tsx`](../packages/ui/src/componenten/TipPromptKaart.tsx): `TipPromptKaart`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/DashboardPagina.tsx`](../apps/web/src/paginas/DashboardPagina.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `TipPromptKaart` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/tipprompt.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Waarom zie ik dit, vloeiend*; geen accent. De uitleg 'Waarom zie ik dit?' klapt open zoals elke uitklapper; de tip zelf deint niet (familie uitklappen). Nog gelijk te trekken: De tip verschijnt eenmaal met de bestaande .anim-tip.
 
@@ -1520,8 +1464,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#bannerkaart`](componenten.html#bannerkaart).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/BannerKaart.tsx`](../packages/ui/src/componenten/BannerKaart.tsx): `BannerKaart`, `BannerCarrousel`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/DashboardPagina.tsx`](../apps/web/src/paginas/DashboardPagina.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `BannerKaart`, `BannerCarrousel` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/bannerkaart.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Uitleg die openvouwt*; geen accent. Gelijk aan de tipkaart: de uitleg klapt open in de kaart (familie uitklappen). Nog gelijk te trekken: Verschijnen met de bestaande .anim-tip.
 
@@ -1554,12 +1497,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/HulpPaneel.tsx`](../packages/ui/src/componenten/HulpPaneel.tsx): `HulpPaneel`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/Schermhulp.tsx`](../packages/ui/src/componenten/Schermhulp.tsx): `Schermhulp`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 231 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/gemeenschap/experthulp/Prikbord.tsx`](../apps/web/src/gemeenschap/experthulp/Prikbord.tsx) (2 treffers)
-  - [`apps/web/src/paginas/CryptoBoekingPagina.tsx`](../apps/web/src/paginas/CryptoBoekingPagina.tsx) (2 treffers)
-  - [`apps/web/src/paginas/InkoopScanPagina.tsx`](../apps/web/src/paginas/InkoopScanPagina.tsx) (2 treffers)
-  - [`apps/web/src/paginas/OffertesPagina.tsx`](../apps/web/src/paginas/OffertesPagina.tsx) (2 treffers)
-  - [`apps/web/src/paginas/RapportbouwerPagina.tsx`](../apps/web/src/paginas/RapportbouwerPagina.tsx) (2 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `HulpPaneel`, `Schermhulp` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/hulp.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Paneel dat inschuift*; geen accent. Het hulppaneel schuift van rechts in zoals het bestaande .anim-paneel-rechts (familie overlay). Nog gelijk te trekken: Uitklappen in het paneel zoals Uitklapper 'Zachte hoogte'.
 
@@ -1591,9 +1529,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#hulpknop`](componenten.html#hulpknop).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/HulpKnop.tsx`](../packages/ui/src/componenten/HulpKnop.tsx): `HulpKnop`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/ui.tsx`](../apps/mobiel/src/ui.tsx) (1 treffer)
-- **Omhulsel in de app:** [`apps/web/src/hulp/HulpKnop.tsx`](../apps/web/src/hulp/HulpKnop.tsx) voert een eigen `HulpKnop` uit rond die van `@boekhouder/ui`; 1 bestand gebruikt dat omhulsel (niet meegeteld hierboven).
+- **Gebruik in het product:** 0 bestanden importeren `HulpKnop` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/hulpknop.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vraagteken wordt sluitkruis*; geen accent. Dezelfde knop sluit wat hij opende: het vraagteken wordt een kruis (familie toestand). Nog gelijk te trekken: Aanwijzen zoals 'Vraagteken dat knikt' zonder knik; het paneel opent zoals 'In de paginakop met paneel'.
 
@@ -1618,8 +1554,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#velduitleg`](componenten.html#velduitleg).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/VeldUitleg.tsx`](../packages/ui/src/componenten/VeldUitleg.tsx): `VeldUitlegKnop`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/BtwWizardStap.tsx`](../apps/web/src/paginas/BtwWizardStap.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `VeldUitlegKnop` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/extra/velduitleg.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustig met focusrand*; accent *Zachte opkomst*. Uitleg vraagt rust: geen beweging als standaard. Het accent laat de popover zacht opkomen (familie uitklappen, eenmaal per opening, kort).
 
@@ -1644,8 +1579,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#rapportcontainer`](componenten.html#rapportcontainer).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/RapportContainer.tsx`](../packages/ui/src/componenten/RapportContainer.tsx): `RapportContainer`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/RapportAfdruk.tsx`](../apps/web/src/paginas/RapportAfdruk.tsx) (2 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `RapportContainer` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/rapportcontainer.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Leesliniaal*; geen accent. Een leesliniaal onder de regel helpt een bedrag in een rapport te volgen; cijfers zijn heilig (U6). Nog gelijk te trekken: De band heeft dezelfde tint als Tabel 'Rij en kolom lichten op'.
 
@@ -1677,12 +1611,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#watermerk`](componenten.html#watermerk).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Watermerk.tsx`](../packages/ui/src/componenten/Watermerk.tsx): `Watermerk`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 5 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/BriefEditor.tsx`](../apps/web/src/paginas/BriefEditor.tsx) (1 treffer)
-  - [`apps/web/src/paginas/FactuurPagina.tsx`](../apps/web/src/paginas/FactuurPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/JaarrekeningPagina.tsx`](../apps/web/src/paginas/JaarrekeningPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/OffertesPagina.tsx`](../apps/web/src/paginas/OffertesPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/RapportAfdruk.tsx`](../apps/web/src/paginas/RapportAfdruk.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Watermerk` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/watermerk.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Conceptwatermerk*; accent *Van concept naar vastgesteld*. Het conceptwatermerk staat stil: het vertelt de status, beweging voegt niets toe.
 
@@ -1707,11 +1636,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#briefdocument`](componenten.html#briefdocument).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/BriefDocument.tsx`](../packages/ui/src/componenten/BriefDocument.tsx): `BriefDocument`, `Adresblok`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 4 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/BriefEditor.tsx`](../apps/web/src/paginas/BriefEditor.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BriefEnMemoPagina.tsx`](../apps/web/src/paginas/BriefEnMemoPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BriefZoneEditor.tsx`](../apps/web/src/paginas/BriefZoneEditor.tsx) (1 treffer)
-  - [`apps/web/src/paginas/SjabloonRender.tsx`](../apps/web/src/paginas/SjabloonRender.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `BriefDocument`, `Adresblok` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/briefdocument.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Verzenden vraagt bevestiging*; geen accent. Verzenden vraagt altijd een bevestiging van precies wat er gaat (I7); dat is het gedrag dat elke brief nodig heeft (familie zware handeling). Nog gelijk te trekken: Het vel ligt stil op het bureau zoals 'Vel op het bureau'.
 
@@ -1743,11 +1668,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#grafiek`](componenten.html#grafiek).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/grafiek/Grafiek.tsx`](../packages/ui/src/grafiek/Grafiek.tsx): `Grafiek`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 3 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/Rapportages.tsx`](../apps/mobiel/src/Rapportages.tsx) (1 treffer)
-  - [`apps/web/src/paginas/LiquiditeitVooruitblikPagina.tsx`](../apps/web/src/paginas/LiquiditeitVooruitblikPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/RapportbouwerPagina.tsx`](../apps/web/src/paginas/RapportbouwerPagina.tsx) (1 treffer)
-- **Omhulsel in de app:** [`apps/web/src/widgets/Grafiek.tsx`](../apps/web/src/widgets/Grafiek.tsx) voert een eigen `Grafiek` uit rond die van `@boekhouder/ui`; 2 bestanden gebruiken dat omhulsel (niet meegeteld hierboven).
+- **Gebruik in het product:** 0 bestanden importeren `Grafiek` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/grafiek.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Groeiende staven*; geen accent. Staven groeien eenmaal bij het eerste tonen en één staaf licht op bij aanwijzen (familie inhoud verschijnt). Nog gelijk te trekken: Lijn en donut tekenen zich op dezelfde maat (eenmaal, hoogstens 600 ms, categorie grafieken).
 
@@ -1772,8 +1693,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#kleurkiezer`](componenten.html#kleurkiezer).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/grafiek/KleurKiezer.tsx`](../packages/ui/src/grafiek/KleurKiezer.tsx): `KleurKiezer`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/RapportbouwerPagina.tsx`](../apps/web/src/paginas/RapportbouwerPagina.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `KleurKiezer` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/kleurkiezer.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Contrast dat meerekent*; geen accent. Het meerekenende contrast voorkomt een onleesbare huisstijl; dat is de nuttigste terugkoppeling (familie invoerhulp). Nog gelijk te trekken: Het voorbeeld volgt de kleur zoals 'Stalen met live voorbeeld'.
 
@@ -1798,10 +1718,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#sleepzones`](componenten.html#sleepzones).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/SleepZones.tsx`](../packages/ui/src/componenten/SleepZones.tsx): `SleepZones`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 3 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/app/IkWilAanpassen.tsx`](../apps/web/src/app/IkWilAanpassen.tsx) (0 treffers)
-  - [`apps/web/src/app/MenuAanpassen.tsx`](../apps/web/src/app/MenuAanpassen.tsx) (0 treffers)
-  - [`apps/web/src/widgets/WidgetAanpassen.tsx`](../apps/web/src/widgets/WidgetAanpassen.tsx) (0 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `SleepZones` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/deel-c.mjs`, `tools/componenten/immersief/extra/sleepzones.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Oppakken en verzinken*; geen accent. Een opgepakte regel komt los en zakt terug op zijn plek; zo is slepen te volgen (familie sorteren). Nog gelijk te trekken: Met het toetsenbord zoals 'Volgorde met het toetsenbord'.
 
@@ -1833,12 +1750,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#knop-varianten`](componenten.html#knop-varianten).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx): `Knop`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 540 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/Scannen.tsx`](../apps/mobiel/src/Scannen.tsx) (71 treffers)
-  - [`apps/mobiel/src/Instellingen.tsx`](../apps/mobiel/src/Instellingen.tsx) (59 treffers)
-  - [`apps/mobiel/src/Gemeenschap.tsx`](../apps/mobiel/src/Gemeenschap.tsx) (58 treffers)
-  - [`apps/mobiel/src/Postvak.tsx`](../apps/mobiel/src/Postvak.tsx) (58 treffers)
-  - [`apps/mobiel/src/Codes.tsx`](../apps/mobiel/src/Codes.tsx) (53 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Knop` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/extra/knop-varianten.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Fysieke druk*; geen accent. Dezelfde korte indruk als de standaard van Knop; link, alleen-icoon, gedrukt en rij reageren daarmee gelijk aan elke andere knop (familie aanwijzen).
 
@@ -1863,12 +1775,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#uitklapkop`](componenten.html#uitklapkop).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Uitklapkop.tsx`](../packages/ui/src/componenten/Uitklapkop.tsx): `Uitklapkop`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 9 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/PrivacyTellingen.tsx`](../apps/web/src/paginas/PrivacyTellingen.tsx) (2 treffers)
-  - [`apps/web/src/paginas/StrippenkaartenPagina.tsx`](../apps/web/src/paginas/StrippenkaartenPagina.tsx) (2 treffers)
-  - [`apps/mobiel/src/HubBeheer.tsx`](../apps/mobiel/src/HubBeheer.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BtwAangiftePagina.tsx`](../apps/web/src/paginas/BtwAangiftePagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BtwControleStap.tsx`](../apps/web/src/paginas/BtwControleStap.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Uitklapkop` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/extra/uitklapkop.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Zachte hoogte*; geen accent. Dezelfde beweging als Uitklapper: het paneel vervaagt in en de chevron draait mee (familie uitklappen).
 
@@ -1895,12 +1802,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
   - [`packages/ui/src/componenten/Selectievakje.tsx`](../packages/ui/src/componenten/Selectievakje.tsx): `Selectievakje`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/Keuzevelden.tsx`](../packages/ui/src/componenten/Keuzevelden.tsx): `Keuzerondje`, `Keuzerondjegroep`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/Schakelaar.tsx`](../packages/ui/src/componenten/Schakelaar.tsx): `Schakelaar`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 242 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/ToegangWizard.tsx`](../apps/web/src/paginas/ToegangWizard.tsx) (8 treffers)
-  - [`apps/web/src/paginas/AdministratieFormulier.tsx`](../apps/web/src/paginas/AdministratieFormulier.tsx) (7 treffers)
-  - [`apps/web/src/paginas/RechtsvormWizard.tsx`](../apps/web/src/paginas/RechtsvormWizard.tsx) (7 treffers)
-  - [`apps/web/src/paginas/LedenContributiePagina.tsx`](../apps/web/src/paginas/LedenContributiePagina.tsx) (5 treffers)
-  - [`apps/web/src/widgets/MaakWidget.tsx`](../apps/web/src/widgets/MaakWidget.tsx) (5 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Selectievakje`, `Keuzerondje`, `Keuzerondjegroep`, `Schakelaar` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/extra/keuzevelden.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vinkje, punt en standtekst*; geen accent. Neemt de standaarden van Selectievakje (tekenend vinkje), Keuzerondjes (punt groeit) en Schakelaar (standtekst schuift mee) samen over, zodat de drie velden overal gelijk reageren (familie selecteren).
 
@@ -1917,6 +1819,56 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 | `keuzevelden·7` | Uitgeschakeld met reden | eigen script (noemt `[type=checkbox]`) | `immersief/extra/keuzevelden.mjs` | De uitgeschakelde schakelaar noemt zonder beweging waarom hij niet kan; de reden is via aria-describedby aan het veld gekoppeld. |
 | `keuzevelden·8` | Segment van keuzerondjes | alleen CSS | `immersief/extra/keuzevelden.mjs` | Een groep keuzerondjes als segment: het witte vlak glijdt in 220 ms naar de keuze; pijltjestoetsen werken native. Voor drie korte, gelijkwaardige opties. |
 
+<a id="werkomgevingwisselaar"></a>
+
+### Werkomgevingwisselaar (`werkomgevingwisselaar`)
+
+- **Soort:** bestaand component in `packages/ui`.
+- **Catalogus:** [`componenten.html#werkomgevingwisselaar`](componenten.html#werkomgevingwisselaar).
+- **Bron in `packages/ui`:**
+  - [`packages/ui/src/componenten/Werkomgevingwisselaar.tsx`](../packages/ui/src/componenten/Werkomgevingwisselaar.tsx): `Werkomgevingwisselaar`; uitgevoerd via `packages/ui/src/index.ts`.
+- **Gebruik in het product:** 0 bestanden importeren `Werkomgevingwisselaar` uit `@boekhouder/ui`.
+- **Modules met eigen script:** `tools/componenten/immersief/extra/werkomgevingwisselaar.mjs`.
+- **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustige reactie op aanwijzen*; accent *Naam vloeit over na wisselen*. De knop staat op elk scherm in de bovenbalk en wordt vaak gezien (budgetregel 10). Bij aanwijzen kleurt het vlak iets op; bij aanwijzen of focus wordt de rand sterker en kleurt de pijl primair; indrukken zakt 1 px. Kleuren wisselen direct; alleen de pijl (2 px naar het wisselscherm) en het indrukken bewegen, met transform, zoals de familie Aanwijzen en indrukken; niets beweegt vanzelf. Het accent is voor het moment van wisselen zelf: de nieuwe naam komt op dezelfde plek binnen, zodat zichtbaar is dat de werkomgeving echt veranderde. Nog gelijk te trekken: Het wisselscherm (WerkomgevingWisselenDialoog) gebruikt Dialoog en groeit daarmee al uit zijn knop (dialoog·1); het laden met een skelet vraagt een wijziging van de laadtoestand van het component.
+
+**Varianten (8).**
+
+| Code | Variant | Overnemen vraagt | Bron | Wat het doet |
+|---|---|---|---|---|
+| `werkomgevingwisselaar·1` | Rustige reactie op aanwijzen **(standaard)** | eigen script (noemt `im-x-werkomgevingwisselaar-bico`) | `immersief/extra/werkomgevingwisselaar.mjs` | Bij aanwijzen kleurt het vlak iets op; bij aanwijzen of focus wordt de rand sterker en kleurt de pijl primair; indrukken zakt 1 px. Kleuren wisselen direct; alleen de pijl (2 px omlaag, naar het wisselscherm) en het indrukken bewegen, in 120 ms met transform. Niets beweegt vanzelf. De knop staat op elk scherm in de bovenbalk en wordt vaak gezien, dus hoogstens subtiel (budgetregel 10). |
+| `werkomgevingwisselaar·2` | Naam vloeit over na wisselen **(accent)** | eigen script (noemt `im-x-werkomgevingwisselaar-bico`) | `immersief/extra/werkomgevingwisselaar.mjs` | Na het wisselen komen de nieuwe naam en rol op dezelfde plek binnen (220 ms, 6 px omhoog en invagen), zodat zichtbaar is dat de werkomgeving echt veranderde. Speelt alleen na een wissel, nooit bij het eerste tonen. De knop Wissel naar … bootst het wisselscherm na; de statusregel meldt de nieuwe werkomgeving ook aan een schermlezer. |
+| `werkomgevingwisselaar·3` | Wisselscherm groeit uit de knop | eigen script (noemt `[aria-current=true]`, `im-x-werkomgevingwisselaar-bico`) | `immersief/extra/werkomgevingwisselaar.mjs` | Klik of Enter laat het wisselscherm uit de knop groeien (schaal 96 % naar 100 % en invagen, 220 ms) en de pijl draait mee; een keuze of Esc sluit het en zet de focus terug op de knop. In het product is het wisselscherm een Dialoog, die al uit zijn knop groeit (dialoog·1); deze variant laat zien hoe dat samen oogt. |
+| `werkomgevingwisselaar·4` | Laden in de maat van de naam | eigen script (noemt `im-x-werkomgevingwisselaar-bico`) | `immersief/extra/werkomgevingwisselaar.mjs` | Zolang de werkomgeving laadt, staat op de plek van de naam een skelet in de maat van een gewone naam met een rustige glans, en de statusregel meldt dat de werkomgeving laadt. Alleen dit skelet loopt door, en alleen zolang het laadt (budgetregel 4); daarna komt de naam in 220 ms in beeld. Nu toont het component tijdens laden alleen de tekst. |
+| `werkomgevingwisselaar·5` | Optillen op het podium | eigen script (noemt `im-x-werkomgevingwisselaar-bico`) | `immersief/extra/werkomgevingwisselaar.mjs` | Bij aanwijzen of focus komt de knop 1 px los van de balk, wordt de rand iets sterker en verschijnt een zachte schaduw (200 ms, de schaduw staat vooraf op een laag en vaagt alleen in). Indrukken zet hem terug op de balk. Volgt de familie Optillen: alleen wat klikbaar is, tilt één stap op. |
+| `werkomgevingwisselaar·6` | Volledige naam bij aanwijzen | eigen script (noemt `im-x-werkomgevingwisselaar-bico`) | `immersief/extra/werkomgevingwisselaar.mjs` | Een lange naam wordt afgekapt; bij aanwijzen of focus schuift de volledige naam in een korte uitleg onder de knop in (200 ms), gekoppeld met aria-describedby. Esc verbergt de uitleg zonder de focus te verplaatsen. De toegankelijke naam van de knop noemt de volledige naam altijd. |
+| `werkomgevingwisselaar·7` | Markering glijdt naar de gekozen werkomgeving | eigen script (noemt `[aria-current=true]`, `im-x-werkomgevingwisselaar-bico`) | `immersief/extra/werkomgevingwisselaar.mjs` | In het geopende wisselscherm staat de huidige werkomgeving gemarkeerd; kies een andere en de markering glijdt erheen (220 ms, alleen transform), terwijl de knop erboven de nieuwe naam toont. Zo blijft zichtbaar waar men vandaan kwam en waar naartoe. Het wisselscherm hoort bij de app; de markering is een voorstel voor die lijst. |
+| `werkomgevingwisselaar·8` | Lichtvlek die de aanwijzer volgt | eigen script (noemt `im-x-werkomgevingwisselaar-bico`); haken `data-im-spot` | `immersief/extra/werkomgevingwisselaar.mjs` | Een zachte lichtvlek volgt de aanwijzer over de knop. Decoratief en alleen met een muis te zien; volgt de aanwijzer en past daarom niet in de bovenbalk van een boekhoudprogramma. |
+
+<a id="flyout"></a>
+
+### Flyout (`flyout`)
+
+- **Soort:** bestaand component in `packages/ui`.
+- **Catalogus:** [`componenten.html#flyout`](componenten.html#flyout).
+- **Bron in `packages/ui`:**
+  - [`packages/ui/src/componenten/Flyout.tsx`](../packages/ui/src/componenten/Flyout.tsx): `Flyout`, `flyoutOpenerProps`; uitgevoerd via `packages/ui/src/index.ts`.
+- **Gebruik in het product:** 0 bestanden importeren `Flyout`, `flyoutOpenerProps` uit `@boekhouder/ui`.
+- **Modules met eigen script:** `tools/componenten/immersief/extra/flyout.mjs`.
+- **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Ontvouwen vanuit de knop*; accent *Rand aan de kant van de opener*. De flyout groeit uit de kant van zijn opener (familie overlay), zoals de standaard van Menu (`menu·1`); hij wordt vele keren per dag geopend, dus hoogstens subtiel (budgetregel 10) en alleen bij openen (regel 2). Het accent is voor een opener in een rij gelijke knoppen, zoals de ingeklapte zijbalk: de rand aan de kant van de opener, ter hoogte van die knop, laat zien bij welke knop de groep hoort. Nog gelijk te trekken: Duur van `menu·1` (280 ms) wordt 200 ms en de schaduw is niveau 3 (`--pn-schaduw-3`), zoals `Flyout` al doet. Het gestaffelde binnenkomen van de items uit `menu·1` vervalt (zie variant 5).
+
+**Varianten (8).**
+
+| Code | Variant | Overnemen vraagt | Bron | Wat het doet |
+|---|---|---|---|---|
+| `flyout·1` | Ontvouwen vanuit de knop **(standaard)** | eigen script (noemt `[aria-current=page]`) | `immersief/extra/flyout.mjs` | De groep groeit uit de kant van zijn opener (schaal 94 % naar 100 % en invagen, 200 ms) met de schaduw van niveau 3; eenmalig bij openen, sluiten is direct. Dit is wat Flyout in packages/ui doet, afgeleid van menu·1 met de duur gelijkgetrokken (280 ms wordt 200 ms). Klik op het boek in de zijbalk om te sluiten en te openen; Esc sluit en zet de focus terug op de knop. |
+| `flyout·2` | Glijdende markering | eigen script (noemt `[aria-current=page]`) | `immersief/extra/flyout.mjs` | Eén zachte markering glijdt naar het item onder de aanwijzer of met de focus (200 ms, alleen transform), zodat bij snel pijlen de plek leesbaar blijft; zonder aanwijzer of focus staat zij op het actieve scherm. Afgeleid van menu·2. In de hoofdnavigatie glijdt de markering van het actieve scherm al met GlijdendeMarkering; deze variant voegt de markering voor aanwijzen en focus toe en vraagt een extra element in de inhoud van de flyout. |
+| `flyout·3` | Rand aan de kant van de opener **(accent)** | eigen script (noemt `[aria-current=page]`) | `immersief/extra/flyout.mjs` | Naast het ontvouwen van de standaard groeit aan de kant van de opener een primaire rand van 3 px, ter hoogte (of breedte) van de opener en buiten de afgeronde hoeken van de flyout (200 ms, 80 ms na het openen, alleen transform), zodat zichtbaar is bij welke knop de groep hoort. Flyout zet de plek van de opener als --flyout-anker-start en --flyout-anker-maat; de rand groeit dezelfde kant op als de flyout (bij *-end van onder of rechts). Bedoeld voor een opener in een rij gelijke knoppen, zoals de ingeklapte zijbalk. De rand volgt de plaatsing: links bij right-*, rechts bij left-*, boven bij bottom-* en onder bij top-*. Afgeleid van menu·7 (verankering). |
+| `flyout·4` | Schuift uit de zijbalk | eigen script (noemt `[aria-current=page]`) | `immersief/extra/flyout.mjs` | De groep schuift 8 px vanuit de zijbalk in en vaagt in (200 ms), zonder schaal. Een rustiger alternatief voor de standaard naast een zijbalk; het past alleen bij een plaatsing aan de zijkant (right-* of left-*). |
+| `flyout·5` | Items komen na elkaar binnen | eigen script (noemt `[aria-current=page]`) | `immersief/extra/flyout.mjs` | Na het ontvouwen komen de items elk 30 ms later binnen (4 px omhoog en invagen). Afgeleid van het gestaffelde binnenkomen van de oorspronkelijke menu·1. |
+| `flyout·6` | Sluiten krimpt terug naar de knop | eigen script (noemt `[aria-current=page]`) | `immersief/extra/flyout.mjs` | Openen zoals de standaard; sluiten krimpt in 200 ms terug naar de knop en vaagt uit, zodat zichtbaar is waar de groep heen ging. Flyout verwijdert zich nu direct bij sluiten; deze variant vraagt dat het component even wacht met verwijderen, zonder dat de focus of de toegankelijke toestand later wisselt. |
+| `flyout·7` | Telefoon: blad van onderen | eigen script (noemt `[aria-current=page]`) | `immersief/extra/flyout.mjs` | Op een telefoon komt de groep als blad van onderen omhoog (300 ms, alleen transform) met een handgreep en een gedimde achtergrond. Afgeleid van menu·6. |
+| `flyout·8` | Glazen paneel met lichtrand | eigen script (noemt `[aria-current=page]`) | `immersief/extra/flyout.mjs` | Het paneel is doorschijnend glas (backdrop-filter) en een lichtband trekt eenmaal in 600 ms over de rand. Decoratief: het vertelt niets dat er zonder niet ook staat. |
+
 <a id="tabs"></a>
 
 ### Tabs (`tabs`)
@@ -1925,12 +1877,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#tabs`](componenten.html#tabs).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Tabs.tsx`](../packages/ui/src/componenten/Tabs.tsx): `Tabs`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 33 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/Gemeenschap.tsx`](../apps/mobiel/src/Gemeenschap.tsx) (1 treffer)
-  - [`apps/mobiel/src/HubBeheer.tsx`](../apps/mobiel/src/HubBeheer.tsx) (1 treffer)
-  - [`apps/mobiel/src/Postvak.tsx`](../apps/mobiel/src/Postvak.tsx) (1 treffer)
-  - [`apps/web/src/gemeenschap/AdminPage.tsx`](../apps/web/src/gemeenschap/AdminPage.tsx) (1 treffer)
-  - [`apps/web/src/gemeenschap/ChatAuth.tsx`](../apps/web/src/gemeenschap/ChatAuth.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Tabs` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/extra/tabs.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Glijdende onderstreping*; geen accent. Dezelfde glijdende onderstreping als Tabbladen: de markering van de actieve plek glijdt naar de gekozen tab (familie actieve plek).
 
@@ -1955,11 +1902,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#kbd`](componenten.html#kbd).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Kbd.tsx`](../packages/ui/src/componenten/Kbd.tsx): `Kbd`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 4 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/app/BestandMenu.tsx`](../apps/web/src/app/BestandMenu.tsx) (3 treffers)
-  - [`apps/web/src/app/Commandopalet.tsx`](../apps/web/src/app/Commandopalet.tsx) (2 treffers)
-  - [`apps/web/src/app/frame/Bovenbalk.tsx`](../apps/web/src/app/frame/Bovenbalk.tsx) (1 treffer)
-  - [`apps/web/src/paginas/InkoopPagina.tsx`](../apps/web/src/paginas/InkoopPagina.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Kbd` uit `@boekhouder/ui`.
 - **Modules met eigen script:** geen.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustige toets*; geen accent. Een sneltoets is informatie en blijft stil; er is geen accent (familie focus).
 
@@ -1986,12 +1929,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
   - [`packages/ui/src/componenten/Status.tsx`](../packages/ui/src/componenten/Status.tsx): `Melding`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/Tabel.tsx`](../packages/ui/src/componenten/Tabel.tsx): `Tabel`, `TabelKop`, `TabelScroller`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx): `Invoerveld`, `Tekstvak`, `Keuzelijst`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 532 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/VerkoopkanalenPagina.tsx`](../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (103 treffers)
-  - [`apps/web/src/paginas/IbWizardPagina.tsx`](../apps/web/src/paginas/IbWizardPagina.tsx) (102 treffers)
-  - [`apps/web/src/paginas/SalarisPaginas.tsx`](../apps/web/src/paginas/SalarisPaginas.tsx) (95 treffers)
-  - [`apps/web/src/paginas/LedenContributiePagina.tsx`](../apps/web/src/paginas/LedenContributiePagina.tsx) (70 treffers)
-  - [`apps/web/src/paginas/RetourenPagina.tsx`](../apps/web/src/paginas/RetourenPagina.tsx) (68 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Melding`, `Tabel`, `TabelKop`, `TabelScroller`, `Invoerveld`, `Tekstvak`, `Keuzelijst` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/extra/uitbreidingen-ronde2.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Wisknop verschijnt bij tekst*; geen accent. De wisknop van het zoekveld is de vaakst geziene uitbreiding; hij verschijnt alleen als er iets te wissen is en verandert mee met de invoer (familie invoerhulp). Nog gelijk te trekken: De compacte melding volgt de familie fout ('Compacte melding valt zacht in'), de scroller de familie optillen ('Vaste kopregel met schaduw').
 
@@ -2016,9 +1954,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#kleurveld`](componenten.html#kleurveld).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Kleurveld.tsx`](../packages/ui/src/componenten/Kleurveld.tsx): `Kleurveld`, `leesKleur`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 2 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/StitchHuisstijlWizard.tsx`](../apps/web/src/paginas/StitchHuisstijlWizard.tsx) (2 treffers)
-  - [`apps/web/src/paginas/SjabloonEditor.tsx`](../apps/web/src/paginas/SjabloonEditor.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Kleurveld`, `leesKleur` uit `@boekhouder/ui`.
 - **Modules met eigen script:** geen.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustig kiezer en code*; accent *Met vaste keuzes*. Kleur kiezen is precisiewerk: geen beweging als standaard. Het accent biedt een kort palet van vaste keuzes (familie invoerhulp).
 
@@ -2054,13 +1990,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
   - [`packages/ui/src/componenten/Paginakop.tsx`](../packages/ui/src/componenten/Paginakop.tsx): `Paginakop`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx): `KnopLink`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/Documentviewer.tsx`](../packages/ui/src/componenten/Documentviewer.tsx): `Documentviewer`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 314 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/LedenContributiePagina.tsx`](../apps/web/src/paginas/LedenContributiePagina.tsx) (13 treffers)
-  - [`apps/web/src/paginas/RetourenPagina.tsx`](../apps/web/src/paginas/RetourenPagina.tsx) (11 treffers)
-  - [`apps/web/src/paginas/PraktijkControlePagina.tsx`](../apps/web/src/paginas/PraktijkControlePagina.tsx) (10 treffers)
-  - [`apps/web/src/paginas/WagenparkPagina.tsx`](../apps/web/src/paginas/WagenparkPagina.tsx) (10 treffers)
-  - [`apps/web/src/paginas/GiftenPagina.tsx`](../apps/web/src/paginas/GiftenPagina.tsx) (9 treffers)
-- **Omhulsel in de app:** [`apps/web/src/paginas/gedeeld.tsx`](../apps/web/src/paginas/gedeeld.tsx) voert een eigen `Paginakop` uit rond die van `@boekhouder/ui`; 137 bestanden gebruiken dat omhulsel (niet meegeteld hierboven).
+- **Gebruik in het product:** 0 bestanden importeren `Datumveld`, `Tabs`, `Tabpaneel`, `MeerUitleg`, `Uitklapper`, `Keuzerondjegroep`, `SelectievakjeGroep`, `Schakelaar`, `Gegevenslijst`, `Wachtwoordveld`, `Paginakop`, `KnopLink`, `Documentviewer` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/extra/uitbreidingen-ronde4.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Keuzerondjes horizontaal*; geen accent. Kleine bouwstenen: rustig en zonder beweging; er is geen accent (familie focus).
 
@@ -2096,12 +2026,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
   - [`packages/ui/src/componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx): `Knop`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/Kleurveld.tsx`](../packages/ui/src/componenten/Kleurveld.tsx): `Kleurveld`; uitgevoerd via `packages/ui/src/index.ts`.
   - [`packages/ui/src/componenten/Dialoog.tsx`](../packages/ui/src/componenten/Dialoog.tsx): `Dialoog`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 556 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/Scannen.tsx`](../apps/mobiel/src/Scannen.tsx) (74 treffers)
-  - [`apps/mobiel/src/Instellingen.tsx`](../apps/mobiel/src/Instellingen.tsx) (61 treffers)
-  - [`apps/mobiel/src/Postvak.tsx`](../apps/mobiel/src/Postvak.tsx) (61 treffers)
-  - [`apps/mobiel/src/Gemeenschap.tsx`](../apps/mobiel/src/Gemeenschap.tsx) (60 treffers)
-  - [`apps/mobiel/src/Codes.tsx`](../apps/mobiel/src/Codes.tsx) (54 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Keuzerondjegroep`, `Keuzekaarten`, `Tabs`, `Gegevenslijst`, `Datumveld`, `Afbeelding`, `Veldgroep`, `Bestandskiezer`, `Zoekveld`, `Knop`, `Kleurveld`, `Dialoog` uit `@boekhouder/ui`.
 - **Modules met eigen script:** geen.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Keuzerondjes als kaarten*; geen accent. Kleine bouwstenen: rustig en zonder beweging; er is geen accent (familie focus).
 
@@ -2128,7 +2053,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit HOOG.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 29 bestanden.
-- **Gebruikscontrole:** niveau *meldt*; nu 2 bestanden met het patroon `role="tablist"`, basislijn 2.
+- **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `role="tablist"`, basislijn 2.
 - **Eerst vervangen:**
   1. [`apps/mobiel/src/Gemeenschap.tsx`](../apps/mobiel/src/Gemeenschap.tsx)
   2. [`apps/web/src/gemeenschap/experthulp/ExperthulpPage.tsx`](../apps/web/src/gemeenschap/experthulp/ExperthulpPage.tsx)
@@ -2157,12 +2082,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#schakelaar`](componenten.html#schakelaar).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Schakelaar.tsx`](../packages/ui/src/componenten/Schakelaar.tsx): `Schakelaar`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 35 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/PrivacyTellingen.tsx`](../apps/web/src/paginas/PrivacyTellingen.tsx) (4 treffers)
-  - [`apps/web/src/paginas/AiGeheugenPagina.tsx`](../apps/web/src/paginas/AiGeheugenPagina.tsx) (3 treffers)
-  - [`apps/web/src/paginas/AnimatiesKaart.tsx`](../apps/web/src/paginas/AnimatiesKaart.tsx) (2 treffers)
-  - [`apps/web/src/paginas/DirecteCloudKaart.tsx`](../apps/web/src/paginas/DirecteCloudKaart.tsx) (2 treffers)
-  - [`apps/web/src/paginas/DrukklaarBlad.tsx`](../apps/web/src/paginas/DrukklaarBlad.tsx) (2 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Schakelaar` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw.mjs`, `tools/componenten/immersief/extra/schakelaar.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Standtekst die meeschuift*; geen accent. De standtekst Aan of Uit schuift mee; de stand hangt dan nooit alleen aan kleur (familie selecteren). Nog gelijk te trekken: Het bolletje schuift met de bestaande .anim-schakelaar-bol.
 
@@ -2187,12 +2107,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#actiedialoog`](componenten.html#actiedialoog).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Actiedialoog.tsx`](../packages/ui/src/componenten/Actiedialoog.tsx): `Actiedialoog`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 5 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/gemeenschap/componenten.tsx`](../apps/web/src/gemeenschap/componenten.tsx) (1 treffer)
-  - [`apps/web/src/paginas/PrijslijstenPagina.tsx`](../apps/web/src/paginas/PrijslijstenPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/VerplichtingenPagina.tsx`](../apps/web/src/paginas/VerplichtingenPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/controle/Acc60Gedeeld.tsx`](../apps/web/src/paginas/controle/Acc60Gedeeld.tsx) (1 treffer)
-  - [`apps/web/src/paginas/dossier/BevestigDialoog.tsx`](../apps/web/src/paginas/dossier/BevestigDialoog.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Actiedialoog` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/actiedialoog.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Venster uit zijn knop*; geen accent. Het venster groeit uit zijn knop op het hoogste niveau en zet de pagina achter een sluier (familie overlay). Nog gelijk te trekken: Een dialoog die verzendt toont daarnaast 'Precies wat er gaat en waarheen' (I7).
 
@@ -2226,7 +2141,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit HOOG.
 - **Bestaand bouwsel:** [`packages/ui/src/componenten/Adresveld.tsx`](../packages/ui/src/componenten/Adresveld.tsx).
 - **Losse bouwsels (inventaris):** 11 bestanden.
-- **Gebruikscontrole:** niveau *meldt*; nu 16 bestanden met het patroon `value=\{[\w.]*(?:postcode\|huisnummer\|straat)\w*\}`, basislijn 11.
+- **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `value=\{[\w.]*(?:postcode\|huisnummer\|straat)\w*\}`, basislijn 11.
 - **Eerst vervangen:**
   1. [`packages/ui/src/componenten/Adresveld.tsx`](../packages/ui/src/componenten/Adresveld.tsx)
   2. [`apps/web/src/paginas/AdministratieFormulier.tsx`](../apps/web/src/paginas/AdministratieFormulier.tsx)
@@ -2255,12 +2170,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#afbeelding`](componenten.html#afbeelding).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Afbeelding.tsx`](../packages/ui/src/componenten/Afbeelding.tsx): `Afbeelding`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 8 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/WerkbonnenPagina.tsx`](../apps/web/src/paginas/WerkbonnenPagina.tsx) (2 treffers)
-  - [`apps/mobiel/src/Scannen.tsx`](../apps/mobiel/src/Scannen.tsx) (1 treffer)
-  - [`apps/mobiel/src/Werkbonnen.tsx`](../apps/mobiel/src/Werkbonnen.tsx) (1 treffer)
-  - [`apps/web/src/gemeenschap/experthulp/Gedeeld2.tsx`](../apps/web/src/gemeenschap/experthulp/Gedeeld2.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BeveiligingPagina.tsx`](../apps/web/src/paginas/BeveiligingPagina.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Afbeelding` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/afbeelding.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Terugval met herstel*; geen accent. De terugval met herstel volgt de familieregel Fout en herstel (zacht invallen in 200 ms met tekst en een herstelactie), is functioneel en beweegt hoogstens subtiel.
 
@@ -2312,7 +2222,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
 - **Bestaand bouwsel:** [`apps/web/src/paginas/AiGeheugenPagina.tsx`](../apps/web/src/paginas/AiGeheugenPagina.tsx).
 - **Losse bouwsels (inventaris):** 2 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 2 bestanden met het patroon `<GeheugenVraag\b\|<GewoonteKaart\b`, basislijn 2.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `<GeheugenVraag\b\|<GewoonteKaart\b`, basislijn 2.
 - **Eerst vervangen:**
   1. [`apps/web/src/paginas/AiGeheugenPagina.tsx`](../apps/web/src/paginas/AiGeheugenPagina.tsx)
   2. [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx)
@@ -2374,7 +2284,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit HOOG.
 - **Bestaand bouwsel:** [`apps/web/src/paginas/AiRondesKaart.tsx`](../apps/web/src/paginas/AiRondesKaart.tsx).
 - **Losse bouwsels (inventaris):** 1 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 1 bestanden met het patroon `<AiRondesKaart\b`, basislijn 1.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `<AiRondesKaart\b`, basislijn 1.
 - **Eerst vervangen:**
   1. [`apps/web/src/paginas/AiRondesKaart.tsx`](../apps/web/src/paginas/AiRondesKaart.tsx)
   2. [`apps/web/src/paginas/AiWerkvoorraadPagina.tsx`](../apps/web/src/paginas/AiWerkvoorraadPagina.tsx)
@@ -2402,9 +2312,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#ai-statusitem`](componenten.html#ai-statusitem).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/AiStatusitem.tsx`](../packages/ui/src/componenten/AiStatusitem.tsx): `AiStatusitem`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 2 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx) (1 treffer)
-  - [`apps/web/src/app/LokaleAi.tsx`](../apps/web/src/app/LokaleAi.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `AiStatusitem` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/ai-statusitem.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vullende chip*; accent *Klaar-moment*. Vullende chip volgt de familieregel vulling (groeit eenmaal tot de waarde, geen glans, geen eindeloze beweging) en is functioneel; Klaar-moment is een eenmalig vinkje bij het echte afronden en dus alleen geschikt als accent voor dat ene moment.
 
@@ -2460,9 +2368,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#ai-voorstel`](componenten.html#ai-voorstel).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/AiToverknop.tsx`](../packages/ui/src/componenten/AiToverknop.tsx): `AiVoorstel`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 2 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/HuishoudCategorieAi.tsx`](../apps/web/src/paginas/HuishoudCategorieAi.tsx) (3 treffers)
-  - [`apps/web/src/paginas/AiTaakKnop.tsx`](../apps/web/src/paginas/AiTaakKnop.tsx) (2 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `AiVoorstel` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/ai-voorstel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Verschil: nu en voorstel*; geen accent. Oud naast nieuw is het diffpatroon uit de UI-spec (§5.8); het beweegt niet en laat de mens beslissen (familie AI). Nog gelijk te trekken: Overnemen bevestigt zoals 'Overnemen met ongedaan maken'.
 
@@ -2489,7 +2395,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit HOOG.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 19 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 19 bestanden met het patroon `<Frame\b\|<PortaalSchil\b\|<ChatShell\b`, basislijn 18.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `<Frame\b\|<PortaalSchil\b\|<ChatShell\b`, basislijn 18.
 - **Eerst vervangen:**
   1. [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx)
   2. [`apps/web/src/app/StartZonderAdministratie.tsx`](../apps/web/src/app/StartZonderAdministratie.tsx)
@@ -2520,7 +2426,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit LAAG.
 - **Bestaand bouwsel:** [`apps/web/src/gemeenschap/componenten.tsx`](../apps/web/src/gemeenschap/componenten.tsx).
 - **Losse bouwsels (inventaris):** 5 bestanden.
-- **Gebruikscontrole:** niveau *meldt*; nu 5 bestanden met het patroon `<Avatar\b`, basislijn 4.
+- **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `<Avatar\b`, basislijn 4.
 - **Eerst vervangen:**
   1. [`apps/web/src/gemeenschap/componenten.tsx`](../apps/web/src/gemeenschap/componenten.tsx)
   2. [`apps/web/src/gemeenschap/BlockedPage.tsx`](../apps/web/src/gemeenschap/BlockedPage.tsx)
@@ -2558,7 +2464,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit LAAG.
 - **Bestaand bouwsel:** [`apps/web/src/gemeenschap/experthulp/Beoordelen.tsx`](../apps/web/src/gemeenschap/experthulp/Beoordelen.tsx).
 - **Losse bouwsels (inventaris):** 6 bestanden.
-- **Gebruikscontrole:** niveau *meldt*; nu 4 bestanden met het patroon `role=["']radiogroup["'][^\n]*\n[^\n]*\n[^\n]*\n[^\n]*type="radio"\|beo\.sterren`, basislijn 4.
+- **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `role=["']radiogroup["'][^\n]*\n[^\n]*\n[^\n]*\n[^\n]*type="radio"\|beo\.sterren`, basislijn 4.
 - **Eerst vervangen:**
   1. [`apps/web/src/gemeenschap/experthulp/Beoordelen.tsx`](../apps/web/src/gemeenschap/experthulp/Beoordelen.tsx)
   2. [`apps/web/src/gemeenschap/experthulp/AdminBeoordelingen.tsx`](../apps/web/src/gemeenschap/experthulp/AdminBeoordelingen.tsx)
@@ -2589,7 +2495,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 5 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 5 bestanden met het patroon `<BeoordelingRegel\b`, basislijn 5.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `<BeoordelingRegel\b`, basislijn 5.
 - **Eerst vervangen:**
   1. [`apps/web/src/gemeenschap/experthulp/Beoordelen.tsx`](../apps/web/src/gemeenschap/experthulp/Beoordelen.tsx)
   2. [`apps/web/src/gemeenschap/experthulp/ExperthulpPage.tsx`](../apps/web/src/gemeenschap/experthulp/ExperthulpPage.tsx)
@@ -2618,12 +2524,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#bestandskiezer`](componenten.html#bestandskiezer).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Bestandskiezer.tsx`](../packages/ui/src/componenten/Bestandskiezer.tsx): `Bestandskiezer`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 18 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/PraktijkKoppelenKaart.tsx`](../apps/web/src/paginas/PraktijkKoppelenKaart.tsx) (3 treffers)
-  - [`apps/mobiel/src/Werkbonnen.tsx`](../apps/mobiel/src/Werkbonnen.tsx) (2 treffers)
-  - [`apps/web/src/paginas/IbWizardPagina.tsx`](../apps/web/src/paginas/IbWizardPagina.tsx) (2 treffers)
-  - [`apps/web/src/paginas/cloud/CloudInkoopfacturen.tsx`](../apps/web/src/paginas/cloud/CloudInkoopfacturen.tsx) (2 treffers)
-  - [`apps/mobiel/src/Codes.tsx`](../apps/mobiel/src/Codes.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Bestandskiezer` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/bestandskiezer.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Voortgangsring om het bestandsicoon*; geen accent. De voortgangsring om het icoon toont de upload en wordt groen als het klaar is (familie vulling).
 
@@ -2650,7 +2551,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit LAAG.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 18 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 21 bestanden met het patroon `[Bb]ijlage`, basislijn 16.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `[Bb]ijlage`, basislijn 16.
 - **Eerst vervangen:**
   1. [`apps/mobiel/src/MeerSchermen.tsx`](../apps/mobiel/src/MeerSchermen.tsx)
   2. [`apps/web/src/paginas/DocumentExternDelen.tsx`](../apps/web/src/paginas/DocumentExternDelen.tsx)
@@ -2686,8 +2587,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#bewaarstatus`](componenten.html#bewaarstatus).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Bewaarstatus.tsx`](../packages/ui/src/componenten/Bewaarstatus.tsx): `Bewaarstatus`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/app/frame/AutosaveStatus.tsx`](../apps/web/src/app/frame/AutosaveStatus.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Bewaarstatus` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/bewaarstatus.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Stand vloeit over*; accent *Vinkje na opslaan*. Een statusitem volgt de familie toestand: pictogram en tekst vloeien in 180 ms op dezelfde plek over zonder dat de balk verspringt, en alleen het bezig-pictogram beweegt zolang het bewaren duurt.
 
@@ -2714,7 +2614,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit HOOG.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 218 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 232 bestanden met het patroon `className="(?=[^"]*\bborder\b)(?=[^"]*\bborder-outline-variant\b)(?=[^"]*\brounded-(?:md\|lg)\b)(?=[^"]*(?:^\|\s)p-[2345](?:\s\|"\|$))(?![^"]*\b(?:overflow-\w+\|fixed\|absolute\|sticky\|bg-status-\w+\|shadow\w*)\b)[^"]*"`, basislijn 201.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `className="(?=[^"]*\bborder\b)(?=[^"]*\bborder-outline-variant\b)(?=[^"]*\brounded-(?:md\|lg)\b)(?=[^"]*(?:^\|\s)p-[2345](?:\s\|"\|$))(?![^"]*\b(?:overflow-\w+\|fixed\|absolute\|sticky\|bg-status-\w+\|shadow\w*)\b)[^"]*"`, basislijn 201.
 - **Eerst vervangen:**
   1. [`apps/web/src/paginas/AccountPagina.tsx`](../apps/web/src/paginas/AccountPagina.tsx)
   2. [`apps/web/src/paginas/IncassoKaarten.tsx`](../apps/web/src/paginas/IncassoKaarten.tsx)
@@ -2950,7 +2850,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.24, prioriteit MIDDEL.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 31 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 29 bestanden met het patroon `[Cc]hip`, basislijn 27.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `[Cc]hip`, basislijn 27.
 - **Eerst vervangen:**
   1. [`apps/mobiel/src/Btw.tsx`](../apps/mobiel/src/Btw.tsx)
   2. [`apps/mobiel/src/Onderdelen.tsx`](../apps/mobiel/src/Onderdelen.tsx)
@@ -2986,10 +2886,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#codeblok`](componenten.html#codeblok).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Codeblok.tsx`](../packages/ui/src/componenten/Codeblok.tsx): `Codeblok`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 3 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/CloudApp.tsx`](../apps/web/src/paginas/CloudApp.tsx) (2 treffers)
-  - [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BeveiligingPagina.tsx`](../apps/web/src/paginas/BeveiligingPagina.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Codeblok` uit `@boekhouder/ui`.
 - **Modules met eigen script:** geen.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Rustig met focusrand*; accent *Groep onder de aanwijzer*. Overtikken vanaf papier of scherm vraagt dat niets verschuift; daarom geen beweging als standaard. Het accent helpt het oog de plek vast te houden bij het overtikken (familie aanwijzen).
 
@@ -3016,7 +2913,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit LAAG.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 13 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 13 bestanden met het patroon `<code\b`, basislijn 11.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `<code\b`, basislijn 11.
 - **Eerst vervangen:**
   1. [`apps/mobiel/src/WatWordtVerstuurd.tsx`](../apps/mobiel/src/WatWordtVerstuurd.tsx)
   2. [`apps/web/src/gemeenschap/experthulp/TranscriptKaart.tsx`](../apps/web/src/gemeenschap/experthulp/TranscriptKaart.tsx)
@@ -3045,12 +2942,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#codeveld`](componenten.html#codeveld).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Codeveld.tsx`](../packages/ui/src/componenten/Codeveld.tsx): `Codeveld`, `normaliseerCode`, `groepenLengte`, `alleenCijfers`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 23 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/gemeenschap/organisatie/OrganisatiePage.tsx`](../apps/web/src/gemeenschap/organisatie/OrganisatiePage.tsx) (3 treffers)
-  - [`apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx`](../apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx) (3 treffers)
-  - [`apps/web/src/gemeenschap/organisatie/Vestigingen.tsx`](../apps/web/src/gemeenschap/organisatie/Vestigingen.tsx) (2 treffers)
-  - [`apps/web/src/paginas/BeveiligingPagina.tsx`](../apps/web/src/paginas/BeveiligingPagina.tsx) (2 treffers)
-  - [`apps/web/src/paginas/CloudApp.tsx`](../apps/web/src/paginas/CloudApp.tsx) (2 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Codeveld`, `normaliseerCode`, `groepenLengte`, `alleenCijfers` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/codeveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Controle met status*; geen accent. Na het zesde cijfer meldt het veld zelf dat het controleert en wat de uitkomst is (familie bezig). Nog gelijk te trekken: Focus erft Invoerveld.
 
@@ -3077,7 +2969,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
 - **Bestaand bouwsel:** [`apps/web/src/app/Frame.tsx`](../apps/web/src/app/Frame.tsx).
 - **Losse bouwsels (inventaris):** 1 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 2 bestanden met het patroon `<FormulierWerkbalk\b\|<BestandMenu\b`, basislijn 1.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `<FormulierWerkbalk\b\|<BestandMenu\b`, basislijn 1.
 - **Eerst vervangen:**
   1. [`apps/web/src/app/Frame.tsx`](../apps/web/src/app/Frame.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/commandobalk.mjs`.
@@ -3230,12 +3122,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#datumveld`](componenten.html#datumveld).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx): `Datumveld`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 165 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/WagenparkPagina.tsx`](../apps/web/src/paginas/WagenparkPagina.tsx) (10 treffers)
-  - [`apps/web/src/paginas/LedenContributiePagina.tsx`](../apps/web/src/paginas/LedenContributiePagina.tsx) (9 treffers)
-  - [`apps/web/src/paginas/VerhuurPagina.tsx`](../apps/web/src/paginas/VerhuurPagina.tsx) (8 treffers)
-  - [`apps/web/src/paginas/VerkoopkanalenPagina.tsx`](../apps/web/src/paginas/VerkoopkanalenPagina.tsx) (8 treffers)
-  - [`apps/web/src/paginas/PraktijkControlePagina.tsx`](../apps/web/src/paginas/PraktijkControlePagina.tsx) (7 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Datumveld` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/datumveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Lezing in gewone taal*; geen accent. De datum in gewone taal met weekdag vangt een tikfout zonder beweging (familie invoerhulp). Nog gelijk te trekken: Focus erft Invoerveld; een fout schudt niet (familie fout).
 
@@ -3269,7 +3156,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit HOOG.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 148 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 182 bestanden met het patroon `\bformatDatum(?:Tijd)?\(`, basislijn 143.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `\bformatDatum(?:Tijd)?\(`, basislijn 143.
 - **Eerst vervangen:**
   1. [`packages/ui/src/format.ts`](../packages/ui/src/format.ts)
   2. [`apps/web/src/app/frame/AutosaveStatus.tsx`](../apps/web/src/app/frame/AutosaveStatus.tsx)
@@ -3328,8 +3215,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#documentviewer`](componenten.html#documentviewer).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Documentviewer.tsx`](../packages/ui/src/componenten/Documentviewer.tsx): `Documentviewer`, `DOCUMENT_ZOOMSTAPPEN`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/InkoopScanPagina.tsx`](../apps/web/src/paginas/InkoopScanPagina.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Documentviewer`, `DOCUMENT_ZOOMSTAPPEN` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/documentviewer.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Herkomst van de velden*; geen accent. Tonen waar de scan een veld vond maakt het bedrag herleidbaar tot de bron (U6, letterlijkheidsregel). Nog gelijk te trekken: Zoomen vloeiend zoals 'Vloeiend zoomen'.
 
@@ -3363,7 +3249,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 2 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 2 bestanden met het patroon `<ExpertProfielKop\b\|<Aanbodkaart\b`, basislijn 2.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `<ExpertProfielKop\b\|<Aanbodkaart\b`, basislijn 2.
 - **Eerst vervangen:**
   1. [`apps/web/src/gemeenschap/experthulp/GidsPage.tsx`](../apps/web/src/gemeenschap/experthulp/GidsPage.tsx)
   2. [`apps/web/src/gemeenschap/organisatie/AanbodStap.tsx`](../apps/web/src/gemeenschap/organisatie/AanbodStap.tsx)
@@ -3423,7 +3309,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 82 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 44 bestanden met het patroon `focus-visible:(outline\|ring)`, basislijn 33.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `focus-visible:(outline\|ring)`, basislijn 33.
 - **Eerst vervangen:**
   1. [`apps/web/src/app/Frame.tsx`](../apps/web/src/app/Frame.tsx)
   2. [`apps/web/src/app/IkWil.tsx`](../apps/web/src/app/IkWil.tsx)
@@ -3481,12 +3367,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#gegevenslijst`](componenten.html#gegevenslijst).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Gegevenslijst.tsx`](../packages/ui/src/componenten/Gegevenslijst.tsx): `Gegevenslijst`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 82 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/BankMutatieDetails.tsx`](../apps/web/src/paginas/BankMutatieDetails.tsx) (4 treffers)
-  - [`apps/web/src/paginas/InkoopgoedkeuringPagina.tsx`](../apps/web/src/paginas/InkoopgoedkeuringPagina.tsx) (4 treffers)
-  - [`apps/web/src/paginas/LeasesPagina.tsx`](../apps/web/src/paginas/LeasesPagina.tsx) (4 treffers)
-  - [`apps/web/src/paginas/AiCentrum.tsx`](../apps/web/src/paginas/AiCentrum.tsx) (3 treffers)
-  - [`apps/web/src/paginas/DirecteCloudKaart.tsx`](../apps/web/src/paginas/DirecteCloudKaart.tsx) (3 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Gegevenslijst` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/gegevenslijst.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Meer tonen*; geen accent. Eerst de hoofdgegevens, de rest achter een knop: progressief en zonder decor (familie uitklappen).
 
@@ -3513,7 +3394,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit LAAG.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 5 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 5 bestanden met het patroon `<PlanKnop\b\|<PlanDialoog\b`, basislijn 4.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `<PlanKnop\b\|<PlanDialoog\b`, basislijn 4.
 - **Eerst vervangen:**
   1. [`apps/web/src/paginas/BtwAangiftePagina.tsx`](../apps/web/src/paginas/BtwAangiftePagina.tsx)
   2. [`apps/web/src/paginas/DebiteurenPagina.tsx`](../apps/web/src/paginas/DebiteurenPagina.tsx)
@@ -3623,7 +3504,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 122 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 118 bestanden met het patroon `\bsr-only\b\|\btruncate\b\|line-clamp-`, basislijn 89.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `\bsr-only\b\|\btruncate\b\|line-clamp-`, basislijn 89.
 - **Eerst vervangen:**
   1. [`apps/web/src/app/Commandopalet.tsx`](../apps/web/src/app/Commandopalet.tsx)
   2. [`apps/web/src/app/Frame.tsx`](../apps/web/src/app/Frame.tsx)
@@ -3652,13 +3533,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#ibanveld`](componenten.html#ibanveld).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/IbanVeld.tsx`](../packages/ui/src/componenten/IbanVeld.tsx): `IbanVeld`, `IbanWeergave`, `ibanFout`, `IBAN_FOUTTEKSTEN`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 5 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/MeerSchermen.tsx`](../apps/mobiel/src/MeerSchermen.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BankrekeningenPagina.tsx`](../apps/web/src/paginas/BankrekeningenPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/cloud/CloudBank.tsx`](../apps/web/src/paginas/cloud/CloudBank.tsx) (1 treffer)
-  - [`apps/web/src/paginas/cloud/CloudVerkoopfacturen.tsx`](../apps/web/src/paginas/cloud/CloudVerkoopfacturen.tsx) (1 treffer)
-  - [`apps/web/src/paginas/IbanVeld.tsx`](../apps/web/src/paginas/IbanVeld.tsx) (0 treffers)
-- **Omhulsel in de app:** [`apps/web/src/paginas/IbanVeld.tsx`](../apps/web/src/paginas/IbanVeld.tsx) voert een eigen `ibanFout` uit rond die van `@boekhouder/ui`; 1 bestand gebruikt dat omhulsel (niet meegeteld hierboven).
+- **Gebruik in het product:** 0 bestanden importeren `IbanVeld`, `IbanWeergave`, `ibanFout`, `IBAN_FOUTTEKSTEN` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/ibanveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Plakken en opschonen*; accent *Vergelijken met de administratie*. Plakken en opschonen helpt bij elke invoer en beweegt niet (familie invoerhulp). Nog gelijk te trekken: Focus erft Invoerveld.
 
@@ -3715,7 +3590,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 8 bestanden.
-- **Gebruikscontrole:** niveau *meldt*; nu 3 bestanden met het patroon `function ([A-Z][A-Za-z]*)?Schakelaars?\b`, basislijn 3.
+- **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `function ([A-Z][A-Za-z]*)?Schakelaars?\b`, basislijn 3.
 - **Eerst vervangen:**
   1. [`apps/web/src/paginas/AiGeheugenPagina.tsx`](../apps/web/src/paginas/AiGeheugenPagina.tsx)
   2. [`apps/web/src/paginas/AnimatiesKaart.tsx`](../apps/web/src/paginas/AnimatiesKaart.tsx)
@@ -3746,7 +3621,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit HOOG.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 18 bestanden.
-- **Gebruikscontrole:** niveau *meldt*; nu 18 bestanden met het patroon `<(?:td\|TabelCel)\b[^>]*>\s*<(?:input\|Invoerveld\|Bedragveld\|Getalveld\|Keuzelijst\|select)\b`, basislijn 13.
+- **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `<(?:td\|TabelCel)\b[^>]*>\s*<(?:input\|Invoerveld\|Bedragveld\|Getalveld\|Keuzelijst\|select)\b`, basislijn 13.
 - **Eerst vervangen:**
   1. [`apps/web/src/paginas/FactuurPagina.tsx`](../apps/web/src/paginas/FactuurPagina.tsx)
   2. [`apps/web/src/paginas/BudgetPagina.tsx`](../apps/web/src/paginas/BudgetPagina.tsx)
@@ -3802,7 +3677,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.14, prioriteit MIDDEL.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 53 bestanden.
-- **Gebruikscontrole:** niveau *meldt*; nu 8 bestanden met het patroon `type=[{]?["']radio["']`, basislijn 8.
+- **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `type=[{]?["']radio["']`, basislijn 8.
 - **Eerst vervangen:**
   1. [`apps/mobiel/src/HubActies.tsx`](../apps/mobiel/src/HubActies.tsx)
   2. [`apps/web/src/paginas/BtwXbrlKaart.tsx`](../apps/web/src/paginas/BtwXbrlKaart.tsx)
@@ -3831,8 +3706,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#knoppengroep`](componenten.html#knoppengroep).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Knoppengroep.tsx`](../packages/ui/src/componenten/Knoppengroep.tsx): `Knoppengroep`, `Knoppenrij`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/AdministratieFormulier.tsx`](../apps/web/src/paginas/AdministratieFormulier.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Knoppengroep`, `Knoppenrij` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/knoppengroep.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Glijdende pil*; geen accent. De pil glijdt naar de gekozen optie, zoals elke actieve plek (familie actieve plek).
 
@@ -3859,7 +3733,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.6, prioriteit HOOG.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 298 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 339 bestanden met het patroon `<h[1-6][\s>]`, basislijn 283.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `<h[1-6][\s>]`, basislijn 282.
 - **Eerst vervangen:**
   1. [`apps/mobiel/src/AdministratieKiezer.tsx`](../apps/mobiel/src/AdministratieKiezer.tsx)
   2. [`apps/web/src/gemeenschap/organisatie/AdminVestigingen.tsx`](../apps/web/src/gemeenschap/organisatie/AdminVestigingen.tsx)
@@ -3888,12 +3762,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#kopieerknop`](componenten.html#kopieerknop).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx): `Knop`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 540 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/Scannen.tsx`](../apps/mobiel/src/Scannen.tsx) (71 treffers)
-  - [`apps/mobiel/src/Instellingen.tsx`](../apps/mobiel/src/Instellingen.tsx) (59 treffers)
-  - [`apps/mobiel/src/Gemeenschap.tsx`](../apps/mobiel/src/Gemeenschap.tsx) (58 treffers)
-  - [`apps/mobiel/src/Postvak.tsx`](../apps/mobiel/src/Postvak.tsx) (58 treffers)
-  - [`apps/mobiel/src/Codes.tsx`](../apps/mobiel/src/Codes.tsx) (53 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Knop` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/kopieerknop.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vinkje tekenen*; geen accent. Het pictogram wordt een getekend vinkje: de vaste vorm van geslaagd in het hele product (familie geslaagd).
 
@@ -3920,7 +3789,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.17, prioriteit MIDDEL.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 130 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 152 bestanden met het patroon `<a\s[^>]*href=`, basislijn 121.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `<a\s[^>]*href=`, basislijn 121.
 - **Eerst vervangen:**
   1. [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx)
   2. [`apps/web/src/paginas/AiCloudWizard.tsx`](../apps/web/src/paginas/AiCloudWizard.tsx)
@@ -3949,12 +3818,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#laadindicator`](componenten.html#laadindicator).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Laadindicator.tsx`](../packages/ui/src/componenten/Laadindicator.tsx): `Laadindicator`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 20 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/assistent/AssistentAppPagina.tsx`](../apps/web/src/assistent/AssistentAppPagina.tsx) (2 treffers)
-  - [`apps/web/src/gemeenschap/ActieKaart.tsx`](../apps/web/src/gemeenschap/ActieKaart.tsx) (1 treffer)
-  - [`apps/web/src/gemeenschap/AssistentPage.tsx`](../apps/web/src/gemeenschap/AssistentPage.tsx) (1 treffer)
-  - [`apps/web/src/gemeenschap/componenten.tsx`](../apps/web/src/gemeenschap/componenten.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BackupPagina.tsx`](../apps/web/src/paginas/BackupPagina.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Laadindicator` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/laadindicator.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Zachte staart*; geen accent. Een rustige ring is de algemene vorm van bezig waar geen skelet past (familie bezig).
 
@@ -4019,7 +3883,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.27, prioriteit MIDDEL.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 311 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 350 bestanden met het patroon `<(ul\|ol)\b`, basislijn 300.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `<(ul\|ol)\b`, basislijn 300.
 - **Eerst vervangen:**
   1. [`apps/mobiel/src/AdministratieKiezer.tsx`](../apps/mobiel/src/AdministratieKiezer.tsx)
   2. [`apps/web/src/paginas/BankDownloadHulp.tsx`](../apps/web/src/paginas/BankDownloadHulp.tsx)
@@ -4048,9 +3912,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#maskerveld`](componenten.html#maskerveld).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Maskerveld.tsx`](../packages/ui/src/componenten/Maskerveld.tsx): `Maskerveld`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 2 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/mobiel/src/MeerSchermen.tsx`](../apps/mobiel/src/MeerSchermen.tsx) (2 treffers)
-  - [`apps/web/src/paginas/cloud/CloudVerkoopfacturen.tsx`](../apps/web/src/paginas/cloud/CloudVerkoopfacturen.tsx) (2 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Maskerveld` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/maskerveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Spookmasker met resterende tekens*; geen accent. Het masker achter de tekens toont wat nog komt, zoals het datumveld (familie invoerhulp). Nog gelijk te trekken: Focus erft Invoerveld.
 
@@ -4075,12 +3937,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#meer-uitleg`](componenten.html#meer-uitleg).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/MeerUitleg.tsx`](../packages/ui/src/componenten/MeerUitleg.tsx): `MeerUitleg`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 20 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/CryptoPagina.tsx`](../apps/web/src/paginas/CryptoPagina.tsx) (3 treffers)
-  - [`apps/web/src/paginas/AiGeheugenPagina.tsx`](../apps/web/src/paginas/AiGeheugenPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/AiRolbeleidKaart.tsx`](../apps/web/src/paginas/AiRolbeleidKaart.tsx) (1 treffer)
-  - [`apps/web/src/paginas/AnbiPagina.tsx`](../apps/web/src/paginas/AnbiPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BinnenkomendPagina.tsx`](../apps/web/src/paginas/BinnenkomendPagina.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `MeerUitleg` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/meer-uitleg.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Pijltje dat meedraait*; geen accent. Een pijltje dat meedraait en tekst die zacht uitklapt is de vaste vorm van uitklappen (familie uitklappen).
 
@@ -4144,7 +4001,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.19, prioriteit MIDDEL.
 - **Bestaand bouwsel:** [`apps/web/src/app/BestandMenu.tsx`](../apps/web/src/app/BestandMenu.tsx).
 - **Losse bouwsels (inventaris):** 9 bestanden.
-- **Gebruikscontrole:** niveau *meldt*; nu 8 bestanden met het patroon `role=["']menu["']\|aria-haspopup`, basislijn 7.
+- **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `role=["']menu["']\|aria-haspopup`, basislijn 7.
 - **Eerst vervangen:**
   1. [`apps/web/src/app/BestandMenu.tsx`](../apps/web/src/app/BestandMenu.tsx)
   2. [`apps/web/src/app/Commandopalet.tsx`](../apps/web/src/app/Commandopalet.tsx)
@@ -4182,11 +4039,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit HOOG.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 58 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 66 bestanden met het patroon `["'>]Onbekend["'<]\|"ONBEKEND"\|\?\?\s*"—"`, basislijn 54.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `["'>]Onbekend["'<]\|"ONBEKEND"\|\?\?\s*"—"`, basislijn 53.
 - **Eerst vervangen:**
   1. [`apps/web/src/paginas/KasPagina.tsx`](../apps/web/src/paginas/KasPagina.tsx)
   2. [`apps/web/src/paginas/VasteActivaPagina.tsx`](../apps/web/src/paginas/VasteActivaPagina.tsx)
-  3. [`apps/web/src/gemeenschap/ActieKaart.tsx`](../apps/web/src/gemeenschap/ActieKaart.tsx)
+  3. [`apps/mobiel/src/Diagnostiek.tsx`](../apps/mobiel/src/Diagnostiek.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/onbekend-waarde.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Waarom-uitklap*; geen accent. De reden achter 'Waarom?' maakt een onbekende waarde begrijpelijk zonder beweging (familie uitklappen).
 
@@ -4213,7 +4070,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit LAAG.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 12 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 16 bestanden met het patroon `\bshadow-(sm\|md\|lg\|xl\|2xl)\b`, basislijn 9.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `\bshadow-(sm\|md\|lg\|xl\|2xl)\b`, basislijn 9.
 - **Eerst vervangen:**
   1. [`apps/web/src/app/BestandMenu.tsx`](../apps/web/src/app/BestandMenu.tsx)
   2. [`apps/web/src/app/LokaleAi.tsx`](../apps/web/src/app/LokaleAi.tsx)
@@ -4275,7 +4132,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit HOOG.
 - **Bestaand bouwsel:** [`packages/ui/src/componenten/Periodekiezer.tsx`](../packages/ui/src/componenten/Periodekiezer.tsx).
 - **Losse bouwsels (inventaris):** 29 bestanden.
-- **Gebruikscontrole:** niveau *meldt*; nu 37 bestanden met het patroon `<(?:select\|Keuzelijst)\b[^<]*?value=\{\w*(?:[Jj]aar\|[Pp]eriode\|[Tt]ijdvak\|[Mm]aand)\w*\}\|opties=\{[^}]*\b(?:jaren\|boekjaren)\.map\(`, basislijn 28.
+- **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `<(?:select\|Keuzelijst)\b[^<]*?value=\{\w*(?:[Jj]aar\|[Pp]eriode\|[Tt]ijdvak\|[Mm]aand)\w*\}\|opties=\{[^}]*\b(?:jaren\|boekjaren)\.map\(`, basislijn 28.
 - **Eerst vervangen:**
   1. [`packages/ui/src/componenten/Periodekiezer.tsx`](../packages/ui/src/componenten/Periodekiezer.tsx)
   2. [`apps/mobiel/src/MeerSchermen.tsx`](../apps/mobiel/src/MeerSchermen.tsx)
@@ -4306,7 +4163,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 464 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 532 bestanden met het patroon `from "lucide-react"`, basislijn 446.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `from "lucide-react"`, basislijn 445.
 - **Eerst vervangen:**
   1. [`apps/web/src/app/frame/Bovenbalk.tsx`](../apps/web/src/app/frame/Bovenbalk.tsx)
   2. [`packages/ui/src/componenten/Knop.tsx`](../packages/ui/src/componenten/Knop.tsx)
@@ -4368,7 +4225,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
 - **Bestaand bouwsel:** [`apps/web/src/paginas/winkel/Privacylabel.tsx`](../apps/web/src/paginas/winkel/Privacylabel.tsx).
 - **Losse bouwsels (inventaris):** 3 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 3 bestanden met het patroon `<Privacylabel\b`, basislijn 3.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `<Privacylabel\b`, basislijn 3.
 - **Eerst vervangen:**
   1. [`apps/web/src/paginas/winkel/Privacylabel.tsx`](../apps/web/src/paginas/winkel/Privacylabel.tsx)
   2. [`apps/web/src/paginas/winkel/GeinstalleerdLijst.tsx`](../apps/web/src/paginas/winkel/GeinstalleerdLijst.tsx)
@@ -4397,9 +4254,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#qr-code`](componenten.html#qr-code).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/QrCode.tsx`](../packages/ui/src/componenten/QrCode.tsx): `QrCode`, `maakQrModules`, `qrPad`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 2 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/CloudApp.tsx`](../apps/web/src/paginas/CloudApp.tsx) (1 treffer)
-  - [`apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx`](../apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `QrCode`, `maakQrModules`, `qrPad` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/qr-code.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Koppelverloop met stappen*; geen accent. De fases wachten, gescand en gekoppeld vertellen wat er gebeurt (familie toestand).
 
@@ -4426,7 +4281,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit LAAG.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 305 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 321 bestanden met het patroon `grid-cols-`, basislijn 274.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `grid-cols-`, basislijn 274.
 - **Eerst vervangen:**
   1. [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx)
   2. [`apps/web/src/paginas/CloudAanbiedersKaart.tsx`](../apps/web/src/paginas/CloudAanbiedersKaart.tsx)
@@ -4513,7 +4368,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 4 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 4 bestanden met het patroon `<BeoordelingLijst\b`, basislijn 4.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `<BeoordelingLijst\b`, basislijn 4.
 - **Eerst vervangen:**
   1. [`apps/web/src/gemeenschap/experthulp/Beoordelen.tsx`](../apps/web/src/gemeenschap/experthulp/Beoordelen.tsx)
   2. [`apps/web/src/gemeenschap/experthulp/GidsPage.tsx`](../apps/web/src/gemeenschap/experthulp/GidsPage.tsx)
@@ -4538,16 +4393,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 
 ### Scheidingslijn (`scheidingslijn`)
 
-- **Soort:** kandidaat-component, bestaat nog niet in `packages/ui`.
+- **Soort:** bestaand component in `packages/ui`.
 - **Catalogus:** [`componenten.html#scheidingslijn`](componenten.html#scheidingslijn).
-- **Bron in `packages/ui`:** bestaat nog niet in `packages/ui`.
-- **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit LAAG.
-- **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
-- **Losse bouwsels (inventaris):** 2 bestanden.
-- **Gebruikscontrole:** niveau *meldt*; nu 2 bestanden met het patroon `<hr\b`, basislijn 2.
-- **Eerst vervangen:**
-  1. [`apps/web/src/paginas/BeveiligingPagina.tsx`](../apps/web/src/paginas/BeveiligingPagina.tsx)
-  2. [`apps/web/src/paginas/Emailinstellingen.tsx`](../apps/web/src/paginas/Emailinstellingen.tsx)
+- **Bron in `packages/ui`:**
+  - [`packages/ui/src/componenten/Scheidingslijn.tsx`](../packages/ui/src/componenten/Scheidingslijn.tsx): `Scheidingslijn`; uitgevoerd via `packages/ui/src/index.ts`.
+- **Gebruik in het product:** 0 bestanden importeren `Scheidingslijn` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/scheidingslijn.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Afsluitlijnen: enkel en dubbel*; geen accent. Een lijn beweegt niet; de enkele en dubbele afsluitlijn hebben boekhoudkundige betekenis.
 
@@ -4574,7 +4424,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 8 bestanden.
-- **Gebruikscontrole:** niveau *meldt*; nu 9 bestanden met het patroon `<main\b[^>]*\b(?:min-h-screen\|h-screen)\b`, basislijn 7.
+- **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `<main\b[^>]*\b(?:min-h-screen\|h-screen)\b`, basislijn 7.
 - **Eerst vervangen:**
   1. [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx)
   2. [`apps/web/src/app/Foutgrens.tsx`](../apps/web/src/app/Foutgrens.tsx)
@@ -4637,12 +4487,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#sectiekop-met-acties`](componenten.html#sectiekop-met-acties).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Sectiekop.tsx`](../packages/ui/src/componenten/Sectiekop.tsx): `Sectiekop`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 6 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/controle/Acc60Eliminatielijst.tsx`](../apps/web/src/paginas/controle/Acc60Eliminatielijst.tsx) (1 treffer)
-  - [`apps/web/src/paginas/controle/Acc60Gedeeld.tsx`](../apps/web/src/paginas/controle/Acc60Gedeeld.tsx) (1 treffer)
-  - [`apps/web/src/paginas/kantoor/Acc60Jaarplanning.tsx`](../apps/web/src/paginas/kantoor/Acc60Jaarplanning.tsx) (1 treffer)
-  - [`apps/web/src/paginas/kantoor/Acc60Maandafsluiting.tsx`](../apps/web/src/paginas/kantoor/Acc60Maandafsluiting.tsx) (1 treffer)
-  - [`apps/web/src/paginas/kantoor/Acc60Termijnkalender.tsx`](../apps/web/src/paginas/kantoor/Acc60Termijnkalender.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Sectiekop` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/sectiekop-met-acties.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Inklapbare sectie*; geen accent. De titel is de knop die de sectie inklapt; verder beweegt de kop niet (familie uitklappen). Nog gelijk te trekken: Uitklappen zoals Uitklapper 'Zachte hoogte'.
 
@@ -4667,12 +4512,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#selectievakje`](componenten.html#selectievakje).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Selectievakje.tsx`](../packages/ui/src/componenten/Selectievakje.tsx): `Selectievakje`, `SelectievakjeGroep`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 191 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/AdministratieFormulier.tsx`](../apps/web/src/paginas/AdministratieFormulier.tsx) (10 treffers)
-  - [`apps/web/src/paginas/RechtsvormWizard.tsx`](../apps/web/src/paginas/RechtsvormWizard.tsx) (5 treffers)
-  - [`apps/mobiel/src/HubBeheer.tsx`](../apps/mobiel/src/HubBeheer.tsx) (4 treffers)
-  - [`apps/web/src/gemeenschap/AssistentInstellingen.tsx`](../apps/web/src/gemeenschap/AssistentInstellingen.tsx) (4 treffers)
-  - [`apps/web/src/gemeenschap/organisatie/OrganisatiePage.tsx`](../apps/web/src/gemeenschap/organisatie/OrganisatiePage.tsx) (4 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Selectievakje`, `SelectievakjeGroep` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/selectievakje.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Tekenend vinkje*; geen accent. Het vinkje tekent zich in 0,4 s: de vaste vorm van aanvinken in het hele product (familie selecteren). Nog gelijk te trekken: 0,4 s wordt hoogstens 200 ms (budgetregel 6).
 
@@ -4699,7 +4539,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit HOOG.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 3 bestanden.
-- **Gebruikscontrole:** niveau *meldt*; nu 3 bestanden met het patroon `#hoofdinhoud\|[Nn]aar de inhoud\|focus:not-sr-only`, basislijn 3.
+- **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `#hoofdinhoud\|[Nn]aar de inhoud\|focus:not-sr-only`, basislijn 3.
 - **Eerst vervangen:**
   1. [`apps/web/src/app/Frame.tsx`](../apps/web/src/app/Frame.tsx)
   2. [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx)
@@ -4759,11 +4599,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#statusitem`](componenten.html#statusitem).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Statusitem.tsx`](../packages/ui/src/componenten/Statusitem.tsx): `Statusitem`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 4 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx) (4 treffers)
-  - [`apps/web/src/app/frame/Statusbalk.tsx`](../apps/web/src/app/frame/Statusbalk.tsx) (1 treffer)
-  - [`apps/web/src/paginas/dossier/DossierSchil.tsx`](../apps/web/src/paginas/dossier/DossierSchil.tsx) (1 treffer)
-  - [`apps/web/src/paginas/medewerkerportaal/PortaalInhoud.tsx`](../apps/web/src/paginas/medewerkerportaal/PortaalInhoud.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Statusitem` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/statusitem.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Toestand vloeit over*; geen accent. Het item blijft op zijn plek en vloeit in 200 tot 250 ms over in kleur, pictogram en tekst, precies de familieregel 'toestand', functioneel en subtiel, zonder aanwijzervolgend effect of eindeloze beweging.
 
@@ -4790,11 +4626,11 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit HOOG.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 86 bestanden.
-- **Gebruikscontrole:** niveau *meldt*; nu 31 bestanden met het patroon `<(?:p\|span)\b[^>]*role="(?:status\|alert)"[^>]*text-status-\|<(?:p\|span)\b[^>]*text-status-[\w-]+[^>]*role="(?:status\|alert)"`, basislijn 30.
+- **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `<(?:p\|span)\b[^>]*role="(?:status\|alert)"[^>]*text-status-\|<(?:p\|span)\b[^>]*text-status-[\w-]+[^>]*role="(?:status\|alert)"`, basislijn 29.
 - **Eerst vervangen:**
   1. [`apps/web/src/paginas/dossier/DossierActies.tsx`](../apps/web/src/paginas/dossier/DossierActies.tsx)
-  2. [`apps/web/src/gemeenschap/ActieKaart.tsx`](../apps/web/src/gemeenschap/ActieKaart.tsx)
-  3. [`apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx`](../apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx)
+  2. [`apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx`](../apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx)
+  3. [`packages/ui/src/componenten/Paginering.tsx`](../packages/ui/src/componenten/Paginering.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/statusregel.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Bezig wordt klaar*; geen accent. Eén pictogram voor de hele handeling: de ring sluit zich tot een vinkje (familie bezig en geslaagd).
 
@@ -4906,12 +4742,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#tekstvak`](componenten.html#tekstvak).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Invoer.tsx`](../packages/ui/src/componenten/Invoer.tsx): `Tekstvak`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 71 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/BriefEnMemoPagina.tsx`](../apps/web/src/paginas/BriefEnMemoPagina.tsx) (4 treffers)
-  - [`apps/web/src/paginas/InkoopaanvraagPagina.tsx`](../apps/web/src/paginas/InkoopaanvraagPagina.tsx) (4 treffers)
-  - [`apps/mobiel/src/Gemeenschap.tsx`](../apps/mobiel/src/Gemeenschap.tsx) (3 treffers)
-  - [`apps/web/src/paginas/ExterneToegangPagina.tsx`](../apps/web/src/paginas/ExterneToegangPagina.tsx) (3 treffers)
-  - [`apps/web/src/paginas/PontoKaart.tsx`](../apps/web/src/paginas/PontoKaart.tsx) (3 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Tekstvak` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/tekstvak.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Groeiende focuslijn*; geen accent. De groeiende focuslijn ligt het dichtst bij de focus van het invoerveld (familie focus). Nog gelijk te trekken: De lijn groeit vanuit links en zonder extra ring, gelijk aan Invoerveld 'Groeiende onderlijn'.
 
@@ -4938,7 +4769,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.23, prioriteit MIDDEL.
 - **Bestaand bouwsel:** [`apps/web/src/gemeenschap/componenten.tsx`](../apps/web/src/gemeenschap/componenten.tsx).
 - **Losse bouwsels (inventaris):** 8 bestanden.
-- **Gebruikscontrole:** niveau *meldt*; nu 8 bestanden met het patroon `UnreadPill\|nav-teller\|MeldingenBel`, basislijn 7.
+- **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `UnreadPill\|nav-teller\|MeldingenBel`, basislijn 7.
 - **Eerst vervangen:**
   1. [`apps/web/src/gemeenschap/componenten.tsx`](../apps/web/src/gemeenschap/componenten.tsx)
   2. [`apps/mobiel/src/App.tsx`](../apps/mobiel/src/App.tsx)
@@ -4994,7 +4825,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit LAAG.
 - **Bestaand bouwsel:** [`apps/web/src/paginas/ThemaKaart.tsx`](../apps/web/src/paginas/ThemaKaart.tsx).
 - **Losse bouwsels (inventaris):** 1 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 1 bestanden met het patroon `<ThemaKaart\b`, basislijn 1.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `<ThemaKaart\b`, basislijn 1.
 - **Eerst vervangen:**
   1. [`apps/web/src/paginas/ThemaKaart.tsx`](../apps/web/src/paginas/ThemaKaart.tsx)
   2. [`apps/web/src/paginas/OverPagina.tsx`](../apps/web/src/paginas/OverPagina.tsx)
@@ -5024,7 +4855,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit LAAG.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 4 bestanden.
-- **Gebruikscontrole:** niveau *meldt*; nu 3 bestanden met het patroon `[Tt]ijdlijn`, basislijn 3.
+- **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `[Tt]ijdlijn`, basislijn 3.
 - **Eerst vervangen:**
   1. [`apps/web/src/paginas/ExterneToegangPagina.tsx`](../apps/web/src/paginas/ExterneToegangPagina.tsx)
   2. [`apps/web/src/paginas/InkoopgoedkeuringPagina.tsx`](../apps/web/src/paginas/InkoopgoedkeuringPagina.tsx)
@@ -5053,12 +4884,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#tijdveld`](componenten.html#tijdveld).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Tijdveld.tsx`](../packages/ui/src/componenten/Tijdveld.tsx): `Tijdveld`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 7 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/werkbonplanning/WerkbonplanningPagina.tsx`](../apps/web/src/paginas/werkbonplanning/WerkbonplanningPagina.tsx) (5 treffers)
-  - [`apps/mobiel/src/Instellingen.tsx`](../apps/mobiel/src/Instellingen.tsx) (2 treffers)
-  - [`apps/mobiel/src/Werkbonplanning.tsx`](../apps/mobiel/src/Werkbonplanning.tsx) (2 treffers)
-  - [`apps/web/src/paginas/MeldingsinstellingenPagina.tsx`](../apps/web/src/paginas/MeldingsinstellingenPagina.tsx) (2 treffers)
-  - [`apps/mobiel/src/Scannen.tsx`](../apps/mobiel/src/Scannen.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Tijdveld` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/tijdveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Uitgesproken tijd*; geen accent. De tijd zoals een mens hem zegt, vangt een tikfout, net als de datum in gewone taal (familie invoerhulp). Nog gelijk te trekken: Focus erft Invoerveld.
 
@@ -5085,7 +4911,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.12, prioriteit HOOG.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 214 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 223 bestanden met het patroon `aria-live\|role=["']status["']`, basislijn 188.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `aria-live\|role=["']status["']`, basislijn 187.
 - **Eerst vervangen:**
   1. [`apps/mobiel/src/App.tsx`](../apps/mobiel/src/App.tsx)
   2. [`apps/web/src/gemeenschap/organisatie/Vestigingen.tsx`](../apps/web/src/gemeenschap/organisatie/Vestigingen.tsx)
@@ -5123,7 +4949,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit HOOG.
 - **Bestaand bouwsel:** geen eenmalig bouwsel (het element is overal los gebouwd).
 - **Losse bouwsels (inventaris):** 10 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 10 bestanden met het patroon `<Toestemming(VanWinkel\|Dialoog)?\b`, basislijn 10.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `<Toestemming(VanWinkel\|Dialoog)?\b`, basislijn 10.
 - **Eerst vervangen:**
   1. [`apps/web/src/gemeenschap/AssistentInstellingen.tsx`](../apps/web/src/gemeenschap/AssistentInstellingen.tsx)
   2. [`apps/web/src/gemeenschap/AssistentPage.tsx`](../apps/web/src/gemeenschap/AssistentPage.tsx)
@@ -5152,11 +4978,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#toets`](componenten.html#toets).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Kbd.tsx`](../packages/ui/src/componenten/Kbd.tsx): `Kbd`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 4 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/app/BestandMenu.tsx`](../apps/web/src/app/BestandMenu.tsx) (3 treffers)
-  - [`apps/web/src/app/Commandopalet.tsx`](../apps/web/src/app/Commandopalet.tsx) (2 treffers)
-  - [`apps/web/src/app/frame/Bovenbalk.tsx`](../apps/web/src/app/frame/Bovenbalk.tsx) (1 treffer)
-  - [`apps/web/src/paginas/InkoopPagina.tsx`](../apps/web/src/paginas/InkoopPagina.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Kbd` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/toets.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Windows of Mac*; geen accent. De toetsnamen volgen het systeem; een toetsaanduiding hoeft niet te bewegen.
 
@@ -5183,7 +5005,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.20, prioriteit MIDDEL.
 - **Bestaand bouwsel:** [`apps/web/src/hulp/Begrip.tsx`](../apps/web/src/hulp/Begrip.tsx).
 - **Losse bouwsels (inventaris):** 1 bestanden.
-- **Gebruikscontrole:** niveau *meldt*; nu 1 bestanden met het patroon `role=["']tooltip["']`, basislijn 1.
+- **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `role=["']tooltip["']`, basislijn 1.
 - **Eerst vervangen:**
   1. [`apps/web/src/hulp/Begrip.tsx`](../apps/web/src/hulp/Begrip.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/tooltip.mjs`.
@@ -5248,7 +5070,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) (geen eigen paragraaf), prioriteit MIDDEL.
 - **Bestaand bouwsel:** [`apps/web/src/paginas/winkel/WinkelOverzicht.tsx`](../apps/web/src/paginas/winkel/WinkelOverzicht.tsx).
 - **Losse bouwsels (inventaris):** 1 bestanden.
-- **Gebruikscontrole:** niveau *telt*; nu 1 bestanden met het patroon `<UitbreidingKaart\b`, basislijn 1.
+- **Gebruikscontrole:** niveau *telt*; nu 0 bestanden met het patroon `<UitbreidingKaart\b`, basislijn 1.
 - **Eerst vervangen:**
   1. [`apps/web/src/paginas/winkel/WinkelOverzicht.tsx`](../apps/web/src/paginas/winkel/WinkelOverzicht.tsx)
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/uitbreidingstegel.mjs`.
@@ -5275,12 +5097,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#uitklapper`](componenten.html#uitklapper).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Uitklapper.tsx`](../packages/ui/src/componenten/Uitklapper.tsx): `Uitklapper`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 44 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/WinstberekeningPagina.tsx`](../apps/web/src/paginas/WinstberekeningPagina.tsx) (3 treffers)
-  - [`apps/mobiel/src/Codes.tsx`](../apps/mobiel/src/Codes.tsx) (2 treffers)
-  - [`apps/mobiel/src/HulpScherm.tsx`](../apps/mobiel/src/HulpScherm.tsx) (2 treffers)
-  - [`apps/web/src/paginas/AdministratieFormulier.tsx`](../apps/web/src/paginas/AdministratieFormulier.tsx) (2 treffers)
-  - [`apps/web/src/paginas/BetaallinkKaart.tsx`](../apps/web/src/paginas/BetaallinkKaart.tsx) (2 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Uitklapper` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/uitklapper.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Zachte hoogte*; geen accent. Hoogte en doorzichtigheid in één vloeiende beweging: de vaste vorm van uitklappen (familie uitklappen).
 
@@ -5307,7 +5124,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Inventaris:** [`COMPONENTEN-STANDAARDISATIE.md`](COMPONENTEN-STANDAARDISATIE.md) §5.8, prioriteit HOOG.
 - **Bestaand bouwsel:** [`packages/ui/src/componenten/Veldgroep.tsx`](../packages/ui/src/componenten/Veldgroep.tsx).
 - **Losse bouwsels (inventaris):** 104 bestanden.
-- **Gebruikscontrole:** niveau *meldt*; nu 27 bestanden met het patroon `<fieldset\b`, basislijn 25.
+- **Gebruikscontrole:** niveau *meldt*; nu 0 bestanden met het patroon `<fieldset\b`, basislijn 25.
 - **Eerst vervangen:**
   1. [`packages/ui/src/componenten/Veldgroep.tsx`](../packages/ui/src/componenten/Veldgroep.tsx)
   2. [`apps/mobiel/src/HubActies.tsx`](../apps/mobiel/src/HubActies.tsx)
@@ -5336,9 +5153,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#verbindingsstatus`](componenten.html#verbindingsstatus).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Verbindingsstatus.tsx`](../packages/ui/src/componenten/Verbindingsstatus.tsx): `Verbindingsstatus`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 1 bestand importeert het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/app/frame/Statusitems.tsx`](../apps/web/src/app/frame/Statusitems.tsx) (1 treffer)
-- **Omhulsel in de app:** [`apps/web/src/gemeenschap/componenten.tsx`](../apps/web/src/gemeenschap/componenten.tsx) voert een eigen `Verbindingsstatus` uit rond die van `@boekhouder/ui`; 3 bestanden gebruiken dat omhulsel (niet meegeteld hierboven).
+- **Gebruik in het product:** 0 bestanden importeren `Verbindingsstatus` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/verbindingsstatus.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Toestand vloeit over*; geen accent. Toestand vloeit over volgt de familieregel Toestand wisselt (zelfde plek, kleur, pictogram en tekst in 200 ms) en is functioneel en subtiel; er is geen variant die een accent verdient.
 
@@ -5388,12 +5203,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#wachtwoordveld`](componenten.html#wachtwoordveld).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Wachtwoordveld.tsx`](../packages/ui/src/componenten/Wachtwoordveld.tsx): `Wachtwoordveld`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 37 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/gemeenschap/e2ee/SleutelKaart.tsx`](../apps/web/src/gemeenschap/e2ee/SleutelKaart.tsx) (6 treffers)
-  - [`apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx`](../apps/web/src/paginas/medewerkerportaal/MedewerkerPortaal.tsx) (5 treffers)
-  - [`apps/web/src/paginas/KoppelingenPagina.tsx`](../apps/web/src/paginas/KoppelingenPagina.tsx) (4 treffers)
-  - [`apps/web/src/app/App.tsx`](../apps/web/src/app/App.tsx) (3 treffers)
-  - [`apps/web/src/paginas/BackupPagina.tsx`](../apps/web/src/paginas/BackupPagina.tsx) (3 treffers)
+- **Gebruik in het product:** 0 bestanden importeren `Wachtwoordveld` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/wachtwoordveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Vloeiende sterktebalk*; geen accent. Een sterktebalk die vloeiend vult, met een woord bij elk niveau, vertelt waar het wachtwoord staat (familie vulling). Nog gelijk te trekken: Focus erft Invoerveld.
 
@@ -5456,12 +5266,7 @@ De catalogus telt 165 componenten (94 bestaand, 71 kandidaat) en 1320 immersieve
 - **Catalogus:** [`componenten.html#zoekveld`](componenten.html#zoekveld).
 - **Bron in `packages/ui`:**
   - [`packages/ui/src/componenten/Zoekveld.tsx`](../packages/ui/src/componenten/Zoekveld.tsx): `Zoekveld`; uitgevoerd via `packages/ui/src/index.ts`.
-- **Gebruik in het product:** 9 bestanden importeren het uit `@boekhouder/ui`. Meeste treffers:
-  - [`apps/web/src/paginas/AiRolbeleidKaart.tsx`](../apps/web/src/paginas/AiRolbeleidKaart.tsx) (1 treffer)
-  - [`apps/web/src/paginas/BegrippenPagina.tsx`](../apps/web/src/paginas/BegrippenPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/MedewerkersPagina.tsx`](../apps/web/src/paginas/MedewerkersPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/RekeningschemaPagina.tsx`](../apps/web/src/paginas/RekeningschemaPagina.tsx) (1 treffer)
-  - [`apps/web/src/paginas/RollenPagina.tsx`](../apps/web/src/paginas/RollenPagina.tsx) (1 treffer)
+- **Gebruik in het product:** 0 bestanden importeren `Zoekveld` uit `@boekhouder/ui`.
 - **Modules met eigen script:** `tools/componenten/immersief/nieuw/zoekveld.mjs`.
 - **Keuze (voorstel, [beeldtaal](IMMERSIEF-BEELDTAAL.md)):** standaard *Aantal als pil in het veld*; geen accent. Het aantal treffers in het veld zegt meteen of er iets is gevonden (familie invoerhulp). Nog gelijk te trekken: Focus erft Invoerveld in plaats van een gloeiende rand.
 

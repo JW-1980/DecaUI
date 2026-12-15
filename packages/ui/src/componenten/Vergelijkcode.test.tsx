@@ -56,6 +56,28 @@ describe("Vergelijkcode", () => {
     expect([...container.querySelectorAll("[data-groep]")].map((g) => g.textContent)).toEqual(["1234", "5678"]);
   });
 
+  it("toont een korte code van twee groepen groot en naast elkaar (G55)", () => {
+    const { container } = render(<Vergelijkcode code="6W58-LQ43" groepGrootte={4} label="Controlecode" />);
+    const raster = moet(container.querySelector("ol"));
+    expect(raster).toHaveAttribute("data-kort");
+    expect(raster.className).toMatch(/(^|\s)grid-cols-2(\s|$)/);
+    expect(raster.className).not.toMatch(/sm:grid-cols-4/);
+    const groepen = [...container.querySelectorAll("[data-groep]")];
+    expect(groepen.map((g) => g.textContent)).toEqual(["6W58", "LQ43"]);
+    for (const g of groepen) {
+      expect(g.className).toMatch(/text-headline-lg/);
+      expect(g.className).not.toMatch(/text-headline-md|cqw/);
+    }
+  });
+
+  it("houdt 12 groepen bij het bestaande raster en formaat (negatief geval G55)", () => {
+    const { container } = render(<Vergelijkcode code={CODE} label="Code" />);
+    const raster = moet(container.querySelector("ol"));
+    expect(raster).not.toHaveAttribute("data-kort");
+    expect(moet(container.querySelector("[data-groep]")).className).toMatch(/text-headline-md/);
+    expect(moet(container.querySelector("[data-groep]")).className).not.toMatch(/text-headline-lg/);
+  });
+
   it("is toegankelijk", async () => {
     const { container } = render(<Vergelijkcode code={CODE} label="Code van het andere apparaat" />);
     expect(await controleerToegankelijkheid(container)).toEqual([]);

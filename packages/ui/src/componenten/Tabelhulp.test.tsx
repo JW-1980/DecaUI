@@ -140,14 +140,15 @@ describe("Sorteerbaar met zoekfilter", () => {
     );
   }
 
-  it("filtert achter de filterknop, toont de lege toestand en herstelt na wissen", async () => {
+  it("filtert met het zoekveld op de filterregel (PODIUMNEXT-1), toont de lege toestand en herstelt na wissen", async () => {
     const user = userEvent.setup();
     render(<Met />);
     expect(screen.getAllByRole("row")).toHaveLength(4);
-    await user.click(screen.getByRole("button", { name: "Filters" }));
+    // Zonder eigen filters is er geen knop Meer filters; het zoekveld staat direct zichtbaar op de regel.
+    expect(screen.queryByRole("button", { name: /filters/i })).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Zoeken in de tabel")).toBeVisible();
     await user.type(screen.getByLabelText("Zoeken in de tabel"), "appel");
     expect(screen.getAllByRole("row")).toHaveLength(2);
-    expect(screen.getByRole("button", { name: "Filters (1)" })).toBeInTheDocument();
     await user.clear(screen.getByLabelText("Zoeken in de tabel"));
     await user.type(screen.getByLabelText("Zoeken in de tabel"), "bestaatniet");
     expect(screen.queryByRole("table")).not.toBeInTheDocument();

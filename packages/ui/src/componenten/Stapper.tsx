@@ -68,8 +68,9 @@ export function Stapper({
     // laten verspringen (dat gebeurt niet met `scrollLeft` op de lijst).
     if (actiefBox.left >= lijstBox.left && actiefBox.right <= lijstBox.right) return;
     if (typeof lijst.scrollTo !== "function") return;
-    // ANIM-1: de eigen voorkeur, niet het OS.
-    const verminderdBeweging = typeof document !== "undefined" && document.documentElement.classList.contains("animaties-uit");
+    // Zowel de eigen schakelaar als systeemvoorkeur voor minder beweging zetten vloeiend scrollen uit.
+    const osMinder = typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const verminderdBeweging = osMinder || (typeof document !== "undefined" && document.documentElement.classList.contains("animaties-uit"));
     lijst.scrollTo({
       left: lijst.scrollLeft + (actiefBox.left - lijstBox.left) - 8,
       behavior: verminderdBeweging ? "auto" : "smooth",
@@ -80,11 +81,18 @@ export function Stapper({
   const raster =
     stappen.length >= 4 ? "sm:grid-cols-4" : stappen.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
   const scrollend = variatie === "chips" || horizontaalScrollend;
+  const voortgang = stappen.length > 1 ? Math.min(1, Math.max(0, (huidig - 1) / (stappen.length - 1))) : 0;
   return (
-    <nav aria-label={label} className={className}>
+    <nav aria-label={label} className={className} data-immersief="actieve-plek">
       <div className="relative">
-        {variatie === "cards" && !scrollend ? (
-          <span aria-hidden="true" className="pointer-events-none absolute left-8 right-8 top-[22px] hidden h-px bg-gradient-to-r from-outline-variant via-outline-variant to-outline-variant sm:block" />
+        {variatie === "cards" && !scrollend && stappen.length > 1 ? (
+          <span aria-hidden="true" className="pointer-events-none absolute left-8 right-8 top-[22px] hidden h-0.5 overflow-hidden rounded-full bg-outline-variant sm:block print:hidden">
+            <span
+              data-stapper-voortgang=""
+              className="block h-full w-full origin-left bg-[var(--immersie-accent-2)] transition-transform duration-200 [.animaties-uit_&]:transition-none"
+              style={{ transform: `scaleX(${voortgang})` }}
+            />
+          </span>
         ) : null}
         <ol
           ref={lijstRef}
@@ -128,7 +136,7 @@ export function Stapper({
                 <span className="whitespace-nowrap sm:hidden">
                   {nummer}/{stappen.length}
                 </span>
-              ) : null}
+              ) : null}{" "}
               <span className="sr-only">({toestand})</span>
             </>
           );
@@ -138,7 +146,7 @@ export function Stapper({
               : fout
                 ? "border-status-kritiek-rand bg-status-kritiek-vlak text-status-kritiek-tekst"
                 : klaar
-                  ? "border-status-succes-rand bg-status-succes-vlak/60 text-on-surface"
+                  ? "border-status-succes-rand bg-status-succes-vlak text-on-surface"
                   : "border-outline-variant bg-surface-container-lowest text-on-surface-variant"
           } ${variatie === "chips" ? "rounded-full" : ""}`;
           return (
@@ -156,7 +164,6 @@ export function Stapper({
                     if (toegankelijk) onKies(nummer);
                   }}
                   disabled={!toegankelijk}
-                  aria-label={`${nummer}. ${naam}, ${toestand}`}
                   aria-current={actief ? "step" : undefined}
                   className={`${klassen} disabled:cursor-not-allowed disabled:opacity-60`}
                 >
@@ -171,6 +178,15 @@ export function Stapper({
           );
         })}
         </ol>
+        {(variatie !== "cards" || scrollend) && stappen.length > 1 ? (
+          <div aria-hidden="true" className="mt-2 h-1 w-full overflow-hidden rounded-full bg-surface-container-high print:hidden">
+            <span
+              data-stapper-voortgang=""
+              className="block h-full w-full origin-left bg-[var(--immersie-accent-2)] transition-transform duration-200 [.animaties-uit_&]:transition-none"
+              style={{ transform: `scaleX(${voortgang})` }}
+            />
+          </div>
+        ) : null}
       </div>
     </nav>
   );

@@ -65,7 +65,11 @@ export const koppeling = {
   toestanden: [
     { bestand: c("Toestanden"), exports: ["LegeToestand", "TabelLeeg", "FoutToestand", "Skelet", "Laden"] },
     { bestand: c("LaadSkelet"), exports: ["LaadSkelet"] },
+    { bestand: c("Laadwissel"), exports: ["Laadwissel"] },
   ],
+  // FLYOUT-1: eigen catalogussectie `flyout` met acht immersieve varianten (FLYOUT-CATALOGUS-1), afgeleid van de
+  // kandidaat `menu`.
+  flyout: [{ bestand: c("Flyout"), exports: ["Flyout", "flyoutOpenerProps"] }],
   paginakop: [{ bestand: c("Paginakop"), exports: ["Paginakop"] }],
   tabel: [{ bestand: c("Tabel"), exports: ["Tabel", "TabelKop", "TabelRij", "TabelCel", "TabelScroller", "TabelSkelet"] }],
   tabelhulp: [{ bestand: c("Tabelhulp"), exports: ["SorteerKop", "TabelWerkbalk", "TabelGeenResultaat"] }],
@@ -82,11 +86,15 @@ export const koppeling = {
   trendlijn: [{ bestand: c("Trendlijn"), exports: ["Trendlijn"] }],
   kbd: [{ bestand: c("Kbd"), exports: ["Kbd"] }],
   kerncijfer: [{ bestand: c("Kerncijfer"), exports: ["Kerncijfer", "Kerncijfers"] }],
+  lijstregel: [{ bestand: c("Lijstregel"), exports: ["Lijstregel"] }],
+  onderbalk: [{ bestand: c("Onderbalk"), exports: ["Onderbalk"] }],
   herstelsleutel: [{ bestand: c("Herstelsleutel"), exports: ["HerstelsleutelBlok", "herstelsleutelGroepen"] }],
   vingerafdruk: [{ bestand: c("Vingerafdruk"), exports: ["VingerafdrukBlok", "vingerafdrukGroepen", "vingerafdrukRegels", "vingerafdrukEenRegel", "base64urlNaarHex"] }],
   voortgangsbalk: [{ bestand: c("Voortgangsbalk"), exports: ["Voortgangsbalk", "Downloadvoortgang"] }],
   formuliervoet: [{ bestand: c("Wizard"), exports: ["FormulierVoet"] }],
   dialoog: [{ bestand: c("Dialoog"), exports: ["Dialoog", "useBevestigDialoog", "Afschermlaag"] }],
+  deklaag: [{ bestand: c("Deklaag"), exports: ["Deklaag", "deklaagKlassen"] }],
+  werkomgevingwisselaar: [{ bestand: c("Werkomgevingwisselaar"), exports: ["Werkomgevingwisselaar"] }],
   zoekkeuze: [{ bestand: c("Zoekkeuze"), exports: ["Zoekkeuze"] }],
   keuzekaarten: [{ bestand: c("Keuzekaarten"), exports: ["Keuzekaarten"] }],
   "ai-knoppen": [

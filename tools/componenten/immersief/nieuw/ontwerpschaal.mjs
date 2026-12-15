@@ -57,7 +57,7 @@ const LAGEN = [
   ["z-[60]", "Afschermlaag van het vergrendelscherm", "Dialoog.tsx"],
   ["z-50", "Venster, zijpaneel, menu&rsquo;s, melding Nieuwe versie", "Dialoog.tsx, BestandMenu.tsx, NieuweVersie.tsx"],
   ["z-40", "Deklaag achter het venster", "Dialoog.tsx"],
-  ["z-30", "Uitklaplijst en toelichting", "Zoekkeuze.tsx, AiKnop.tsx, VeldFout.tsx"],
+  ["z-30", "Uitklaplijst en toelichting", "Zoekkeuze.tsx, AiToverknop.tsx, VeldFout.tsx"],
   ["z-20", "Toverknop-paneel, acties in een klikbare kaart", "AiToverknop.tsx, Kaart.tsx"],
   ["z-10", "Plakkende wizardvoet, stapper, watermerk", "Wizard.tsx, Stapper.tsx, Watermerk.tsx"],
   ["z-0", "Klikvlak van een klikbare kaart", "Kaart.tsx"],

@@ -292,7 +292,7 @@ export const sectie = {
     staat(
       "Fout of geen beeld: terugvalvlak",
       `<div class="nw-afbeelding-rij"><div class="nw-afbeelding-kader" style="max-width:220px"><div class="nw-afbeelding-terugval" role="img" aria-label="Afbeelding niet beschikbaar">${BEELD}<span>Afbeelding niet beschikbaar</span></div></div><span class="nw-afbeelding-tegel" style="--s:56px" role="img" aria-label="Geen foto van Bakkerij De Korenschoof">${PERSOON}</span><p>Hetzelfde vlak als het beeld zou hebben, in dezelfde maat. De tegel rechts is de terugval van <code>AanbodAfbeelding</code>.</p></div>`,
-      "Geen gebroken beeldpictogram en geen verschoven layout: de terugval neemt de plek in en zegt in woorden dat het beeld ontbreekt. Let op: dit is een voorstel. In het product is de terugval van `AanbodAfbeelding` nu een `span` met `aria-hidden` zonder naam, met een pictogram op 50 % van de tegel; de toegankelijke naam en het pictogram op 55 % zijn hier nieuw.",
+      "Geen gebroken beeldpictogram en geen verschoven layout: de terugval neemt de plek in en zegt in woorden dat het beeld ontbreekt. Let op: dit is een voorstel. In het product is de terugval van `AanbodAfbeelding` nu een `span` met `aria-hidden` zonder naam, met een pictogram op 50\u00a0% van de tegel; de toegankelijke naam en het pictogram op 55\u00a0% zijn hier nieuw.",
     ),
     staat(
       "Logo in een vaste verhouding",

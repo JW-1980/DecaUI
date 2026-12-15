@@ -249,4 +249,85 @@ describe("BriefDocument", () => {
     expect((screen.getAllByText("Studio Noord BV")[0] as HTMLElement).style.color).toBe("rgb(27, 27, 27)");
     expect(screen.getByRole("heading", { level: 1, name: /Betreft:/ }).style.color).toBe("rgb(27, 27, 27)");
   });
+
+  it("rendert huisstijl.kopregel onder afzender.naam en onderdrukt duplicaten of lege waarden", () => {
+    const { rerender } = render(
+      <BriefDocument
+        brief={VOORBEELD_BRIEF}
+        huisstijl={{ kopregel: "Strategisch Advies & Administratie" }}
+      />,
+    );
+    expect(screen.getByTestId("brief-kopregel")).toHaveTextContent(
+      "Strategisch Advies & Administratie",
+    );
+
+    rerender(
+      <BriefDocument
+        brief={VOORBEELD_BRIEF}
+        huisstijl={{ kopregel: "  studio noord bv  " }}
+      />,
+    );
+    expect(screen.queryByTestId("brief-kopregel")).toBeNull();
+
+    rerender(<BriefDocument brief={VOORBEELD_BRIEF} huisstijl={{ kopregel: "   " }} />);
+    expect(screen.queryByTestId("brief-kopregel")).toBeNull();
+  });
+
+  it("past gedeeld A4DocumentBlad-afdrukcontract en print-layoutregels toe en verbergt waarschuwingen op papier", () => {
+    const { container, rerender } = render(
+      <BriefDocument
+        brief={{ ...VOORBEELD_BRIEF, inhoud: "Openstaand bedrag: {ontbrekend_veld}" }}
+        huisstijl={{ margeMm: 25, kopLayout: "standaard" }}
+      />,
+    );
+
+    const artikel = container.querySelector("article.briefdocument") as HTMLElement;
+    expect(artikel).toHaveAttribute("data-a4-blad", "");
+    expect(artikel).toHaveClass(
+      "briefdocument",
+      "sjabloon-document-preview",
+      "max-w-[210mm]",
+      "min-h-[297mm]",
+      "print:min-h-0",
+      "print:max-w-none",
+      "print:p-0",
+      "print:border-0",
+      "print:shadow-none",
+      "print:rounded-none",
+    );
+    expect(artikel.style.padding).toBe("25mm");
+
+    // Waarschuwingsbanner voor niet-ingevulde variabelen is verborgen op papier.
+    const melding = screen.getByRole("alert");
+    expect(melding.closest(".print\\:hidden")).not.toBeNull();
+
+    // DIN 5008 adres- en datumraster en uitlijning blijven overeind op afdrukbreedte.
+    const datumKenmerk = container.querySelector('[data-brief-sectie="datum_kenmerk"]') as HTMLElement;
+    expect(datumKenmerk).toHaveClass("print:text-right");
+    expect(datumKenmerk.parentElement).toHaveClass("print:grid-cols-2");
+
+    // Briefhoofd houdt zijn kolom-/rij-uitlijning bij 25mm paginamarge.
+    const briefhoofd = container.querySelector('[data-brief-sectie="briefhoofd"]') as HTMLElement;
+    expect(briefhoofd).toHaveClass("print:flex-row");
+    const metaBlok = briefhoofd.lastElementChild as HTMLElement;
+    expect(metaBlok).toHaveClass("print:text-right");
+
+    rerender(
+      <BriefDocument
+        brief={VOORBEELD_BRIEF}
+        huisstijl={{ kopLayout: "gecentreerd" }}
+      />,
+    );
+    const gecentreerdHoofd = container.querySelector('[data-brief-sectie="briefhoofd"]') as HTMLElement;
+    expect(gecentreerdHoofd).toHaveClass("print:flex-col", "print:items-center", "print:text-center");
+
+    rerender(
+      <BriefDocument
+        brief={VOORBEELD_BRIEF}
+        huisstijl={{ kopLayout: "links" }}
+      />,
+    );
+    const linksHoofd = container.querySelector('[data-brief-sectie="briefhoofd"]') as HTMLElement;
+    expect(linksHoofd).toHaveClass("print:flex-col", "print:items-start", "print:text-left");
+  });
 });

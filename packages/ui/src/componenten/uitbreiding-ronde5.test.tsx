@@ -117,7 +117,7 @@ describe("Tabs variant kaarten en href", () => {
     expect(screen.getByRole("tablist")).toHaveClass("grid");
   });
 
-  it("een link-tab is een <a href>; pijltjes zetten alleen de focus, zonder te activeren", async () => {
+  it("een link-tab is een <a href>; pijltjes zetten roving tabIndex en focus zonder te activeren, en Spatie activeert", async () => {
     const onWijzig = vi.fn();
     render(
       <Tabs
@@ -132,17 +132,25 @@ describe("Tabs variant kaarten en href", () => {
       />,
     );
     const a = screen.getByRole("tab", { name: "Algemeen" });
+    const b = screen.getByRole("tab", { name: "Btw" });
     expect(a.tagName).toBe("A");
     expect(a).toHaveAttribute("href", "#/a");
     expect(a).toHaveAttribute("aria-current", "page");
+    expect(a).toHaveAttribute("tabindex", "0");
+    expect(b).toHaveAttribute("tabindex", "-1");
     a.focus();
     await userEvent.keyboard("{ArrowRight}");
-    const b = screen.getByRole("tab", { name: "Btw" });
     expect(document.activeElement).toBe(b);
+    expect(b).toHaveAttribute("tabindex", "0");
+    expect(a).toHaveAttribute("tabindex", "-1");
     expect(onWijzig).not.toHaveBeenCalled();
     expect(b).toHaveAttribute("aria-selected", "false");
+    await userEvent.keyboard(" ");
+    expect(onWijzig).toHaveBeenCalledWith("b");
     await userEvent.keyboard("{ArrowRight}");
     expect(document.activeElement).toBe(a);
+    expect(a).toHaveAttribute("tabindex", "0");
+    expect(b).toHaveAttribute("tabindex", "-1");
   });
 
   it("zonder href blijft automatische activering met pijltjes", async () => {
@@ -199,7 +207,8 @@ describe("Datumveld readOnly en min/max", () => {
     expect(veld).toHaveAttribute("min", "2026-01-01");
     expect(veld).toHaveAttribute("max", "2026-12-31");
     fireEvent.blur(veld);
-    expect(await screen.findByText(/Kies een datum tussen 01-01-2026 en 31-12-2026/)).toBeInTheDocument();
+    // De data staan elk in een eigen `whitespace-nowrap`-span (geen afbreking midden in een datum); daarom de hele melding.
+    expect(await screen.findByRole("alert")).toHaveTextContent(/Kies een datum tussen 01-01-2026 en 31-12-2026/);
   });
 });
 

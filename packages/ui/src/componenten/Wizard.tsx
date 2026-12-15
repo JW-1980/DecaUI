@@ -1,8 +1,10 @@
-import { useState, type ReactNode } from "react";
-import { Knop } from "./Knop";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { vindScrollOuder } from "./Paginakop";
+import { FormulierVoetBevestigingContext, Knop } from "./Knop";
 import { Stapper, type StapperVariatie } from "./Stapper";
 import { Voortgangsbalk } from "./Voortgangsbalk";
 import { useWisselAnimatie, WISSEL_FRAMES } from "../animaties/hooks";
+import { immersieRolVoor, useImmersieVariant, type ImmersiefOptie } from "../animaties/immersie";
 import { useInWizardVenster, WizardVenster, type WizardVensterBreedte } from "./WizardVenster";
 
 export interface WizardVoortgang {
@@ -247,25 +249,71 @@ export interface FormulierVoetProps {
   uitleg?: ReactNode;
   /** Blijft op lange formulieren onderaan het venster staan. */
   sticky?: boolean;
+  /**
+   * Immersieve variant; standaard `formuliervoet·2` *Opslaan wordt bevestiging* (keuze.json): een knop in de voet met
+   * `voltooid` laat zijn label wegschuiven en de bevestiging op dezelfde plek inschuiven.
+   */
+  immersief?: ImmersiefOptie;
   className?: string;
 }
 
 /** De vaste actiebalk onder een formulier of wizard: links secundair, rechts primair. */
-export function FormulierVoet({ links, rechts, bezig = false, uitleg, sticky = false, className = "" }: FormulierVoetProps) {
+export function FormulierVoet({ links, rechts, bezig = false, uitleg, sticky = false, immersief, className = "" }: FormulierVoetProps) {
+  const immersieVariant = useImmersieVariant("formuliervoet", immersief);
+  const bevestiging = immersieVariant === "formuliervoet·2";
   // In een wizardvenster geeft de vaste voet van het venster de rand en de plaats.
   const inVenster = useInWizardVenster();
+  const voetRef = useRef<HTMLDivElement>(null);
+  const vast = sticky && !inVenster;
+  // F-E (PODIUMNEXT-1): een vaste voet mag geen veld bedekken. Scroll-padding onderaan gelijk aan de hoogte van de
+  // voet, zodat een veld dat in beeld wordt gescrold (focus, foutmelding) boven de voet blijft. Op de telefoon is de
+  // voet niet vast (`position: static`) en blijft de padding leeg.
+  useEffect(() => {
+    const voet = voetRef.current;
+    if (!vast || typeof window === "undefined" || !voet) return;
+    const ouder = vindScrollOuder(voet) ?? document.documentElement;
+    const zet = () => {
+      const plakt = getComputedStyle(voet).position === "sticky";
+      const hoogte = plakt ? `${Math.ceil(voet.getBoundingClientRect().height) + 8}px` : "";
+      ouder.style.scrollPaddingBottom = hoogte;
+      // De knop *Naar boven* gaat boven de vaste voet staan, zodat hij geen voetknop bedekt.
+      if (hoogte) ouder.style.setProperty("--formulier-voet-hoogte", hoogte);
+      else ouder.style.removeProperty("--formulier-voet-hoogte");
+    };
+    zet();
+    const ruimOp = () => {
+      ouder.style.scrollPaddingBottom = "";
+      ouder.style.removeProperty("--formulier-voet-hoogte");
+    };
+    if (typeof ResizeObserver === "undefined") return ruimOp;
+    const waarnemer = new ResizeObserver(zet);
+    waarnemer.observe(voet);
+    window.addEventListener("resize", zet);
+    return () => {
+      waarnemer.disconnect();
+      window.removeEventListener("resize", zet);
+      ruimOp();
+    };
+  }, [vast]);
   return (
     <div
-      className={`${inVenster ? "" : `mt-5 border-t border-outline-variant pt-4 ${sticky ? "sticky bottom-0 z-10 bg-surface-container-lowest pb-3" : ""}`} ${className}`.trim()}
+      ref={voetRef}
+      data-formuliervoet=""
+      data-vast={vast ? "" : undefined}
+      data-immersief={immersieVariant}
+      data-im-rol={immersieRolVoor(immersieVariant)}
+      className={`${inVenster ? "" : `mt-5 border-t border-outline-variant pt-4 ${sticky ? "sticky bottom-0 z-10 -mx-1 rounded-t-[var(--pn-r-m,0.5rem)] bg-surface-container-lowest px-4 pb-3" : ""}`} ${className}`.trim()}
       aria-busy={bezig || undefined}
     >
       {uitleg ? <div className="mb-2 text-body-sm text-status-kritiek-tekst">{uitleg}</div> : null}
-      <fieldset disabled={bezig} className="contents">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">{links}</div>
-          <div className="flex flex-wrap items-center gap-2">{rechts}</div>
-        </div>
-      </fieldset>
+      <FormulierVoetBevestigingContext.Provider value={bevestiging}>
+        <fieldset disabled={bezig} className="contents">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">{links}</div>
+            <div className="flex flex-wrap items-center gap-2">{rechts}</div>
+          </div>
+        </fieldset>
+      </FormulierVoetBevestigingContext.Provider>
     </div>
   );
 }

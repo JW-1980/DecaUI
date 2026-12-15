@@ -1,10 +1,9 @@
 /*
  * Gedeelde animatielaag (docs/ANIMATIES-FO.md). Alleen transform en opacity (GPU-vriendelijk), geen
  * JS-lussen waar CSS volstaat. Uitzetten via het contract:
- *   html.animaties-uit                   → alles uit (de enige schakelaar *Animaties*, KEUZE-1-A6/B2;
- *                                          de vroegere categorieën bestaan niet meer)
- * prefers-reduced-motion wordt bewust niet gevolgd (besluit operator 09-11-2026); de basisregel voor
- * html.animaties-uit staat in tokens.css.
+ *   html.animaties-uit                   → handmatige schakelaar *Animaties* (boekhouder.animaties)
+ *   @media (prefers-reduced-motion: reduce) → systeemvoorkeur voor minder beweging (WCAG 2.1 niveau A)
+ * De basisregel voor beide staat in tokens.css.
  * Tijden: micro 120–180 ms, panelen 180–220 ms, pagina 200 ms (onder de ~250 ms van de bronnen).
  */
 :root {
@@ -24,13 +23,13 @@
     transform: scale(0.97);
   }
 
-  /* Micro: focusrand die zacht naar buiten schuift. */
+  /* Micro: focusrand die zacht invaagt zonder geometrie (alleen opacity). */
   .anim-focus:focus-visible {
     animation: anim-focus-in var(--anim-normaal) var(--anim-uit);
   }
   @keyframes anim-focus-in {
-    from { outline-offset: 0; }
-    to { outline-offset: 2px; }
+    from { opacity: 0.7; }
+    to { opacity: 1; }
   }
 
   /* Micro: bolletje van een schakelaar; de positie zet de component (Tailwind `translate`). */
@@ -55,15 +54,20 @@
     to { transform: translateX(100%); }
   }
 
-  /* Micro: het glinsterpunt op een werkende AI-knop (AI-KNOP-4). Rustig: één korte flonkering per
-     vier seconden, alleen transform en opacity; een uitgeschakelde knop heeft geen glinsterpunt. */
+  /* Micro: het glinsterpunt op een werkende AI-knop (AI-KNOP-4). AI-GLINSTER-1 (besluit operator 12-12-2026,
+     ontwerpreview 12-12-2026): eenmalig per schermopening twee korte flonkeringen van 300 ms, samen 600 ms, dus klaar
+     vóór de meting van regel 5 van het bewegingsbudget (docs/IMMERSIEF-BEELDTAAL.md §4). Een knop die later op
+     hetzelfde scherm opnieuw verschijnt (filteren, bladeren) krijgt de klasse niet (`AiToverknop`, `magAiGlinsteren`).
+     De eindtoestand (100 %) is de rusttoestand van het punt, gelijk aan die zonder animatie; alleen transform en
+     opacity; een uitgeschakelde knop heeft geen glinsterpunt. */
   .anim-ai-glinster {
-    animation: anim-ai-glinster 4s var(--anim-uit) infinite;
+    animation: anim-ai-glinster 300ms var(--anim-uit) 2 both;
   }
   @keyframes anim-ai-glinster {
-    0%, 70%, 100% { opacity: 0.55; transform: scale(0.8) rotate(0deg); }
-    80% { opacity: 1; transform: scale(1.15) rotate(45deg); }
-    90% { opacity: 0.8; transform: scale(0.95) rotate(90deg); }
+    0%, 40% { opacity: 0.55; transform: scale(0.8) rotate(0deg); }
+    65% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+    85% { opacity: 0.8; transform: scale(0.95) rotate(90deg); }
+    100% { opacity: 1; transform: none; }
   }
 
   /* Pagina-overgang bij navigatie. */
@@ -263,7 +267,7 @@
     0%, 80%, 100% { opacity: 0.25; }
     40% { opacity: 1; }
   }
-  /* #32 Keuzerondje: het gekozen rondje veert kort (de stip zelf is de eigen weergave van de browser). */
+  /* #32 Keuzerondje: het gekozen rondje veert kort (ring en stip op tokens, zie `tokens.css`). */
   .anim-radio:checked {
     animation: anim-radio-in var(--anim-normaal) var(--anim-uit);
   }
@@ -320,18 +324,41 @@
     to { opacity: 1; transform: none; }
   }
 
-  /* --- Uitzetten: de basisregel in tokens.css (html.animaties-uit *) zet alle beweging stil; dit is de rest. --- */
+  /* --- Uitzetten: de basisregel in tokens.css zet alle beweging stil; dit stopt pseudo-lagen en oneindige lussen. --- */
   html.animaties-uit .anim-skelet::after {
     display: none;
+    animation: none;
+  }
+  html.animaties-uit .anim-ai-glinster {
+    animation: none;
   }
   html.animaties-uit .anim-typpuntjes > span {
     animation: none;
     opacity: 0.6;
   }
-  html.animaties-uit .anim-druk:active,
+  /* Een knop met `knop·D1` of `knop·D2` houdt zijn schaduw bij indrukken: die beweegt niet (KNOP-D1-SCHADUW-1, R4). */
+  html.animaties-uit .anim-druk:active:not([data-immersief="knop·D1"], [data-immersief="knop·D2"]),
   html.animaties-uit .anim-premium-kaart:hover {
     transform: none;
     box-shadow: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .anim-skelet::after {
+      display: none;
+      animation: none;
+    }
+    .anim-ai-glinster {
+      animation: none;
+    }
+    .anim-typpuntjes > span {
+      animation: none;
+      opacity: 0.6;
+    }
+    .anim-druk:active:not([data-immersief="knop·D1"], [data-immersief="knop·D2"]),
+    .anim-premium-kaart:hover {
+      transform: none;
+      box-shadow: none;
+    }
   }
 }
 
@@ -368,6 +395,14 @@
   html.animaties-uit .anim-ai-vulling {
     animation: none;
     transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .anim-statusitem-icoon,
+    .anim-statusitem-tekst,
+    .anim-ai-vulling {
+      animation: none;
+      transition: none;
+    }
   }
 
   /* Ronde 30-11-2026, deel 2 (afgewezen items na Stitch, ANIMATIES-FO §7.1). */
@@ -434,5 +469,1571 @@
   html.animaties-uit .anim-rij-bewaard > th::after,
   html.animaties-uit .anim-naar-boven {
     animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .anim-luisteren > span,
+    .anim-tooltip,
+    .anim-rij-bewaard > td::after,
+    .anim-rij-bewaard > th::after,
+    .anim-naar-boven {
+      animation: none;
+    }
+  }
+
+  /*
+   * Immersieve componentvarianten per scherm (`docs/THEMA-IMMERSIEF-FO.md`, `ImmersieProvider`).
+   * Alleen actief op elementen met `data-immersief`; verbruikt uitsluitend `--immersie-*`-tokens uit
+   * `tokens.css` en animeert enkel `transform` en `opacity` (GPU-vriendelijk).
+   * In `tokens.css` worden `animation`, `transition`, `backdrop-filter` en de `--immersie-*`-tokens al
+   * teruggezet bij `html.animaties-uit`, `[data-theme="high-contrast"]`, `[data-glas="uit"]`,
+   * `prefers-reduced-transparency`, `forced-colors` en `@media print`.
+   */
+
+  /* Knop: D1 (Fysieke druk) & D2 (Zwevende primaire actie met verloop en diepteschaduw). */
+  button[data-immersief^="knop·"],
+  a[data-immersief^="knop·"] {
+    transition: transform var(--anim-snel) var(--anim-uit), opacity var(--anim-snel) ease;
+  }
+  /* Diepte in de kleur van de overlay, zodat elke schaduw hieronder de dekking a uit de catalogus letterlijk overneemt;
+     voor velden en kalender volgt de overlay het thema. Een diepteknop (`knop·D1`, `knop·D2`) krijgt hieronder in licht
+     én donker de catalogusinkt rgba(15,42,92) via `--knopdiepte-inkt` (diepte/knop.mjs, N4). Hoog contrast tekent geen
+     diepte (tokens.css). */
+  [data-immersief],
+  [data-datumkiezer-portaal] {
+    --diepte-kleur: var(--color-overlay);
+  }
+  :root[data-theme="high-contrast"] :is([data-immersief], [data-datumkiezer-portaal]) {
+    --diepte-kleur: transparent;
+  }
+  /* Een diepteknop gebruikt in licht én donker de inktkleur van de catalogus (diepte/knop.mjs r.9, r.11, r.13, r.17,
+     r.31, r.34, r.39, donker r.48 en r.50: rgba(15,42,92)), via één token (KNOP-D1-SCHADUW-1, F3 en N4). In hoog
+     contrast blijft `--diepte-kleur` transparant: de regel hierboven is specifieker. De donkere catalogusregels
+     verderop gelden voor elk donker thema (`dark`, `navy`, `nocturne`, eigen thema in het donkere kleurschema, F10). */
+  :is(button, a)[data-immersief^="knop·"] {
+    --diepte-kleur: var(--knopdiepte-inkt);
+  }
+  /* `knop·D1` Fysieke druk, de beweging (tools/componenten/immersief/diepte/knop.mjs r.14 en r.17, `.im-d-knop-druk`).
+     De catalogus legt deze diepte op `.btn-primary` en `.btn-secondary`; de andere knoppen (tekst, link, alleen-icoon,
+     rij, kaal, tegel, gedrukt, gevaar) volgen `knop-varianten` *Fysieke druk* (extra/knop-varianten.mjs r.18–19):
+     alleen een korte indruk. Alleen-icoon is daar `.btn .btn-secondary .btn-icoon`, zonder de diepte. Aanwijzen tilt
+     alleen op een apparaat dat kan aanwijzen (`@media (hover: hover)`, zoals nieuw/pictogramknop.mjs r.53), zodat de
+     knop op een aanraakscherm niet opgetild blijft hangen. De schaduwen staan in `@layer components` onderaan. */
+  :is(button, a)[data-immersief="knop·D1"]:not([data-knop-variant="link"], :disabled, [aria-disabled="true"]):active {
+    transform: translateY(1px) scale(0.98);
+  }
+  :is(button, a)[data-immersief="knop·D1"][data-knop-variant="link"]:active {
+    transform: translateY(1px);
+  }
+  @media (hover: hover) {
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):hover {
+      transform: translateY(-2px);
+    }
+  }
+  :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):focus-visible {
+    transform: translateY(-2px);
+  }
+  :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):active {
+    transform: translateY(1px);
+    transition-duration: 60ms;
+  }
+  /* Donker (knop.mjs r.47 en r.49): rand in `outline`, secundair op `surface-low`. */
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+    border-color: var(--color-outline);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) :is(button, a)[data-immersief="knop·D1"][data-knop-variant="secundair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+    background-color: var(--color-surface-container-low);
+  }
+  /* `knop·D2` Zwevende primaire actie (diepte/knop.mjs r.27–41, `.im-d-knop-zweefknop` in `.im-d-knop-zweef`): een
+     pil (r.29) die in rust 4 px boven zijn plek zweeft, bij aanwijzen of focus 7 px en ingedrukt 1 px (r.30, r.35, r.39).
+     Het verloop en de tekstkleur bestonden al. */
+  button[data-immersief="knop·D2"].bg-primary:not(:disabled),
+  a[data-immersief="knop·D2"].bg-primary {
+    background-image: linear-gradient(135deg, var(--immersie-accent-1), var(--immersie-accent-2));
+    color: var(--immersie-op-accent);
+  }
+  /* De vorm (r.29) geldt ook uitgeschakeld en bezig, zodat de knop niet van vorm of breedte springt; alleen zweven,
+     ellips en schaduw vallen dan weg, zoals bij `.btn:disabled` (KNOP-D1-SCHADUW-1, N1). */
+  :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not([aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+    border-radius: 999px;
+    padding: 0 22px;
+  }
+  :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+    transform: translateY(-4px);
+    transition: transform var(--anim-normaal) var(--anim-uit), opacity var(--anim-snel) ease;
+  }
+  /* De contactschaduw op de vloer (r.28, donker r.51): een ellips die kleiner en lichter wordt als de knop stijgt (r.37)
+     en groter als hij wordt ingedrukt (r.41). De catalogus tekent haar op de omhullende `.im-d-knop-zweef`; een
+     omhullende om de productknop zou de layoutklassen van de gebruiker (`w-full`, `ml-auto`, `col-span-2`, `mt-3`)
+     van het buitenste vak halen. Daarom staat zij op `::before` van de knop zelf en beweegt zij precies tegengesteld
+     aan de knop (zelfde duur en kromme), zodat zij op de vloer blijft liggen. */
+  :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::before {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: -10px;
+    z-index: -1;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, var(--immersie-schaduw), transparent 70%);
+    pointer-events: none;
+    transform: translateY(4px);
+    transform-origin: center;
+    transition: transform var(--anim-normaal) var(--anim-uit), opacity var(--anim-normaal) var(--anim-uit);
+  }
+  @media (hover: hover) {
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):hover {
+      transform: translateY(-7px);
+    }
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):hover::before {
+      transform: translateY(7px) scale(0.82);
+      opacity: 0.7;
+    }
+  }
+  :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):focus-visible {
+    transform: translateY(-7px);
+  }
+  :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):focus-visible::before {
+    transform: translateY(7px) scale(0.82);
+    opacity: 0.7;
+  }
+  :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):active {
+    transform: translateY(-1px);
+    transition-duration: 60ms;
+  }
+  :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):active::before {
+    transform: translateY(1px) scale(1.1);
+    opacity: 1;
+    transition-duration: 60ms;
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+    border-color: var(--color-outline);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::before {
+    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--color-overlay) 50%, transparent), transparent 70%);
+  }
+
+  /* Invoerveld & Bedragveld: groeiende onderlijn (`invoerveld·3`, `bedragveld·1`) en verloopring (`invoerveld·1`). */
+  [data-immersief="invoerveld·3"],
+  [data-immersief="bedragveld·1"] {
+    position: relative;
+  }
+  [data-immersief="invoerveld·3"]::after,
+  [data-immersief="bedragveld·1"]::after {
+    content: "";
+    position: absolute;
+    left: 0.375rem;
+    right: 0.375rem;
+    bottom: 0;
+    height: 2px;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--immersie-accent-1), var(--immersie-accent-2));
+    transform: scaleX(0);
+    opacity: 0;
+    transform-origin: center;
+    transition: transform var(--anim-normaal) var(--anim-uit), opacity var(--anim-snel) ease;
+  }
+  [data-immersief="invoerveld·3"]:focus-within::after,
+  [data-immersief="bedragveld·1"]:focus-within::after {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  [data-immersief="invoerveld·1"]:focus-within {
+    box-shadow: 0 0 0 3px var(--immersie-gloed);
+  }
+
+  /* Keuzelijst & Datumveld (`keuzelijst·2`, `keuzelijst·D1`, `keuzelijst·D2`, `datumveld·3`, `datumveld·D1`, `datumveld·D2`). */
+  [data-immersief^="keuzelijst·"],
+  [data-immersief^="datumveld·"] {
+    transition: transform var(--anim-normaal) var(--anim-uit), opacity var(--anim-snel) ease;
+  }
+  /* `keuzelijst·D1` Verzonken veld (diepte/keuzelijst.mjs r.31–43, niveaus r.27, donker r.74–77). De catalogus legt de kuil en de
+     hogere schaduw op pseudo-elementen van een omhullende en vaagt ze met opacity; een select heeft geen
+     pseudo-elementen, dus hier staan dezelfde schaduwen op het veld zelf en wisselen ze direct. De focusschaduw van het
+     veld (`shadow-veld-focus`) bestond al en blijft staan. */
+  select[data-immersief="keuzelijst·D1"]:not(:disabled) {
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 14%, transparent), inset 0 1px 1px color-mix(in srgb, var(--diepte-kleur) 10%, transparent);
+  }
+  select[data-immersief="keuzelijst·D1"]:not(:disabled):not([aria-invalid="true"]) {
+    background-color: var(--color-surface-container-low);
+  }
+  select[data-immersief="keuzelijst·D1"]:not(:disabled):is(:hover, :focus) {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+  }
+  select[data-immersief="keuzelijst·D1"]:not(:disabled):focus-visible {
+    outline-offset: 1px;
+    box-shadow: var(--shadow-veld-focus), 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+  }
+  select[data-immersief="keuzelijst·D1"]:not(:disabled):not([aria-invalid="true"]):is(:hover, :focus) {
+    background-color: var(--color-surface-container-lowest);
+  }
+  select[data-immersief="keuzelijst·D1"]:not(:disabled):active {
+    transform: translateY(0);
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 14%, transparent), inset 0 1px 1px color-mix(in srgb, var(--diepte-kleur) 10%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D1"]:not(:disabled) {
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 65%, transparent), inset 0 1px 0 color-mix(in srgb, var(--diepte-kleur) 70%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--color-on-surface) 6%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D1"]:not(:disabled):not([aria-invalid="true"]) {
+    background-color: var(--color-surface-container-lowest);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D1"]:not(:disabled):is(:hover, :focus) {
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 45%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D1"]:not(:disabled):focus-visible {
+    box-shadow: var(--shadow-veld-focus), 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 45%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D1"]:not(:disabled):not([aria-invalid="true"]):is(:hover, :focus) {
+    background-color: var(--color-surface-container);
+    border-color: var(--color-outline);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D1"]:not(:disabled):active {
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 65%, transparent), inset 0 1px 0 color-mix(in srgb, var(--diepte-kleur) 70%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--color-on-surface) 6%, transparent);
+  }
+  /* `keuzelijst·D2` Zwevende lijst (diepte/keuzelijst.mjs r.51–55, niveaus r.27, donker r.77–78): het veld ligt op niveau 1 en komt bij
+     aanwijzen of openen 1 px omhoog naar niveau 2. De zwevende lijst zelf bestaat in het product niet (een gewoon select). */
+  select[data-immersief="keuzelijst·D2"]:not(:disabled) {
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 1px 3px color-mix(in srgb, var(--diepte-kleur) 10%, transparent);
+  }
+  select[data-immersief="keuzelijst·D2"]:not(:disabled):is(:hover, :focus) {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+  }
+  select[data-immersief="keuzelijst·D2"]:not(:disabled):focus-visible {
+    outline-offset: 1px;
+    box-shadow: var(--shadow-veld-focus), 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D2"]:not(:disabled) {
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 1px 3px color-mix(in srgb, var(--diepte-kleur) 40%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D2"]:not(:disabled):is(:hover, :focus) {
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 45%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) select[data-immersief="keuzelijst·D2"]:not(:disabled):focus-visible {
+    box-shadow: var(--shadow-veld-focus), 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 45%, transparent);
+  }
+  /* `datumveld·D1` Kalenderpopover (diepte/datumveld.mjs r.110–138, niveaus r.99, donker r.178–182). De kalenderknop
+     ligt op het veld (r.110) en krijgt bij aanwijzen of open niveau 1 (r.111–113), indrukken zet hem 1 px terug (r.114).
+     De kalender zweeft op niveau 3 onder het veld met een pijltje naar de knop en schaalt uit de knop (r.117–121); de
+     knoppen voor de vorige en volgende maand tillen 1 px op (r.124–126); een dag tilt bij aanwijzen en focus naar
+     niveau 2 en de gekozen dag ligt op niveau 2 (r.130–139). De kalender staat in een portaal onder `body`, dus de
+     variant staat op de kalender zelf (`data-datumveld-variant`). Het veld zelf tilt niet. */
+  [data-immersief="datumveld·D1"] [data-kalenderknop] {
+    background-color: var(--color-surface-container);
+    border-left: 1px solid var(--color-outline);
+    color: var(--color-primary);
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  [data-immersief="datumveld·D1"] [data-kalenderknop]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 1px 3px color-mix(in srgb, var(--diepte-kleur) 10%, transparent);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 200ms;
+  }
+  [data-immersief="datumveld·D1"] [data-kalenderknop]:is(:hover, [aria-expanded="true"])::after {
+    opacity: 1;
+  }
+  [data-immersief="datumveld·D1"] [data-kalenderknop][aria-expanded="true"] {
+    background-color: var(--color-surface-container-low);
+  }
+  [data-immersief="datumveld·D1"] [data-kalenderknop]:active {
+    transform: translateY(1px);
+  }
+  [data-immersief="datumveld·D1"] [data-kalenderknop]:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-immersief="datumveld·D1"] [data-kalenderknop]::after {
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 1px 3px color-mix(in srgb, var(--diepte-kleur) 40%, transparent);
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] {
+    padding: 4px;
+    border-radius: 12px;
+    background-color: var(--color-surface-container-lowest);
+    border-color: var(--color-outline-variant);
+    box-shadow: 0 4px 8px color-mix(in srgb, var(--diepte-kleur) 9%, transparent), 0 12px 28px color-mix(in srgb, var(--diepte-kleur) 14%, transparent);
+    transform-origin: top right;
+    animation: anim-kalender-op 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  /* Past de kalender niet onder het veld, dan staat hij erboven en groeit hij uit de onderrand (dezelfde oorsprong:
+     de knop); het pijltje van de catalogus wijst alleen omlaag naar een kalender eronder, dus erboven is er geen. */
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"][data-plaatsing="boven"] {
+    transform-origin: bottom right;
+  }
+  @keyframes anim-kalender-op {
+    from { opacity: 0; transform: scale(0.94) translateY(-4px); }
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"][data-plaatsing="onder"][data-pijl]::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    right: calc(var(--kalender-pijl-rechts) - 6px);
+    width: 10px;
+    height: 10px;
+    background: var(--color-surface-container-lowest);
+    border-top: 1px solid var(--color-outline-variant);
+    border-left: 1px solid var(--color-outline-variant);
+    transform: rotate(45deg);
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-nav] {
+    width: 44px;
+    height: 44px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-primary);
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-nav]:hover {
+    background: var(--color-surface-container-low);
+    border-color: var(--color-outline-variant);
+    transform: translateY(-1px);
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-nav]:active {
+    transform: translateY(0);
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-nav]:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+  /* Het rooster van datumveld.mjs r.127–129 heeft geen rijvlak: de algemene zebra van tokens.css
+     (tbody > tr:nth-child(even), r.1522) geldt hier niet, net als de opt-out van r.1525–1527. */
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] tbody > tr {
+    background-color: transparent;
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-dag] {
+    width: 36px;
+    height: 36px;
+    max-width: 100%;
+    border-radius: 10px;
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 200ms;
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-dag] > .anim-dag-gekozen {
+    border-radius: inherit;
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-dag]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+    opacity: 0;
+    transition: opacity 200ms;
+    pointer-events: none;
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"]:not([aria-disabled="true"]):is(:hover, :focus-visible) > [data-kalender-dag] {
+    transform: translateY(-1px);
+    background: var(--color-surface-container-lowest);
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"]:not([aria-disabled="true"]):is(:hover, :focus-visible) > [data-kalender-dag]::before {
+    opacity: 1;
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"]:active > [data-kalender-dag] {
+    transform: translateY(0);
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"]:active > [data-kalender-dag]::before {
+    opacity: 0;
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"]:focus-visible > [data-kalender-dag] {
+    outline-offset: 2px;
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"][aria-selected="true"] > [data-kalender-dag] {
+    font-weight: 700;
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+  }
+  [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"][aria-selected="true"]:is(:hover, :focus-visible) > [data-kalender-dag] {
+    background: var(--color-primary);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] {
+    background-color: var(--color-surface-container-high);
+    border-color: var(--color-outline);
+    box-shadow: 0 4px 8px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 12px 28px color-mix(in srgb, var(--diepte-kleur) 50%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"][data-plaatsing="onder"][data-pijl]::before {
+    background: var(--color-surface-container-high);
+    border-color: var(--color-outline);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"][aria-selected="true"] > [data-kalender-dag],
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-dag]::before {
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 45%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"]:not([aria-disabled="true"]):is(:hover, :focus-visible) > [data-kalender-dag] {
+    background: var(--color-surface-container);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"][aria-selected="true"]:is(:hover, :focus-visible) > [data-kalender-dag] {
+    background: var(--color-primary);
+  }
+  /* Vandaag in de kalender van `datumveld·D1` (diepte/datumveld.mjs r.140–141, IMMERSIEF-BATCH-3): een streepje van
+     12 bij 2 px, 4 px boven de onderkant van de dag, in de tekstkleur, zodat vandaag niet alleen aan kleur of hoogte
+     hangt; de ring van de basiskalender vervalt in deze variant (de catalogus kent alleen het streepje). Op de gekozen
+     dag heeft het streepje de tekstkleur van die dag (`on-primary`, r.138). */
+  /* Met Windows Hoog contrast (`forced-colors: active`) blijft de ring van de basiskalender (Kalender.tsx), zoals vóór
+     IMMERSIEF-BATCH-3: het streepje en het wegvallen van de ring gelden alleen zonder geforceerde kleuren. */
+  @media (forced-colors: none) {
+    [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [aria-current="date"] > [data-kalender-dag] {
+      border-color: transparent;
+    }
+    [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [aria-current="date"] > [data-kalender-dag]::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 4px;
+      width: 12px;
+      height: 2px;
+      margin-left: -6px;
+      border-radius: 2px;
+      background: currentColor;
+      pointer-events: none;
+    }
+    [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [aria-current="date"][aria-selected="true"] > [data-kalender-dag]::after {
+      background: var(--color-on-primary);
+    }
+  }
+  /* `datumveld·D2` Verzonken veld op een blad dat oprijst (diepte/datumveld.mjs r.151–161, niveaus r.99, donker r.178–186): het blad is de
+     houder van het veld (met label en hulptekst) op niveau 2, bij focus 3 px omhoog met een hogere schaduw; het veld is
+     verzonken. */
+  [data-immersief="datumveld·D2"] {
+    position: relative;
+    z-index: 0;
+    padding: 14px 14px 10px;
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 14px;
+    background-color: var(--color-surface-container-lowest);
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+    transition: transform var(--anim-normaal) var(--anim-uit), opacity var(--anim-snel) ease;
+  }
+  [data-immersief="datumveld·D2"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: 0 8px 14px color-mix(in srgb, var(--diepte-kleur) 10%, transparent), 0 20px 44px color-mix(in srgb, var(--diepte-kleur) 15%, transparent);
+    opacity: 0;
+    transition: opacity var(--anim-normaal) var(--anim-uit);
+    pointer-events: none;
+  }
+  [data-immersief="datumveld·D2"]:focus-within {
+    transform: translateY(-3px);
+  }
+  [data-immersief="datumveld·D2"]:focus-within::after {
+    opacity: 1;
+  }
+  [data-immersief="datumveld·D2"] [data-invoergroep] {
+    background-color: var(--color-surface-container-low);
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 12%, transparent), inset 0 1px 1px color-mix(in srgb, var(--diepte-kleur) 8%, transparent);
+  }
+  [data-immersief="datumveld·D2"] [data-invoergroep]:focus-within {
+    background-color: var(--color-surface-container-lowest);
+  }
+  [data-immersief="datumveld·D2"] [data-kalenderknop] {
+    background-color: var(--color-surface-container);
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 8%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-immersief="datumveld·D2"] {
+    background-color: var(--color-surface-container-high);
+    border-color: var(--color-outline);
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 45%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-immersief="datumveld·D2"]::after {
+    box-shadow: 0 8px 14px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 20px 44px color-mix(in srgb, var(--diepte-kleur) 50%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-immersief="datumveld·D2"] [data-invoergroep] {
+    background-color: var(--color-surface-container-lowest);
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 65%, transparent), inset 0 1px 1px color-mix(in srgb, var(--diepte-kleur) 50%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-immersief="datumveld·D2"] [data-invoergroep]:focus-within {
+    background-color: var(--color-surface-container-low);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-immersief="datumveld·D2"] [data-kalenderknop] {
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 50%, transparent);
+  }
+
+  /* `datumveld·D2`, aangevuld in IMMERSIEF-BATCH-3 (diepte/datumveld.mjs): de kalenderknop is een verzonken vak met een
+     rand links in `outline` en de tekst in `on-surface-variant` (r.161); een veld met een fout houdt in de kuil het
+     kritieke vlak (r.162); de foutmelding ligt zelf in een kuil met binnenschaduw (r.174–176, donker r.187); de lezing is
+     een kaartje op niveau 2 met een vinkje en *Gelezen als* (r.165–173, donker r.178–179) dat bij verschijnen 8 px
+     omhoog en uit 98 % komt in 300 ms (r.169–170). */
+  [data-immersief="datumveld·D2"] [data-kalenderknop] {
+    border-left: 1px solid var(--color-outline);
+    color: var(--color-on-surface-variant);
+  }
+  [data-immersief="datumveld·D2"] [data-invoergroep]:has([aria-invalid="true"]),
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-immersief="datumveld·D2"] [data-invoergroep]:has([aria-invalid="true"]) {
+    background-color: var(--color-status-kritiek-vlak);
+  }
+  [data-immersief="datumveld·D2"] p[role="alert"][id$="-fout"] {
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-status-kritiek-rand);
+    border-radius: 10px;
+    background-color: var(--color-status-kritiek-vlak);
+    color: var(--color-status-kritiek-tekst);
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 14%, transparent);
+    overflow-wrap: break-word;
+  }
+  [data-immersief="datumveld·D2"] p[role="alert"][id$="-fout"] > span:first-child {
+    margin-top: 0;
+  }
+  [data-immersief="datumveld·D2"] [data-lezingkaart] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--color-status-info-rand);
+    border-radius: 10px;
+    background-color: var(--color-surface-container-lowest);
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+  }
+  [data-immersief="datumveld·D2"] [data-lezingvak] {
+    position: relative;
+    min-height: 84px;
+  }
+  /* De lezing ligt absoluut in het vak (r.166), zodat ook een lezing over twee regels het blad niet laat groeien. */
+  [data-immersief="datumveld·D2"] [data-lezingvak] > [data-lezingkaart] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+  /* De fout neemt de plek van het lezingvak in (r.165–167: lezing en fout delen het vak van 84 px, 6 px onder het veld):
+     bij een fout vervalt het (dan lege) vak en krijgt de melding van het veld (VeldFout) zelf die plek en minimale
+     hoogte, zodat het blad met en zonder fout even hoog is. De melding blijft in de stroom: de uitleg-popover van
+     VeldFout, die onder 640 px bewust in de stroom staat, duwt het blad dan omlaag en dekt niets eronder af. */
+  [data-immersief="datumveld·D2"]:has([data-lezingvak]) div:has(> p[role="alert"][id$="-fout"]) {
+    min-height: 84px;
+    margin-top: 6px;
+    align-content: flex-start;
+  }
+  [data-immersief="datumveld·D2"]:has(p[role="alert"][id$="-fout"]) [data-lezingvak] {
+    display: none;
+  }
+  [data-immersief="datumveld·D2"] [data-lezingkaart][data-lezing-nieuw] {
+    animation: anim-lezing-op 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes anim-lezing-op {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  }
+  [data-immersief="datumveld·D2"] [data-lezing-vink] {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background-color: var(--color-status-succes-vlak);
+    color: var(--color-status-succes-tekst);
+  }
+  [data-immersief="datumveld·D2"] [data-lezingkaart] small {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-on-surface-variant);
+  }
+  [data-immersief="datumveld·D2"] [data-lezingkaart] strong {
+    display: block;
+    overflow-wrap: break-word;
+    color: var(--color-on-surface);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-immersief="datumveld·D2"] [data-lezingkaart] {
+    background-color: var(--color-surface-container-high);
+    border-color: var(--color-outline);
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 45%, transparent);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-immersief="datumveld·D2"] p[role="alert"][id$="-fout"] {
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 55%, transparent);
+  }
+
+  /* `zoekkeuze·D1` Zwevende lijst met contactschaduw, de standaard van de zoekkeuze (keuze.json; diepte/zoekkeuze.mjs
+     variant A). Het veld ligt in rust verzonken (r.70: binnenschaduw bovenaan) en komt bij focus of een open lijst een
+     stap omhoog naar niveau 2 (r.71–74); de pijl draait mee (r.79–80); onder het veld valt een contactschaduw (r.99–100);
+     de lijst zweeft op niveau 3 en verschijnt in 260 ms (r.82–84); de actieve optie is tonaal met een streep links in
+     de accentkleur (r.101–102); een gekozen optie is vet met een vinkje (r.89–90) en kleurt de rand van het veld (r.96).
+     Vertaald: de catalogus legt de kuil op een omhullende met een doorzichtig invoerveld; hier houdt het invoerveld zijn
+     eigen vlak, dus ligt de binnenschaduw er als laag bovenop (pointer-events none). De lijst staat in een portaal en
+     draagt daarom zelf de variant (`data-zoekkeuze-lijst`). De focusring blijft die van het product (alleen bij
+     toetsenbordfocus), met de dikte en afstand van de catalogus (r.75). Donker: r.126–130 voor elk donker thema. */
+  [data-zoekkeuze-veld],
+  [data-zoekkeuze-lijst] {
+    --diepte-kleur: var(--color-overlay);
+  }
+  :root[data-theme="high-contrast"] :is([data-zoekkeuze-veld], [data-zoekkeuze-lijst]) {
+    --diepte-kleur: transparent;
+  }
+  [data-zoekkeuze-veld] {
+    isolation: isolate;
+    border-radius: 8px;
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  [data-zoekkeuze-veld] > input[role="combobox"] {
+    border-radius: 8px;
+    transition: background-color 220ms;
+  }
+  [data-zoekkeuze-veld]:not(:has(> input:disabled))::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 10%, transparent);
+    opacity: 1;
+    transition: opacity 220ms;
+    pointer-events: none;
+  }
+  [data-zoekkeuze-veld]:not(:has(> input:disabled))::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+    opacity: 0;
+    transition: opacity 220ms;
+    pointer-events: none;
+  }
+  [data-zoekkeuze-veld]:not(:has(> input:disabled)):is(:focus-within, [data-open]) {
+    transform: translateY(-1px);
+  }
+  [data-zoekkeuze-veld]:is(:focus-within, [data-open]) > input[role="combobox"]:not([aria-invalid="true"]) {
+    background-color: var(--color-surface-container-lowest);
+  }
+  [data-zoekkeuze-veld]:is(:focus-within, [data-open])::before {
+    opacity: 0;
+  }
+  [data-zoekkeuze-veld]:is(:focus-within, [data-open])::after {
+    opacity: 1;
+  }
+  [data-zoekkeuze-veld] > input[role="combobox"]:focus-visible {
+    outline-width: 3px;
+    outline-offset: 1px;
+  }
+  [data-zoekkeuze-veld][data-gekozen] > input[role="combobox"]:not([aria-invalid="true"]):not(:disabled) {
+    border-color: var(--color-primary);
+  }
+  /* De pijl draait met de eigenschappen `rotate` (Tailwind 4 `rotate-180`) en staat met `translate`
+     (`-translate-y-1/2`); de 220 ms van de catalogus (r.79–80) gelden voor die eigenschappen. */
+  [data-zoekkeuze-veld] > [data-keuze-chevron] {
+    z-index: 2;
+    transition: rotate 220ms cubic-bezier(0.2, 0.8, 0.2, 1), translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  [data-zoekkeuze-veld] > [data-zoekkeuze-contact] {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: calc(100% - 1px);
+    z-index: 4;
+    height: 6px;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 2px 2px color-mix(in srgb, var(--diepte-kleur) 16%, transparent), 0 5px 8px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+    opacity: 0;
+    transition: opacity 220ms;
+    pointer-events: none;
+  }
+  [data-zoekkeuze-veld][data-open] > [data-zoekkeuze-contact] {
+    opacity: 1;
+  }
+  [data-zoekkeuze-lijst="zoekkeuze·D1"] {
+    padding: 4px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px color-mix(in srgb, var(--diepte-kleur) 9%, transparent), 0 12px 28px color-mix(in srgb, var(--diepte-kleur) 14%, transparent);
+    transform-origin: top center;
+    animation: anim-zoekkeuze-op 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes anim-zoekkeuze-op {
+    from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  }
+  [data-zoekkeuze-lijst="zoekkeuze·D1"] [role="option"]:not(button) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 5px 38px 5px 12px;
+    border-radius: 6px;
+    overflow-wrap: break-word;
+  }
+  [data-zoekkeuze-lijst="zoekkeuze·D1"] [role="option"]:not(button):not([aria-disabled="true"]):hover {
+    background-color: var(--color-surface-container-low);
+  }
+  [data-zoekkeuze-lijst="zoekkeuze·D1"] [role="option"][data-actief] {
+    background-color: var(--color-surface-container-low);
+    box-shadow: inset 3px 0 0 var(--color-secondary);
+    color: var(--color-primary);
+  }
+  [data-zoekkeuze-lijst="zoekkeuze·D1"] [role="option"][aria-selected="true"] {
+    font-weight: 700;
+  }
+  [data-zoekkeuze-lijst="zoekkeuze·D1"] [data-optie-vink] {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    margin-top: -9px;
+    color: var(--color-primary);
+    pointer-events: none;
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-zoekkeuze-lijst="zoekkeuze·D1"] {
+    background-color: var(--color-surface-container-high);
+    border-color: var(--color-outline);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-zoekkeuze-lijst="zoekkeuze·D1"] [role="option"]:is([data-actief], :not(button):not([aria-disabled="true"]):hover) {
+    background-color: var(--color-surface-container);
+  }
+  :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) [data-zoekkeuze-veld] > [data-zoekkeuze-contact] {
+    box-shadow: 0 2px 2px color-mix(in srgb, var(--diepte-kleur) 50%, transparent), 0 5px 8px color-mix(in srgb, var(--diepte-kleur) 40%, transparent);
+  }
+
+  /* `formuliervoet·2` Opslaan wordt bevestiging, de standaard van de formuliervoet (keuze.json; deel-b.mjs r.191–195,
+     variant r.443): het label schuift omhoog weg en de bevestiging schuift van onderen in, in 250 ms; de knop kleurt naar
+     de succestekst. Vertaald: de knop is een `Knop` met `voltooid`; de bevestiging ligt als laag over het label (de knop
+     houdt de breedte van zijn label) en het vinkje is het lucide-pictogram in plaats van het teken ✓. De spraaktekst
+     blijft de bestaande live-regio van `Knop`. */
+  [data-immersief="formuliervoet·2"] [data-wordt-bevestiging] {
+    position: relative;
+  }
+  [data-immersief="formuliervoet·2"] [data-wordt-bevestiging] :is([data-knop-lbl], [data-knop-ok]) {
+    transition: opacity 250ms, transform 250ms;
+  }
+  [data-immersief="formuliervoet·2"] [data-wordt-bevestiging] [data-knop-ok] {
+    position: absolute;
+    inset: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+  }
+  [data-immersief="formuliervoet·2"] [data-wordt-bevestiging][data-voltooid] [data-knop-lbl] {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  [data-immersief="formuliervoet·2"] [data-wordt-bevestiging][data-voltooid] [data-knop-ok] {
+    opacity: 1;
+    transform: none;
+  }
+  [data-immersief="formuliervoet·2"] [data-wordt-bevestiging][data-voltooid] {
+    background-color: var(--color-status-succes-tekst);
+    background-image: none;
+    border-color: var(--color-status-succes-tekst);
+    color: var(--color-on-primary);
+  }
+
+  /* Tabs: glijdende verloopstreep (`tabs·1`) en verheven pil (`tabs·2`). */
+  [data-immersief="tabs·1"] [role="tab"] {
+    position: relative;
+  }
+  [data-immersief="tabs·1"] [role="tab"][aria-selected="true"] {
+    border-bottom-color: transparent;
+  }
+  [data-immersief="tabs·1"] [role="tab"][aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--immersie-accent-1), var(--immersie-accent-2));
+    animation: anim-tab-streep var(--anim-traag) var(--anim-uit) both;
+  }
+  /* `tabs·2` Glijdende pil (extra/tabs.mjs r.22–25, IMMERSIEF-BATCH-3): een vlak `surface-container-lowest` met hoek
+     4 px en de schaduw `0 1px 2px rgb(11 28 48 / .12)` (hier `--diepte-kleur` op 12 %), 4 px van boven en onder, onder
+     de actieve tab; plek en breedte zet `Tabs`, alleen `transform` beweegt, in 240 ms. */
+  [role="tablist"][data-immersief="tabs·2"] > [data-tabs-pil] {
+    position: absolute;
+    z-index: 0;
+    top: 4px;
+    bottom: 4px;
+    border-radius: 4px;
+    background-color: var(--color-surface-container-lowest);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 12%, transparent);
+    transform-origin: left;
+    transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+  }
+
+  /* Knoppengroep `knoppengroep·1` Glijdende pil (tools/componenten/immersief/nieuw/knoppengroep.mjs r.101–103,
+     IMMERSIEF-BATCH-3): een pil met hoek 9 px, vlak `surface-container-lowest`, de schaduw `0 1px 3px` op 20 % en een
+     binnenrand van 1 px (r.101: rgba(0,40,142,.2) en #b4c8f6, hier `--diepte-kleur` en `--immersie-rand`, zodat hoog
+     contrast geen diepte tekent). Plek en maat zet `Knoppengroep` op de gekozen optie; alleen `transform` beweegt, in
+     300 ms (r.101 zegt 380 ms; budgetregel 6 van docs/IMMERSIEF-BEELDTAAL.md §4: hoogstens 300 ms, IMMERSIEF-BATCH-4). De rand en hoek van de groep en de kleuren van de opties staan in de component. */
+  [role="radiogroup"][data-immersief="knoppengroep·1"] > [data-knoppengroep-pil] {
+    position: absolute;
+    z-index: 0;
+    border-radius: 9px;
+    background-color: var(--color-surface-container-lowest);
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--diepte-kleur) 20%, transparent), inset 0 0 0 1px var(--immersie-rand);
+    transform-origin: 0 0;
+    transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+  }
+  /* De rij en de opties van `knoppengroep·1` (nieuw/knoppengroep.mjs): geen tussenruimte (r.98), elke optie in
+     gewicht 600 (r.58), focusring 3 px `secondary` op 2 px (r.66) en uitgeschakeld in `on-disabled` met dekking .75
+     (r.70). Het vlak van een uitgeschakelde optie blijft doorzichtig (r.99), zodat de pil zichtbaar blijft. */
+  [role="radiogroup"][data-immersief="knoppengroep·1"] {
+    gap: 0;
+  }
+  [role="radiogroup"][data-immersief="knoppengroep·1"] [role="radio"] {
+    font-weight: 600;
+  }
+  [role="radiogroup"][data-immersief="knoppengroep·1"] [role="radio"]:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+  [role="radiogroup"][data-immersief="knoppengroep·1"] [role="radio"]:disabled {
+    color: var(--color-on-disabled);
+    opacity: 0.75;
+    cursor: not-allowed;
+  }
+
+  /* Uitklapper: zachte binnenkomst (`uitklapper·1`) en accentlijn (`uitklapper·2`). */
+  [data-immersief="uitklapper·2"] {
+    position: relative;
+  }
+  [data-immersief="uitklapper·2"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, var(--immersie-accent-1), var(--immersie-accent-2));
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  /* Paginakop: subtiele verloop-onderlijn en glans (`paginakop·D1`, `paginakop·2`). */
+  [data-immersief^="paginakop·"] {
+    position: relative;
+  }
+  [data-immersief^="paginakop·"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: min(14rem, 45%);
+    height: 2px;
+    border-radius: 9999px;
+    pointer-events: none;
+    transform-origin: left center;
+    background: linear-gradient(90deg, var(--immersie-accent-1), var(--immersie-accent-2), transparent);
+    animation: anim-tab-streep var(--anim-traag) var(--anim-uit) both;
+  }
+
+  /*
+   * IMMERSIEF-STANDAARD-1, partij 2: de standaardvarianten van kaart, melding, statuslabel, toestanden, tabel en
+   * dialoog (catalogus `tools/componenten/immersief/`). Alleen bestaande tokens (`--pn-*`, `--immersie-*`, `--anim-*`).
+   */
+
+  /* Kaart `kaart·D1` Hoogteniveaus (diepte/kaart.mjs): rust op niveau 1 (PodiumNext), een klikbare kaart tilt bij
+     aanwijzen of focus 3 px op naar niveau 3 en zakt bij indrukken 1 px onder rust (familie optillen). */
+  [data-immersief="kaart·D1"][data-als-link] {
+    transition: translate var(--anim-traag) var(--anim-uit), transform var(--anim-traag) var(--anim-uit), box-shadow var(--anim-traag) var(--anim-uit), border-color var(--anim-traag) ease;
+  }
+  [data-immersief="kaart·D1"][data-als-link]:is(:hover, :focus-within) {
+    translate: 0 -3px;
+    box-shadow: var(--pn-schaduw-3, 0 12px 28px var(--immersie-schaduw));
+  }
+  [data-immersief="kaart·D1"][data-als-link]:active {
+    translate: 0 1px;
+    box-shadow: var(--pn-schaduw-1, none);
+    transition-duration: var(--anim-snel);
+  }
+
+  /* Melding `melding·8` Stil bijwerkend (extra/melding.mjs): kleur, vlak en rand vloeien in 400 ms over. */
+  [data-immersief="melding·8"] {
+    transition: opacity var(--anim-normaal) ease, transform var(--anim-normaal) var(--anim-uit), color 400ms ease, background-color 400ms ease, border-color 400ms ease;
+  }
+  [data-immersief="melding·8"] > div > span[aria-hidden="true"] {
+    transition: color 400ms ease, opacity 300ms ease;
+  }
+
+  /* Statuslabel `statuslabel·4` Statuswissel (extra/statuslabel.mjs): kleur van vlak, rand, tekst en pictogram vloeit
+     in 400 ms over; de nieuwe inhoud rijst op via `useWisselAnimatie` (niet bij het eerste tonen). */
+  [data-immersief="statuslabel·4"],
+  [data-immersief="statuslabel·4"] > span[aria-hidden="true"] {
+    transition: color 400ms ease, background-color 400ms ease, border-color 400ms ease;
+  }
+
+  /* Toestanden `toestanden·4` Skelet naar inhoud (extra/toestanden.mjs): het skelet en de lege toestand vagen in
+     400 ms in op de plek van de inhoud (eenmalig, zonder zweven of springende stippen). */
+  [data-immersief="toestanden·4"] {
+    animation: anim-toestand-in 400ms ease both;
+  }
+  @keyframes anim-toestand-in { from { opacity: 0; } }
+
+  /* Tabel `tabel·4` Rij en kolom lichten op (extra/tabel.mjs): rij en kolom krijgen de zachte tint (al in `Tabel`),
+     de cel onder de aanwijzer een iets diepere, en de rij ook bij focus. In compacte weergave alleen de rij. */
+  table[data-immersief="tabel·4"] :is(td, th) {
+    transition: background-color 250ms ease;
+  }
+  table[data-immersief="tabel·4"] tbody > tr:is(:hover, :focus-within) > :is(td, th) {
+    background-color: var(--immersie-gloed);
+  }
+  /* De cel zelf: de sterke gloed, iets dieper dan rij en kolom. */
+  table[data-immersief="tabel·4"] tbody > tr:hover > [data-kolom-hover]:hover {
+    background-color: var(--immersie-gloed-sterk);
+  }
+
+  /* Dialoog `dialoog·1` Schalen vanuit de knop (deel-b.mjs): het venster groeit in 280 ms uit de knop die het opende
+     (transform-origin uit `Dialoog`), met de schaduw van het hoogste niveau en de sluier van `Deklaag`. */
+  .anim-dialoog[data-immersief="dialoog·1"][data-state="open"] {
+    animation: anim-dialoog-uit-knop 280ms cubic-bezier(0.2, 1.2, 0.4, 1) both;
+    box-shadow: var(--pn-schaduw-3, 0 18px 40px var(--immersie-schaduw));
+  }
+  @keyframes anim-dialoog-uit-knop {
+    from { opacity: 0; transform: scale(0.6); }
+    60% { opacity: 1; }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Flyout `flyout·1` Ontvouwen vanuit de knop (extra/flyout.mjs, afgeleid van `menu·1`; FLYOUT-1): het venster groeit
+     in 200 ms uit de kant van zijn opener (transform-origin uit `Flyout`) met de schaduw van niveau 3 (gelijktrekken:
+     280 ms wordt 200 ms); eenmalig, alleen transform en opacity. */
+  [data-flyout][data-immersief="flyout·1"] {
+    animation: anim-flyout-ontvouw 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    box-shadow: var(--pn-schaduw-3, 0 12px 28px var(--immersie-schaduw));
+  }
+  @keyframes anim-flyout-ontvouw {
+    from { opacity: 0; transform: scale(0.94); }
+  }
+
+  /* Datumveld `datumveld·3` Lezing onder het veld (deel-a.mjs): de uitgeschreven datum staat in een rustig infovak. */
+  [data-immersief="datumveld·3"] [data-datum-voorbeeld] {
+    margin-top: 0.375rem;
+    padding: 0.375rem 0.625rem;
+    border: 1px solid var(--color-status-info-rand);
+    border-radius: 0.5rem;
+    background-color: var(--color-status-info-vlak);
+    color: var(--color-status-info-tekst);
+    animation: anim-toestand-in 250ms ease both;
+  }
+
+  /* Keuzelijst `keuzelijst·2` (deel-a.mjs): de pijl kleurt primair en draait in 250 ms bij focus. */
+  select[data-immersief="keuzelijst·2"] ~ [data-keuze-chevron] {
+    transition: transform 250ms var(--anim-uit), color 250ms ease;
+  }
+  select[data-immersief="keuzelijst·2"]:is(:hover, :focus) ~ [data-keuze-chevron] {
+    color: var(--color-primary);
+  }
+
+  /* Werkomgevingwisselaar `werkomgevingwisselaar·1` Rustige reactie op aanwijzen (extra/werkomgevingwisselaar.mjs,
+     IMMERSIEF-WISSELAAR-1): rand iets sterker en pijl primair (direct, zonder overgang); de pijl wijst 2 px omlaag en
+     indrukken zakt 1 px. Alleen transform beweegt (budgetregel 12), in --anim-snel. Niets beweegt vanzelf. */
+  button[data-immersief="werkomgevingwisselaar·1"],
+  button[data-immersief="werkomgevingwisselaar·1"] [data-wissel-pijl] {
+    transition: transform var(--anim-snel) var(--anim-uit);
+  }
+  button[data-immersief="werkomgevingwisselaar·1"]:is(:hover, :focus-visible):not(:disabled) {
+    border-color: var(--color-outline);
+  }
+  button[data-immersief="werkomgevingwisselaar·1"]:is(:hover, :focus-visible):not(:disabled) [data-wissel-pijl] {
+    color: var(--color-primary);
+    transform: translateY(2px);
+  }
+  button[data-immersief="werkomgevingwisselaar·1"]:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  /*
+   * IMMERSIEF-STANDAARD-2: accent- en functionele/ondersteunende varianten, alleen te kiezen met de prop `immersief`
+   * of via `scherm-keuze.json`, nooit standaard aan. Eenmalig, alleen transform en opacity, binnen 600 ms.
+   */
+
+  /* Knop `knop·6` Veerkrachtig indrukken (extra/knop.mjs): indrukken in 120 ms, terugveren in 450 ms. */
+  :is(button, a)[data-immersief="knop·6"] {
+    transition: transform 450ms cubic-bezier(0.3, 1.6, 0.5, 1), background-color 200ms ease;
+  }
+  :is(button, a)[data-immersief="knop·6"]:active:not(:disabled, [aria-disabled="true"]) {
+    transform: scale(0.95);
+    transition-duration: 120ms;
+  }
+
+  /* Kaart `kaart·4` Klikbare kaart (extra/kaart.mjs): alleen een klikbare kaart tilt 2 px op en krijgt een primaire
+     rand; de accentstreep van de catalogus vervalt (gelijktrekken). */
+  [data-immersief="kaart·4"][data-als-link] {
+    transition: transform 350ms var(--anim-uit), border-color 350ms ease;
+  }
+  [data-immersief="kaart·4"][data-als-link]:is(:hover, :focus-within) {
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+  }
+
+  /* Melding `melding·1` Inschuiven (deel-a.mjs): schuift eenmalig in 500 ms op; de tijdbalk is niet overgenomen
+     (een melding sluit hier niet vanzelf). */
+  [data-immersief="melding·1"] {
+    animation: anim-melding-in 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes anim-melding-in {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+
+  /* Melding `melding·3` Kritiek met accentrand (deel-a.mjs): een rand in de tekstkleur van de toon groeit eenmalig
+     van boven naar beneden over de linkerrand. */
+  [data-immersief="melding·3"]::before {
+    content: "";
+    position: absolute;
+    inset-block: -1px;
+    inset-inline-start: -4px;
+    width: 4px;
+    border-start-start-radius: inherit;
+    border-end-start-radius: inherit;
+    background-color: currentColor;
+    transform-origin: top;
+    animation: anim-rand-groei 600ms 150ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    pointer-events: none;
+  }
+  @keyframes anim-rand-groei {
+    from { transform: scaleY(0); }
+  }
+
+  /* Tabs `tabs·3` Paneel vervaagt in (extra/tabs.mjs): het nieuwe paneel vaagt in 200 ms in. */
+  [role="tablist"][data-immersief="tabs·3"] ~ [role="tabpanel"] {
+    animation: anim-melding-in 200ms var(--anim-uit) both;
+  }
+
+  /* Paginakop `paginakop·1` Gestaffeld binnenkomen (deel-b.mjs): de delen van de kop komen bij het eerste tonen na
+     elkaar binnen, samen binnen 600 ms. */
+  [data-paginakop][data-immersief="paginakop·1"] > * {
+    animation: anim-melding-in 300ms ease-out both;
+  }
+  [data-paginakop][data-immersief="paginakop·1"] > :nth-child(2) { animation-delay: 80ms; }
+  [data-paginakop][data-immersief="paginakop·1"] > :nth-child(3) { animation-delay: 160ms; }
+  [data-paginakop][data-immersief="paginakop·1"] > :nth-child(n + 4) { animation-delay: 240ms; }
+
+  /* Dialoog `dialoog·3` Waarschuwing (deel-b.mjs): een kritieke bovenrand op het venster; het venster groeit zoals
+     de standaard uit zijn knop. */
+  .anim-dialoog[data-immersief="dialoog·3"] {
+    border-top: 4px solid var(--color-status-kritiek-rand);
+  }
+  .anim-dialoog[data-immersief="dialoog·3"][data-state="open"] {
+    animation: anim-dialoog-uit-knop 280ms cubic-bezier(0.2, 1.2, 0.4, 1) both;
+  }
+
+  /* Flyout `flyout·3` Rand aan de kant van de opener (extra/flyout.mjs, accent; FLYOUT-CATALOGUS-1): ontvouwen zoals
+     `flyout·1`, en aan de kant van de opener groeit een primaire rand van 3 px ter hoogte (of breedte) van de opener
+     (200 ms, 80 ms na het openen, alleen transform), zodat hij naar de knop wijst. Plek en maat zet `Flyout` als
+     `--flyout-anker-start` en `--flyout-anker-maat`, buiten de afgeronde hoeken van de flyout; de kant volgt `data-plaatsing`, de groeirichting die van de
+     flyout (bij `*-end` van onder of rechts). Voor een opener in een rij gelijke knoppen. */
+  [data-flyout][data-immersief="flyout·3"] {
+    animation: anim-flyout-ontvouw 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    box-shadow: var(--pn-schaduw-3, 0 12px 28px var(--immersie-schaduw));
+  }
+  [data-flyout][data-immersief="flyout·3"]::before {
+    content: "";
+    position: absolute;
+    z-index: 20;
+    top: var(--flyout-anker-start, 0px);
+    left: 0;
+    width: 3px;
+    height: var(--flyout-anker-maat, 44px);
+    max-height: 100%;
+    border-radius: 0 9999px 9999px 0;
+    background-color: var(--color-primary);
+    transform-origin: top;
+    animation: anim-rand-groei 200ms 80ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    pointer-events: none;
+  }
+  [data-flyout][data-immersief="flyout·3"][data-plaatsing^="left"]::before {
+    left: auto;
+    right: 0;
+    border-radius: 9999px 0 0 9999px;
+  }
+  [data-flyout][data-immersief="flyout·3"]:is([data-plaatsing^="left"], [data-plaatsing^="right"])[data-plaatsing$="-end"]::before {
+    transform-origin: bottom;
+  }
+  [data-flyout][data-immersief="flyout·3"]:is([data-plaatsing^="bottom"], [data-plaatsing^="top"])::before {
+    top: 0;
+    left: var(--flyout-anker-start, 0px);
+    width: var(--flyout-anker-maat, 44px);
+    max-width: 100%;
+    height: 3px;
+    border-radius: 0 0 9999px 9999px;
+    transform-origin: left;
+    animation-name: anim-rand-groei-x;
+  }
+  [data-flyout][data-immersief="flyout·3"][data-plaatsing^="top"]::before {
+    top: auto;
+    bottom: 0;
+    border-radius: 9999px 9999px 0 0;
+  }
+  [data-flyout][data-immersief="flyout·3"]:is([data-plaatsing^="bottom"], [data-plaatsing^="top"])[data-plaatsing$="-end"]::before {
+    transform-origin: right;
+  }
+  @keyframes anim-rand-groei-x {
+    from { transform: scaleX(0); }
+  }
+
+  html.animaties-uit button[data-immersief^="knop·"]:hover,
+  html.animaties-uit button[data-immersief^="knop·"]:active,
+  html.animaties-uit a[data-immersief^="knop·"]:hover,
+  html.animaties-uit a[data-immersief^="knop·"]:active,
+  html.animaties-uit [data-immersief^="keuzelijst·"]:focus-within,
+  html.animaties-uit [data-immersief^="datumveld·"]:focus-within,
+  html.animaties-uit [data-immersief="kaart·D1"][data-als-link],
+  html.animaties-uit [data-immersief="kaart·4"][data-als-link],
+  html.animaties-uit :is(button, a)[data-immersief="knop·6"]:active,
+  html.animaties-uit button[data-immersief="werkomgevingwisselaar·1"]:active {
+    transform: none;
+    translate: none;
+  }
+  /* Diepteknoppen en -velden met Animaties uit of minder beweging: eindtoestand zonder beweging. De catalogus zet dan de
+     overgangen en de opkomst uit (diepte/knop.mjs r.53, keuzelijst.mjs r.81–84, datumveld.mjs r.188–191); het product
+     zet daarnaast de verschuiving uit (de bestaande regel hierboven), ook waar een diepteregel specifieker is, en de
+     contactschaduw van `knop·D2` staat dan op de vloer onder een knop die niet zweeft. De schaduwen blijven: die
+     bewegen niet. */
+  html.animaties-uit :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):is(:hover, :focus-visible, :active),
+  html.animaties-uit :is(button, a)[data-immersief="knop·D1"]:not(:disabled, [aria-disabled="true"]):active,
+  html.animaties-uit :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):is(:hover, :focus-visible, :active),
+  html.animaties-uit :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]),
+  html.animaties-uit :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::before,
+  html.animaties-uit :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):is(:hover, :focus-visible, :active)::before,
+  html.animaties-uit [data-immersief="datumveld·D1"] [data-kalenderknop]:active,
+  html.animaties-uit [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-nav]:is(:hover, :active),
+  html.animaties-uit [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"] > [data-kalender-dag] {
+    transform: none;
+  }
+  html.animaties-uit :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]),
+  html.animaties-uit :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::after,
+  html.animaties-uit :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]),
+  html.animaties-uit :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::after,
+  html.animaties-uit :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::before,
+  html.animaties-uit [data-immersief="keuzelijst·D1"],
+  html.animaties-uit [data-immersief="keuzelijst·D2"],
+  html.animaties-uit [data-immersief="datumveld·D1"] [data-kalenderknop],
+  html.animaties-uit [data-immersief="datumveld·D1"] [data-kalenderknop]::after,
+  html.animaties-uit [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-nav],
+  html.animaties-uit [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-dag],
+  html.animaties-uit [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-dag]::before,
+  html.animaties-uit [data-immersief="datumveld·D2"],
+  html.animaties-uit [data-immersief="datumveld·D2"]::after,
+  html.animaties-uit [data-immersief="knoppengroep·1"] > [data-knoppengroep-pil],
+  html.animaties-uit [data-immersief="tabs·2"] > [data-tabs-pil],
+  html.animaties-uit [data-zoekkeuze-veld],
+  html.animaties-uit [data-zoekkeuze-veld]::before,
+  html.animaties-uit [data-zoekkeuze-veld]::after,
+  html.animaties-uit [data-zoekkeuze-veld] > *,
+  html.animaties-uit [data-zoekkeuze-veld] > [data-zoekkeuze-contact],
+  html.animaties-uit [data-immersief="formuliervoet·2"] [data-wordt-bevestiging] :is([data-knop-lbl], [data-knop-ok]) {
+    transition: none;
+  }
+  html.animaties-uit [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"],
+  html.animaties-uit [data-immersief="datumveld·D2"] [data-lezingkaart],
+  html.animaties-uit [data-zoekkeuze-lijst] {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):is(:hover, :focus-visible, :active),
+    :is(button, a)[data-immersief="knop·D1"]:not(:disabled, [aria-disabled="true"]):active,
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):is(:hover, :focus-visible, :active),
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]),
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::before,
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):is(:hover, :focus-visible, :active)::before,
+    [data-immersief="datumveld·D1"] [data-kalenderknop]:active,
+    [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-nav]:is(:hover, :active),
+    [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [role="gridcell"] > [data-kalender-dag] {
+      transform: none;
+    }
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]),
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::after,
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]),
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::after,
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::before,
+    [data-immersief="keuzelijst·D1"],
+    [data-immersief="keuzelijst·D2"],
+    [data-immersief="datumveld·D1"] [data-kalenderknop],
+    [data-immersief="datumveld·D1"] [data-kalenderknop]::after,
+    [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-nav],
+    [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-dag],
+    [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"] [data-kalender-dag]::before,
+    [data-immersief="datumveld·D2"],
+    [data-immersief="datumveld·D2"]::after,
+    [data-immersief="knoppengroep·1"] > [data-knoppengroep-pil],
+    [data-immersief="tabs·2"] > [data-tabs-pil],
+    [data-zoekkeuze-veld],
+    [data-zoekkeuze-veld]::before,
+    [data-zoekkeuze-veld]::after,
+    [data-zoekkeuze-veld] > *,
+    [data-zoekkeuze-veld] > [data-zoekkeuze-contact],
+    [data-immersief="formuliervoet·2"] [data-wordt-bevestiging] :is([data-knop-lbl], [data-knop-ok]) {
+      transition: none;
+    }
+    [data-datumkiezer-portaal][data-datumveld-variant="datumveld·D1"],
+    [data-immersief="datumveld·D2"] [data-lezingkaart],
+    [data-zoekkeuze-lijst] {
+      animation: none;
+    }
+  }
+}
+
+/*
+ * `knop·D1` Fysieke druk en `knop·D2` Zwevende primaire actie, de schaduwen en de focus
+ * (tools/componenten/immersief/diepte/knop.mjs; KNOP-D1-SCHADUW-1). In `@layer components`, dus onder de utilities: een
+ * ring of `shadow-*` op een knop wint en wordt niet gewist, en `absolute` of `sticky` op een knop blijft staan.
+ * Letterlijk uit de catalogus: rust r.9, secundair r.11, het hogere niveau vooraf op `::after` r.12–15 (alleen opacity
+ * beweegt; aanwijzen alleen met `@media (hover: hover)`), focus r.16, ingedrukt r.17–18, donker r.48 en r.50; D2 r.31, r.33–34 en r.38–40.
+ * De kleur is `--diepte-kleur` met de dekking uit de catalogus: in licht en donker de inktkleur rgba(15,42,92) van de
+ * catalogus (`--knopdiepte-inkt`, r.9–17, r.31–39, r.48 en r.50; hoog contrast transparant); de witte binnenrand in donker
+ * is `on-surface`. Een uitgeschakelde knop ligt plat (PASSKEY-COMP-1), een aan/uit-knop is geen `.btn-primary` of
+ * `.btn-secondary`, alleen-icoon is `.btn-icoon` zonder diepte (extra/knop-varianten.mjs r.102) en een verloopknop heeft
+ * zijn eigen gloed. De AI-knop draagt geen knopcode en valt erbuiten.
+ * Focus: de diepteknoppen 3 px `secondary` op 3 px (knop.mjs r.16 en r.38); link, alleen-icoon, gedrukt en rij 3 px
+ * `primary` op 2 px (extra/knop-varianten.mjs r.13). De catalogus noemt die twee maten zelf.
+ */
+@layer components {
+  @media screen {
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+      position: relative;
+      isolation: isolate;
+      box-shadow: 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 14%, transparent), 0 1px 3px color-mix(in srgb, var(--diepte-kleur) 10%, transparent);
+    }
+    :is(button, a)[data-immersief="knop·D1"][data-knop-variant="secundair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+      box-shadow: 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 10%, transparent), 0 1px 3px color-mix(in srgb, var(--diepte-kleur) 8%, transparent);
+    }
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::after,
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow: 0 2px 4px color-mix(in srgb, var(--diepte-kleur) 12%, transparent), 0 4px 12px color-mix(in srgb, var(--diepte-kleur) 16%, transparent);
+      transition: opacity var(--anim-normaal) var(--anim-uit);
+    }
+    @media (hover: hover) {
+      :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):hover::after,
+      :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):hover::after {
+        opacity: 1;
+      }
+    }
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):focus-visible::after,
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):focus-visible::after {
+      opacity: 1;
+    }
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):focus-visible,
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):focus-visible {
+      outline: 3px solid var(--color-secondary);
+      outline-offset: 3px;
+    }
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="link"], [data-knop-variant="rij"], [aria-pressed], [data-knop-alleen-icoon]:not([data-knop-variant="kaal"])):focus-visible {
+      outline: 3px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):active {
+      box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 14%, transparent);
+    }
+    :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):active::after,
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):active::after {
+      opacity: 0;
+      transition: none;
+    }
+    :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-on-surface) 16%, transparent), 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 14%, transparent), 0 1px 3px color-mix(in srgb, var(--diepte-kleur) 10%, transparent);
+    }
+    :root:is([data-theme="dark"], [data-theme="navy"], [data-theme="nocturne"], [data-theme="custom"][data-kleurschema="dark"]) :is(button, a)[data-immersief="knop·D1"]:is([data-knop-variant="primair"], [data-knop-variant="secundair"]):not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):active {
+      box-shadow: inset 0 2px 3px color-mix(in srgb, var(--diepte-kleur) 14%, transparent);
+    }
+    /* D2: de accentrand binnenin bestond al en blijft. De knop houdt boven zich de 7 px vrij die hij bij aanwijzen en
+       focus stijgt, zodat hij niets bedekt (in de catalogus doet de omhullende vloer dat, r.25). Een `mt-*` van de
+       gebruiker wint (utilities) en bepaalt dan zelf de ruimte. */
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]) {
+      position: relative;
+      isolation: isolate;
+      box-shadow: 0 4px 8px color-mix(in srgb, var(--diepte-kleur) 12%, transparent), 0 12px 28px color-mix(in srgb, var(--diepte-kleur) 16%, transparent), 0 0 0 1px var(--immersie-rand) inset;
+    }
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon])::after {
+      box-shadow: 0 8px 16px color-mix(in srgb, var(--diepte-kleur) 12%, transparent), 0 20px 40px color-mix(in srgb, var(--diepte-kleur) 16%, transparent);
+    }
+    :is(button, a)[data-immersief="knop·D2"][data-knop-variant="primair"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [data-verloop], [data-knop-alleen-icoon]):active {
+      box-shadow: 0 1px 2px color-mix(in srgb, var(--diepte-kleur) 14%, transparent), 0 2px 6px color-mix(in srgb, var(--diepte-kleur) 12%, transparent), 0 0 0 1px var(--immersie-rand) inset;
+    }
+  }
+}
+
+/*
+ * IMMERSIEF-BATCH-4: de standaardvarianten uit keuze.json voor schakelaar, selectievakje, keuzerondjes, paginering,
+ * toast, voortgangsbalk, zoekveld en tooltip, letterlijk uit de catalogus (tools/componenten/immersief/). Alleen
+ * `transform` en `opacity` bewegen (budgetregel 12); elke overgang is hoogstens 300 ms en een reactie hoogstens 200 ms
+ * (docs/IMMERSIEF-BEELDTAAL.md §4, regels 6 en 7). Waar de catalogus langer duurt, geldt het budget; het verschil staat
+ * per regel. De catalogus kent voor deze varianten geen eigen donkere waarden: de kleuren zijn tokens en volgen elk
+ * thema (dark, navy, nocturne, custom-dark, hoog contrast). Met *Animaties* uit of minder beweging staat alles direct in
+ * de eindtoestand (onderaan dit blok, naast de algemene 0,01 ms van tokens.css).
+ */
+@media screen {
+  /* `schakelaar·4` Standtekst die meeschuift (extra/schakelaar.mjs r.13): de curve van de catalogus; 200 ms in plaats
+     van 350–450 ms. */
+  [data-immersief="schakelaar·4"] .anim-schakelaar-stand {
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms ease;
+  }
+
+  /* `selectievakje·1` Tekenend vinkje (nieuw/selectievakje.mjs r.83): de curve van de catalogus, 200 ms in plaats van
+     0,38 s met 0,05 s wachten; `scaleX` vanaf links in plaats van `stroke-dashoffset`. */
+  [data-immersief="selectievakje·1"] .anim-vinkje-teken {
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity var(--anim-snel) ease;
+  }
+
+  /* `keuzerondjes·8` Tegels met vinkpunt, gelijkgetrokken naar een lijst (nieuw/keuzerondjes.mjs r.24–41 en r.119):
+     cirkel 24 px met rand 2 px `outline` op `surface-container-lowest`, punt 12 px `primary` dat van 0 naar 1 groeit met
+     de veer van de tegels (r.119: 0,35 s, hier 200 ms). Aanwijzen en gekozen: rand `primary`; focus 3 px `secondary` op
+     2 px; uitgeschakeld: vlak `disabled`, rand `outline-variant`, punt `outline`; fout: rand `error` op
+     `status-kritiek-vlak`. Het native rondje ligt onzichtbaar over de cirkel en blijft de bediening. */
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+  }
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] > input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+    appearance: none;
+  }
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] > [data-keuzerondje-cirkel] {
+    display: grid;
+    box-sizing: border-box;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--color-outline);
+    border-radius: 50%;
+    background-color: var(--color-surface-container-lowest);
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] [data-keuzerondje-punt] {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    transform: scale(0);
+    transition: transform 200ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] > input[aria-invalid="true"] + [data-keuzerondje-cirkel] {
+    border-color: var(--color-error);
+    background-color: var(--color-status-kritiek-vlak);
+  }
+  label:hover [data-immersief="keuzerondjes·8"][data-keuzerondje] > input:not(:disabled) + [data-keuzerondje-cirkel],
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] > input:checked + [data-keuzerondje-cirkel] {
+    border-color: var(--color-primary);
+  }
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] > input:checked + [data-keuzerondje-cirkel] > [data-keuzerondje-punt] {
+    transform: scale(1);
+  }
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] > input:focus-visible + [data-keuzerondje-cirkel] {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] > input:disabled + [data-keuzerondje-cirkel] {
+    border-color: var(--color-outline-variant);
+    background-color: var(--color-disabled-vlak);
+  }
+  [data-immersief="keuzerondjes·8"][data-keuzerondje] > input:disabled + [data-keuzerondje-cirkel] > [data-keuzerondje-punt] {
+    /* `on-disabled` is in elk thema gemeten op `disabled-vlak`; in hoog contrast was `outline` wit op wit. */
+    background-color: var(--color-on-disabled);
+  }
+
+  /* `paginering·1` Verschuivende pil (deel-b.mjs r.47–54): nummers van minstens 44 × 44 px met hoek 10 px, 2 px uit
+     elkaar; de huidige pagina in `on-primary` en gewicht 700 op de pil in `primary`. De pil glijdt met de veer van de
+     catalogus (r.50: 0,35 s, hier 300 ms). Daaronder een balk van 4 px (hoek 2 px, `surface-container-high`) met de
+     positie in `primary` (r.54: 0,4 s ease-out, hier 300 ms). Plek en maat van de pil zet `Paginering`. */
+  [data-immersief="paginering·1"] [data-paginering-pil] {
+    position: absolute;
+    z-index: 0;
+    border-radius: 10px;
+    background-color: var(--color-primary);
+    transform-origin: 0 0;
+    transition: transform 300ms cubic-bezier(0.3, 1.4, 0.5, 1);
+    pointer-events: none;
+  }
+  [data-immersief="paginering·1"] [data-paginering-nummer] {
+    position: relative;
+    z-index: 1;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+    color: var(--color-on-surface);
+  }
+  [data-immersief="paginering·1"] [data-paginering-nummer][aria-current="page"] {
+    background-color: transparent;
+    color: var(--color-on-primary);
+    font-weight: 700;
+  }
+  /* De smalle toestand (deel-b.mjs r.51): is de navigatie hoogstens 227 px breed, dan staan de nummers zonder
+     tussenruimte over de volle breedte verdeeld, elk 42 px breed; een `::after` van 1 px opzij sluit de raakvlakken
+     aan elkaar. De catalogus meet het kader om de nummers; hier is dat de navigatie zelf (`container-type`). */
+  [data-immersief="paginering·1"] {
+    container-type: inline-size;
+  }
+  @container (max-width: 227px) {
+    [data-immersief="paginering·1"] [data-paginering-nummers] {
+      flex-basis: 100%;
+      gap: 0;
+      justify-content: space-between;
+    }
+    [data-immersief="paginering·1"] [data-paginering-nummer] {
+      width: 42px;
+      min-width: 42px;
+      padding-inline: 0;
+    }
+    [data-immersief="paginering·1"] [data-paginering-nummer]::after {
+      content: "";
+      position: absolute;
+      inset: 0 -1px;
+    }
+  }
+  [data-immersief="paginering·1"] > [data-paginering-voort] {
+    display: block;
+    flex-basis: 100%;
+    width: 100%;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: var(--color-surface-container-high);
+  }
+  [data-immersief="paginering·1"] > [data-paginering-voort] > [data-paginering-voort-vulling] {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-primary);
+    transform-origin: left;
+    transition: transform 300ms ease-out;
+  }
+
+  /* `toast·1` Stapel met diepte (nieuw/toast.mjs r.73–74 en r.84): een nieuwe toast komt 14 px van onderen en van 98 %
+     binnen met de curve van de catalogus (0,45 s, hier 300 ms); tekst en knoppen van de achterste lagen vagen in
+     300 ms weg (r.84). Verschuiving en schaal van de lagen zet `Stapel`. */
+  [data-immersief="toast·1"] .anim-toast {
+    padding: 10px 2px 10px 10px;
+    animation: im-toast-stapel-in 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes im-toast-stapel-in {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  }
+  [data-immersief="toast·1"] [data-stapel-laag] :is([data-toast-inhoud], button) {
+    transition: opacity 300ms ease;
+  }
+  /* De maat van de toast zelf (nieuw/toast.mjs r.41 en r.54): binnenruimte 10 px, rechts 2 px; de sluitknop van
+     44 × 44 px steekt 8 px boven en onder uit, zodat een toast met alleen een titel niet 44 px hoog wordt door de knop.
+     De binnenruimte staat bij de binnenkomst hierboven. */
+  [data-immersief="toast·1"] .anim-toast > [data-toast-sluit] {
+    margin-block: -8px;
+  }
+
+  /* `tooltip·1` Uitgroeien uit de trigger (nieuw/tooltip.mjs r.140–141): onder de trigger groeit de tip vanuit het
+     midden bovenaan van 6 px hoger en 90 % naar zijn plek, boven de trigger vanuit het midden onderaan. Dekking 200 ms
+     (r.140), beweging 300 ms in plaats van 0,34 s; de wachttijd van 300 ms van de gewone tip blijft. Rechts en links
+     kent de catalogus niet: daar blijft de gewone invaagbeweging. */
+  .anim-tooltip[data-immersief="tooltip·1"][data-zijde="onder"] {
+    transform-origin: 50% 0;
+    animation: im-tooltip-vaag 200ms ease 300ms both, im-tooltip-groei-onder 300ms cubic-bezier(0.2, 0.8, 0.2, 1) 300ms both;
+  }
+  .anim-tooltip[data-immersief="tooltip·1"][data-zijde="boven"] {
+    transform-origin: 50% 100%;
+    animation: im-tooltip-vaag 200ms ease 300ms both, im-tooltip-groei-boven 300ms cubic-bezier(0.2, 0.8, 0.2, 1) 300ms both;
+  }
+  @keyframes im-tooltip-vaag {
+    from { opacity: 0; }
+  }
+  @keyframes im-tooltip-groei-onder {
+    from { transform: translateY(-6px) scale(0.9); }
+  }
+  @keyframes im-tooltip-groei-boven {
+    from { transform: translateY(6px) scale(0.9); }
+  }
+
+  /* De waarschuwing van `voortgangsbalk·7` (extra/voortgangsbalk.mjs r.23–24): zij komt 3 px van boven en vaagt in
+     (0,35 s en 0,4 s in de catalogus, hier 300 ms). */
+  [data-voortgang-waarschuwing] > span {
+    animation: im-voortgang-waarschuwing-in 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes im-voortgang-waarschuwing-in {
+    from { opacity: 0; transform: translateY(-3px); }
+  }
+
+  /* De veer van `zoekveld·6` Aantal als pil in het veld (nieuw/zoekveld.mjs r.166 en r.169): 80 % → 118 % → 100 % met
+     de curve van de catalogus; 200 ms in plaats van 0,5 s (budgetregel 6). */
+  [data-immersief="zoekveld·6"] .anim-zoek-pil {
+    animation: im-zoek-pil-veer 200ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  @keyframes im-zoek-pil-veer {
+    0% { transform: scale(0.8); }
+    55% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+  }
+
+  /* Animaties uit of minder beweging: de eindtoestand direct. */
+  html.animaties-uit [data-immersief="schakelaar·4"] .anim-schakelaar-stand,
+  html.animaties-uit [data-immersief="selectievakje·1"] .anim-vinkje-teken,
+  html.animaties-uit [data-immersief="keuzerondjes·8"][data-keuzerondje] > [data-keuzerondje-cirkel],
+  html.animaties-uit [data-immersief="keuzerondjes·8"][data-keuzerondje] [data-keuzerondje-punt],
+  html.animaties-uit [data-immersief="paginering·1"] [data-paginering-pil],
+  html.animaties-uit [data-immersief="paginering·1"] > [data-paginering-voort] > [data-paginering-voort-vulling],
+  html.animaties-uit [data-immersief="toast·1"] [data-stapel-laag] :is([data-toast-inhoud], button) {
+    transition: none;
+  }
+  html.animaties-uit [data-immersief="toast·1"] .anim-toast,
+  html.animaties-uit [data-voortgang-waarschuwing] > span,
+  html.animaties-uit .anim-tooltip[data-immersief="tooltip·1"][data-zijde],
+  html.animaties-uit [data-immersief="zoekveld·6"] .anim-zoek-pil {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-immersief="schakelaar·4"] .anim-schakelaar-stand,
+    [data-immersief="selectievakje·1"] .anim-vinkje-teken,
+    [data-immersief="keuzerondjes·8"][data-keuzerondje] > [data-keuzerondje-cirkel],
+    [data-immersief="keuzerondjes·8"][data-keuzerondje] [data-keuzerondje-punt],
+    [data-immersief="paginering·1"] [data-paginering-pil],
+    [data-immersief="paginering·1"] > [data-paginering-voort] > [data-paginering-voort-vulling],
+    [data-immersief="toast·1"] [data-stapel-laag] :is([data-toast-inhoud], button) {
+      transition: none;
+    }
+    [data-immersief="toast·1"] .anim-toast,
+    [data-voortgang-waarschuwing] > span,
+    .anim-tooltip[data-immersief="tooltip·1"][data-zijde],
+    [data-immersief="zoekveld·6"] .anim-zoek-pil {
+      animation: none;
+    }
+  }
+
+  /* Windows Hoog contrast: een achtergrondkleur wordt `Canvas`, dus het punt van het keuzerondje, de pil en de
+     positiebalk van de paginering houden een systeemkleur (anders zou de keuze onzichtbaar worden). */
+  @media (forced-colors: active) {
+    [data-immersief="keuzerondjes·8"][data-keuzerondje] [data-keuzerondje-punt] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+    [data-immersief="keuzerondjes·8"][data-keuzerondje] > input:disabled + [data-keuzerondje-cirkel] > [data-keuzerondje-punt] {
+      background-color: GrayText;
+    }
+    [data-immersief="paginering·1"] [data-paginering-pil],
+    [data-immersief="paginering·1"] > [data-paginering-voort] > [data-paginering-voort-vulling] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+    [data-immersief="paginering·1"] [data-paginering-nummer][aria-current="page"] {
+      forced-color-adjust: none;
+      color: HighlightText;
+    }
+    [data-immersief="paginering·1"] > [data-paginering-voort] {
+      border: 1px solid CanvasText;
+    }
   }
 }

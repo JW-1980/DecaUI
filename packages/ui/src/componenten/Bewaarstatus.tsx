@@ -101,7 +101,7 @@ export function Bewaarstatus({ stand, laatsteBewaard, momenten, opnieuw = null, 
   return (
     <>
       <Statusitem
-        icoon={bezig ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
+        icoon={bezig ? <Loader2 size={14} className="animate-spin motion-reduce:animate-none" /> : <Save size={14} />}
         titel={teksten.titelAan}
         onClick={() => setOpen(true)}
         uitgeklapt={open}

@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Documentviewer, Gegevenslijst, Knop } from "../index";
@@ -44,6 +44,18 @@ describe("Gegevenslijst", () => {
     expect(rij.className).toContain("py-1.5");
     expect(rij.className).toContain("flex-col");
     expect(container.querySelector("dl")?.className).not.toContain("divide-y");
+  });
+
+  it("begrenst dd en lange waarden met max-w-full en overflow-wrap:anywhere tegen zijbalk-overflow", () => {
+    const langeReferentie = "ENDTOENDID-NL91ABNA0417164300-20261205-00009876543210";
+    const { container } = render(
+      <Gegevenslijst items={[{ sleutel: "kenmerk", term: "Kenmerk", waarde: langeReferentie }]} />,
+    );
+    const dd = container.querySelector('[data-veld="kenmerk"] dd') as HTMLElement;
+    const waardeSpan = screen.getByText(langeReferentie);
+    expect(dd.className).toContain("max-w-full");
+    expect(waardeSpan.className).toContain("max-w-full");
+    expect(waardeSpan.className).toContain("[overflow-wrap:anywhere]");
   });
 });
 
@@ -120,5 +132,64 @@ describe("Documentviewer", () => {
     rerender(<Documentviewer titel="Bon" status="fout" foutTekst="Kapot" />);
     expect(screen.getByText("Kapot")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Een kwartslag draaien" })).toBeDisabled();
+  });
+
+  it("toont foutUitleg en foutActies bij een laadfout van het beeld en herstelt bij een nieuwe bron", async () => {
+    const gebruiker = userEvent.setup();
+    const herupload = vi.fn();
+    const { container, rerender } = render(
+      <Documentviewer
+        bron={{ soort: "beeld", url: "data:image/png;base64,kapot" }}
+        titel="Bon van de bakker"
+        foutTekst="De afbeelding kon niet worden getoond."
+        foutUitleg="Uw ingevulde gegevens blijven bewaard."
+        foutActies={<Knop onClick={herupload}>Afbeelding opnieuw uploaden…</Knop>}
+      />,
+    );
+    const img = screen.getByRole("img", { name: "Bon van de bakker" });
+    fireEvent.error(img);
+
+    expect(screen.getByRole("alert")).toHaveTextContent("De afbeelding kon niet worden getoond.");
+    expect(screen.getByText("Uw ingevulde gegevens blijven bewaard.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Inzoomen" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Een kwartslag draaien" })).toBeDisabled();
+    await gebruiker.click(screen.getByRole("button", { name: "Afbeelding opnieuw uploaden…" }));
+    expect(herupload).toHaveBeenCalledOnce();
+    expect(await controleerToegankelijkheid(container)).toEqual([]);
+
+    rerender(
+      <Documentviewer
+        bron={{ soort: "beeld", url: "data:image/png;base64,nieuw" }}
+        titel="Bon van de bakker"
+        foutTekst="De afbeelding kon niet worden getoond."
+        foutUitleg="Uw ingevulde gegevens blijven bewaard."
+        foutActies={<Knop onClick={herupload}>Afbeelding opnieuw uploaden…</Knop>}
+      />,
+    );
+    expect(screen.getByRole("img", { name: "Bon van de bakker" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Inzoomen" })).toBeEnabled();
+  });
+
+  it("meldt onFout bij een kapot beeld en herstelt ook bij opnieuw laden van dezelfde URL", () => {
+    const onFout = vi.fn();
+    const dezelfdeBron = { soort: "beeld" as const, url: "data:image/png;base64,zelfde" };
+    const { rerender } = render(
+      <Documentviewer
+        bron={dezelfdeBron}
+        status="klaar"
+        titel="Kassabon"
+        foutTekst="De afbeelding kon niet worden getoond."
+        onFout={onFout}
+      />,
+    );
+    fireEvent.error(screen.getByRole("img", { name: "Kassabon" }));
+    expect(onFout).toHaveBeenCalledOnce();
+    expect(screen.getByRole("alert")).toHaveTextContent("De afbeelding kon niet worden getoond.");
+
+    rerender(<Documentviewer bron={undefined} status="laden" titel="Kassabon" onFout={onFout} />);
+    expect(screen.getByRole("status")).toHaveTextContent("Het document wordt geladen.");
+
+    rerender(<Documentviewer bron={dezelfdeBron} status="klaar" titel="Kassabon" onFout={onFout} />);
+    expect(screen.getByRole("img", { name: "Kassabon" })).toBeInTheDocument();
   });
 });

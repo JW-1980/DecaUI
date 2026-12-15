@@ -200,4 +200,114 @@ describe("HulpPaneel: versie, gerelateerd en terugkoppeling (HULP-8)", () => {
     expect(screen.queryByText("Was deze uitleg nuttig?")).toBeNull();
     expect(document.querySelector("[data-hulp-meta]")).toBeNull();
   });
+
+  it("wordt onder 48rem modaal (aria-modal=true) en verbergt achtergrondlandmarks voor schermlezers", async () => {
+    const origBreedte = window.innerWidth;
+    Object.defineProperty(window, "innerWidth", { configurable: true, writable: true, value: 390 });
+    try {
+      const { HulpPaneel } = await import("./HulpPaneel");
+      const { isModaleDialoogOpen } = await import("./Dialoog");
+      render(
+        <div>
+          <header data-testid="bovenbalk">Kop</header>
+          <main id="hoofdinhoud">Hoofdinhoud</main>
+          <HulpPaneel open onOpenChange={() => {}} titel="Mobiele hulp" kort="Uitleg." weergave="ingebed" />
+        </div>,
+      );
+      const dialoog = screen.getByRole("dialog", { name: "Mobiele hulp" });
+      expect(dialoog).toHaveAttribute("aria-modal", "true");
+      expect(isModaleDialoogOpen()).toBe(true);
+      expect(screen.getByTestId("bovenbalk").closest("[aria-hidden='true']")).not.toBeNull();
+      expect(document.getElementById("hoofdinhoud")?.closest("[aria-hidden='true']")).not.toBeNull();
+    } finally {
+      Object.defineProperty(window, "innerWidth", { configurable: true, writable: true, value: origBreedte });
+    }
+  });
+
+  it("monteert vanaf 80rem met weergave=ingebed niet-modaal in de stroom, zweeft tussen 48rem en 80rem, en sluit z-[55] weergave=modaal vóór WizardVenster", async () => {
+    const origBreedte = window.innerWidth;
+    const { HulpPaneel } = await import("./HulpPaneel");
+    const { WizardVenster, WizardVensterKnoppen } = await import("./WizardVenster");
+    const { isModaleDialoogOpen } = await import("./Dialoog");
+    const { Knop } = await import("./Knop");
+    const gebruiker = userEvent.setup();
+
+    try {
+      Object.defineProperty(window, "innerWidth", { configurable: true, writable: true, value: 1280 });
+      const { unmount } = render(
+        <div data-testid="werkrij">
+          <HulpPaneel open onOpenChange={() => {}} titel="Schilhulp" kort="Ingebed." weergave="ingebed" />
+        </div>,
+      );
+      const ingebed = screen.getByRole("dialog", { name: "Schilhulp" });
+      expect(ingebed).toHaveAttribute("aria-modal", "false");
+      expect(screen.getByTestId("werkrij").contains(ingebed)).toBe(true);
+      expect(isModaleDialoogOpen()).toBe(false);
+      unmount();
+
+      // Tussen 48rem en 80rem opent weergave=ingebed als zwevend zijblad zonder de hoofdinhoud weg te drukken.
+      Object.defineProperty(window, "innerWidth", { configurable: true, writable: true, value: 1024 });
+      const zwevendRender = render(
+        <div data-testid="werkrij">
+          <HulpPaneel open onOpenChange={() => {}} titel="Zwevende hulp" kort="Zwevend." weergave="ingebed" />
+        </div>,
+      );
+      const zwevend = screen.getByRole("dialog", { name: "Zwevende hulp" });
+      expect(zwevend).toHaveAttribute("data-hulp-paneel", "zwevend");
+      zwevendRender.unmount();
+
+      Object.defineProperty(window, "innerWidth", { configurable: true, writable: true, value: 1280 });
+    } finally {
+      Object.defineProperty(window, "innerWidth", { configurable: true, writable: true, value: origBreedte });
+    }
+
+    const sluitWizard = vi.fn();
+    const wijzigHulp = vi.fn();
+    const { rerender } = render(
+      <>
+        <WizardVenster
+          titel="Factuurwizard"
+          onSluiten={sluitWizard}
+          voet={
+            <WizardVensterKnoppen
+              links={<Knop variant="tekst" onClick={sluitWizard}>Annuleren</Knop>}
+              rechts={
+                <>
+                  <Knop variant="secundair">Vorige</Knop>
+                  <Knop variant="primair">Volgende</Knop>
+                </>
+              }
+            />
+          }
+        >
+          <p>Stapinhoud</p>
+        </WizardVenster>
+        <HulpPaneel open onOpenChange={wijzigHulp} titel="Wizardhulp" kort="Uitleg bij deze stap." weergave="modaal" />
+      </>,
+    );
+    const hulpBlad = screen.getByRole("dialog", { name: "Wizardhulp" });
+    expect(hulpBlad.className).toContain("z-[55]");
+    expect(screen.getByRole("button", { name: "Annuleren" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Vorige" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Volgende" })).toBeEnabled();
+
+    await gebruiker.keyboard("{Escape}");
+    expect(wijzigHulp).toHaveBeenCalledWith(false);
+    expect(sluitWizard).not.toHaveBeenCalled();
+
+    rerender(
+      <>
+        <WizardVenster
+          titel="Factuurwizard"
+          onSluiten={sluitWizard}
+          voet={<WizardVensterKnoppen links={<Knop variant="tekst" onClick={sluitWizard}>Annuleren</Knop>} />}
+        >
+          <p>Stapinhoud</p>
+        </WizardVenster>
+        <HulpPaneel open={false} onOpenChange={wijzigHulp} titel="Wizardhulp" kort="Uitleg bij deze stap." weergave="modaal" />
+      </>,
+    );
+    await gebruiker.keyboard("{Escape}");
+    expect(sluitWizard).toHaveBeenCalledTimes(1);
+  });
 });

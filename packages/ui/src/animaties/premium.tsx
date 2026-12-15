@@ -1,7 +1,23 @@
 import { ArrowUp } from "lucide-react";
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
+import {
+  Children,
+  Fragment,
+  cloneElement,
+  isValidElement,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactElement,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { createPortal } from "react-dom";
 import { useWisselAnimatie } from "./hooks";
+import { immersieRolVoor, useImmersieVariant, type ImmersiefOptie } from "./immersie";
 import { useAnimatieInstellingen, useAnimatieVoorkeur } from "./voorkeur";
 
 /*
@@ -22,10 +38,103 @@ export function Luisterstreepjes() {
   );
 }
 
+export type TipPlaats = "onder" | "boven" | "rechts" | "links";
+
+/** Duur van de hoverbrug zodat de muis zonder flikkeren van de knop naar de tip kan bewegen (WCAG 1.4.13). */
+export const TIP_HOVER_BRUG_MS = 120;
+
+const FOCUSBAAR_SELECTOR =
+  'button, a[href], input, select, textarea, [role="button"], [role="menuitem"], [tabindex]:not([tabindex="-1"])';
+
+let onderdrukFocusTip = false;
+let aanwijzerIngedrukt = false;
+let wachtOpRadixAutoFocus = false;
+let huidigAutoFocusDoel: EventTarget | null = null;
+let aanwijzerVolgerActief = false;
+
+function zorgVoorAanwijzerVolger() {
+  if (aanwijzerVolgerActief || typeof window === "undefined") return;
+  aanwijzerVolgerActief = true;
+  const start = () => {
+    aanwijzerIngedrukt = true;
+  };
+  const einde = () => {
+    aanwijzerIngedrukt = false;
+  };
+  const markeerRadixAutoFocus = () => {
+    wachtOpRadixAutoFocus = true;
+    huidigAutoFocusDoel = null;
+  };
+  const bijFocusIn = (e: FocusEvent) => {
+    if (wachtOpRadixAutoFocus) {
+      wachtOpRadixAutoFocus = false;
+      huidigAutoFocusDoel = e.target;
+    } else {
+      huidigAutoFocusDoel = null;
+    }
+  };
+  window.addEventListener("pointerdown", start, true);
+  window.addEventListener("mousedown", start, true);
+  window.addEventListener("pointerup", einde, true);
+  window.addEventListener("mouseup", einde, true);
+  window.addEventListener("pointercancel", einde, true);
+  window.addEventListener("keydown", einde, true);
+  window.addEventListener("focusScope.autoFocusOnMount", markeerRadixAutoFocus, true);
+  window.addEventListener("focusScope.autoFocusOnUnmount", markeerRadixAutoFocus, true);
+  window.addEventListener("focusin", bijFocusIn, true);
+}
+
+/** Verplaatst de focus programmatisch zonder een omliggende `Tip` te openen. */
+export function focusZonderTip(el: HTMLElement | null | undefined, opties?: FocusOptions) {
+  if (!el) return;
+  onderdrukFocusTip = true;
+  try {
+    el.focus(opties);
+  } finally {
+    onderdrukFocusTip = false;
+  }
+}
+
 /**
  * De bubbel zelf: vast gepositioneerd in `document.body` zodat hij niet door een scrollende zijbalk of een
  * dialoog met `transform` wordt afgeknipt; hij blijft binnen het venster en sluit bij scrollen en vergroten.
  */
+function berekenTipPlek(
+  ankerEl: HTMLElement | null,
+  bubbelEl: HTMLElement | null,
+  plaats: TipPlaats,
+  uitlijning: "midden" | "einde",
+  /** Afstand tussen trigger en tip boven of onder (standaard 4 px; `tooltip·1` 10 px, nieuw/tooltip.mjs r.115 en r.118). */
+  afstand = 4,
+): { top: number; left: number; zijde: TipPlaats } | null {
+  const a = ankerEl?.getBoundingClientRect();
+  // De maat van de tip zonder transform: tijdens de groei van `tooltip·1` is hij nog geschaald, en dan zou een tip
+  // boven de trigger te laag komen en over de focusring vallen (review B6). `offset*` negeert de transform.
+  const b = bubbelEl ? { width: bubbelEl.offsetWidth, height: bubbelEl.offsetHeight } : null;
+  if (!a || !b) return null;
+  const marge = 8;
+  if (plaats === "rechts" || plaats === "links") {
+    const tussenruimte = 6;
+    let left = plaats === "rechts" ? a.right + tussenruimte : a.left - b.width - tussenruimte;
+    if (plaats === "rechts" && left + b.width > window.innerWidth - marge) {
+      left = a.left - b.width - tussenruimte;
+    } else if (plaats === "links" && left < marge) {
+      left = a.right + tussenruimte;
+    }
+    left = Math.max(marge, Math.min(left, window.innerWidth - b.width - marge));
+    const ruwTop =
+      uitlijning === "einde" ? a.bottom - b.height : a.top + a.height / 2 - b.height / 2;
+    const top = Math.max(marge, Math.min(ruwTop, window.innerHeight - b.height - marge));
+    return { top, left, zijde: left >= a.right ? "rechts" : "links" };
+  }
+  let top = plaats === "onder" ? a.bottom + afstand : a.top - b.height - afstand;
+  if (plaats === "onder" && top + b.height > window.innerHeight - marge) top = a.top - b.height - afstand;
+  if (plaats === "boven" && top < marge) top = a.bottom + afstand;
+  const links = uitlijning === "einde" ? a.right - b.width : a.left + a.width / 2 - b.width / 2;
+  const left = Math.max(marge, Math.min(links, window.innerWidth - b.width - marge));
+  return { top, left, zijde: top >= a.bottom ? "onder" : "boven" };
+}
+
 function TipBubbel({
   id,
   tekst,
@@ -33,43 +142,58 @@ function TipBubbel({
   plaats,
   uitlijning,
   sluit,
+  houdOpen,
+  planVerberg,
+  variant,
 }: {
   id: string;
   tekst: string;
   anker: RefObject<HTMLElement | null>;
-  plaats: "onder" | "boven";
+  plaats: TipPlaats;
   uitlijning: "midden" | "einde";
   sluit: () => void;
+  houdOpen: () => void;
+  planVerberg: () => void;
+  /** Immersieve variant van de tip (`tooltip·1`); de werkelijke zijde staat in `data-zijde`. */
+  variant?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
+  const [pos, setPos] = useState<{ top: number; left: number; zijde: TipPlaats } | null>(null);
+  // `tooltip·1` staat 10 px van de trigger, zoals de catalogus (`top: calc(100% + 10px)`): zo blijft de focusring
+  // (3 px op 2 px) vrij en groeit de tip uit de rand van de trigger.
+  const afstand = variant === "tooltip·1" ? 10 : 4;
   useLayoutEffect(() => {
-    const a = anker.current?.getBoundingClientRect();
-    const b = ref.current?.getBoundingClientRect();
-    if (!a || !b) return;
-    const marge = 8;
-    let top = plaats === "onder" ? a.bottom + 4 : a.top - b.height - 4;
-    if (plaats === "onder" && top + b.height > window.innerHeight - marge) top = a.top - b.height - 4;
-    if (plaats === "boven" && top < marge) top = a.bottom + 4;
-    const links = uitlijning === "einde" ? a.right - b.width : a.left + a.width / 2 - b.width / 2;
-    const left = Math.max(marge, Math.min(links, window.innerWidth - b.width - marge));
-    setPos({ top, left });
-  }, [anker, plaats, uitlijning, tekst]);
+    const nieuw = berekenTipPlek(anker.current, ref.current, plaats, uitlijning, afstand);
+    if (nieuw) setPos(nieuw);
+  }, [anker, plaats, uitlijning, tekst, afstand]);
   useEffect(() => {
+    const bijOvergang = (e: TransitionEvent) => {
+      if (e.target instanceof Node && anker.current && e.target.contains(anker.current)) {
+        const nieuw = berekenTipPlek(anker.current, ref.current, plaats, uitlijning, afstand);
+        if (nieuw) setPos(nieuw);
+      }
+    };
+    document.addEventListener("transitionend", bijOvergang, true);
     window.addEventListener("scroll", sluit, true);
     window.addEventListener("resize", sluit);
     return () => {
+      document.removeEventListener("transitionend", bijOvergang, true);
       window.removeEventListener("scroll", sluit, true);
       window.removeEventListener("resize", sluit);
     };
-  }, [sluit]);
+  }, [anker, plaats, uitlijning, sluit, afstand]);
   return createPortal(
     <span
       ref={ref}
       id={id}
       role="tooltip"
+      onMouseEnter={houdOpen}
+      onMouseLeave={planVerberg}
+      data-immersief={variant}
+      data-im-rol={variant ? immersieRolVoor(variant) : undefined}
+      data-zijde={pos?.zijde ?? plaats}
       style={{ position: "fixed", top: pos?.top ?? 0, left: pos?.left ?? 0, visibility: pos ? "visible" : "hidden" }}
-      className="anim-tooltip pointer-events-none z-[100] w-max max-w-64 rounded-md bg-on-surface px-2 py-1 text-center text-label-sm font-normal normal-case tracking-normal text-surface shadow print:hidden"
+      className="anim-tooltip pointer-events-auto z-[100] w-max max-w-64 rounded-md bg-on-surface px-2 py-1 text-center text-label-sm font-normal normal-case tracking-normal text-surface shadow print:hidden"
     >
       {tekst}
     </span>,
@@ -89,6 +213,7 @@ function TipBubbel({
  * - `tekst` leeg of `undefined`: geen tip (het kind blijft hetzelfde staan, zodat de boom niet verandert).
  * - `focusbaar`: voor een kind dat zelf geen focus krijgt (uitleg bij een label of een tekst): de wikkel
  *   krijgt `tabIndex=0` zodat ook het toetsenbord de tip kan tonen.
+ * - `plaats`: `"onder"` (standaard), `"boven"`, `"rechts"` (bijvoorbeeld de ingeklapte zijbalk) of `"links"`.
  * - `uitlijning="einde"`: tip rechts uitgelijnd voor knoppen aan de rechterrand.
  * - `className`: de lay-out van de wikkel (standaard `inline-flex`); gebruik dit als het kind de volle
  *   breedte moet houden of zelf positioneert (`flex w-full`, `absolute …`, `hidden sm:flex`).
@@ -100,53 +225,141 @@ export function Tip({
   className = "inline-flex",
   focusbaar = false,
   uitlijning = "midden",
+  laatEscapeBijFocusDoor = false,
+  immersief,
 }: {
   tekst?: string | null;
-  plaats?: "onder" | "boven";
+  plaats?: TipPlaats;
   children: ReactNode;
   className?: string;
   focusbaar?: boolean;
   /** `einde`: de tip sluit rechts op de wikkel aan (knoppen aan de rechterrand van het scherm of paneel). */
   uitlijning?: "midden" | "einde";
+  /** Laat Escape bij toetsenbordfocus door naar een omliggende dialoog (voor de eigen sluitknop van het venster). */
+  laatEscapeBijFocusDoor?: boolean;
+  /**
+   * Immersieve variant (keuze.json): standaard `tooltip·1` *Uitgroeien uit de trigger* (boven en onder); `false` houdt
+   * de gewone invaagbeweging.
+   */
+  immersief?: ImmersiefOptie;
 }) {
   const id = useId();
+  const immersieVariant = useImmersieVariant("tooltip", immersief);
   const wikkel = useRef<HTMLSpanElement>(null);
+  const muisBoven = useRef(false);
   const aan = useAnimatieInstellingen().extra.tooltips !== false;
   const [open, setOpen] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const sluitTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const brugTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const kanTonen = aan && !!tekst;
+  zorgVoorAanwijzerVolger();
+
+  const wisBrug = useCallback(() => {
+    if (brugTimer.current) clearTimeout(brugTimer.current);
+    brugTimer.current = null;
+  }, []);
   const wis = useCallback(() => {
     if (timer.current) clearTimeout(timer.current);
     if (sluitTimer.current) clearTimeout(sluitTimer.current);
+    wisBrug();
     timer.current = null;
     sluitTimer.current = null;
-  }, []);
-  const toon = () => {
-    if (kanTonen) setOpen(true);
-  };
+  }, [wisBrug]);
+  const toon = useCallback(() => {
+    wisBrug();
+    if (aan) setOpen(true);
+  }, [aan, wisBrug]);
+  const bijFocus = useCallback(() => {
+    if (onderdrukFocusTip || aanwijzerIngedrukt) return;
+    if (
+      huidigAutoFocusDoel instanceof Node &&
+      wikkel.current?.contains(huidigAutoFocusDoel)
+    ) {
+      huidigAutoFocusDoel = null;
+      return;
+    }
+    toon();
+  }, [toon]);
   const verberg = useCallback(() => {
     wis();
+    muisBoven.current = false;
     setOpen(false);
   }, [wis]);
+  const planVerberg = useCallback(() => {
+    muisBoven.current = false;
+    wisBrug();
+    brugTimer.current = setTimeout(() => {
+      brugTimer.current = null;
+      setOpen(false);
+    }, TIP_HOVER_BRUG_MS);
+  }, [wisBrug]);
   useEffect(() => wis, [wis]);
-  useEffect(() => {
-    if (!open) return;
-    const sluit = (e: globalThis.KeyboardEvent) => {
-      if (e.key === "Escape") verberg();
-    };
-    document.addEventListener("keydown", sluit);
-    return () => document.removeEventListener("keydown", sluit);
-  }, [open, verberg]);
   const zichtbaar = open && kanTonen;
+  useEffect(() => {
+    if (!zichtbaar) return;
+    const sluit = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (laatEscapeBijFocusDoor && !muisBoven.current) {
+        verberg();
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      verberg();
+    };
+    window.addEventListener("keydown", sluit, true);
+    return () => window.removeEventListener("keydown", sluit, true);
+  }, [zichtbaar, verberg, laatEscapeBijFocusDoor]);
+
+  const enkelKind =
+    !focusbaar &&
+    Children.count(children) === 1 &&
+    isValidElement<Record<string, unknown>>(children) &&
+    children.type !== Fragment;
+
+  // Vangnet voor samengestelde kinderen die geen `aria-describedby` doorsturen naar hun eigen knop of link.
+  useLayoutEffect(() => {
+    if (!zichtbaar || focusbaar) return;
+    const houder = wikkel.current;
+    if (!houder) return;
+    const doel = houder.querySelector<HTMLElement>(FOCUSBAAR_SELECTOR);
+    if (!doel) return;
+    const huidig = doel.getAttribute("aria-describedby") ?? "";
+    const delen = huidig.split(/\s+/).filter(Boolean);
+    if (delen.includes(id)) return;
+    doel.setAttribute("aria-describedby", [...delen, id].join(" "));
+    return () => {
+      const na = (doel.getAttribute("aria-describedby") ?? "")
+        .split(/\s+/)
+        .filter((d) => d && d !== id);
+      if (na.length > 0) doel.setAttribute("aria-describedby", na.join(" "));
+      else doel.removeAttribute("aria-describedby");
+    };
+  }, [zichtbaar, focusbaar, id]);
+
+  let gerenderdKind = children;
+  if (enkelKind) {
+    const kind = children as ReactElement<Record<string, unknown>>;
+    const bestaand =
+      typeof kind.props["aria-describedby"] === "string" ? kind.props["aria-describedby"] : undefined;
+    const samengesteld = zichtbaar
+      ? [bestaand, id].filter(Boolean).join(" ")
+      : bestaand;
+    gerenderdKind = cloneElement(kind, { "aria-describedby": samengesteld });
+  }
+
   return (
     <span
       ref={wikkel}
       className={className}
       tabIndex={focusbaar && kanTonen ? 0 : undefined}
-      onMouseEnter={toon}
-      onMouseLeave={verberg}
-      onFocus={toon}
+      onMouseEnter={() => {
+        muisBoven.current = true;
+        toon();
+      }}
+      onMouseLeave={planVerberg}
+      onFocus={bijFocus}
       onBlur={verberg}
       onClick={() => {
         if (open) verberg();
@@ -168,12 +381,35 @@ export function Tip({
         timer.current = null;
       }}
       onKeyDown={(e: KeyboardEvent) => {
-        if (e.key === "Escape") verberg();
+        if (e.key === "Escape" && zichtbaar) {
+          if (laatEscapeBijFocusDoor && !muisBoven.current) {
+            verberg();
+            return;
+          }
+          e.preventDefault();
+          e.stopPropagation();
+          verberg();
+        }
       }}
-      aria-describedby={zichtbaar ? id : undefined}
+      aria-describedby={!enkelKind && zichtbaar ? id : undefined}
     >
-      {children}
-      {zichtbaar ? <TipBubbel id={id} tekst={tekst ?? ""} anker={wikkel} plaats={plaats} uitlijning={uitlijning} sluit={verberg} /> : null}
+      {gerenderdKind}
+      {zichtbaar ? (
+        <TipBubbel
+          id={id}
+          tekst={tekst ?? ""}
+          anker={wikkel}
+          plaats={plaats}
+          uitlijning={uitlijning}
+          sluit={verberg}
+          houdOpen={() => {
+            muisBoven.current = true;
+            wisBrug();
+          }}
+          planVerberg={planVerberg}
+          variant={immersief === false ? undefined : immersieVariant}
+        />
+      ) : null}
     </span>
   );
 }
@@ -222,7 +458,9 @@ export function NaarBovenKnop({ containerId = "hoofdinhoud", drempel = 800, labe
   useEffect(() => {
     const el = document.getElementById(containerId);
     if (!el) return;
-    const kijk = () => setZichtbaar(el.scrollTop > drempel);
+    // Met een vaste formuliervoet staat de knop nergens vrij (hij bedekt een voetknop of een kaart); de
+    // voet en de vaste paginakop maken hem daar overbodig (PODIUMNEXT-1, herstelronde 4, F-E).
+    const kijk = () => setZichtbaar(el.scrollTop > drempel && !el.querySelector("[data-formuliervoet][data-vast]"));
     kijk();
     el.addEventListener("scroll", kijk, { passive: true });
     return () => el.removeEventListener("scroll", kijk);

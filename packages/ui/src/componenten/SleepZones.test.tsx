@@ -121,14 +121,23 @@ describe("animatievoorkeur bij slepen (ANIM-1 t/m ANIM-4)", () => {
   afterEach(() => {
     bewaarAnimatieVoorkeur(standaardAnimatieVoorkeur());
   });
-  it("volgt de gedeelde voorkeur, niet de systeemvoorkeur", () => {
-    vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
-    const { result } = renderHook(() => useAnimatieVoorkeur());
+  it("volgt zowel de gedeelde voorkeur als de systeemvoorkeur", () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+    const { result, unmount } = renderHook(() => useAnimatieVoorkeur());
     expect(result.current).toBe(true);
     act(() => {
       bewaarAnimatieVoorkeur({ ...standaardAnimatieVoorkeur(), aan: false });
     });
     expect(result.current).toBe(false);
+    act(() => {
+      bewaarAnimatieVoorkeur({ ...standaardAnimatieVoorkeur(), aan: true });
+    });
+    expect(result.current).toBe(true);
+    unmount();
+
+    vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+    const { result: metSysteem } = renderHook(() => useAnimatieVoorkeur());
+    expect(metSysteem.current).toBe(false);
     vi.unstubAllGlobals();
   });
 });

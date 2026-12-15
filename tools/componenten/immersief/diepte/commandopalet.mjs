@@ -106,7 +106,7 @@ export const css = `
 .${D}-modaal > * { grid-area: 1 / 1; min-width: 0; }
 .${D}-pagina { position: relative; z-index: 0; align-self: stretch; display: flex; flex-direction: column; transform-origin: 50% 20%; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
 .${D}-pagina.${D}-terug { transform: scale(.955) translateY(4px); }
-/* 46 px, zodat de knop ook teruggezet (95,5 %) nog 44 px raakvlak houdt. */
+/* 46 px, zodat de knop ook teruggezet (95,5\u00a0%) nog 44 px raakvlak houdt. */
 .${D}-pagina .${P}-trigger { min-height: 46px; }
 .${D}-raam .${P}.${D}-palet { position: relative; z-index: 3; align-self: start; justify-self: center; width: min(560px, calc(100% - 32px)); max-width: none; margin: 62px 0 18px; background: var(--${D}-vlak4);
   box-shadow: inset 0 1px 0 var(--${D}-rand), 0 8px 16px #0f2a5c1a, 0 24px 56px #0f2a5c26;

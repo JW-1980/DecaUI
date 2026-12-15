@@ -50,6 +50,15 @@ export function isSjabloonRegio(waarde: unknown): waarde is SjabloonRegio {
   return typeof waarde === "string" && (SJABLOON_REGIOS as readonly string[]).includes(waarde);
 }
 
+/** Besturingstekens (U+0000 t/m U+001F en U+007F) horen niet in een registerveld. */
+function bevatBesturingsteken(tekst: string): boolean {
+  for (let i = 0; i < tekst.length; i += 1) {
+    const code = tekst.charCodeAt(i);
+    if (code <= 0x1f || code === 0x7f) return true;
+  }
+  return false;
+}
+
 export function isDocumentTaal(waarde: unknown): waarde is DocumentTaal {
   return typeof waarde === "string" && (DOCUMENT_TALEN as readonly string[]).includes(waarde);
 }
@@ -83,7 +92,7 @@ export function schoonRegioRegisters(ruw: unknown): RegioRegisterGegevens {
     const waarde = bron[veld];
     if (typeof waarde === "string") {
       const schoon = waarde.trim();
-      if (schoon.length > 0 && schoon.length <= MAX_REGIO_REGISTER_LENGTE && !/[\u0000-\u001F\u007F]/.test(schoon)) {
+      if (schoon.length > 0 && schoon.length <= MAX_REGIO_REGISTER_LENGTE && !bevatBesturingsteken(schoon)) {
         uit[veld] = schoon;
       }
     }

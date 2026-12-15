@@ -26,8 +26,14 @@ export interface Schermhulpinhoud {
   letOp?: string[];
 }
 
+/** Asynchrone lader voor schermhulp zodat deelbundels pas op aanvraag worden opgehaald. */
+export interface SchermhulpLader {
+  laad: () => Promise<Schermhulpinhoud | undefined>;
+  nu?: () => Schermhulpinhoud | undefined;
+}
+
 export interface SchermhulpProps {
-  inhoud: Schermhulpinhoud;
+  inhoud: Schermhulpinhoud | SchermhulpLader;
   /**
    * Sleutel van het scherm (bijvoorbeeld de bestandsnaam zonder `.tsx`). Met een sleutel onthoudt de
    * hulp per scherm of hij open stond; zonder sleutel begint hij altijd dicht.
@@ -138,13 +144,17 @@ export function SchermhulpUitleg({
   );
 }
 
+function isSchermhulpLader(waarde: Schermhulpinhoud | SchermhulpLader): waarde is SchermhulpLader {
+  return "laad" in waarde && typeof waarde.laad === "function";
+}
+
 /**
  * Uitklapbare hulp bij een scherm met invoer (UI-spec §5.10). Dicht: de korte tekst en een knop
  * "Meer uitleg". Open: per veld wat u invult, de regels die gelden en eventueel een "Let op".
  * Het uitklapgedeelte is dicht niet gerenderd (alleen de lege, verborgen houder blijft voor `aria-controls`), dus niet bereikbaar met Tab en niet vindbaar in de DOM.
  */
 export function Schermhulp({
-  inhoud,
+  inhoud: inhoudProp,
   onthoudSleutel,
   niveau = 2,
   labelMeer = "Meer uitleg",
@@ -156,6 +166,12 @@ export function Schermhulp({
   beginBij,
   className = "",
 }: SchermhulpProps) {
+  const direct = isSchermhulpLader(inhoudProp) ? inhoudProp.nu?.() : inhoudProp;
+  const [geladen, setGeladen] = useState<{
+    bron: SchermhulpLader;
+    waarde: Schermhulpinhoud;
+  } | null>(null);
+  const inhoud = direct ?? (geladen?.bron === inhoudProp ? geladen.waarde : undefined);
   const [open, setOpen] = useState(() => leesOnthouden(onthoudSleutel) || beginBij !== undefined);
   const paneelId = useId();
   const knop = useRef<HTMLButtonElement>(null);
@@ -163,6 +179,17 @@ export function Schermhulp({
   const regelsRef = useRef<HTMLDivElement>(null);
   const letOpRef = useRef<HTMLDivElement>(null);
   const Kop = niveau === 2 ? "h2" : "h3";
+
+  useEffect(() => {
+    if (!isSchermhulpLader(inhoudProp) || inhoudProp.nu?.()) return;
+    let actief = true;
+    void inhoudProp.laad().then((res) => {
+      if (actief && res) setGeladen({ bron: inhoudProp, waarde: res });
+    });
+    return () => {
+      actief = false;
+    };
+  }, [inhoudProp]);
 
   const zet = useCallback(
     (nieuw: boolean) => {
@@ -173,13 +200,13 @@ export function Schermhulp({
   );
 
   useEffect(() => {
-    if (!open || !beginBij) return;
+    if (!open || !beginBij || !inhoud) return;
     const doel = beginBij === "velden" ? veldenRef.current : beginBij === "regels" ? regelsRef.current : letOpRef.current;
     doel?.scrollIntoView?.({ block: "start" });
     const eerste = doel?.querySelector<HTMLElement>("dt, p, li");
     eerste?.setAttribute("tabindex", "-1");
     eerste?.focus?.({ preventScroll: true });
-  }, [open, beginBij]);
+  }, [open, beginBij, inhoud]);
 
   function bijToets(e: KeyboardEvent<HTMLElement>) {
     // Escape in het open gedeelte klapt de hulp in en zet de focus terug op de knop.
@@ -190,22 +217,38 @@ export function Schermhulp({
     }
   }
 
+  if (!inhoud) return null;
+
   const heeftVelden = inhoud.velden.length > 0;
   const heeftRegels = inhoud.regels.length > 0;
   const heeftLetOp = (inhoud.letOp?.length ?? 0) > 0;
   const heeftUitleg = heeftVelden || heeftRegels || heeftLetOp;
+  // Op de telefoon is de dichte hulp één korte zin (CLAUDE.md §4.14; grafische review PODIUMNEXT-1, journaal op 400 px).
+  const eersteZin = /^.*?[.!?](?=\s|$)/.exec(inhoud.kort)?.[0] ?? inhoud.kort;
+  const ingekort = heeftUitleg && !open && eersteZin.length < inhoud.kort.trim().length;
 
   return (
     <section
       aria-label={gebiedLabel}
       onKeyDown={bijToets}
-      className={`rounded-lg border border-outline-variant bg-surface-container-low p-4 ${className}`}
+      className={`rounded-lg border border-outline-variant bg-surface-container-low px-4 py-1.5 max-sm:px-3 max-sm:py-1.5 has-[[aria-expanded=true]]:pb-4 print:hidden ${className}`}
     >
-      <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
-        <span aria-hidden="true" className="mt-0.5 shrink-0 text-primary">
+      {/* Herstelronde 4 (R4-5): tekst, pictogram en *Meer uitleg* staan op één middellijn; de knop (44 px) bepaalt
+          de hoogte, zonder extra lege ruimte eronder. */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span aria-hidden="true" className="shrink-0 text-primary">
           <Info size={18} />
         </span>
-        <p className="min-w-0 flex-1 basis-64 text-body-md text-on-surface">{inhoud.kort}</p>
+        <p className="min-w-0 flex-1 basis-64 text-body-md text-on-surface max-sm:basis-0">
+          {ingekort ? (
+            <>
+              <span className="sm:hidden">{eersteZin}</span>
+              <span className="max-sm:hidden">{inhoud.kort}</span>
+            </>
+          ) : (
+            inhoud.kort
+          )}
+        </p>
         {heeftUitleg ? (
           <button
             ref={knop}
@@ -213,7 +256,7 @@ export function Schermhulp({
             aria-expanded={open}
             aria-controls={paneelId}
             onClick={() => zet(!open)}
-            className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-title-md text-primary underline-offset-2 hover:bg-surface-container hover:underline pointer-coarse:min-h-11 max-sm:w-full max-sm:justify-start"
+            className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-title-md text-primary underline-offset-2 hover:bg-surface-container hover:underline pointer-coarse:min-h-11 max-sm:px-1"
           >
             {open ? labelMinder : labelMeer}
             <ChevronDown

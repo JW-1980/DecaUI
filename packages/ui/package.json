@@ -3,6 +3,9 @@
   "version": "0.1.1",
   "private": true,
   "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
   "description": "Gedeelde componentbibliotheek en ontwerptokens (design/DESIGN.md) voor web en desktop",
   "exports": {
     ".": "./src/index.ts",
@@ -10,7 +13,8 @@
     "./tokens.css": "./src/tokens.css",
     "./animaties.css": "./src/animaties.css",
     "./podium.css": "./src/podium.css",
-    "./test-hulp": "./src/test/axe.ts"
+    "./test-hulp": "./src/test/axe.ts",
+    "./podium-next.css": "./src/podium-next.css"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
@@ -26,6 +30,7 @@
     "@dnd-kit/core": "6.3.1",
     "@dnd-kit/sortable": "10.0.0",
     "@dnd-kit/utilities": "3.2.2",
+    "@floating-ui/react-dom": "2.1.9",
     "@radix-ui/react-dialog": "1.3.1",
     "echarts": "6.1.0",
     "echarts-gl": "2.1.0",

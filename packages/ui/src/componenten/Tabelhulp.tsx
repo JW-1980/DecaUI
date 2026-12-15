@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, ArrowUpDown, Columns3, Download, Filter, Printer, SearchX } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, Columns3, Download, Filter, Printer, Search as SearchIcon, SearchX } from "lucide-react";
 import { useCallback, useEffect, useId, useMemo, useState, type ReactNode, type ThHTMLAttributes } from "react";
 import { filterOpTekst, sorteerRijen, type SorteerRichting, type SorteerType, type SorteerWaarde } from "../sortering";
 import { Keuzelijst } from "./Invoer";
@@ -122,6 +122,11 @@ export function SorteerKop({
 }
 
 export interface TabelWerkbalkProps {
+  /**
+   * Het zoekveld dat altijd op de ene regel van de filterbalk staat (PODIUMNEXT-1, stijlgids §8 recept B). Met een
+   * zoekveld heet de knop voor de overige filters *Meer filters*.
+   */
+  zoek?: ReactNode;
   /** Het filterpaneel; standaard dicht (compacte filters, besluit operator 28-10-2026). Zonder filters geen filterknop. */
   filters?: ReactNode;
   /** Aantal actieve filters, getoond op de knop. */
@@ -141,6 +146,7 @@ export interface TabelWerkbalkProps {
 
 /** Werkbalk boven een tabel: Filters (dicht), Kolommen, Exporteren en Afdrukken. Zelf verborgen bij afdrukken. */
 export function TabelWerkbalk({
+  zoek,
   filters,
   actieveFilters = 0,
   afdrukken = true,
@@ -155,10 +161,12 @@ export function TabelWerkbalk({
   const [kolommenOpen, setKolommenOpen] = useState(false);
   const paneelId = useId();
   const kolommenId = useId();
-  if (!filters && !afdrukken && !acties && !onExporteren && !kolomkeuze) return null;
+  if (!zoek && !filters && !afdrukken && !acties && !onExporteren && !kolomkeuze) return null;
+  const filterLabel = zoek ? "Meer filters" : "Filters";
   return (
-    <div className={`mb-2 print:hidden ${className}`.trim()}>
+    <div data-tabel-filterbalk="" className={`mb-2 print:hidden ${className}`.trim()}>
       <div className="flex flex-wrap items-center gap-2">
+        {zoek}
         {filters ? (
           <Knop
             variant="secundair"
@@ -167,7 +175,7 @@ export function TabelWerkbalk({
             aria-controls={paneelId}
             onClick={() => setOpen((o) => !o)}
           >
-            {actieveFilters > 0 ? `Filters (${actieveFilters})` : "Filters"}
+            {actieveFilters > 0 ? `${filterLabel} (${actieveFilters})` : filterLabel}
           </Knop>
         ) : null}
         {kolomkeuze ? (
@@ -384,33 +392,30 @@ export function Sorteerbaar<T>({
   const s = useTabelSortering(gefilterd, kolommen, start, bewaar);
   const zoekId = useId();
   const leegGefilterd = rijen.length > 0 && gefilterd.length === 0;
+  // PODIUMNEXT-1 (stijlgids §8 recept B): het zoekveld staat altijd op de filterregel; de eigen filtervelden
+  // staan achter *Meer filters*.
   const zoekveld = zoek ? (
-    <div className="flex min-w-56 flex-col gap-1">
-      <label htmlFor={zoekId} className="text-label-md text-on-surface-variant">
-        {zoekLabel}
-      </label>
+    <div data-immersief="zoekveld" className="relative min-w-0 flex-1 basis-56 sm:max-w-[26rem]">
+      <SearchIcon size={16} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-on-surface-variant" />
       <input
         id={zoekId}
         type="search"
         value={term}
+        aria-label={zoekLabel}
+        placeholder={zoekLabel}
         onChange={(e) => setTerm(e.target.value)}
-        className="min-h-11 rounded-md border border-outline bg-surface-container-lowest px-3 text-body-md text-on-surface"
+        className="min-h-11 w-full rounded-[var(--pn-r-m,0.375rem)] border border-outline bg-surface-container-lowest pr-3 pl-9 text-body-md text-on-surface placeholder:text-placeholder focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
       />
     </div>
   ) : null;
-  const filterInhoud = filters || zoekveld ? (
-    <>
-      {filters}
-      {zoekveld}
-    </>
-  ) : undefined;
   return (
     <>
-      {filterInhoud || afdrukken || onExporteren || kolomkeuze ? (
+      {zoekveld || filters || afdrukken || onExporteren || kolomkeuze ? (
         <TabelWerkbalk
           afdrukken={afdrukken}
-          actieveFilters={filters ? (actieveFilters ?? 0) + (term.trim() !== "" ? 1 : 0) : term.trim() !== "" ? 1 : 0}
-          filters={filterInhoud}
+          actieveFilters={actieveFilters ?? 0}
+          zoek={zoekveld ?? undefined}
+          filters={filters}
           onExporteren={onExporteren}
           exporteerLabel={exporteerLabel}
           kolomkeuze={kolomkeuze}

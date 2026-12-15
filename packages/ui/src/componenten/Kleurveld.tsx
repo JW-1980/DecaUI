@@ -1,5 +1,6 @@
 import { RotateCcw } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Tip } from "../animaties/premium";
 import { Invoerveld } from "./Invoer";
 import type { VeldUitlegInhoud } from "./VeldUitleg";
 
@@ -25,6 +26,8 @@ export interface KleurveldProps {
   id?: string;
   name?: string;
   className?: string;
+  /** Toont alleen de 44x44px systeemkleurkiezer met `label` als aria-label, zonder tekstveld. */
+  zonderTekst?: boolean;
 }
 
 const KLEUR_FOUT = "Gebruik een kleurcode als #1a6b3c (een # en zes tekens 0–9 of a–f).";
@@ -43,7 +46,7 @@ export function leesKleur(tekst: string): string | null {
  * een fout; de aanroeper krijgt alleen een geldige kleur. Het veld rekent geen contrast uit; dat doet de aanroeper
  * en geeft het via `fout`.
  */
-export function Kleurveld({ label, waarde: waardeOfNull, onWijzig, hulptekst, fout, uitleg, disabled, required, id: eigenId, name, className = "", standaard }: KleurveldProps) {
+export function Kleurveld({ label, waarde: waardeOfNull, onWijzig, hulptekst, fout, uitleg, disabled, required, id: eigenId, name, className = "", standaard, zonderTekst = false }: KleurveldProps) {
   const waarde = waardeOfNull ?? "";
   const standaardKleur = standaard ? leesKleur(standaard) : null;
   const gegenereerd = useId();
@@ -71,6 +74,24 @@ export function Kleurveld({ label, waarde: waardeOfNull, onWijzig, hulptekst, fo
     }
   };
 
+  if (zonderTekst) {
+    return (
+      <input
+        id={id}
+        name={name}
+        type="color"
+        aria-label={label}
+        value={gelezen ?? (leesKleur(waarde) ?? "#000000")}
+        disabled={disabled}
+        onChange={(e) => {
+          setAangeraakt(true);
+          meld(e.target.value);
+        }}
+        className={`h-11 w-11 shrink-0 cursor-pointer rounded-md border border-outline-variant bg-transparent p-0.5 focus-visible:outline-2 focus-visible:outline-secondary disabled:cursor-not-allowed ${className}`}
+      />
+    );
+  }
+
   const kiezer = (
     <input
       type="color"
@@ -91,20 +112,21 @@ export function Kleurveld({ label, waarde: waardeOfNull, onWijzig, hulptekst, fo
       // Tekst: Invoerveld koppelt hem als beschrijving (zoals een eenheid), zodat schermlezers "Standaard" horen.
       "Standaard"
     ) : (
-      <button
-        type="button"
-        disabled={disabled}
-        aria-label={`${label}: standaardkleur herstellen`}
-        title="Standaardkleur herstellen"
-        onClick={() => {
-          setAangeraakt(false);
-          setTekst(standaardKleur);
-          onWijzig(standaardKleur);
-        }}
-        className="-mx-3 grid min-h-11 w-11 place-items-center text-on-surface-variant hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary disabled:cursor-not-allowed"
-      >
-        <RotateCcw size={16} aria-hidden="true" />
-      </button>
+      <Tip tekst="Standaardkleur herstellen">
+        <button
+          type="button"
+          disabled={disabled}
+          aria-label={`${label}: standaardkleur herstellen`}
+          onClick={() => {
+            setAangeraakt(false);
+            setTekst(standaardKleur);
+            onWijzig(standaardKleur);
+          }}
+          className="-mx-3 grid min-h-11 w-11 place-items-center text-on-surface-variant hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary disabled:cursor-not-allowed"
+        >
+          <RotateCcw size={16} aria-hidden="true" />
+        </button>
+      </Tip>
     );
 
   return (

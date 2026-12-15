@@ -131,6 +131,65 @@ export function normaliseerGeplaktGetal(invoer: string, maxDecimalen = MAX_DECIM
   return `${teken === "−" ? "-" : teken}${gegroepeerd}${fractie === "" ? "" : `,${fractie}`}`;
 }
 
+/**
+ * Groepeert duizendtallen live tijdens het typen (`1234` → `1.234`, `12345,6` → `12.345,6`) en
+ * berekent de bijbehorende cursorpositie, zonder dubbelzinnige decimale punten (`12.50` vóór blur)
+ * of ongeldige tekens aan te raken.
+ */
+export function formatteerDuizendtallenLive(
+  invoer: string,
+  cursor: number | null = null,
+  vorigeWaarde = "",
+): { tekst: string; cursor: number | null } {
+  const ongewijzigd = { tekst: invoer, cursor };
+  if (invoer === "" || !/^\s*[-−]?[0-9.,]+$/.test(invoer)) return ongewijzigd;
+  const voorloop = /^\s*/.exec(invoer)?.[0] ?? "";
+  const naVoorloop = invoer.slice(voorloop.length);
+  const teken = /^[-−]/.exec(naVoorloop)?.[0] ?? "";
+  const rest = naVoorloop.slice(teken.length);
+  if (rest === "" || (rest.match(/,/g) ?? []).length > 1) return ongewijzigd;
+  const heeftKomma = rest.includes(",");
+  const [geheel = "", fractie = ""] = rest.split(",");
+  if (geheel === "" || (heeftKomma && fractie.includes("."))) return ongewijzigd;
+
+  const vorigeRest = vorigeWaarde.trim().replace(/^[-−]\s*/, "");
+  const [vorigeGeheel = ""] = vorigeRest.split(",");
+  const vorigeWasGegroepeerd = /^\d{1,3}(\.\d{3})+$/.test(vorigeGeheel);
+  const puntenNu = (geheel.match(/\./g) ?? []).length;
+  const puntenVorig = (vorigeGeheel.match(/\./g) ?? []).length;
+
+  if (puntenNu > 0) {
+    // Als de gebruiker net zelf een punt typte (bijv. `12.` of `12.50` vóór blur), laat staan.
+    if (puntenNu > puntenVorig && !heeftKomma) return ongewijzigd;
+    // Als de vorige waarde géén duizendtalgroepering had en er geen komma staat (bijv. `12.5` → `12.50`), laat staan.
+    if (!vorigeWasGegroepeerd && !heeftKomma && !/^\d{1,3}(\.\d{3})+$/.test(geheel)) return ongewijzigd;
+  }
+
+  const cijfers = geheel.replace(/\./g, "");
+  if (!/^\d+$/.test(cijfers)) return ongewijzigd;
+  // Laat voorloopnullen zoals `00` met rust zodat `leesGetal` of verder typen niet verspringt.
+  if (cijfers.length > 1 && cijfers.startsWith("0")) return ongewijzigd;
+  if (cijfers.length > MAX_GEHELE_CIJFERS) return ongewijzigd;
+
+  const gegroepeerd = cijfers.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const tekst = `${voorloop}${teken}${gegroepeerd}${heeftKomma ? `,${fractie}` : ""}`;
+  if (tekst === invoer || cursor === null) return { tekst, cursor };
+
+  // Tel het aantal betekenisvolle tekens (alles behalve duizendtalpunten) vóór de oude cursor.
+  const voorCursor = invoer.slice(0, Math.max(0, Math.min(cursor, invoer.length)));
+  const betekenisvol = voorCursor.replace(/\./g, "").length;
+  let gezien = 0;
+  let nieuweCursor = tekst.length;
+  for (let i = 0; i < tekst.length; i++) {
+    if (gezien >= betekenisvol) {
+      nieuweCursor = i;
+      break;
+    }
+    if (tekst[i] !== ".") gezien++;
+  }
+  return { tekst, cursor: nieuweCursor };
+}
+
 /** Contractvorm (`"1234.5"`) → invoertekst in NL-notatie zonder euroteken (`"1.234,50"`). */
 export function bedragAlsInvoer(waarde: string): string {
   return getalAlsInvoer(waarde, 2);

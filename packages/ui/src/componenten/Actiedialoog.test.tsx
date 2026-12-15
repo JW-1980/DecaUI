@@ -17,6 +17,14 @@ describe("Actiedialoog", () => {
     expect(bevestig).toHaveBeenCalledTimes(1);
   });
 
+  it("toont zonder inhoud geen lege balk tussen kop en voet, en met een fout wel een inhoudsvak", () => {
+    const { unmount } = render(<Actiedialoog open titel="Gesprek wissen?" tekst="Alles verdwijnt." bevestigLabel="Wissen" onBevestig={() => {}} onSluit={() => {}} />);
+    expect(screen.getByRole("dialog").querySelector("[data-dialoog-inhoud]")).toBeNull();
+    unmount();
+    render(<Actiedialoog open titel="Bewaren" bevestigLabel="Bewaren" fout="Het netwerk is weg." onBevestig={() => {}} onSluit={() => {}} />);
+    expect(screen.getByRole("dialog").querySelector("[data-dialoog-inhoud]")).not.toBeNull();
+  });
+
   it("is tijdens bezig niet te sluiten en de knoppen zijn uitgeschakeld", async () => {
     const gebruiker = userEvent.setup();
     const sluit = vi.fn();

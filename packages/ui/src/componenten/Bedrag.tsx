@@ -28,6 +28,12 @@ export interface BedragProps {
   kopieerbaar?: boolean;
   /** Toegankelijke naam van de kopieerknop; standaard "Bedrag kopiëren". */
   kopieerLabel?: string;
+  /**
+   * Debet- of creditkant (PODIUMNEXT-1, stijlgids §2): kleurt het bedrag met `--pn-debet`/`--pn-credit` in de
+   * thema's met PodiumNext en zet er een tekstmarkering D of C achter (voor schermlezers "debet"/"credit"), zodat de
+   * kant ook zonder kleur leesbaar is.
+   */
+  kant?: "debet" | "credit";
   className?: string;
 }
 
@@ -55,6 +61,7 @@ export function Bedrag({
   leeg = "—",
   kopieerbaar = false,
   kopieerLabel = "Bedrag kopiëren",
+  kant,
   className = "",
 }: BedragProps) {
   if (waarde.trim() === "") {
@@ -72,11 +79,21 @@ export function Bedrag({
     <Tip tekst={ongeldig ? "Ongeldig bedrag" : undefined} className="inline"><span
       className={`whitespace-nowrap ${stijl[variant]} ${className}`.trim()}
       data-bedrag={waarde}
+      data-kant={kant}
       data-valuta={valuta === "EUR" ? undefined : valuta}
       data-ongeldig={ongeldig ? "ja" : undefined}
       aria-label={ongeldig ? "Ongeldig bedrag" : undefined}
     >
       {tekst}
+      {kant && !ongeldig ? (
+        <>
+          {/* Tekstmarkering naast de kleur (grafische review PODIUMNEXT-1): kleur is nooit de enige drager (WCAG 1.4.1). */}
+          <span aria-hidden="true" data-kant-teken="" className="ml-1 font-sans text-label-sm font-semibold">
+            {kant === "debet" ? "D" : "C"}
+          </span>
+          <span className="sr-only">{kant === "debet" ? " debet" : " credit"}</span>
+        </>
+      ) : null}
     </span></Tip>
   );
   if (!kopieerbaar) return bedrag;

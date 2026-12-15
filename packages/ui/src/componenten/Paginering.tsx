@@ -1,5 +1,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useId, useState, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { immersieRolVoor, useImmersieVariant, type ImmersiefOptie } from "../animaties/immersie";
+import { magGlijden } from "../animaties/voorkeur";
 import { Knop } from "./Knop";
 
 export interface PagineringProps {
@@ -42,6 +44,11 @@ export interface PagineringProps {
   allesGeladen?: boolean;
   allesGeladenLabel?: string;
   className?: string;
+  /**
+   * Immersieve variant (keuze.json): standaard `paginering·1` *Verschuivende pil* bij paginanummers; `false` houdt de
+   * nummers statisch (de huidige pagina als primaire knop, zonder positiebalk).
+   */
+  immersief?: ImmersiefOptie;
 }
 
 /**
@@ -75,6 +82,7 @@ export function Paginering({
   allesGeladen = false,
   allesGeladenLabel = "Alles is geladen.",
   className = "",
+  immersief,
 }: PagineringProps) {
   const aantal = Number.isFinite(aantalPaginas) ? Math.max(1, Math.trunc(aantalPaginas)) : 1;
   const gevraagd = Number.isFinite(pagina) ? Math.trunc(pagina) : 1;
@@ -83,7 +91,16 @@ export function Paginering({
   const [naar, setNaar] = useState<string | null>(null);
   const [gaFout, setGaFout] = useState(false);
   const naarWaarde = naar ?? String(huidig);
+  const immersieVariant = useImmersieVariant("paginering", immersief);
+  const pilAan = nummers && !compact && !oneindig && immersieVariant === "paginering·1";
+  const rijRef = useRef<HTMLSpanElement>(null);
+  const pilRef = useRef<HTMLSpanElement>(null);
+  const vorigePil = useRef<{ x: number; y: number; b: number; h: number } | null>(null);
+  // Budgetregels 2 en 5 (docs/IMMERSIEF-BEELDTAAL.md §4): de pil glijdt alleen na een handeling van de gebruiker
+  // (een nummer, Vorige, Volgende of Ga naar); een pagina die van buiten verandert, staat direct op haar plek.
+  const doorGebruiker = useRef(false);
   const wissel = (n: number) => {
+    if (n !== huidig) doorGebruiker.current = true;
     setNaar(null);
     setGaFout(false);
     onPagina(n);
@@ -101,6 +118,46 @@ export function Paginering({
     }
     wissel(n);
   };
+  // `paginering·1` Verschuivende pil (tools/componenten/immersief/deel-b.mjs r.50 en r.231–240): de pil ligt onder de
+  // huidige pagina en glijdt naar de nieuwe. De catalogus schuift een pil van 44 px met `translateX`; hier kan een
+  // nummer breder zijn (drie cijfers) en kan de rij afbreken, dus de pil krijgt de maat en plek van de huidige knop en
+  // beweegt met alleen `transform` (FLIP), zoals `knoppengroep·1`.
+  useLayoutEffect(() => {
+    const rij = rijRef.current;
+    const pil = pilRef.current;
+    if (!pilAan || !rij || !pil) return;
+    const zet = (glij: boolean) => {
+      const knop = rij.querySelector<HTMLElement>('[data-paginering-nummer][aria-current="page"]');
+      if (!knop || knop.offsetWidth <= 0) {
+        pil.style.opacity = "0";
+        vorigePil.current = null;
+        return;
+      }
+      const r = rij.getBoundingClientRect();
+      const k = knop.getBoundingClientRect();
+      const nieuw = { x: k.left - r.left, y: k.top - r.top, b: k.width, h: k.height };
+      const oud = vorigePil.current;
+      pil.style.opacity = "1";
+      pil.style.left = `${nieuw.x}px`;
+      pil.style.top = `${nieuw.y}px`;
+      pil.style.width = `${nieuw.b}px`;
+      pil.style.height = `${nieuw.h}px`;
+      if (glij && magGlijden() && oud && (oud.x !== nieuw.x || oud.y !== nieuw.y || oud.b !== nieuw.b || oud.h !== nieuw.h)) {
+        pil.style.transition = "none";
+        pil.style.transform = `translate(${oud.x - nieuw.x}px, ${oud.y - nieuw.y}px) scale(${oud.b / nieuw.b}, ${oud.h / nieuw.h})`;
+        void pil.offsetWidth;
+        pil.style.transition = "";
+        pil.style.transform = "";
+      }
+      vorigePil.current = nieuw;
+    };
+    zet(doorGebruiker.current);
+    doorGebruiker.current = false;
+    if (typeof ResizeObserver !== "function") return;
+    const obs = new ResizeObserver(() => zet(false));
+    obs.observe(rij);
+    return () => obs.disconnect();
+  }, [pilAan, huidig, aantal]);
   if (verbergBijEenPagina && aantal <= 1 && !oneindig) return null;
   const toonGrootte = !compact && grootte !== undefined && groottes !== undefined && onGrootte !== undefined;
   const grootteKeuzes =
@@ -127,7 +184,12 @@ export function Paginering({
   const vorige = compact ? <ChevronLeft size={18} aria-hidden="true" /> : vorigeIcoon;
   const volgende = compact ? <ChevronRight size={18} aria-hidden="true" /> : volgendeIcoon;
   return (
-    <nav aria-label={label} className={`flex flex-wrap items-center gap-2 text-body-md print:hidden ${className}`.trim()}>
+    <nav
+      aria-label={label}
+      className={`flex flex-wrap items-center gap-2 text-body-md print:hidden ${className}`.trim()}
+      data-immersief={pilAan ? immersieVariant : undefined}
+      data-im-rol={pilAan ? immersieRolVoor(immersieVariant) : undefined}
+    >
       {samenvatting ? <span className="text-body-sm text-on-surface-variant">{samenvatting}</span> : null}
       <span className={`flex flex-wrap items-center gap-2 ${samenvatting ? "ml-auto" : ""}`.trim()}>
         <Knop
@@ -141,7 +203,8 @@ export function Paginering({
           {compact ? <span className="sr-only">{vorigeLabel}</span> : vorigeLabel}
         </Knop>
         {nummers && !compact ? (
-          <span className="flex flex-wrap items-center gap-1">
+          <span ref={pilAan ? rijRef : undefined} data-paginering-nummers="" className={pilAan ? "relative flex flex-wrap items-center gap-[2px]" : "flex flex-wrap items-center gap-1"}>
+            {pilAan ? <span ref={pilRef} data-paginering-pil="" aria-hidden="true" /> : null}
             {paginanummers(huidig, aantal).map((nummer, index) =>
               nummer === "…" ? (
                 <span key={`stippen-${index}`} aria-hidden="true" className="px-1 text-on-surface-variant">
@@ -150,7 +213,8 @@ export function Paginering({
               ) : (
                 <Knop
                   key={nummer}
-                  variant={nummer === huidig ? "primair" : "tekst"}
+                  variant={pilAan ? "tekst" : nummer === huidig ? "primair" : "tekst"}
+                  data-paginering-nummer={pilAan ? "" : undefined}
                   aria-current={nummer === huidig ? "page" : undefined}
                   aria-label={`Pagina ${nummer}`}
                   onClick={() => wissel(nummer)}
@@ -223,6 +287,12 @@ export function Paginering({
           </label>
         ) : null}
       </span>
+      {pilAan ? (
+        // De dunne balk onder de nummers toont de plek van de huidige pagina in de lijst (deel-b.mjs r.53–54 en r.240).
+        <span data-paginering-voort="" aria-hidden="true">
+          <span data-paginering-voort-vulling="" style={{ transform: `scaleX(${huidig / aantal})` }} />
+        </span>
+      ) : null}
       {gaFout ? (
         <p id={`${gaId}-fout`} role="alert" className="w-full text-body-sm text-status-kritiek-tekst">
           Kies een heel paginanummer tussen 1 en {aantal}.

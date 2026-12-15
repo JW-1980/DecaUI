@@ -94,5 +94,59 @@ describe("DataTabel", () => {
     await userEvent.click(screen.getByRole("checkbox", { name: "Datum" }));
     expect(screen.queryByRole("columnheader", { name: /Datum/ })).toBeNull();
     expect(gezien.at(-1)).toMatchObject({ zebra: false, kolommen: expect.arrayContaining([{ id: "datum", zichtbaar: false }]) });
+    expect(screen.getByRole("table", { name: "Omzet" })).toHaveAttribute("data-geen-zebra", "");
+  });
+
+  it("gebruikt omhoog/omlaag-labels, laat verborgen kolommen uit de mobiele sorteerkeuze en geeft rijActies een Acties-label", async () => {
+    const gezien: TabelInstellingen[] = [];
+    function MetKaarten() {
+      const [i, setI] = useState(inst({ kolommen: [{ id: "klant", zichtbaar: true }, { id: "datum", zichtbaar: false }, { id: "bedrag", zichtbaar: true }] }));
+      return (
+        <DataTabel
+          titel="Omzet"
+          variant="kaarten"
+          kolommen={kolommen}
+          rijen={rijen.slice(0, 2)}
+          instellingen={i}
+          onWijzig={(n) => {
+            gezien.push(n);
+            setI(n);
+          }}
+          rijActies={(r) => <button type="button">{`Open ${String(r.klant)}`}</button>}
+        />
+      );
+    }
+    render(<MetKaarten />);
+    await userEvent.click(screen.getByRole("button", { name: /Tabelinstellingen/ }));
+    expect(screen.getByRole("button", { name: "Klant omlaag" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Klant omhoog" })).toBeDisabled();
+
+    const sorteerSelect = screen.getByLabelText("Sorteren") as HTMLSelectElement;
+    const optieTeksten = [...sorteerSelect.options].map((o) => o.textContent);
+    expect(optieTeksten).toContain("Klant oplopend");
+    expect(optieTeksten).not.toContain("Datum oplopend");
+
+    const bedragKnop = within(screen.getByRole("columnheader", { name: /Bedrag/ })).getByRole("button");
+    expect(bedragKnop).toHaveClass("flex-row-reverse");
+
+    const actieCel = screen.getByRole("button", { name: "Open Émile" }).closest("td");
+    expect(actieCel).toHaveAttribute("data-label", "Acties");
+  });
+
+  it("toont in afdrukmodus alle rijen voorbij rij 25 zonder paginering en bewaart vervolgrijen voor @media print", () => {
+    const dertig = Array.from({ length: 30 }, (_, n) => ({ klant: `Klant-${n + 1}`, datum: "2026-01-01", bedrag: `${n + 1}.00` }));
+    const { unmount } = render(<DataTabel titel="Omzet" kolommen={kolommen} rijen={dertig} instellingen={inst({ paginagrootte: 25 })} onWijzig={() => {}} />);
+    expect(screen.getByText("Pagina 1 van 2")).toBeInTheDocument();
+    // Op het scherm zijn 25 rijen zichtbaar; rijen 26 t/m 30 staan klaar met `data-afdruk-vervolg` voor @media print.
+    expect(screen.getAllByRole("row")).toHaveLength(26);
+    expect(document.querySelectorAll("tbody tr[data-afdruk-vervolg]")).toHaveLength(5);
+    expect(document.querySelector("tbody tr[data-afdruk-vervolg]")?.textContent).toContain("Klant-26");
+    unmount();
+
+    render(<DataTabel titel="Omzet" kolommen={kolommen} rijen={dertig} instellingen={inst({ paginagrootte: 25 })} onWijzig={() => {}} afdruk />);
+    expect(screen.queryByText(/Pagina 1/)).toBeNull();
+    expect(screen.queryByRole("button", { name: /Tabelinstellingen/ })).toBeNull();
+    expect(screen.getAllByRole("row")).toHaveLength(31);
+    expect(screen.getByText("Klant-30")).toBeInTheDocument();
   });
 });

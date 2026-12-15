@@ -23,7 +23,7 @@ const itemHtml = (b, i = 0, upload = false) => {
   const v = upload ? (b.v ?? 100) : 100;
   const st = upload && v < 100 ? "bezig" : "klaar";
   const e = (b.naam.split(".").pop() || "").toUpperCase().slice(0, 4);
-  return `<li class="${N}bestand" data-bk-item data-staat="${st}" data-grootte="${b.grootte}" data-v="${v}" style="--bk-p:${v / 100};--i:${i}"><span class="${N}type" aria-hidden="true"><span>${e}</span></span><span class="${N}bnaam"><span class="${N}bn">${b.naam}</span><span class="${N}bgr">${fmt(b.grootte)}</span></span><span class="${N}pct" data-bk-pct>${upload ? (v < 100 ? `${v} %` : "Geladen") : ""}</span><button type="button" class="${N}weg" data-bk-weg aria-label="Verwijder ${b.naam}">${kruis}</button>${upload ? `<progress class="${N}prog" max="100" value="${v}" aria-label="Voortgang van ${b.naam}"></progress>` : ""}</li>`;
+  return `<li class="${N}bestand" data-bk-item data-staat="${st}" data-grootte="${b.grootte}" data-v="${v}" style="--bk-p:${v / 100};--i:${i}"><span class="${N}type" aria-hidden="true"><span>${e}</span></span><span class="${N}bnaam"><span class="${N}bn">${b.naam}</span><span class="${N}bgr">${fmt(b.grootte)}</span></span><span class="${N}pct" data-bk-pct>${upload ? (v < 100 ? `${v}\u00a0%` : "Geladen") : ""}</span><button type="button" class="${N}weg" data-bk-weg aria-label="Verwijder ${b.naam}">${kruis}</button>${upload ? `<progress class="${N}prog" max="100" value="${v}" aria-label="Voortgang van ${b.naam}"></progress>` : ""}</li>`;
 };
 
 // De bestandskiezer. `zoneExtra` komt in de zone (bijvoorbeeld een SVG-rand), `voor`/`na` buiten de zone.
@@ -238,7 +238,7 @@ export const js = `(() => {
       const v = Math.min(100, Number(li.dataset.v) + stap);
       li.dataset.v = String(v); li.style.setProperty("--bk-p", String(v / 100));
       if (pr) pr.value = v;
-      if (pct) pct.textContent = v < 100 ? v + " %" : "Geladen";
+      if (pct) pct.textContent = v < 100 ? v + "\u00a0%" : "Geladen";
       if (v >= 100) { clearInterval(li._t); li.dataset.staat = "klaar"; if (items(r).every((x) => x.dataset.staat === "klaar")) status(r, "Alles is geladen. Er is nog niets geboekt."); }
       bijwerken(r);
     }, 110);
@@ -251,7 +251,7 @@ export const js = `(() => {
     li._file = b.file || null;
     const type = el("span", P + "type"); type.setAttribute("aria-hidden", "true"); type.appendChild(el("span", "", ext(b.naam).toUpperCase().slice(0, 4)));
     const nm = el("span", P + "bnaam"); nm.appendChild(el("span", P + "bn", b.naam)); nm.appendChild(el("span", P + "bgr", fmt(b.grootte)));
-    const pct = el("span", P + "pct", up ? "0 %" : ""); pct.setAttribute("data-bk-pct", "");
+    const pct = el("span", P + "pct", up ? "0\u00a0%" : ""); pct.setAttribute("data-bk-pct", "");
     const weg = el("button", P + "weg"); weg.type = "button"; weg.setAttribute("data-bk-weg", ""); weg.setAttribute("aria-label", "Verwijder " + b.naam);
     weg.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     li.append(type, nm, pct, weg);

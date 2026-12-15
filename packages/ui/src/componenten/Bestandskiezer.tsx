@@ -29,6 +29,15 @@ export type BestandskiezerProps = KnopDeel & {
    * eigen `tekst` (in rust) en `loslaatTekst` (tijdens het slepen). Zonder `multiple` telt alleen het eerste bestand.
    */
   sleepgebied?: boolean | { tekst?: ReactNode; loslaatTekst?: ReactNode };
+  /**
+   * Zichtbaar label boven de kiezer, in dezelfde vorm als het label van `Invoerveld` (BESTANDSKIEZER-LABEL-1). Het
+   * label benoemt de groep (`role="group"`) rond de kiezer; de knop houdt zijn eigen naam (knoptekst of `aria-label`),
+   * zodat een schermlezer "Bijlage, groep — Bestand kiezen, knop" leest. Een `<label for>` zou de knoptekst als naam
+   * vervangen en wordt daarom niet gebruikt.
+   */
+  label?: string;
+  /** Korte hulptekst onder de kiezer (bijv. toegestane typen en grootte), gekoppeld via `aria-describedby`. */
+  hulptekst?: ReactNode;
 };
 
 /** Wat een ouder via `ref` kan doen. */
@@ -47,7 +56,7 @@ export interface BestandskiezerHandvat {
  * opnieuw gekozen kan worden (bijvoorbeeld na een afgekeurde foto). Het component bewaart niets en boekt niets.
  */
 export const Bestandskiezer = forwardRef<BestandskiezerHandvat, BestandskiezerProps>(function Bestandskiezer(
-  { accept, capture, multiple = false, onKies, disabled, bezig, sleepgebied, ...knop },
+  { accept, capture, multiple = false, onKies, disabled, bezig, sleepgebied, label, hulptekst, ...knop },
   ref,
 ) {
   const veld = useRef<HTMLInputElement>(null);
@@ -60,6 +69,13 @@ export const Bestandskiezer = forwardRef<BestandskiezerHandvat, BestandskiezerPr
   }));
 
   const statusId = useId();
+  const basisId = useId();
+  const knopId = (knop as { id?: string }).id;
+  const labelId = `${basisId}-label`;
+  const hulpId = `${basisId}-hulp`;
+  const doorgegevenBeschrijving = (knop as { "aria-describedby"?: string })["aria-describedby"];
+  const beschrevenDoor = [hulptekst ? hulpId : null, doorgegevenBeschrijving].filter(Boolean).join(" ") || undefined;
+
   const [sleept, setSleept] = useState(false);
   const [melding, setMelding] = useState("");
   const diepte = useRef(0);
@@ -87,10 +103,38 @@ export const Bestandskiezer = forwardRef<BestandskiezerHandvat, BestandskiezerPr
         data-bestandskiezer-veld=""
         onChange={bijKeuze}
       />
-      <Knop {...(knop as KnopProps)} ref={knopRef} disabled={disabled} bezig={bezig} onClick={() => veld.current?.click()} />
+      <Knop
+        {...(knop as KnopProps)}
+        id={knopId}
+        aria-describedby={beschrevenDoor}
+        ref={knopRef}
+        disabled={disabled}
+        bezig={bezig}
+        onClick={() => veld.current?.click()}
+      />
     </>
   );
-  if (!sleepgebied) return veldEnKnop;
+  const metLabel = (kern: ReactNode) =>
+    label || hulptekst ? (
+      <div data-bestandskiezer="" role={label ? "group" : undefined} aria-labelledby={label ? labelId : undefined}>
+        {label ? (
+          <div data-veldlabel="" className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
+            <span id={labelId} className="whitespace-normal text-label-md leading-snug font-semibold text-on-surface">
+              {label}
+            </span>
+          </div>
+        ) : null}
+        {kern}
+        {hulptekst ? (
+          <p id={hulpId} className="mt-1 text-body-sm text-on-surface-variant">
+            {hulptekst}
+          </p>
+        ) : null}
+      </div>
+    ) : (
+      kern
+    );
+  if (!sleepgebied) return metLabel(veldEnKnop);
 
   const teksten = typeof sleepgebied === "object" ? sleepgebied : {};
   const heeftBestanden = (e: DragEvent) => Array.from(e.dataTransfer?.types ?? []).includes("Files");
@@ -121,7 +165,7 @@ export const Bestandskiezer = forwardRef<BestandskiezerHandvat, BestandskiezerPr
     onKies(bestanden);
   };
 
-  return (
+  return metLabel(
     <div
       data-sleepgebied=""
       data-sleept={sleept ? "" : undefined}

@@ -56,7 +56,7 @@ describe("Reactiedraad: toestanden", () => {
 
   it("laden: meldt het laden en toont geen lijst", () => {
     render(<Reactiedraad reacties={GESPREK} laden />);
-    expect(screen.getByText("Het gesprek wordt geladen…").closest("[role=status]")).toHaveAttribute("aria-busy", "true");
+    expect(screen.getByText("Het gesprek wordt geladen…").closest("[role=status]")).not.toHaveAttribute("aria-busy");
     expect(screen.queryByRole("list")).not.toBeInTheDocument();
     expect(screen.queryByText("Noem paragraaf 3.2.")).not.toBeInTheDocument();
   });
@@ -478,5 +478,68 @@ describe("Reactiedraad: telefoon, draad als volgend scherm", () => {
     render(<Reactiedraad reacties={KETEN} />);
     expect(screen.queryByRole("button", { name: /antwoorden lezen/ })).not.toBeInTheDocument();
     expect(screen.getByText("Bericht 3")).toBeInTheDocument();
+  });
+});
+
+describe("Reactiedraad — intern gesprek (BRON-INGANG-1)", () => {
+  const INTERN: Reactie[] = [
+    r("1", null, { type: "notitie", status: "open", magWissen: true, tekst: "Eigen notitie" }),
+    r("2", "1", { auteur: eva, type: "notitie", tekst: "Antwoord van Eva" }),
+    r("3", null, { type: "feedback", status: "opgelost", tekst: "Opgeloste feedback" }),
+  ];
+
+  it("kiest alleen uit de opgegeven soorten en een antwoord kiest geen soort en toont geen soortpil", async () => {
+    const user = userEvent.setup();
+    const onPlaatsen = vi.fn<(b: Bijdrage) => void>();
+    render(<Reactiedraad reacties={INTERN} typen={["opmerking", "notitie", "feedback"]} typeBijAntwoord={false} onPlaatsen={onPlaatsen} nieuwGesprekExtra={<p>Extra invoer</p>} nieuwGesprekLabel="Je bericht" />);
+    // Het antwoord van Eva toont geen soortpil; de beginberichten wel.
+    const antwoord = screen.getByText("Antwoord van Eva").closest("article") as HTMLElement;
+    expect(within(antwoord).queryByText("Notitie")).not.toBeInTheDocument();
+    expect(within(screen.getByText("Eigen notitie").closest("article") as HTMLElement).getByText("Notitie")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Nieuw gesprek" }));
+    const groep = screen.getAllByRole("group", { name: "Soort bijdrage" }).at(-1) as HTMLElement;
+    expect(within(groep).getAllByRole("button").map((b) => b.textContent)).toEqual(["Opmerking", "Notitie", "Feedback"]);
+    expect(screen.getByText("Extra invoer")).toBeInTheDocument();
+    await user.click(within(groep).getByRole("button", { name: "Feedback" }));
+    await user.type(screen.getByRole("textbox", { name: "Je bericht" }), "Nieuw");
+    await user.click(screen.getByRole("button", { name: "Plaatsen" }));
+    expect(onPlaatsen).toHaveBeenCalledWith({ tekst: "Nieuw", type: "feedback", ouderId: null });
+    // Antwoorden: geen soortkeuze.
+    await user.click(within(antwoord).getByRole("button", { name: /^Beantwoorden/ }));
+    expect(screen.queryByRole("group", { name: "Soort bijdrage" })).not.toBeInTheDocument();
+  });
+
+  it("oplossen alleen bij een open gesprek, heropenen alleen bij een opgelost gesprek", async () => {
+    const user = userEvent.setup();
+    const onOplossen = vi.fn();
+    const onHeropenen = vi.fn();
+    render(<Reactiedraad reacties={INTERN} onOplossen={onOplossen} onHeropenen={onHeropenen} />);
+    const open = screen.getByText("Eigen notitie").closest("article") as HTMLElement;
+    const opgelost = screen.getByText("Opgeloste feedback").closest("article") as HTMLElement;
+    expect(within(opgelost).getByText("Opgelost")).toBeInTheDocument();
+    expect(within(opgelost).queryByRole("button", { name: /^Als opgelost markeren/ })).not.toBeInTheDocument();
+    expect(within(open).queryByRole("button", { name: /^Heropenen/ })).not.toBeInTheDocument();
+    await user.click(within(opgelost).getByRole("button", { name: /^Heropenen/ }));
+    expect(onHeropenen).toHaveBeenCalledWith(expect.objectContaining({ id: "3" }));
+    await user.click(within(open).getByRole("button", { name: /^Als opgelost markeren/ }));
+    expect(onOplossen).toHaveBeenCalledWith(expect.objectContaining({ id: "1" }));
+  });
+
+  it("wissen alleen met magWissen, pas na bevestiging; een fout blijft zichtbaar en annuleren wist niets", async () => {
+    const user = userEvent.setup();
+    const onWissen = vi.fn().mockRejectedValueOnce(new Error("Dit bericht is al gewist.")).mockResolvedValueOnce(undefined);
+    render(<Reactiedraad reacties={INTERN} onWissen={onWissen} />);
+    const eigen = screen.getByText("Eigen notitie").closest("article") as HTMLElement;
+    const ander = screen.getByText("Antwoord van Eva").closest("article") as HTMLElement;
+    expect(within(ander).queryByRole("button", { name: /^Wissen/ })).not.toBeInTheDocument();
+    await user.click(within(eigen).getByRole("button", { name: /^Wissen/ }));
+    await user.click(within(eigen).getByRole("button", { name: "Annuleren" }));
+    expect(onWissen).not.toHaveBeenCalled();
+    await user.click(within(eigen).getByRole("button", { name: /^Wissen/ }));
+    await user.click(within(eigen).getByRole("button", { name: "Definitief wissen" }));
+    expect(await within(eigen).findByRole("alert")).toHaveTextContent("Dit bericht is al gewist.");
+    await user.click(within(eigen).getByRole("button", { name: "Definitief wissen" }));
+    await waitFor(() => expect(within(eigen).queryByRole("button", { name: "Definitief wissen" })).not.toBeInTheDocument());
+    expect(onWissen).toHaveBeenCalledTimes(2);
   });
 });

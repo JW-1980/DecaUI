@@ -213,11 +213,19 @@ describe("Codeveld met groepen", () => {
     expect(screen.queryByText("Ongeldige invoer")).toBeNull();
   });
 
-  it("ongeldig=true markeert alle vakken; een fouttekst in `fout` komt niet in beeld", () => {
-    render(<Veld groepen={{ aantal: 2, grootte: 2 }} ongeldig />);
+  it("ongeldig=true markeert alle vakken zonder tekst; `fout` toont badge en foutregel en koppelt aria-describedby", () => {
+    const { unmount } = render(<Veld groepen={{ aantal: 2, grootte: 2 }} ongeldig />);
     expect(vakken().every((v) => v.getAttribute("aria-invalid") === "true")).toBe(true);
-    render(<Veld label="Andere" groepen={{ aantal: 1, grootte: 2 }} fout="Klopt niet" />);
-    expect(screen.queryByText("Klopt niet")).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+    unmount();
+
+    render(<Veld label="Andere" groepen={{ aantal: 2, grootte: 2 }} fout="Klopt niet" />);
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent("Klopt niet");
+    expect(screen.getByText("Ongeldige invoer")).toBeInTheDocument();
+    const groep = screen.getByRole("group", { name: "Andere" });
+    expect(groep.getAttribute("aria-describedby")).toContain(alert.id);
+    expect(vakken().every((v) => v.getAttribute("aria-invalid") === "true" && v.getAttribute("aria-describedby") === alert.id)).toBe(true);
   });
 
   it("een eigen label voor groep en controlegroep", () => {
@@ -295,6 +303,28 @@ describe("Codeveld met hex in 16 groepen van 4", () => {
 
   it("is toegankelijk met 16 groepen", async () => {
     const { container } = render(<Veld groepen={CODE} tekenset="hex" labelMeta="Verplicht" ongeldig />);
+    expect(await controleerToegankelijkheid(container)).toEqual([]);
+  });
+});
+
+describe("Codeveld met 6 TOTP-cijfervakjes op één rij", () => {
+  it("toont 6 losse cijfervakjes op één rij, ondersteunt plakken en doorstaat axe", async () => {
+    const onVolledig = vi.fn();
+    const { container } = render(
+      <Veld
+        label="Zescijferige verificatiecode"
+        groepen={{ aantal: 6, grootte: 1 }}
+        groepLabel={(n) => `Cijfer ${n}`}
+        vakjesOpEenRij
+        onVolledig={onVolledig}
+      />,
+    );
+    expect(screen.getByRole("group", { name: "Zescijferige verificatiecode" })).toBeInTheDocument();
+    expect(vakken()).toHaveLength(6);
+    expect(vakken()[0]?.closest(".grid")?.className).toContain("grid-cols-6");
+    fireEvent.paste(screen.getByLabelText("Cijfer 1"), { clipboardData: { getData: () => "482 917" } });
+    expect(vakken().map((v) => v.value)).toEqual(["4", "8", "2", "9", "1", "7"]);
+    expect(onVolledig).toHaveBeenCalledWith("482917");
     expect(await controleerToegankelijkheid(container)).toEqual([]);
   });
 });

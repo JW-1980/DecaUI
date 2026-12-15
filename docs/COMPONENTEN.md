@@ -21,6 +21,7 @@ verder gaat dan een component wordt volgens `CLAUDE.md` §0.7 D4 en §0.4 vastge
 | Component | Wat het doet | Belangrijkste props | Catalogus |
 |---|---|---|---|
 | **Knop** | Commandoknop met vier varianten, optioneel icoon en 44 px-minimum. De hoekafronding volgt het token `--knop-radius` (standaard 0.5rem; pil in het thema Loop, LOOP-PIL-1). | `variant`, `icoon`, `breed`, native knopattributen; als link: `KnopLink` (`href`, `extern`, §12e) | [Knop](componenten.html#knop) |
+| **Knop** diepte `knop·D1` *Fysieke druk* en `knop·D2` *Zwevende primaire actie* (KNOP-D1-SCHADUW-1, 13-12-2026, ronde 4) | Letterlijk volgens `tools/componenten/immersief/diepte/knop.mjs` (`.im-d-knop-druk` r.8–18, donker r.47–50, minder beweging r.53; `.im-d-knop-zweefknop` r.27–41, donker r.51). `knop·D1` op `primair` en `secundair` (`.btn-primary`/`.btn-secondary`; ook `KnopLink`; **niet** op een pictogramknop zonder tekst, want die is in `extra/knop-varianten.mjs` r.102 een `.btn-icoon` zonder diepte, en niet op `gedrukt`): rust `0 1px 2px` .14 en `0 1px 3px` .10 (secundair .10 en .08), aanwijzen (alleen met `@media (hover: hover)`, `nieuw/pictogramknop.mjs` r.53) of focus 2 px omhoog met `0 2px 4px` .12 en `0 4px 12px` .16 vooraf op `::after` (alleen opacity beweegt), focus 3 px `secondary` op 3 px (r.16), ingedrukt 1 px omlaag met `inset 0 2px 3px` .14. De schaduwkleur is in licht en donker de inkt `rgba(15,42,92)` van de catalogus (r.9–17, r.31–39, r.48/r.50) via het token `--knopdiepte-inkt`; in hoog contrast is zij transparant. Donker, in alle donkere thema's (`dark`, `navy`, `nocturne`, `custom` met donker kleurschema): rand `outline`, witte binnenrand bovenaan (`on-surface` 16 %), secundair op `surface-container-low`. `link`, `rij`, `gedrukt` en een pictogramknop zonder tekst krijgen de focus van `extra/knop-varianten.mjs` r.13 (3 px `primary` op 2 px); `kaal` houdt de basisfocus. De overige knoppen (`tekst`, `link`, `rij`, `kaal`, `tegel`, `gedrukt`, `gevaar`) volgen *Fysieke druk* van `extra/knop-varianten.mjs` (r.18–19): geen schaduw, ingedrukt `translateY(1px) scale(.98)`, een link `translateY(1px)`. `knop·D2` (alleen `primair`): een pil (`border-radius: 999px`, `padding: 0 22px`, r.29), ook uitgeschakeld en bezig, zodat de knop niet van vorm of breedte springt; rust 4 px omhoog met `0 4px 8px` .12 en `0 12px 28px` .16, aanwijzen of focus 7 px met het hogere niveau op `::after`, ingedrukt 1 px (r.30–40); de contactschaduw is een ellips op `::before` (r.28, r.37, r.41, donker r.51) die precies tegengesteld aan de knop beweegt, zodat zij op de vloer blijft liggen. De catalogus legt de ruimte voor het zweven op de vloer (r.25, r.27); die wordt niet gebouwd, dus de knop krijgt geen eigen marge en de layout van het scherm blijft gelijk. Uitgeschakeld of bezig vallen zweven, ellips en schaduw weg. De schaduwen staan in `@layer components`: een ring of `shadow-*` op de knop wint. Uitgeschakeld: het vlak van `.btn:disabled`, geen schaduw (PASSKEY-COMP-1); uitgeschakeld én gedrukt: vlak `outline-variant`, tekst `on-surface-variant` en een vinkje (`nieuw/knoppengroep.mjs` r.68 en r.71, `nieuw/chip.mjs` r.43). Animaties uit of minder beweging: geen overgangen (r.53) en geen verschuiving (bestaande productregel), de schaduw blijft, ook ingedrukt. De knop zet `data-knop-variant` en bij een pictogramknop zonder tekst `data-knop-alleen-icoon`. De AI-knop (`AiToverknop`) valt erbuiten. Tests: `packages/ui/src/knop-d1-schaduw.test.tsx`. | `variant`, `gedrukt`, `verloop`, `disabled`, `immersief` | [Knop](componenten.html#knop) |
 | **Kbd** | Toets of sneltoets als semantisch `<kbd>` (KBD-1, 30-11-2026); voor het commandopalet, het overzicht van sneltoetsen, de bovenbalk en het menu Bestand. Tests: `packages/ui/src/componenten/Kbd.test.tsx`. | `grootte` (`sm`, `md`), `variant` (`toets`, `tekst`), `aria-hidden`, `className` | [Kbd](componenten.html#kbd) |
 | **Kaart** | Container met kop, icoon, acties en instelbare padding; diepte via tint en rand. | `titel`, `niveau`, `icoon`, `acties`, `as`, `padding` | [Kaart](componenten.html#kaart) |
 | **Paginakop** | Paginakop met één titel, korte intro, acties en optionele hulp. | `titel`, `intro`, `introMeer` (§12e), `acties`, `hulp` | [Paginakop](componenten.html#paginakop) |
@@ -28,7 +29,7 @@ verder gaat dan een component wordt volgens `CLAUDE.md` §0.7 D4 en §0.4 vastge
 | **MeerUitleg** | Eén korte zin met de link ‘meer…’ (`Knop variant="link"`) die de rest ter plaatse uitklapt; ‘minder’ klapt in; `aria-expanded`/`aria-controls` (CLAUDE.md §4.14; COMPONENT-STANDAARD-1, 30-11-2026). Tests: `packages/ui/src/componenten/MeerUitleg.test.tsx`. | `kort`, `meer`, `meerLabel`, `minderLabel`, `grootte` (`klein`, `inleiding`), `standaardOpen`, `id`, `dichtInDom` (§12e) | [Korte uitleg met ‘meer…’](componenten.html#meer-uitleg) |
 | **Uitklapper** | `Uitklapkop` met het paneel eronder, gecontroleerd (`open`, `onOpenChange`) of ongecontroleerd (`standaardOpen`), optioneel als `Kaart`; een dicht paneel staat niet in de pagina (COMPONENT-STANDAARD-1, 30-11-2026). Tests: `packages/ui/src/componenten/Uitklapper.test.tsx`. | `titel`, `meta`, `open`, `onOpenChange`, `standaardOpen`, `kopNiveau`, `alsKaart`, `paneelId`, `dichtInDom` (§12e) | [Uitklapper](componenten.html#uitklapper) |
 | **Formulierwerkvlak / FormulierSectie** | Werkvlak van een gewoon invoerformulier (geen wizard, geen venster): wit vlak met rand, accentbalk links, getinte kopband met icoontegel, secties in twee kolommen en een vaste actiebalk. De sectie met focus krijgt een lichte tint. | `titel`, `omschrijving`, `icoon`, `kopActies`, `onSubmit`, `noValidate`, `links`, `rechts`, `uitleg`, `bezig`; sectie: `titel`, `uitleg`, `kolommen` | [Formulierwerkvlak](componenten.html#formulierwerkvlak) |
-| **FormulierVoet** | Vaste actiebalk: links secundair, rechts primair. | `links`, `rechts`, `className` | [FormulierVoet](componenten.html#formuliervoet) |
+| **FormulierVoet** | Vaste actiebalk: links secundair, rechts primair. Standaard `formuliervoet·2` *Opslaan wordt bevestiging* (§12d). | `links`, `rechts`, `bezig`, `uitleg`, `sticky`, `immersief`, `className` | [FormulierVoet](componenten.html#formuliervoet) |
 
 ## 2. Formulieren en invoer
 
@@ -247,7 +248,7 @@ Wat daaruit is gebouwd:
 
 | Onderdeel | Uitgesproken vorm |
 |---|---|
-| **Kaart** | Een 2px accentrand van primair naar secundair (`accent`, standaard `primair`), een getint icoonvlak (`icoonvlak`, standaard aan), een rustige hover/focusstaat bij `alsLink` en dezelfde vorm in licht, donker en hoog contrast. Geen kaartschaduw (D-8). |
+| **Kaart** | Een 2px accentrand van primair naar secundair (`accent`, standaard `primair`), een getint icoonvlak (`icoonvlak`, standaard aan), een rustige hover/focusstaat bij `alsLink` en dezelfde vorm in licht, donker en hoog contrast. In rust de PodiumNext-schaduw van niveau 1 (`--pn-schaduw-1`); een klikbare kaart tilt bij aanwijzen of focus naar niveau 3 (`--pn-schaduw-3`, `kaart·D1`; KAARTSCHADUW-1, vervangt D-8). |
 | **Dialoog** | Een brede kop met icoonvlak (`icoon`), een klein label (`label`) en een accentlijn onder de kop (`accent`). Op een telefoonblad en in de lade (`variant="lade"`) verschijnt een greep; de lade schuift van onderen omhoog, blijft boven de statusbalk en houdt de deklaag, focusval, Escape en focusherstel van Radix. De frostglasregel (D-9) blijft ongewijzigd. |
 | **Stapper / Wizard** | De stapper toont een verbonden lijn en kaartstaten (`data-stap-stand`: actief, afgerond, fout, wacht). De wizard staat standaard in een paneel (`alsKaart`) en houdt de voet sticky (`stickyVoet`). |
 | **Invoer** | `labelMeta` rechts naast het label, een focusvlak, een fouticoon in de foutregel, een kalenderpictogram in `Datumveld` en dezelfde 44px-maat. De invoerrand blijft `outline` (D-1). |
@@ -284,6 +285,87 @@ en rij*, *Uitklapkop*, *Selectievakje, Keuzerondje en Schakelaar*, *Tabs* en *Kl
 | **Invoerveld / Tekstvak / Keuzelijst** | Eigen `id` wordt gerespecteerd (hulp- en fout-id's volgen); `mono` voor sleutels en certificaten. In de zoekbare Keuzelijst worden `id` en `mono` niet doorgegeven. | `<Invoerveld id="api-sleutel" label="API-sleutel" mono />` |
 | **Invoerveld** `zoek` | Zoekpictogram links, wisknop rechts zodra er tekst staat en `onWissen` is gegeven (`wisLabel`, standaard "Zoekveld wissen"). | `<Invoerveld label="Zoeken" zoek value={q} onChange={…} onWissen={() => setQ("")} />` |
 ## 12d. Immersieve varianten, kandidaten en de gebruikscontrole
+
+**Standaard aan (besluit IMMERSIEF-STANDAARD-1, 12-12-2026).** Een component uit `packages/ui` toont zonder opt-in
+zijn standaardvariant uit `keuze.json`; `immersief={false}` maakt het statisch en een string-code (bijvoorbeeld
+`"kaart·D1"`) of `scherm-keuze.json` kiest een andere variant. Nieuw met de prop `immersief`: **Kaart** (`kaart·D1`
+*Hoogteniveaus*: een klikbare kaart tilt bij aanwijzen of focus 3 px op naar schaduwniveau 3 en zakt bij indrukken),
+**Melding** (`melding·8` *Stil bijwerkend*: kleur, vlak en rand vloeien in 400 ms over, zonder extra markering),
+**Statuslabel** (`statuslabel·4` *Statuswissel*: kleur vloeit over en de nieuwe inhoud rijst 5 px op, niet bij het
+eerste tonen), **LegeToestand**, **Laden** en **LaadSkelet** (`toestanden·4` *Skelet naar inhoud*: eenmalig 400 ms
+invagen), **Tabel** (`tabel·4` *Rij en kolom lichten op*: rij en kolom krijgen `--immersie-gloed`, de cel een tweede laag;
+de rij ook bij focus; compact alleen de rij) en **Dialoog** (`dialoog·1` *Schalen vanuit de knop*: het gecentreerde
+venster groeit in 280 ms uit de knop met schaduw `--pn-schaduw-3`). Elk effect draagt `data-im-rol`. De gebouwde
+varianten staan in [`tools/componenten/immersief/README.md`](../tools/componenten/immersief/README.md); tests in
+`packages/ui/src/immersief-standaard.test.tsx`.
+
+**Op aanvraag (IMMERSIEF-STANDAARD-2).** Met `immersief="<code>"` of `scherm-keuze.json`: Knop `knop·6`
+*Veerkrachtig indrukken*, Kaart `kaart·4` *Klikbare kaart*, Melding `melding·1` *Inschuiven* (zonder tijdbalk) en
+`melding·3` *Kritiek met accentrand*, Tabs `tabs·3` *Paneel vervaagt in*, Paginakop `paginakop·1` *Gestaffeld
+binnenkomen* en Dialoog `dialoog·3` *Waarschuwing*. De standaard van Datumveld (`datumveld·3`, de uitgeschreven datum
+in een infovak) en Keuzelijst (`keuzelijst·2`, de pijl draait en kleurt primair) heeft nu ook zichtbare CSS. Knop, Tabs
+en Paginakop dragen `data-im-rol` uit `keuze.json` (`immersieRolVoor`).
+
+**IMMERSIEF-BATCH-3 (13-12-2026).** Vijf standaardvarianten uit `keuze.json`, letterlijk naar de catalogus gebouwd:
+**Knoppengroep** `knoppengroep·1` *Glijdende pil* (`nieuw/knoppengroep.mjs` r.97–103: rij met rand `outline-variant`,
+3 px binnenruimte en hoek 12 px; onder de gekozen optie een pil `surface-container-lowest` met hoek 9 px, schaduw
+`0 1px 3px` 20 % en een binnenrand `--immersie-rand`, die in 380 ms `cubic-bezier(.2,.8,.2,1)` naar een nieuwe keuze
+glijdt; de pil krijgt de gemeten plaats en maat van de gekozen optie, omdat de opties hier zo breed zijn als hun tekst
+en kunnen afbreken; meerkeuze heeft geen pil; `data-im-rol="ondersteunend"`; de rij heeft geen tussenruimte (r.98),
+elke optie gewicht 600 (r.58), focusring 3 px `secondary` op 2 px (r.66) en een uitgeschakelde optie `on-disabled` met
+dekking .75 (r.70)); **Tabs**: de glijdende pil van `tabs·2` (`extra/tabs.mjs` r.22–25: vlak 4 px van boven en onder,
+hoek 4 px, schaduw `0 1px 2px` 12 %, 240 ms) is gebouwd voor pil-tabs, maar alleen waar een scherm of de prop
+`immersief="tabs·2"` hem kiest; de standaard blijft `tabs·1` uit `keuze.json`. De pil van knoppengroep en tabs glijdt
+alleen na een klik of toets op een andere optie; verandert de waarde van buiten, dan staat hij direct op zijn plek
+(budgetregels 2 en 5); **Datumveld**: vandaag is in de kalender van
+`datumveld·D1` een streepje van 12×2 px onder de dag (`diepte/datumveld.mjs` r.140–141; met `forced-colors: active`
+blijft de ring van de basiskalender), en `datumveld·D2` krijgt het lezingkaartje met vinkje in een vak van minstens
+84 px met `role="status"` (r.94, r.165); bij een fout neemt de veldmelding de plek en minimale hoogte van dat vak in en blijft zij in de stroom (r.165–167; de hulptekst blijft bij een fout staan, r.155), zodat het blad leeg, met lezing en met fout even hoog is en de uitleg-popover op een smal scherm het blad laat meegroeien in plaats van over de inhoud eronder te vallen, de foutkuil en de rand links van de kalenderknop (r.151–176); **Zoekkeuze** `zoekkeuze·D1`
+*Zwevende lijst met contactschaduw* (`diepte/zoekkeuze.mjs` variant A: veld in rust verzonken, bij focus of open 1 px
+omhoog naar niveau 2 met een contactschaduw eronder, lijst op niveau 3 die in 260 ms verschijnt, actieve optie tonaal
+met een streep `secondary` links, gekozen optie vet met vinkje, opties 44 px hoog, de pijl draait met `rotate` in
+220 ms (r.79–80); uitgeschakeld met de stippelrand van Invoer en de pijl in `on-disabled`, net als de pijl van Keuzelijst, zodat hij ook in hoog contrast zichtbaar is; geen spellingscontrole op de invoer); **FormulierVoet** `formuliervoet·2`
+*Opslaan wordt bevestiging* (`deel-b.mjs` r.191–195: in de voet schuift bij een `Knop` met `voltooid` het label 8 px
+omhoog weg en de bevestiging van onderen in, in 250 ms, op het vlak `status-succes-tekst`; de knop houdt de breedte van
+zijn label; alleen een knop die `voltooid` doorgeeft, ook als `false`; bij voltooid is de toegankelijke naam
+`voltooidLabel`, net als bij een Knop met `voltooid` buiten de voet). Alle vijf: donker in elk donker thema, met
+*Alle animaties uit* en minder beweging direct de eindtoestand, hoog contrast zonder diepte; `immersief={false}`
+statisch. Test `packages/ui/src/immersief-batch-3.test.tsx`.
+
+**IMMERSIEF-BATCH-4 (13-12-2026).** Acht standaardvarianten uit `keuze.json`, letterlijk uit de catalogus overgezet
+(niets nieuw ontworpen; elke duur binnen het bewegingsbudget van `docs/IMMERSIEF-BEELDTAAL.md` §4, hoogstens 300 ms).
+Alle acht hebben de prop `immersief` (zonder prop de standaard, `false` statisch, een code wint) en dragen
+`data-immersief` en `data-im-rol`. **Schakelaar** `schakelaar·4` *Standtekst die meeschuift* (`extra/schakelaar.mjs`
+r.12–16, 200 ms); **Selectievakje** `selectievakje·1` *Tekenend vinkje* (hoek 8 px, vinkje met `scaleX` in 200 ms,
+`nieuw/selectievakje.mjs` r.82–86); **Keuzerondje** en **Keuzerondjegroep** (lijst) `keuzerondjes·8` *Tegels met
+vinkpunt*, gelijkgetrokken naar een gewone lijst: een cirkel van 24 px (rand 2 px `outline`, vlak
+`surface-container-lowest`) met een punt van 12 px `primary` dat met een veer groeit; aanwijzen en gekozen rand
+`primary`, focus 3 px `secondary` op 2 px, uitgeschakeld vlak `disabled-vlak` met punt `on-disabled`, fout rand `error` op
+`status-kritiek-vlak` (`nieuw/keuzerondjes.mjs` r.24–41, r.119); het native rondje blijft de bediening; de kaarten
+houden het rondje van de browser; **Paginering** `paginering·1` *Verschuivende pil* (alleen met `nummers`, niet
+compact: pil `primary` met hoek 10 px onder de huidige pagina, die na een handeling in 300 ms glijdt; nummers minstens
+44 × 44 px; positiebalk van 4 px; `deel-b.mjs` r.46–54); **ToastHouder** `toast·1` *Stapel met diepte* (lagen 12 px
+hoger en 5 % kleiner vanaf het midden onder, binnenkomst 14 px en 98 % in 300 ms, `nieuw/toast.mjs` r.73, r.81–86);
+**Voortgangsbalk** `voortgangsbalk·7` *Aandacht bij bijna vol* (alleen voor een capaciteitsmeter, prop `meter`; nooit
+voor taakvoortgang: vanaf 90 % vaagt de aandachtstoon `status-aandacht-tekst` in en verschijnt de waarschuwing
+"▲ Bijna vol." met `aria-valuetext` "…, bijna vol"; het advies erbij geeft de aanroeper met `bijnaVolTekst` (de
+catalogus: "Bijna vol: ruim oude scans op of breid uit." voor de opslag van bonnetjes). Bewuste keuze: nog geen scherm
+geeft `meter` mee; welke meters dat krijgen, wacht op een besluit van de operator;
+`extra/voortgangsbalk.mjs` r.21–24, r.47–49, r.93); **Zoekveld** `zoekveld·6` *Aantal als pil in
+het veld* (veer 80 → 118 → 100 % in 200 ms; `false` zonder pil, de statusregel blijft; `nieuw/zoekveld.mjs`
+r.165–169); **Tip** `tooltip·1` *Uitgroeien uit de trigger* (onder en boven groeit de tip in 300 ms uit de trigger vanaf
+6 px en 90 %, na dezelfde wachttijd van 300 ms; rechts en links de gewone tip; `nieuw/tooltip.mjs` r.140–141). Met
+*Alle animaties uit* en minder beweging direct de eindtoestand; met geforceerde kleuren houden punt, pil en positiebalk
+een systeemkleur. Test `packages/ui/src/immersief-batch-4.test.tsx`. Niet gebouwd: **chip** (`chip·1`) en **pictogramknop** (`pictogramknop·3`),
+omdat er geen component in `packages/ui` voor bestaat.
+Na ontwerpreview ronde 1: het hele label van een **Selectievakje** is het aanwijsvlak (`nieuw/selectievakje.mjs`
+r.46); Selectievakje en Keuzerondjegroep tonen een fout met `VeldFout`; uitgeschakelde keuzes hebben een rij in
+`on-disabled` (zoals Selectievakje) en in hoog contrast een rand in `on-disabled`; **Paginering** krijgt in een houder van hoogstens 227 px de
+smalle toestand van `deel-b.mjs` r.51 (nummers 42 px zonder tussenruimte, raakvlak via `::after`) en de pil glijdt
+alleen na een handeling van de gebruiker; **ToastHouder** zonder variant (`immersief={false}`) houdt de stapel van
+vóór de batch (10 px, 4 %, vanaf boven, 200 ms) en met `toast·1` de compacte maat van `nieuw/toast.mjs` r.41 en r.54;
+**Tip** `tooltip·1` staat 10 px van de trigger (`nieuw/tooltip.mjs` r.115 en r.118) en rekent met de maat zonder
+transform; de pil van **Knoppengroep** `knoppengroep·1` glijdt in 300 ms (catalogus 380 ms, budgetregel 6).
 
 Elk component in [`componenten.html`](componenten.html) heeft onder de vijf toestanden een blok *Immersieve
 varianten*: acht ontwerpen. Zij zijn nog **geen** onderdeel van `packages/ui`, maar gelden sinds 25-11-2026 als
@@ -508,6 +590,22 @@ in plaats van `details`); **Toast** is een stapel met diepte (oudere toasts `ine
 aanwijzen, focus of *Alle meldingen tonen*, met pauze) en heeft de optie `ongedaan` met een aftelring en de optie `opnieuw`. Ctrl/Cmd+Z buiten een tekstveld en buiten een dialoog maakt de nieuwste toast met `ongedaan` ongedaan en toont *Ongedaan gemaakt: …* met *Opnieuw doen* (als `opnieuw` er is); Ctrl+Y of Ctrl/Cmd+Shift+Z doet opnieuw. Een formulier met invoer-undo dat iets ongedaan kan maken, gaat voor. De F6-route naar de melding is vervallen (UNDO-SNELTOETS-1). De routes per
 grens staan in `GRENS_ROUTES` (wijzigingsboeking, suppletie, creditnota, betaling ontkoppelen, wachten op
 synchronisatie, Hulp nodig).
+
+## 12h. Standaardcomponenten na de eerste immersieve partij (12-12-2026)
+
+Besluiten AI-GLINSTER-1, SKELET-OVERGANG-1, KAARTSCHADUW-1, FLYOUT-1, TABS-SMAL-1, DATUMVELD-HOOGTE-1 en
+BESTANDSKIEZER-LABEL-1 (`docs/BESLUITEN.md`). Tests: `packages/ui/src/standaardcomponenten-2.test.tsx`; schermafbeeldingen:
+`design/podium-next/standaardcomponenten-2/`.
+
+| Component | Wat er verandert | Voorbeeld |
+|---|---|---|
+| **AiToverknop** (glinster) | Het glinsterpunt flonkert eenmalig per schermopening twee keer kort (2 × 300 ms, samen 600 ms, regel 4 en 5 van het bewegingsbudget) en staat daarna stil in de rusttoestand, dezelfde als zonder animatie. Knoppen die bij de opening samen verschijnen glinsteren mee; een knop die later op hetzelfde scherm opnieuw verschijnt (filteren, bladeren, andere zoekparameters in de hash) niet (`magAiGlinsteren`, `data-ai-glinster="speelt"` of `"stil"`); naar een ander scherm en terug is een nieuwe opening. Paars en de toverstaf blijven; met animaties uit direct stil. | ongewijzigd |
+| **Laadwissel** (nieuw) | Wisselt tussen laden (skelet) en geladen (inhoud) met de immersieve standaard `toestanden·4` *Skelet naar inhoud*: skelet en inhoud liggen tijdens de wissel in één rastercel, het skelet vaagt in 400 ms weg en de inhoud vaagt in, dus zonder sprong in de lay-out. `aria-busy="true"` op de container zolang `laden`; de aankondiging staat in een live-regio. Met animaties uit of `immersief={false}` direct de eindtoestand. Geef een `skelet` in de maat van de inhoud (of `minHoogte`), zodat ook de hoogte niet springt. Eerste gebruik: `VoorraadPagina`, met een skelet van drie kerncijferkaarten en het lijst- en detailvak. | `<Laadwissel laden={laadt} label="Laden…" skelet={<VoorraadSkelet />}>{inhoud}</Laadwissel>` |
+| **Kaart** (schaduw) | In rust de PodiumNext-schaduw van niveau 1; een klikbare kaart (`alsLink`) bij aanwijzen of focus niveau 3 (`kaart·D1`). Vervangt "geen schaduw" (D-8). | ongewijzigd |
+| **Flyout** (nieuw) | Niet-modaal, aan zijn opener verankerd uitklapvenster (Floating UI, via een portaal): benoemde groep (`role="group"`, geen `dialog`), Escape sluit en zet de focus terug op de opener, een klik buiten of focus die flyout of opener verlaat sluit (reden `focus-weg`; ook Shift+Tab vanaf de opener). `focusBijOpenen` (`"actief"`, standaard: het item met `aria-current`, `aria-selected` of `data-actief`, anders het eerste; `"eerste"`; `false`: focus blijft op de opener). Tabvolgorde opener → items → element na de opener (WCAG 2.4.3): Tab op de opener gaat de flyout in, Shift+Tab op het eerste item terug naar de opener, Tab op het laatste item sluit (reden `tab`) en gaat verder na de opener. Plaatsing: de bovenkant blijft bij de opener en de hoogte wordt eerst begrensd (`size`); pas als er minder dan `minHoogte` (standaard 200 px) overblijft schuift de flyout omhoog, nooit boven `bovenmarge` (bijv. de bovenbalk) of onder `ondermarge`. De opener draagt `aria-expanded` en `aria-controls` (`flyoutOpenerProps`), geen `aria-haspopup`. Beweging (FLYOUT-CATALOGUS-1, eigen catalogussectie [Flyout](componenten.html#flyout) met acht immersieve varianten, afgeleid van de kandidaat `menu`): standaard `flyout·1` *Ontvouwen vanuit de knop* (200 ms schaal en invagen vanuit de kant van de opener, schaduw niveau 3; zoals voorheen `menu·1`); accent `flyout·3` *Rand aan de kant van de opener* via `immersief="flyout·3"` (daarnaast groeit aan de kant van de opener een primaire rand van 3 px ter hoogte, of bij `bottom-*`/`top-*` ter breedte, van de opener, 200 ms na 80 ms; `Flyout` zet die plek als `--flyout-anker-start` en `--flyout-anker-maat`, buiten de afgeronde hoeken van de flyout, alleen voor het uiterlijk; de kant volgt `data-plaatsing` en de rand groeit zoals de flyout, bij `*-end` van onder of rechts), bedoeld voor een opener in een rij gelijke knoppen; beide `data-im-rol="ondersteunend"`, `immersief={false}` is statisch. Varianten ·2, ·4 en ·6 zijn `ONTWERP`; ·5, ·7 en ·8 *Niet overnemen*. Eerste gebruik: de groepen van de ingeklapte hoofdnavigatie. | `<Flyout open={open} onSluit={sluit} ankerRef={knop} id="f" label="Boekhouding">…</Flyout>` |
+| **Tabs** (smal) | `onderstreept` en `pil` breken niet meer af maar scrollen zijwaarts; de actieve tab scrollt direct (zonder scrollbeweging) in beeld met 48 px marge, zodat de buurtab deels zichtbaar blijft, en de glijdende onderstreping blijft onder de juiste tab. Aan de kant waar nog tabs staan vervaagt de rand (`mask-image`, 2,5 rem), gestuurd door de scrollpositie (`data-rand-links`, `data-rand-rechts`); `scroll-px-12` houdt bij toetsenbordfocus ook ruimte. De focusring van een tab valt binnen de tab, omdat de scrollende lijst alles buiten haar rand afknipt; bij `pil` met `-outline-offset-2`, bij `onderstreept` op `::before` met de onderkant 4 px boven de onderrand, zodat de ring 2 px boven de markering van de actieve tab eindigt en focus en markering tegelijk zichtbaar zijn. De vervaging is statisch, dus gelijk met animaties uit. `kaarten` blijft een raster. | ongewijzigd |
+| **Datumveld** (hoogte) | Een invoergroep (Datumveld, Bedragveld, velden met voor- of achtervoegsel) draagt zelf de veldhoogte `min-h-11` inclusief rand, zodat zij even hoog is als Invoerveld en Keuzelijst (was 2 px hoger). De kalenderknop van Datumveld houdt een raakvlak van 44 × 44 px (1 px over de gewone rand van de groep, 2 px over de foutrand, zodat ook een veld met fout 44 px hoog blijft) en krijgt bij aanwijzen het vlak `surface-container-high`. De focusring van de groep staat alleen bij focus in het invoerveld (`has-[input:focus-visible]`); de kalenderknop toont zijn eigen ring, zodat er nooit twee ringen staan. De badge *Ongeldige invoer* maakt de labelregel niet hoger (`-my-0.5`), zodat een veld met fout op één lijn blijft met zijn buren. | ongewijzigd |
+| **Bestandskiezer** `label`, `hulptekst` | Zichtbaar label in de vorm van het label van `Invoerveld`; het benoemt de groep rond de kiezer (`role="group"`), zodat de knop zijn eigen naam houdt. De hulptekst staat onder de kiezer en is via `aria-describedby` aan de knop gekoppeld. Ook met `sleepgebied`. | `<Bestandskiezer label="Bijlage" hulptekst="PDF, hoogstens 10 MB." onKies={kies}>Bestand kiezen</Bestandskiezer>` |
 
 ## 13. Wat de catalogus bewust niet doet
 

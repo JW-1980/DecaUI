@@ -4253,6 +4253,57 @@
         }
       }
     },
+    "flyout": {
+      "standaard": "Ontvouwen vanuit de knop",
+      "accent": "Rand aan de kant van de opener",
+      "reden": "De flyout groeit uit de kant van zijn opener (familie overlay), zoals de standaard van Menu (`menu·1`); hij wordt vele keren per dag geopend, dus hoogstens subtiel (budgetregel 10) en alleen bij openen (regel 2). Het accent is voor een opener in een rij gelijke knoppen, zoals de ingeklapte zijbalk: de rand aan de kant van de opener, ter hoogte van die knop, laat zien bij welke knop de groep hoort.",
+      "gelijktrekken": "Duur van `menu·1` (280 ms) wordt 200 ms en de schaduw is niveau 3 (`--pn-schaduw-3`), zoals `Flyout` al doet. Het gestaffelde binnenkomen van de items uit `menu·1` vervalt (zie variant 5).",
+      "varianten": {
+        "Ontvouwen vanuit de knop": {
+          "familie": "overlay",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Glijdende markering": {
+          "familie": "actieve-plek",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Rand aan de kant van de opener": {
+          "familie": "overlay",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Schuift uit de zijbalk": {
+          "familie": "overlay",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Items komen na elkaar binnen": {
+          "familie": "inhoud-verschijnt",
+          "rol": "ondersteunend",
+          "sterkte": "duidelijk",
+          "let_op": "een element dat vele keren per dag opent krijgt hoogstens subtiele beweging (budgetregel 10), en items die elk 30 ms later binnenkomen duren bij meer dan vijf items langer dan 300 ms, de bovengrens voor een overlay (budgetregel 6)"
+        },
+        "Sluiten krimpt terug naar de knop": {
+          "familie": "overlay",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Telefoon: blad van onderen": {
+          "familie": "overlay",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel",
+          "let_op": "onder 1024 px opent Meer in de onderbalk de zijbalk als uitschuifpaneel en is er geen ingeklapte zijbalk (besluit PODIUMNEXT-BREEKPUNT-1); een blad met sluier is een modaal venster en hoort bij `Dialoog` (variant lade), niet bij de niet-modale flyout"
+        },
+        "Glazen paneel met lichtrand": {
+          "familie": "sfeer",
+          "rol": "decoratief",
+          "sterkte": "duidelijk",
+          "let_op": "decoratief op een navigatie-element dat vele keren per dag opent (budgetregels 3 en 10), en de leesbaarheid van tekst op doorschijnend glas hangt af van wat erachter ligt (contrast WCAG 2.1 AA niet te garanderen)"
+        }
+      }
+    },
     "onbekend-waarde": {
       "standaard": "Waarom-uitklap",
       "accent": null,
@@ -8369,6 +8420,151 @@
           "familie": "optillen",
           "rol": "ondersteunend",
           "sterkte": "subtiel"
+        }
+      }
+    },
+    "lijstregel": {
+      "standaard": "Zijstreep bij aanwijzen",
+      "accent": null,
+      "reden": "Een subtiele aanwijsmarkering verbindt het label links met het getal of statuslabel rechts zonder onrust in kaartlijsten (familie aanwijzen).",
+      "gelijktrekken": "De optionele voortgangsbalk erft Voortgangsbalk met scaleX.",
+      "varianten": {
+        "Zijstreep bij aanwijzen": {
+          "familie": "aanwijzen",
+          "rol": "functioneel",
+          "sterkte": "subtiel"
+        },
+        "Voortgang met scaleX": {
+          "familie": "vulling",
+          "rol": "functioneel",
+          "sterkte": "subtiel"
+        },
+        "Getal tikt bij wijziging": {
+          "familie": "getal",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Statuswissel op de regel": {
+          "familie": "toestand",
+          "rol": "functioneel",
+          "sterkte": "geen"
+        },
+        "Getrapt verschijnen": {
+          "familie": "inhoud-verschijnt",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Doorklikregel met pijl": {
+          "familie": "aanwijzen",
+          "rol": "functioneel",
+          "sterkte": "subtiel"
+        },
+        "Toelichting klapt open": {
+          "familie": "uitklappen",
+          "rol": "ondersteunend",
+          "sterkte": "geen"
+        },
+        "Compacte dichtheid": {
+          "familie": "invoerhulp",
+          "rol": "functioneel",
+          "sterkte": "geen"
+        }
+      }
+    },
+    "onderbalk": {
+      "standaard": "Fysieke druk",
+      "accent": null,
+      "reden": "Navigatie die vaak wordt bediend krijgt alleen de rustige drukterugkoppeling van PodiumNext; geen beweging die blijft lopen.",
+      "gelijktrekken": "Het gevulde vlak van het huidige scherm volgt de stip-en-vlakregel van de zijbalk.",
+      "varianten": {
+        "Groeiend vlak": {
+          "familie": "actieve-plek",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Optillen bij aanwijzen": {
+          "familie": "optillen",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Fysieke druk": {
+          "familie": "optillen",
+          "rol": "functioneel",
+          "sterkte": "subtiel"
+        },
+        "Zacht vlak bij aanwijzen": {
+          "familie": "aanwijzen",
+          "rol": "functioneel",
+          "sterkte": "geen"
+        },
+        "Teller op Scannen": {
+          "familie": "getal",
+          "rol": "functioneel",
+          "sterkte": "geen"
+        },
+        "Gloed op Code": {
+          "familie": "aandacht",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Rustige labels": {
+          "familie": "invoerhulp",
+          "rol": "ondersteunend",
+          "sterkte": "geen"
+        },
+        "Veilige zone": {
+          "familie": "invoerhulp",
+          "rol": "functioneel",
+          "sterkte": "geen"
+        }
+      }
+    },
+    "werkomgevingwisselaar": {
+      "standaard": "Rustige reactie op aanwijzen",
+      "accent": "Naam vloeit over na wisselen",
+      "reden": "De knop staat op elk scherm in de bovenbalk en wordt vaak gezien (budgetregel 10). Bij aanwijzen kleurt het vlak iets op; bij aanwijzen of focus wordt de rand sterker en kleurt de pijl primair; indrukken zakt 1 px. Kleuren wisselen direct; alleen de pijl (2 px naar het wisselscherm) en het indrukken bewegen, met transform, zoals de familie Aanwijzen en indrukken; niets beweegt vanzelf. Het accent is voor het moment van wisselen zelf: de nieuwe naam komt op dezelfde plek binnen, zodat zichtbaar is dat de werkomgeving echt veranderde.",
+      "gelijktrekken": "Het wisselscherm (WerkomgevingWisselenDialoog) gebruikt Dialoog en groeit daarmee al uit zijn knop (dialoog·1); het laden met een skelet vraagt een wijziging van de laadtoestand van het component.",
+      "varianten": {
+        "Rustige reactie op aanwijzen": {
+          "familie": "aanwijzen",
+          "rol": "functioneel",
+          "sterkte": "subtiel"
+        },
+        "Naam vloeit over na wisselen": {
+          "familie": "toestand",
+          "rol": "functioneel",
+          "sterkte": "subtiel"
+        },
+        "Wisselscherm groeit uit de knop": {
+          "familie": "overlay",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Laden in de maat van de naam": {
+          "familie": "bezig",
+          "rol": "functioneel",
+          "sterkte": "subtiel"
+        },
+        "Optillen op het podium": {
+          "familie": "optillen",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Volledige naam bij aanwijzen": {
+          "familie": "invoerhulp",
+          "rol": "functioneel",
+          "sterkte": "subtiel"
+        },
+        "Markering glijdt naar de gekozen werkomgeving": {
+          "familie": "actieve-plek",
+          "rol": "ondersteunend",
+          "sterkte": "subtiel"
+        },
+        "Lichtvlek die de aanwijzer volgt": {
+          "familie": "sfeer",
+          "rol": "decoratief",
+          "sterkte": "duidelijk",
+          "let_op": "een effect dat de aanwijzer volgt is in de animatie-inventaris afgewezen (ANIMATIES-FO §7.1 #25)"
         }
       }
     }

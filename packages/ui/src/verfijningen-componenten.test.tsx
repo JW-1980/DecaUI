@@ -2,7 +2,6 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { AiKnop } from "./componenten/AiKnop";
 import { BannerCarrousel, BannerKaart } from "./componenten/BannerKaart";
 import { Bedrag } from "./componenten/Bedrag";
 import { Bedragveld, Getalveld } from "./componenten/Bedragveld";
@@ -616,6 +615,40 @@ describe("Dialoog, zoekkeuze en keuzekaarten", () => {
     expect(sluit).not.toHaveBeenCalled();
   });
 
+  it("ondersteunt een modaal zijpaneel met focusval en focusherstel (WCAG 2.4.3)", async () => {
+    const gebruiker = userEvent.setup();
+    function Proef() {
+      const [open, setOpen] = useState(false);
+      return (
+        <div>
+          <button type="button" onClick={() => setOpen(true)}>
+            Instellingen openen
+          </button>
+          <button type="button">Achtergrondknop</button>
+          <Dialoog open={open} onOpenChange={setOpen} titel="Bankinstellingen" variant="zijpaneel" modaal>
+            <label htmlFor="proef-veld">Rekening</label>
+            <input id="proef-veld" defaultValue="1100" />
+          </Dialoog>
+        </div>
+      );
+    }
+    render(<Proef />);
+    const trigger = screen.getByRole("button", { name: "Instellingen openen" });
+    await gebruiker.click(trigger);
+    const dialoog = screen.getByRole("dialog", { name: "Bankinstellingen" });
+    expect(dialoog).toHaveAttribute("aria-modal", "true");
+    expect(dialoog).toHaveAttribute("data-variant", "zijpaneel");
+    // Focusval: Tab blijft binnen het modale zijpaneel en bereikt niet de achtergrondpagina.
+    await gebruiker.tab();
+    expect(dialoog.contains(document.activeElement)).toBe(true);
+    await gebruiker.tab();
+    expect(dialoog.contains(document.activeElement)).toBe(true);
+    // Escape sluit het paneel en herstelt de focus naar de triggerknop.
+    await gebruiker.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(trigger).toHaveFocus();
+  });
+
   it("voegt een ontbrekende optie toe, toont recent en een meervoudige keuze", async () => {
     const gebruiker = userEvent.setup();
     const maak = vi.fn();
@@ -773,26 +806,6 @@ describe("Dialoog, zoekkeuze en keuzekaarten", () => {
 });
 
 describe("AI, tips, banners en hulp", () => {
-  it("toont compacte AI-knoppen met voortgang en gebruikte gegevens", async () => {
-    const gebruiker = userEvent.setup();
-    render(
-      <AiKnop
-        label="Voorstel maken"
-        uitleg="Maakt een voorstel."
-        beschikbaar
-        compact
-        voortgang={{ percentage: 40, tekst: "Bezig" }}
-        gebruikteGegevens={["Factuurregels"]}
-      />,
-    );
-    const knop = screen.getByRole("button", { name: "Voorstel maken" });
-    expect(knop).toBeInTheDocument();
-    await gebruiker.click(knop);
-    expect(screen.getByText("Gebruikte gegevens")).toBeInTheDocument();
-    expect(screen.getByText("Factuurregels")).toBeInTheDocument();
-    expect(screen.getAllByText("Bezig").length).toBeGreaterThan(0);
-  });
-
   it("verbergt een gelezen tip en toont een rapportformulier", async () => {
     const gebruiker = userEvent.setup();
     const rapporteer = vi.fn();

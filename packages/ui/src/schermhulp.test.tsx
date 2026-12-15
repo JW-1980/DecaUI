@@ -163,4 +163,9 @@ describe("controleerSchermhulpinhoud", () => {
     const ok: Schermhulpinhoud = { ...inhoud, regels: [{ onderwerp: "Kwartaal", uitleg: "Het 3e kwartaal 2026 loopt tot en met september; deel 2 volgt." }] };
     expect(controleerSchermhulpinhoud(ok)).toEqual([]);
   });
+
+  it("wordt niet mee afgedrukt (print:hidden op het hulpgebied)", () => {
+    render(<Schermhulp inhoud={inhoud} />);
+    expect(screen.getByText(inhoud.kort).closest("section")).toHaveClass("print:hidden");
+  });
 });

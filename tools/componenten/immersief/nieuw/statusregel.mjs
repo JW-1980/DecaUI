@@ -280,7 +280,7 @@ export const js = `(() => {
 export const sectie = {
   titel: "Statusregel (inline uitkomst van een handeling)",
   doel:
-    "Eén regel tekst onder een knop of formulier die meldt hoe een handeling is afgelopen (\"Bewaard\", \"Gekopieerd\", een foutregel), met een pictogram en een statuskleur en met role=status of role=alert. Gebruik hem voor de uitkomst van één handeling op de plek waar die handeling plaatsvond; een melding met kader, een fout bij één veld en een zwevende toast zijn andere onderdelen. Nog geen component in packages/ui; nu bouwen ongeveer 90 bestanden hem los (eigen telling met grep: een `<p>` of `<span>` met `role=\"status\"` of `role=\"alert\"` en een `text-status-…-tekst`-klasse; zonder de kleureis ruim 180; het exacte aantal hangt af van de telmethode, bijvoorbeeld bij JSX over meerdere regels), onder meer apps/web/src/gemeenschap/ActieKaart.tsx, apps/web/src/paginas/dossier/DossierActies.tsx en apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx; ook packages/ui bouwt hem in ongeveer 6 bestanden zelf, onder meer packages/ui/src/componenten/Paginering.tsx (een deel van die treffers, zoals VeldFout, Voortgangsbalk en KleurKiezer, is geen statusregel na een handeling). Rol, kleur en marge verschillen per plek, en ActieKaart en DossierActies renderen het element pas als er een uitkomst of fout is: een schermlezer kan de aankondiging dan missen omdat de regio nog niet bestond (uit de code gelezen, niet in een browser waargenomen).",
+    "Eén regel tekst onder een knop of formulier die meldt hoe een handeling is afgelopen (\"Bewaard\", \"Gekopieerd\", een foutregel), met een pictogram en een statuskleur en met role=status of role=alert. Gebruik hem voor de uitkomst van één handeling op de plek waar die handeling plaatsvond; een melding met kader, een fout bij één veld en een zwevende toast zijn andere onderdelen. Nog geen component in packages/ui; nu bouwen ongeveer 90 bestanden hem los (eigen telling met grep: een `<p>` of `<span>` met `role=\"status\"` of `role=\"alert\"` en een `text-status-…-tekst`-klasse; zonder de kleureis ruim 180; het exacte aantal hangt af van de telmethode, bijvoorbeeld bij JSX over meerdere regels), onder meer apps/web/src/paginas/dossier/DossierActies.tsx en apps/web/src/paginas/medewerkerportaal/Beveiliging.tsx; ook packages/ui bouwt hem in ongeveer 6 bestanden zelf, onder meer packages/ui/src/componenten/Paginering.tsx (een deel van die treffers, zoals VeldFout, Voortgangsbalk en KleurKiezer, is geen statusregel na een handeling). Rol, kleur en marge verschillen per plek, en DossierActies rendert het element pas als er een uitkomst of fout is: een schermlezer kan de aankondiging dan missen omdat de regio nog niet bestond (uit de code gelezen, niet in een browser waargenomen).",
   props: [
     ["toon", "'succes' | 'kritiek' | 'aandacht' | 'neutraal'", "Bepaalt kleur en pictogram. Standaard 'neutraal'."],
     ["children", "ReactNode", "De tekst. Leeg of weggelaten: de regio blijft in de DOM staan, zodat een schermlezer de volgende tekst aankondigt."],
@@ -322,9 +322,9 @@ export const sectie = {
     ),
   ],
   verbeterpunten: [
-    "De live-regio hoort er altijd te staan, vóór de tekst komt: nu renderen ActieKaart en DossierActies het element pas als er tekst is, zodat een schermlezer de eerste aankondiging kan missen. Eén component dat de regio vasthoudt lost dat overal tegelijk op.",
+    "De live-regio hoort er altijd te staan, vóór de tekst komt: nu rendert onder meer DossierActies het element pas als er tekst is, zodat een schermlezer de eerste aankondiging kan missen. Eén component dat de regio vasthoudt lost dat overal tegelijk op.",
     "Eén vocabulaire in plaats van een tekstkleur-klasse en marge per plek: vier tonen met vast pictogram, kleur en ritme, waarbij kleur nooit de enige drager is.",
-    "Eén plek die kiest tussen role=status en role=alert (prop `dringend`), in plaats van per bouwsel te raden; nu gebruikt ActieKaart role=status ook voor een mislukte actie.",
+    "Eén plek die kiest tussen role=status en role=alert (prop `dringend`), in plaats van per bouwsel te raden.",
   ],
 };
 

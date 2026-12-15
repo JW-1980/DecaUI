@@ -2,6 +2,7 @@ import { AlertTriangle, CheckCircle2, Info, OctagonAlert, Circle, X, ChevronRigh
 import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { useWisselAnimatie, WISSEL_FRAMES } from "../animaties/hooks";
 import { Tip } from "../animaties/premium";
+import { useImmersieVariant, type ImmersiefOptie } from "../animaties/immersie";
 
 export type Toon = "succes" | "aandacht" | "kritiek" | "info" | "neutraal";
 
@@ -117,7 +118,16 @@ export interface StatuslabelProps {
   klikLabel?: string;
   /** Wat de knop opent; standaard `dialog`. */
   opent?: "dialog" | "menu";
+  /**
+   * Immersieve variant (IMMERSIEF-STANDAARD-1): standaard `statuslabel·4` *Statuswissel* (bij een andere status
+   * vloeien kleur, pictogram en tekst op dezelfde plek over). `false` laat het label statisch.
+   */
+  immersief?: ImmersiefOptie;
 }
+
+/** Statuswissel (`statuslabel·4`): de nieuwe inhoud rijst 5 px op en vaagt in, 400 ms (catalogus extra/statuslabel). */
+const STATUSWISSEL_FRAMES: Keyframe[] = [{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }];
+const STATUSWISSEL_OPTIES: KeyframeAnimationOptions = { duration: 400, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" };
 
 /** Statuslabel: altijd pictogram + tekst + kleur, nooit kleur alleen (D-4). */
 export function Statuslabel({
@@ -134,11 +144,19 @@ export function Statuslabel({
   onKlik,
   klikLabel,
   opent = "dialog",
+  immersief,
 }: StatuslabelProps) {
+  const immersieVariant = useImmersieVariant("statuslabel", immersief);
+  const statuswissel = immersief !== false && immersieVariant === "statuslabel·4";
   const gekozenToon = toon ?? (status ? statusToon(status) : "neutraal");
   const tekst = typeof children === "string" ? children : "status";
   // Statuslabel wisselt (ANIMATIES-FO §7.1 #53): een korte markering als toon of tekst verandert, niet bij het eerste tonen.
-  const wisselRef = useWisselAnimatie<HTMLSpanElement, string>(`${gekozenToon}|${tekst}`, WISSEL_FRAMES.markeren);
+  // Met de Statuswissel (`statuslabel·4`) rijst de nieuwe inhoud op in plaats van de korte markering.
+  const wisselRef = useWisselAnimatie<HTMLSpanElement, string>(
+    `${gekozenToon}|${tekst}`,
+    statuswissel ? STATUSWISSEL_FRAMES : WISSEL_FRAMES.markeren,
+    statuswissel ? STATUSWISSEL_OPTIES : undefined,
+  );
   const klikbaar = onKlik !== undefined && !verwijderbaar;
   const label = (
     <span
@@ -146,6 +164,9 @@ export function Statuslabel({
       role={live ? "status" : undefined}
       aria-live={live ? "polite" : undefined}
       aria-atomic={live ? true : undefined}
+      data-statuslabel=""
+      data-immersief={immersief === false ? undefined : (immersieVariant ?? "toestand")}
+      data-im-rol={immersief === false ? undefined : "functioneel"}
       className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-label-md ${
         afbreken ? "max-w-full [overflow-wrap:anywhere]" : "whitespace-nowrap"
       } ${labelStijl(gekozenToon)}`}
@@ -241,6 +262,11 @@ export interface MeldingProps {
   /** Maakt de melding focusbaar (`-1`), zodat een scherm de focus erheen kan zetten. */
   tabIndex?: number;
   ref?: Ref<HTMLElement>;
+  /**
+   * Immersieve variant (IMMERSIEF-STANDAARD-1): standaard `melding·8` *Stil bijwerkend* (een melding die van uitkomst
+   * verandert, kleurt in 400 ms zacht om op dezelfde plek, zonder knipperende markering). `false` laat haar statisch.
+   */
+  immersief?: ImmersiefOptie;
 }
 
 const compactTekst: Record<Exclude<Toon, "neutraal">, string> = {
@@ -272,7 +298,12 @@ export function Melding({
   id,
   tabIndex,
   ref,
+  immersief,
 }: MeldingProps) {
+  const immersieVariant = useImmersieVariant("melding", immersief);
+  const stilBijwerkend = immersief !== false && immersieVariant === "melding·8";
+  const immersieAttr = immersief === false ? undefined : (immersieVariant ?? "toestand");
+  const immersieRol = immersief === false ? undefined : "functioneel";
   const onSluitenRef = useRef(onSluiten);
   useEffect(() => {
     onSluitenRef.current = onSluiten;
@@ -280,6 +311,9 @@ export function Melding({
   const sleutel = eigenSleutel !== undefined ? String(eigenSleutel) : `${toon}:${typeof titel === "string" ? titel : ""}:${typeof children === "string" ? children : ""}`;
   const [geslotenVoor, setGeslotenVoor] = useState<string | null>(null);
   const gesloten = geslotenVoor === sleutel;
+  const elementRef = useRef<HTMLElement | null>(null);
+  // Stil bijwerkend (`melding·8`): de kleurovergang in CSS draagt de wissel; geen extra markering erbovenop (budgetregel 1).
+  useWisselAnimatie<HTMLElement, string>(stilBijwerkend ? "stil" : `${toon}|${sleutel}`, WISSEL_FRAMES.markeren, undefined, elementRef);
   useEffect(() => {
     if (duur === undefined || toon !== "succes") return;
     const wekker = window.setTimeout(() => {
@@ -290,15 +324,22 @@ export function Melding({
   }, [duur, toon, sleutel]);
   if (gesloten) return null;
   const rol = stil ? undefined : eigenRol ?? (toon === "kritiek" || toon === "aandacht" ? "alert" : "status");
+  const zetRefs = (el: HTMLElement | null) => {
+    elementRef.current = el;
+    if (typeof ref === "function") ref(el);
+    else if (ref) (ref as { current: HTMLElement | null }).current = el;
+  };
   if (compact) {
     return (
       <span
-        ref={ref as Ref<HTMLSpanElement>}
+        ref={zetRefs as Ref<HTMLSpanElement>}
         id={id}
         tabIndex={tabIndex}
         role={rol}
         data-melding-compact=""
-        className={`inline-flex items-start gap-1 text-body-sm ${compactTekst[toon]}`}
+        data-immersief={immersieAttr}
+        data-im-rol={immersieRol}
+        className={`inline-flex items-start gap-1 text-body-sm transition-[opacity,transform] duration-150 starting:translate-y-0.5 starting:opacity-0 [.animaties-uit_&]:transition-none ${compactTekst[toon]}`}
       >
         <span aria-hidden="true" className="mt-0.5 inline-flex shrink-0">
           {toonIcoon(toon, 14)}
@@ -311,19 +352,34 @@ export function Melding({
     );
   }
   return (
-    <div ref={ref as Ref<HTMLDivElement>} id={id} tabIndex={tabIndex} role={rol} data-melding="" className={`relative rounded-lg border border-l-4 p-4 ${sluitbaar ? "pr-14" : ""} ${stijl[toon]}`}>
-      <div className={`flex gap-2 ${titel === undefined || titel === null ? "items-start" : "flex-wrap items-center"}`}>
+    <div
+      ref={zetRefs as Ref<HTMLDivElement>}
+      id={id}
+      tabIndex={tabIndex}
+      role={rol}
+      data-melding=""
+      data-immersief={immersieAttr}
+      data-im-rol={immersieRol}
+      className={`relative rounded-lg border border-l-4 p-4 shadow-[0_2px_10px_-4px_var(--immersie-schaduw)] transition-[opacity,transform,background-color,border-color] duration-150 starting:translate-y-0.5 starting:opacity-0 print:shadow-none [.animaties-uit_&]:transition-none ${sluitbaar ? "pr-14" : ""} ${stijl[toon]}`}
+    >
+      {/* R13-2: het pictogram staat altijd in een eigen kolom naast titel en tekst, zonder wrap. */}
+      <div className="flex items-start gap-2">
         <span aria-hidden="true" className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-container-lowest/70">
           {toonIcoon(toon, 18)}
         </span>
-        {label ? <span className="text-label-sm uppercase">{label}</span> : null}
         {titel === undefined || titel === null ? (
-          children ? <div className="min-w-0 flex-1 self-center text-body-md text-on-surface [overflow-wrap:anywhere]">{children}</div> : null
+          <>
+            {label ? <span className="self-center text-label-sm uppercase">{label}</span> : null}
+            {children ? <div className="min-w-0 flex-1 self-center text-body-md text-on-surface [overflow-wrap:anywhere]">{children}</div> : null}
+          </>
         ) : (
-          <p className="text-title-md text-on-surface">{titel}</p>
+          <div className="min-w-0 flex-1 pt-0.5">
+            {label ? <span className="block text-label-sm uppercase">{label}</span> : null}
+            <p className="text-title-md text-on-surface [overflow-wrap:anywhere]">{titel}</p>
+            {children ? <div className="mt-2 text-body-md text-on-surface [overflow-wrap:anywhere]">{children}</div> : null}
+          </div>
         )}
       </div>
-      {children && titel !== undefined && titel !== null ? <div className="mt-2 text-body-md text-on-surface">{children}</div> : null}
       {foutcode ? (
         <p className="mt-2 font-mono text-body-sm text-on-surface-variant" data-foutcode="">
           Foutcode: {foutcode}

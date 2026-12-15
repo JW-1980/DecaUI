@@ -32,6 +32,21 @@ describe("MeerUitleg", () => {
     expect(screen.getByText("Lang.")).toBeInTheDocument();
   });
 
+  it("geeft de link een aanraakdoel van minstens 44px via een pseudo-element, zonder de regelhoogte te wijzigen", async () => {
+    const gebruiker = userEvent.setup();
+    render(<MeerUitleg kort="Kort." meer="Lang." />);
+    const link = screen.getByRole("button", { name: "meer…" });
+    // Tailwind-klassen van het pseudo-element: 44px hoog en breed, gecentreerd rond de link.
+    for (const klasse of ["before:absolute", "before:h-11", "before:min-w-11", "before:w-full", "before:content-['']"]) {
+      expect(link.className).toContain(klasse);
+    }
+    // De regelhoogte blijft die van de omringende tekst: de minimummaten van de linkvariant staan uit.
+    for (const klasse of ["max-sm:min-h-0!", "pointer-coarse:min-h-0!"]) expect(link.className).toContain(klasse);
+    expect(link.className).not.toMatch(/(^|\s)(py-|p-|h-|leading-)/);
+    await gebruiker.click(link);
+    expect(screen.getByRole("button", { name: "minder" }).className).toContain("before:h-11");
+  });
+
   it("kan open beginnen en heeft geen toegankelijkheidsfouten", async () => {
     const { container } = render(<MeerUitleg kort="Kort." meer="Lang." standaardOpen />);
     expect(screen.getByText("Lang.")).toBeInTheDocument();

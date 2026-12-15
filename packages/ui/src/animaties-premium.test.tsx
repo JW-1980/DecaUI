@@ -37,7 +37,14 @@ describe("CSS-contract (ANIMATIES-FO §7.1, deel 2)", () => {
   it("beweegt alleen transform en opacity in de nieuwe keyframes", () => {
     const deel = css.slice(css.indexOf("deel 2"));
     const keyframes = deel.match(/@keyframes[^{]+\{(?:[^{}]*\{[^}]*\})+\s*\}/g) ?? [];
-    expect(keyframes.length).toBe(4);
+    // 4 uit deel 2, 2 uit IMMERSIEF-STANDAARD-1 (toestand-in, dialoog-uit-knop).
+    // plus 2 uit IMMERSIEF-STANDAARD-2 (melding-in, rand-groei) en 1 uit FLYOUT-1 (flyout-ontvouw),
+    // plus 1 uit FLYOUT-CATALOGUS-1 (rand-groei-x, de rand van het accent flyout·3 boven of onder),
+    // plus 1 uit KNOP-D1-SCHADUW-1 (kalender-op, de kalender van datumveld·D1 schaalt uit zijn knop),
+    // plus 2 uit IMMERSIEF-BATCH-3 (lezing-op, het lezingkaartje van datumveld·D2; zoekkeuze-op, de lijst van
+    // zoekkeuze·D1), plus 6 uit IMMERSIEF-BATCH-4 (toast-stapel-in, tooltip-vaag, tooltip-groei-onder en -boven,
+    // zoek-pil-veer, voortgang-waarschuwing-in).
+    expect(keyframes.length).toBe(19);
     for (const k of keyframes) {
       const eigenschappen = [...k.matchAll(/([a-z-]+)\s*:/g)].map((m) => m[1]);
       expect(eigenschappen.every((e) => e === "transform" || e === "opacity")).toBe(true);
@@ -55,7 +62,8 @@ describe("Luisterstreepjes", () => {
 });
 
 describe("Tip", () => {
-  it("toont de tip bij focus, beschrijft de knop en verdwijnt bij Esc en blur", () => {
+  it("toont de tip bij focus, beschrijft de knop zelf en verdwijnt bij Esc en blur", () => {
+    vi.useFakeTimers();
     render(
       <Tip tekst="Downloaden">
         <button type="button" aria-label="Downloaden">↓</button>
@@ -67,13 +75,85 @@ describe("Tip", () => {
     const tip = screen.getByRole("tooltip");
     expect(tip).toHaveTextContent("Downloaden");
     expect(tip.className).toContain("anim-tooltip");
-    expect(knop.parentElement).toHaveAttribute("aria-describedby", tip.id);
+    expect(knop).toHaveAttribute("aria-describedby", tip.id);
     fireEvent.keyDown(knop, { key: "Escape" });
     expect(screen.queryByRole("tooltip")).toBeNull();
+    expect(knop).not.toHaveAttribute("aria-describedby");
     fireEvent.mouseEnter(knop.parentElement as HTMLElement);
     expect(screen.getByRole("tooltip")).toBeInTheDocument();
     fireEvent.mouseLeave(knop.parentElement as HTMLElement);
+    // Binnen de hoverbrug van 120 ms blijft de tip open (WCAG 1.4.13).
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(130);
+    });
     expect(screen.queryByRole("tooltip")).toBeNull();
+  });
+
+  it("blijft open wanneer de muis van de knop naar de tipbubbel beweegt (WCAG 1.4.13)", () => {
+    vi.useFakeTimers();
+    render(
+      <Tip tekst="Kopieer rekeningnummer">
+        <button type="button" aria-label="Kopiëren">⧉</button>
+      </Tip>,
+    );
+    const knop = screen.getByRole("button");
+    fireEvent.mouseEnter(knop.parentElement as HTMLElement);
+    const tip = screen.getByRole("tooltip");
+    expect(tip.className).toContain("pointer-events-auto");
+
+    fireEvent.mouseLeave(knop.parentElement as HTMLElement);
+    act(() => {
+      vi.advanceTimersByTime(60);
+    });
+    fireEvent.mouseEnter(tip);
+    act(() => {
+      vi.advanceTimersByTime(250);
+    });
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+
+    fireEvent.mouseLeave(tip);
+    act(() => {
+      vi.advanceTimersByTime(130);
+    });
+    expect(screen.queryByRole("tooltip")).toBeNull();
+  });
+
+  it("behoudt een bestaande aria-describedby op het interactieve kind en ondersteunt plaats rechts en links", () => {
+    render(
+      <Tip tekst="Zijbalktip" plaats="rechts">
+        <button type="button" aria-describedby="extra-uitleg">Overzicht</button>
+      </Tip>,
+    );
+    const knop = screen.getByRole("button", { name: "Overzicht" });
+    expect(knop).toHaveAttribute("aria-describedby", "extra-uitleg");
+    fireEvent.focus(knop);
+    const tip = screen.getByRole("tooltip");
+    expect(knop).toHaveAttribute("aria-describedby", `extra-uitleg ${tip.id}`);
+    fireEvent.blur(knop);
+    expect(knop).toHaveAttribute("aria-describedby", "extra-uitleg");
+  });
+
+  it("vangt Escape in de capture-fase op zodat alleen de tip sluit en een oudervenster open blijft", async () => {
+    const { Dialoog } = await import("./componenten/Dialoog");
+    const onOpenChange = vi.fn();
+    render(
+      <Dialoog open onOpenChange={onOpenChange} titel="Testdialoog">
+        <Tip tekst="Hulptip in venster">
+          <button type="button">Actie</button>
+        </Tip>
+      </Dialoog>,
+    );
+    const knop = screen.getByRole("button", { name: "Actie" });
+    fireEvent.focus(knop);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Hulptip in venster");
+
+    fireEvent.keyDown(knop, { key: "Escape" });
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    expect(onOpenChange).not.toHaveBeenCalledWith(false);
+
+    fireEvent.keyDown(knop, { key: "Escape" });
+    expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 });
 

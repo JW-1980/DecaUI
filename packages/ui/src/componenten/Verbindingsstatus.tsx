@@ -12,9 +12,9 @@ export type Verbindingsstand = "online" | "offline" | "verbinden" | "verbonden" 
 const STAND: Record<Verbindingsstand, { toon: StatusitemToon; icoon: ReactNode }> = {
   online: { toon: "succes", icoon: <Wifi size={14} /> },
   offline: { toon: "aandacht", icoon: <WifiOff size={14} /> },
-  verbinden: { toon: "info", icoon: <Loader2 size={14} className="animate-spin" /> },
+  verbinden: { toon: "info", icoon: <Loader2 size={14} className="animate-spin motion-reduce:animate-none" /> },
   verbonden: { toon: "succes", icoon: <ShieldCheck size={14} /> },
-  herverbinden: { toon: "aandacht", icoon: <Loader2 size={14} className="animate-spin" /> },
+  herverbinden: { toon: "aandacht", icoon: <Loader2 size={14} className="animate-spin motion-reduce:animate-none" /> },
   "niet-beschikbaar": { toon: "aandacht", icoon: <AlertTriangle size={14} /> },
 };
 

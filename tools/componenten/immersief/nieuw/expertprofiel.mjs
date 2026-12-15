@@ -94,7 +94,7 @@ const profielKop = (e, compact = false) => `<div class="${N}pkop">
     ${beoRegel(e)}
     ${
       e.korting && !compact
-        ? `<div>${badge("succes", "10 % korting tot 31-12-2026", icoLabel)}<p class="${N}zacht ${N}klein">Zonder korting: <del>€&nbsp;36,30</del> · <del>€&nbsp;72,60</del> · <del>€&nbsp;145,20</del> (15, 30 en 60 minuten)</p></div>`
+        ? `<div>${badge("succes", "10\u00a0% korting tot 31-12-2026", icoLabel)}<p class="${N}zacht ${N}klein">Zonder korting: <del>€&nbsp;36,30</del> · <del>€&nbsp;72,60</del> · <del>€&nbsp;145,20</del> (15, 30 en 60 minuten)</p></div>`
         : ""
     }
     <ul class="${N}diensten" aria-label="Diensten">${e.diensten.slice(0, compact ? 2 : 10).map((d) => `<li>${d}</li>`).join("")}</ul>

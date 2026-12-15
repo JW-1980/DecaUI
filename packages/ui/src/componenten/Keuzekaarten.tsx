@@ -28,10 +28,12 @@ export interface KeuzekaartenProps<T extends string> {
   keuzes: Keuze<T>[];
   waarde: T;
   onChange: (waarde: T) => void;
-  /** Aantal kolommen vanaf md: 3 (standaard), 2 of 1 (kaarten onder elkaar). */
-  kolommen?: 1 | 2 | 3;
+  /** Aantal kolommen vanaf md/lg: 5, 4, 3 (standaard), 2 of 1 (kaarten onder elkaar). */
+  kolommen?: 1 | 2 | 3 | 4 | 5;
   /** Compacte variant voor instellingen: kleinere kaarten, dezelfde bediening. */
   compact?: boolean;
+  /** Verbergt de zichtbare legenda wanneer de sectiekop erboven al dezelfde titel toont (standaard true). */
+  legendaZichtbaar?: boolean;
 }
 
 /**
@@ -41,12 +43,31 @@ export interface KeuzekaartenProps<T extends string> {
  * rondje is alleen de titel (`aria-labelledby`); inhoud, label en pillen zijn de beschrijving of decoratie
  * (ronde 5, 01-12-2026).
  */
-export function Keuzekaarten<T extends string>({ legenda, naam, keuzes, waarde, onChange, kolommen = 3, compact = false }: KeuzekaartenProps<T>) {
+export function Keuzekaarten<T extends string>({
+  legenda,
+  naam,
+  keuzes,
+  waarde,
+  onChange,
+  kolommen = 3,
+  compact = false,
+  legendaZichtbaar = true,
+}: KeuzekaartenProps<T>) {
   const basis = useId();
+  const rasterKlasse =
+    kolommen === 5
+      ? "sm:grid-cols-2 lg:grid-cols-5"
+      : kolommen === 4
+        ? "sm:grid-cols-2 lg:grid-cols-4"
+        : kolommen === 3
+          ? "md:grid-cols-3 md:grid-rows-[auto]"
+          : kolommen === 2
+            ? "md:grid-cols-2"
+            : "";
   return (
     <fieldset>
-      <legend className="mb-3 text-title-md text-on-surface">{legenda}</legend>
-      <div className={`grid gap-3 ${kolommen === 3 ? "md:grid-cols-3 md:grid-rows-[auto]" : kolommen === 2 ? "md:grid-cols-2" : ""}`}>
+      <legend className={legendaZichtbaar ? "mb-3 text-title-md text-on-surface" : "sr-only"}>{legenda}</legend>
+      <div className={`grid gap-3 ${rasterKlasse}`}>
         {keuzes.map((k) => {
           const id = `${basis}-${k.waarde}`;
           const gekozen = k.waarde === waarde;
@@ -71,7 +92,7 @@ export function Keuzekaarten<T extends string>({ legenda, naam, keuzes, waarde, 
                   disabled={k.uitgeschakeld}
                   onChange={() => onChange(k.waarde)}
                   aria-labelledby={`${id}-titel`}
-                  aria-describedby={`${id}-inhoud`}
+                  aria-describedby={k.uitgeschakeld && k.uitgeschakeldReden ? `${id}-inhoud ${id}-reden` : `${id}-inhoud`}
                   className="anim-radio mt-1 size-4 shrink-0 accent-primary outline-none"
                 />
                 <span className="flex flex-1 flex-wrap items-center gap-2">
@@ -94,10 +115,12 @@ export function Keuzekaarten<T extends string>({ legenda, naam, keuzes, waarde, 
                   <span className="mt-2 block text-body-sm text-status-succes-tekst">{k.aanbevolenUitleg}</span>
                 ) : null}
                 {k.vergelijking ? <span className="mt-2 block border-t border-outline-variant pt-2 text-body-sm text-on-surface">{k.vergelijking}</span> : null}
-                {k.uitgeschakeld && k.uitgeschakeldReden ? (
-                  <span className="mt-2 block font-medium text-on-surface">{k.uitgeschakeldReden}</span>
-                ) : null}
               </span>
+              {k.uitgeschakeld && k.uitgeschakeldReden ? (
+                <span id={`${id}-reden`} className="block pl-7 text-body-md font-medium text-on-surface">
+                  {k.uitgeschakeldReden}
+                </span>
+              ) : null}
             </label>
           );
         })}

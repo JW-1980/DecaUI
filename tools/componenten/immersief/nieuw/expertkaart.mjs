@@ -55,7 +55,7 @@ const PRIJS = {
 };
 
 const kortingBadge = (sleutel = "") =>
-  `<span class="badge badge-succes ${N}korting" ${sleutel}>${IC.tag}<span>15 % korting tot <span class="${N}datum">31-12-2026</span></span></span>`;
+  `<span class="badge badge-succes ${N}korting" ${sleutel}>${IC.tag}<span>15\u00a0% korting tot <span class="${N}datum">31-12-2026</span></span></span>`;
 const doorgestreept = () =>
   `<p class="${N}zonder">Zonder korting: ${del(PRIJS.voor.m15)} · ${del(PRIJS.voor.m30)} · ${del(PRIJS.voor.m60)} <span class="${N}nw">(15, 30 en 60 minuten)</span></p>`;
 
@@ -374,7 +374,7 @@ export const sectie = {
     ["metKnop", "boolean (standaard true)", "Alleen bij `Aanbodkaart`: toont de knop *Hulp vragen* (beschikbaar) of de tekst *Nu niet beschikbaar voor Experthulp*. In de aanbodstap van een organisatie staat hij uit."],
     ["pad en naam (afbeelding)", "string | null, string | null", "`AanbodAfbeelding`: het afbeeldingspad wordt met het token opgehaald en getoond als object-URL; zonder pad of bij een fout een neutraal pictogram. `grootte` is 56 px, in de kop 48 of 64."],
     ["beoordeling", "Beoordelingssamenvatting | null", "`BeoordelingRegel`: *4,7 (23 beoordelingen)*, *(1 beoordeling)* bij één, of *Nog geen beoordelingen* zonder beoordelingen."],
-    ["korting (afgeleid)", "string | null", "`kortingTekst(aanbod)`: *15 % korting tot 31-12-2026* of alleen het percentage; `null` zonder korting. Alleen dan staan de doorgestreepte prijzen voor 15, 30 en 60 minuten onder *Zonder korting:*."],
+    ["korting (afgeleid)", "string | null", "`kortingTekst(aanbod)`: *15\u00a0% korting tot 31-12-2026* of alleen het percentage; `null` zonder korting. Alleen dan staan de doorgestreepte prijzen voor 15, 30 en 60 minuten onder *Zonder korting:*."],
   ],
   staten: [s1, s2, s3, s4, s5],
   verbeterpunten: [

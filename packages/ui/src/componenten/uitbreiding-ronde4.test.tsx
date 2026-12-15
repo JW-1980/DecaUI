@@ -396,4 +396,37 @@ describe("Documentviewer met srcDoc", () => {
     expect(screen.getByTitle("Doc")).toHaveAttribute("src", "/a.pdf");
     expect(screen.getByTitle("Doc")).not.toHaveAttribute("sandbox");
   });
+
+  it("wisselt de buitenmaten bij 90° en 270° draaien en houdt OCR-markeringen uitgelijnd", async () => {
+    const gebruiker = userEvent.setup();
+    render(
+      <Documentviewer
+        titel="Kassabon"
+        bron={{ soort: "beeld", url: "data:image/png;base64,iVBORw0KGgo=" }}
+        markeringen={[{ x: 0.1, y: 0.2, breedte: 0.5, hoogte: 0.08, soort: "gevonden", label: "Leverancier" }]}
+      />,
+    );
+    const scroller = screen.getByRole("region", { name: "Kassabon" });
+    Object.defineProperty(scroller, "clientWidth", { configurable: true, value: 300 });
+    const img = screen.getByRole("img", { name: "Kassabon" });
+    Object.defineProperty(img, "naturalWidth", { configurable: true, value: 600 });
+    Object.defineProperty(img, "naturalHeight", { configurable: true, value: 1000 });
+    fireEvent.load(img);
+
+    await gebruiker.click(screen.getByRole("button", { name: "Een kwartslag draaien" }));
+    const omslag = screen.getByTestId("documentviewer-omslag");
+    expect(omslag).toHaveStyle({ width: "500px", height: "300px" });
+    const binnen = omslag.firstElementChild as HTMLElement;
+    expect(binnen).toHaveAttribute("data-draai", "90");
+    expect(binnen.style.transform).toBe("translate(500px, 0px) rotate(90deg)");
+
+    const markering = screen.getByText(/Leverancier/).closest("li") as HTMLElement;
+    expect(markering).toHaveStyle({ left: "10%", top: "20%", width: "50%", height: "8%" });
+
+    await gebruiker.click(screen.getByRole("button", { name: "Een kwartslag draaien" }));
+    await gebruiker.click(screen.getByRole("button", { name: "Een kwartslag draaien" }));
+    expect(omslag).toHaveStyle({ width: "500px", height: "300px" });
+    expect(binnen).toHaveAttribute("data-draai", "270");
+    expect(binnen.style.transform).toBe("translate(0px, 300px) rotate(270deg)");
+  });
 });

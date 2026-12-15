@@ -136,7 +136,8 @@ describe("Uitklapkop", () => {
     expect(k).toHaveAttribute("aria-expanded", "false");
     expect(k).toHaveAttribute("aria-controls", "p1");
     const chevron = container.querySelector("[data-uitklap-chevron]") as Element;
-    expect(chevron.getAttribute("class")).toContain("motion-reduce:transition-none");
+    expect(chevron.getAttribute("class")).not.toContain("motion-reduce:");
+    expect(chevron.getAttribute("class")).toContain("[.animaties-uit_&]:transition-none");
     expect(chevron.getAttribute("class")).not.toContain("rotate-180");
     await userEvent.click(k);
     expect(k).toHaveAttribute("aria-expanded", "true");
@@ -363,7 +364,7 @@ describe("Tabel: rijkop, maxHoogte en caption", () => {
 
 describe("Invoervelden: eigen id, mono en zoekvariant", () => {
   it("respecteert een eigen id voor veld, hulp en fout", () => {
-    render(<Invoerveld id="sleutel" label="Sleutel" hulptekst="Uit het portaal" fout="Te kort." mono />);
+    render(<Invoerveld id="sleutel" label="Sleutel" hulptekst="Uit het portaal" fout="Te kort." hulpBijFout mono />);
     const v = screen.getByLabelText("Sleutel");
     expect(v).toHaveAttribute("id", "sleutel");
     expect(v).toHaveAttribute("aria-describedby", "sleutel-hulp sleutel-fout");

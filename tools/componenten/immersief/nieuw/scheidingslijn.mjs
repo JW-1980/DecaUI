@@ -11,7 +11,7 @@ const schaar = `<svg class="${X}schaar" viewBox="0 0 24 24" width="18" height="1
 
 const eur = (b) => `<span class="${N}bedrag">€&nbsp;${b}</span>`;
 // Echte scheiding met label: role="separator" met aria-label; de zichtbare tekst is dan aria-hidden.
-const labelLijn = (tekst) => `<div class="${N}l" role="separator" aria-label="${tekst}"><span aria-hidden="true">${tekst}</span></div>`;
+const labelLijn = (tekst) => `<div class="${N}l" role="separator" aria-orientation="horizontal" aria-label="${tekst}"><span aria-hidden="true">${tekst}</span></div>`;
 
 export const css = `
 /* ---- Toestanden ---- */
@@ -326,49 +326,40 @@ const tekst = (inhoud) => `<div class="${N}tekst">${inhoud}</div>`;
 
 export const sectie = {
   titel: "Scheidingslijn",
-  doel: "Een horizontale of verticale lijn die twee delen van een scherm scheidt, optioneel met een label in het midden (bijvoorbeeld \"of\"). Nog geen component in packages/ui; nu staat de scheiding in 2 bestanden als losse `<hr>` met eigen klassen (apps/web/src/paginas/BeveiligingPagina.tsx, apps/web/src/paginas/Emailinstellingen.tsx) en elders meestal als `border-t` op het volgende element. Een verticale scheiding komt wel voor, maar los gebouwd: als `w-px`-span met `aria-hidden` in de commandobalk (apps/web/src/app/Frame.tsx, onder het `sm`-breekpunt verborgen) en als `border-l` tussen segmentknoppen (apps/web/src/paginas/cloud/Demo.tsx). Een scheiding met label komt in onze code niet voor; die is opgenomen omdat ze in de gangbare ontwerpsystemen standaard is. Onderscheid van het binnenvak: dat is een omlijnd vlak, dit is alleen een lijn.",
+  doel: "Een horizontale lijn die twee delen van een formulier of kaart scheidt, optioneel met een korte tekst in het midden (bijvoorbeeld \"of\" tussen *Inloggen met passkey* en het wachtwoordformulier). Sinds PASSKEY-COMP-1 (09-12-2026, F24 punt 1, ontwerpreview G14) een component in packages/ui. De lijn is `outline-variant` (decoratief, geen contrasteis), de tekst `on-surface-variant` (10,08:1 licht, 10,64:1 donker op de kaart). Een verticale lijn bouwt het component (nog) niet: die blijft een voorstel. Onderscheid van het binnenvak: dat is een omlijnd vlak, dit is alleen een lijn.",
+  kandidaat: false,
+  bronbestand: "packages/ui/src/componenten/Scheidingslijn.tsx",
+  exports: ["Scheidingslijn"],
   props: [
-    ["richting", "'horizontaal' | 'verticaal'", "Standaard `horizontaal`. Verticaal is bedoeld tussen knoppen of velden op één regel en wordt horizontaal als de rij stapelt."],
-    ["label", "string", "Optionele tekst in het midden, bijvoorbeeld `of`. De scheiding krijgt dan `role=\"separator\"` met `aria-label`; de zichtbare tekst is dan versiering voor de schermlezer."],
-    ["decoratief", "boolean", "Standaard `false`. Bij `true` is de lijn alleen versiering (`aria-hidden`) en niet als scheiding aangekondigd."],
-    ["inspringing", "'geen' | 'inspringen'", "Een lijn over de volle breedte van een kaart of een lijn binnen de opvulling. Standaard `inspringen`."],
-    ["className", "string", "Extra klassen voor de ruimte eromheen (marge); de lijn zelf blijft 1px in de neutrale randkleur."],
+    ["tekst", "string", "Optionele korte tekst in het midden, bijvoorbeeld `of`. Wordt de naam van de scheiding (`aria-label`); de zichtbare tekst is `aria-hidden`, zodat zij niet dubbel wordt voorgelezen. Alleen spaties telt als geen tekst."],
+    ["decoratief", "boolean (false)", "Standaard `role=\"separator\"` met `aria-orientation=\"horizontal\"`. Bij `true` is de lijn alleen beeld (`role=\"presentation\"`, `aria-hidden`)."],
+    ["className", "string", "Extra klassen; standaard `my-3` (12 px boven en onder)."],
   ],
   staten: [
     staat(
       "Horizontaal",
-      tekst(`<p>Factuur 2026-0142 is verzonden op 3 november 2026.</p><hr class="${N}hr"><p>De betaling wordt binnen de afgesproken termijn verwacht.</p>`),
-      "Een echte `hr`: de schermlezer meldt een scheiding en de lijn neemt de breedte van de ouder. Gebruik hem alleen als de inhoud boven en onder echt een eigen onderwerp heeft.",
+      tekst(`<p>Factuur 2026-0142 is verzonden op 3 november 2026.</p><div class="${N}hr" role="separator" aria-orientation="horizontal"></div><p>De betaling wordt binnen de afgesproken termijn verwacht.</p>`),
+      "Zonder tekst: één lijn van 1 px over de breedte van de ouder, `role=\"separator\"` met `aria-orientation=\"horizontal\"`.",
     ),
     staat(
-      "Met label \"of\"",
-      tekst(`<button type="button" class="${N}btn ${N}vol">Doorgaan met wachtwoord</button>${labelLijn("of")}<button type="button" class="${N}btn ${N}vol">Doorgaan met toegangssleutel</button>`),
-      "De lijn loopt links en rechts van het label door; `role=\"separator\"` met `aria-label=\"of\"`, de zichtbare tekst is `aria-hidden` zodat de naam niet dubbel wordt voorgelezen.",
-    ),
-    staat(
-      "Verticaal tussen twee knoppen",
-      `<div class="${N}groep ${N}breed"><div class="${N}rij"><button type="button" class="${N}btn">Concept bewaren</button><span class="${N}v" role="separator" aria-orientation="vertical"></span><button type="button" class="${N}btn">Controleren</button></div></div>`,
-      "Een lijn van 1px tussen twee knoppen op één regel, met `aria-orientation=\"vertical\"`. Is de rij smaller dan 280px, dan stapelen de knoppen en wordt de lijn horizontaal (zie ook de telefoonvorm).",
+      "Met tekst \"of\"",
+      tekst(`<button type="button" class="${N}btn ${N}vol">Inloggen met passkey</button>${labelLijn("of")}<button type="button" class="${N}btn ${N}vol">Inloggen met wachtwoord</button>`),
+      "De lijn loopt links en rechts van de tekst door; de naam van de scheiding is `of`.",
     ),
     staat(
       "In een kaart",
-      `<div class="${N}kaart"><section class="${N}sec"><h4>Bankkoppeling</h4><p>Laatste import: 12 november 2026.</p></section><hr class="${N}hr"><section class="${N}sec"><h4>Afschriften</h4><p>Open voorstellen: 7.</p><hr class="${N}hr ${N}in"><p>Laatste bedrag: ${eur("1.210,00")}</p></section></div>`,
-      "Tussen kop en inhoud loopt de lijn over de volle breedte van de kaart; binnen een onderdeel springt hij in met de opvulling. De lijn voegt geen eigen marge toe aan de rand van de kaart.",
-    ),
-    staat(
-      "In een menu",
-      `<div class="${N}menu" role="menu" aria-label="Acties bij factuur 2026-0142"><button type="button" role="menuitem" tabindex="0" class="${N}item">Bekijken</button><button type="button" role="menuitem" tabindex="-1" class="${N}item">Dupliceren</button><div role="separator"></div><button type="button" role="menuitem" tabindex="-1" class="${N}item">Exporteren als pdf</button><div role="separator"></div><button type="button" role="menuitem" tabindex="-1" class="${N}item ${N}gevaar">Concept verwijderen</button></div>`,
-      "Binnen `role=\"menu\"` groepeert de scheiding de acties: veilig, exporteren, verwijderen. Pijltoetsen, Home en End verplaatsen de focus en de scheiding wordt overgeslagen.",
+      `<div class="${N}kaart"><section class="${N}sec"><h4>Bankkoppeling</h4><p>Laatste import: 12 november 2026.</p></section><div class="${N}hr" role="separator" aria-orientation="horizontal"></div><section class="${N}sec"><h4>Afschriften</h4><p>Open voorstellen: 7.</p></section></div>`,
+      "Tussen twee onderdelen van een kaart.",
     ),
     staat(
       "Telefoonvorm (320px)",
-      `<div class="${N}tel"><div class="${N}groep"><div class="${N}rij"><button type="button" class="${N}btn">Concept bewaren</button><span class="${N}v" role="separator" aria-orientation="vertical"></span><button type="button" class="${N}btn">Controleren</button></div></div>${labelLijn("of")}<button type="button" class="${N}btn ${N}vol">Opnieuw beginnen</button></div>`,
-      "Op een smalle rij stapelen de knoppen en wordt de verticale lijn een horizontale; het script zet dan ook `aria-orientation` op `horizontal`. Het label blijft in het midden en breekt niet af.",
+      `<div class="${N}tel"><button type="button" class="${N}btn ${N}vol">Inloggen met passkey</button>${labelLijn("of")}<button type="button" class="${N}btn ${N}vol">Inloggen met wachtwoord</button></div>`,
+      "De tekst blijft in het midden en breekt niet af; de lijnen worden korter.",
     ),
     staat(
       "Alleen versiering",
-      tekst(`<p>Het eerste deel van het verslag gaat over de bankkoppeling.</p><div class="${N}sier" aria-hidden="true"><span></span></div><p>Het tweede deel gaat over de btw-aangifte.</p>`),
-      "Drie puntjes tussen alinea's zijn geen scheiding van de inhoud: `aria-hidden` en geen `role=\"separator\"`, zodat een schermlezer er niets over zegt.",
+      tekst(`<p>Het eerste deel van het verslag gaat over de bankkoppeling.</p><div class="${N}hr" role="presentation" aria-hidden="true"></div><p>Het tweede deel gaat over de btw-aangifte.</p>`),
+      "`decoratief`: `aria-hidden` en geen `role=\"separator\"`, zodat een schermlezer er niets over zegt.",
     ),
   ],
   verbeterpunten: [

@@ -76,7 +76,7 @@ export function Beoordeling({
   const beschreven = [hulptekst ? `${id}-hulp` : null, fout ? `${id}-fout` : null].filter(Boolean).join(" ") || undefined;
   return (
     <fieldset aria-describedby={beschreven} className={`m-0 min-w-0 border-0 p-0 ${className}`} data-beoordeling="">
-      <legend className={labelZichtbaar ? "mb-1 text-label-md text-on-surface" : "sr-only"}>{label}</legend>
+      <legend className={labelZichtbaar ? "mb-1 text-label-md font-semibold text-on-surface" : "sr-only"}>{label}</legend>
       {hulptekst ? (
         <p id={`${id}-hulp`} className="text-body-sm text-on-surface-variant">
           {hulptekst}

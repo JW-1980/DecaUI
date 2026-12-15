@@ -71,11 +71,11 @@ describe("Bedrag", () => {
 });
 
 describe("Invoerveld", () => {
-  it("koppelt label, hulptekst en fout aan het veld en gebruikt de outline-rand (D-1)", async () => {
+  it("koppelt label en fout aan het veld (hulptekst verborgen bij een fout, F27) en gebruikt de outline-rand (D-1)", async () => {
     const { container } = render(<Invoerveld label="Naam" hulptekst="Zoals bij de KvK" fout="Vul een naam in." />);
     const veld = screen.getByLabelText("Naam");
     expect(veld).toHaveAttribute("aria-invalid", "true");
-    expect(veld).toHaveAccessibleDescription("Zoals bij de KvK Vul een naam in.");
+    expect(veld).toHaveAccessibleDescription("Vul een naam in."); // F27: hulptekst verborgen bij een fout
     expect(veld.className).toContain("border-outline");
     expect(veld.className).not.toContain("border-outline-variant");
     expect(await controleerToegankelijkheid(container)).toEqual([]);
@@ -461,6 +461,23 @@ describe("RapportContainer", () => {
     expect(screen.queryByText(/Gegenereerd/)).toBeNull();
     expect(document.querySelector("footer")).toBeNull();
   });
+
+  it("toont een gelokaliseerde paginaTekst en geeft die voorrang op paginanummer/totaalPaginas", () => {
+    render(
+      <RapportContainer
+        titel="Balance Sheet"
+        administratieLabel="Administration"
+        administratie="Acme Ltd"
+        paginaTekst="Page 2 of 5"
+        paginanummer={1}
+        totaalPaginas={9}
+      >
+        <p>Content</p>
+      </RapportContainer>,
+    );
+    expect(screen.getByText("Page 2 of 5")).toBeInTheDocument();
+    expect(screen.queryByText(/Pagina 1/)).toBeNull();
+  });
 });
 
 describe("Watermerk", () => {
@@ -521,5 +538,31 @@ describe("Watermerk", () => {
     expect(container.querySelector("img")).toBeNull();
     expect(container.textContent).toContain("<img src=x onerror=alert(1)>");
     expect(container.textContent).not.toContain("\u202E");
+  });
+});
+
+describe("Keuzelijst title", () => {
+  const opties = [
+    { waarde: "a", label: "Korte optie" },
+    { waarde: "b", label: "Een heel lange optie die op telefoonbreedte wordt afgekapt" },
+  ];
+  it("toont het label van de gekozen optie in title, ook na een wijziging zonder value", async () => {
+    render(<Keuzelijst label="Keuze" opties={opties} defaultValue="a" />);
+    const lijst = screen.getByLabelText("Keuze");
+    expect(lijst).toHaveAttribute("title", "Korte optie");
+    await userEvent.selectOptions(lijst, "b");
+    expect(lijst).toHaveAttribute("title", "Een heel lange optie die op telefoonbreedte wordt afgekapt");
+  });
+  it("volgt een gecontroleerde value en laat een eigen title voorgaan", () => {
+    const { rerender } = render(<Keuzelijst label="Keuze" opties={opties} value="b" onChange={() => {}} />);
+    const tweedeOptie = opties[1];
+    if (tweedeOptie === undefined) throw new Error("tweede optie ontbreekt");
+    expect(screen.getByLabelText("Keuze")).toHaveAttribute("title", tweedeOptie.label);
+    rerender(<Keuzelijst label="Keuze" opties={opties} value="a" onChange={() => {}} title="Eigen" />);
+    expect(screen.getByLabelText("Keuze")).toHaveAttribute("title", "Eigen");
+  });
+  it("gebruikt leegLabel bij een lege keuze", () => {
+    render(<Keuzelijst label="Keuze" opties={opties} leegLabel="Kies…" value="" onChange={() => {}} />);
+    expect(screen.getByLabelText("Keuze")).toHaveAttribute("title", "Kies…");
   });
 });

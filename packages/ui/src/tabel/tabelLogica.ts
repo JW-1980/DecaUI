@@ -4,6 +4,7 @@
  * chronologisch (ISO-tekst), tekst met de Nederlandse sortering.
  */
 import { leesDecimaal } from "../grafiek/decimaal";
+import { datumSleutel, vergelijkWaarde } from "../sortering";
 
 export type KolomType = "tekst" | "bedrag" | "aantal" | "datum";
 
@@ -72,9 +73,11 @@ export function voldoet(w: TabelWaarde, f: TabelFilter): boolean {
       return f.operator === "=" ? a === b : f.operator === ">=" ? a >= b : a <= b;
     }
     case "datum": {
-      const d = tekst(w);
-      if (f.van && d < f.van) return false;
-      if (f.tot && d > f.tot) return false;
+      const d = datumSleutel(tekst(w)) ?? tekst(w);
+      const van = f.van ? (datumSleutel(f.van) ?? f.van) : null;
+      const tot = f.tot ? (datumSleutel(f.tot) ?? f.tot) : null;
+      if (van && d.slice(0, van.length) < van) return false;
+      if (tot && d.slice(0, tot.length) > tot) return false;
       return true;
     }
     case "keuze":
@@ -82,19 +85,14 @@ export function voldoet(w: TabelWaarde, f: TabelFilter): boolean {
   }
 }
 
-const sorteerder = new Intl.Collator("nl", { numeric: true, sensitivity: "base" });
-
 function vergelijk(a: TabelWaarde, b: TabelWaarde, type: KolomType): number {
   const leegA = a === null || a === "";
   const leegB = b === null || b === "";
   if (leegA || leegB) return leegA === leegB ? 0 : leegA ? 1 : -1; // leeg altijd achteraan
-  if (type === "bedrag" || type === "aantal") {
-    const x = getal(a);
-    const y = getal(b);
-    if (x !== null && y !== null) return x < y ? -1 : x > y ? 1 : 0;
-  }
-  if (type === "datum") return tekst(a) < tekst(b) ? -1 : tekst(a) > tekst(b) ? 1 : 0;
-  return sorteerder.compare(tekst(a), tekst(b));
+  if (type === "bedrag") return vergelijkWaarde(a, b, "bedrag");
+  if (type === "aantal") return vergelijkWaarde(a, b, "getal");
+  if (type === "datum") return vergelijkWaarde(a, b, "datum");
+  return vergelijkWaarde(a, b, "tekst");
 }
 
 /** Filtert en sorteert (stabiel). */

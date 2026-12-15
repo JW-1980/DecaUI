@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
   DONKERE_INKT,
   isGeldigeHexKleur,
@@ -14,7 +14,8 @@ import {
   type SjabloonRegio,
   type ZakelijkeBrief,
 } from "../contracten";
-import { formatDatum } from "../format";
+import { formatDatumVoorLocale, localeVoorRegioEnTaal } from "../format";
+import { A4DocumentBlad } from "./A4DocumentBlad";
 import { Melding } from "./Status";
 
 /** Het lettertype uit de vaste lijst; gelijk aan FactuurDocument.tsx (geen vrije CSS-tekst). */
@@ -29,7 +30,7 @@ function veiligBriefLogo(url: string | null | undefined): string | null {
   return typeof url === "string" && url.startsWith("data:image/png;base64,") ? url : null;
 }
 
-interface BriefLabels {
+export interface BriefLabels {
   kvk: string;
   btw: string;
   iban: string;
@@ -44,6 +45,7 @@ interface BriefLabels {
   vorderingTitel: string;
   openstaandBedrag: string;
   incassokosten: string;
+  rente: string;
   bijlagen: string;
   thuisLand: string;
 }
@@ -64,6 +66,7 @@ const BRIEF_LABELS_PER_REGIO: Record<SjabloonRegio, BriefLabels> = {
     vorderingTitel: "Overzicht vordering",
     openstaandBedrag: "Openstaand bedrag",
     incassokosten: "Wettelijke incassokosten",
+    rente: "Wettelijke rente",
     bijlagen: "Bijlagen",
     thuisLand: "NL",
   },
@@ -82,6 +85,7 @@ const BRIEF_LABELS_PER_REGIO: Record<SjabloonRegio, BriefLabels> = {
     vorderingTitel: "Overzicht vordering",
     openstaandBedrag: "Openstaand bedrag",
     incassokosten: "Schadebeding / invorderingskosten",
+    rente: "Wettelijke rente / verwijlintrest",
     bijlagen: "Bijlagen",
     thuisLand: "BE",
   },
@@ -100,6 +104,7 @@ const BRIEF_LABELS_PER_REGIO: Record<SjabloonRegio, BriefLabels> = {
     vorderingTitel: "Forderungsübersicht",
     openstaandBedrag: "Offener Betrag",
     incassokosten: "Mahngebühren",
+    rente: "Verzugszinsen",
     bijlagen: "Anlagen",
     thuisLand: "DE",
   },
@@ -118,12 +123,13 @@ const BRIEF_LABELS_PER_REGIO: Record<SjabloonRegio, BriefLabels> = {
     vorderingTitel: "Statement of claim",
     openstaandBedrag: "Outstanding amount",
     incassokosten: "Statutory collection costs",
+    rente: "Statutory interest",
     bijlagen: "Enclosures",
     thuisLand: "",
   },
 };
 
-function briefLabelsVoorRegioEnTaal(regio: SjabloonRegio, taal: DocumentTaal): BriefLabels {
+export function briefLabelsVoorRegioEnTaal(regio: SjabloonRegio, taal: DocumentTaal): BriefLabels {
   const thuisLand = regio === "EU" ? "" : regio;
   if (taal === "fr") {
     return {
@@ -144,6 +150,7 @@ function briefLabelsVoorRegioEnTaal(regio: SjabloonRegio, taal: DocumentTaal): B
         regio === "BE"
           ? "Indemnité forfaitaire / frais de recouvrement"
           : "Frais de recouvrement",
+      rente: "Intérêts de retard",
       bijlagen: "Annexes",
       thuisLand,
     };
@@ -237,6 +244,8 @@ export interface BriefDocumentProps {
   printModus?: boolean;
   /** Eigen ondertekening in plaats van de tekst uit de brief. */
   ondertekening?: ReactNode;
+  /** Optionele gestructureerde inhoud (bijv. tabel met giften in een jaaroverzicht) onder de brieftekst. */
+  extraInhoud?: ReactNode;
   /** Bijlagen onder de brief, als lijst met namen. */
   bijlagen?: readonly string[];
   bijlagenTitel?: string;
@@ -258,6 +267,7 @@ export function BriefDocument({
   className = "",
   printModus = true,
   ondertekening,
+  extraInhoud,
   bijlagen,
   bijlagenTitel,
 }: BriefDocumentProps) {
@@ -284,16 +294,22 @@ export function BriefDocument({
   );
   const toonLegacyKvk =
     stijl.toonKvk !== false && Boolean(afzender.kvk) && registerRegels.length === 0;
+  const briefLocale = localeVoorRegioEnTaal(effectieveRegio, effectieveTaal);
+  const paginaMargeMm =
+    typeof stijl.margeMm === "number" && Number.isFinite(stijl.margeMm)
+      ? Math.min(25, Math.max(10, stijl.margeMm))
+      : 15;
   const primaireKleur = stijl.primaireKleur ?? null;
   const accentKleur = stijl.accentKleur ?? primaireKleur;
   const lettertype = stijl.lettertype ? BRIEF_LETTERTYPEN[stijl.lettertype] : undefined;
   const kopLayout = stijl.kopLayout ?? "standaard";
   const logoUrl = veiligBriefLogo(stijl.logoDataUrl);
+  const ruweKopregel = stijl.kopregel?.trim() || null;
+  const kopregel =
+    ruweKopregel && ruweKopregel.toLowerCase() !== afzender.naam.trim().toLowerCase()
+      ? ruweKopregel
+      : null;
   const voetnoot = stijl.voetnoot?.trim() ? stijl.voetnoot.trim() : null;
-  const marge =
-    typeof stijl.margeMm === "number" && Number.isFinite(stijl.margeMm)
-      ? `${stijl.margeMm}mm`
-      : undefined;
   const lettergrootte =
     typeof lettergroottePt === "number" && Number.isFinite(lettergroottePt)
       ? `${lettergroottePt}pt`
@@ -321,9 +337,18 @@ export function BriefDocument({
 
   let datumGeformatteerd = brief.datum;
   try {
-    datumGeformatteerd = formatDatum(brief.datum);
+    datumGeformatteerd = formatDatumVoorLocale(brief.datum, briefLocale);
   } catch {
     // Gebruik de originele tekst als het geen ISO-datum is
+  }
+
+  let vervalDatumGeformatteerd = brief.vervalDatum;
+  if (brief.vervalDatum && /^\d{4}-\d{2}-\d{2}$/.test(brief.vervalDatum)) {
+    try {
+      vervalDatumGeformatteerd = formatDatumVoorLocale(brief.vervalDatum, briefLocale);
+    } catch {
+      // Gebruik de originele tekst als het geen ISO-datum is
+    }
   }
 
   // Paragrafen in inhoud
@@ -344,21 +369,21 @@ export function BriefDocument({
   const renderBriefhoofd = (metIngebouwdLogo: boolean) => {
     const uitlijningKlasse =
       kopLayout === "gecentreerd"
-        ? "sm:flex-col sm:items-center sm:text-center"
+        ? "sm:flex-col sm:items-center sm:text-center print:flex-col print:items-center print:text-center"
         : kopLayout === "links"
-          ? "sm:flex-col sm:items-start sm:text-left"
-          : "sm:flex-row justify-between items-start";
+          ? "sm:flex-col sm:items-start sm:text-left print:flex-col print:items-start print:text-left"
+          : "sm:flex-row print:flex-row justify-between items-start";
     const metaUitlijning =
       kopLayout === "gecentreerd"
         ? "text-center"
         : kopLayout === "links"
           ? "text-left"
-          : "text-left sm:text-right";
+          : "text-left sm:text-right print:text-right";
 
     return (
       <header
         data-brief-sectie="briefhoofd"
-        className={`flex flex-col ${uitlijningKlasse} gap-6 border-b pb-6 mb-8 print:border-b-2`}
+        className={`flex flex-col ${uitlijningKlasse} gap-6 border-b pb-6 mb-8 print:border-b-2 print:pb-3 print:mb-4`}
         style={isGeldigeHexKleur(primaireKleur) ? { borderColor: primaireKleur } : undefined}
       >
         <div className="space-y-2">
@@ -370,6 +395,11 @@ export function BriefDocument({
             >
               {afzender.naam}
             </p>
+            {kopregel ? (
+              <p data-testid="brief-kopregel" className="text-body-sm text-on-surface-variant">
+                {kopregel}
+              </p>
+            ) : null}
             <p className="text-body-sm text-on-surface-variant">{afzender.adres}</p>
             <p className="text-body-sm text-on-surface-variant">
               {afzender.postcode} {afzender.plaats}
@@ -441,7 +471,7 @@ export function BriefDocument({
   const renderDatumKenmerk = () => (
     <div
       data-brief-sectie="datum_kenmerk"
-      className="flex flex-col justify-end text-body-sm space-y-1 md:text-right"
+      className="flex flex-col justify-end text-body-sm space-y-1 md:text-right print:text-right"
     >
       <p>
         <span className="text-on-surface-variant">{labels.datum}:</span>{" "}
@@ -457,10 +487,10 @@ export function BriefDocument({
           <span className="font-mono text-on-surface">{brief.factuurNummer}</span>
         </p>
       ) : null}
-      {brief.vervalDatum ? (
+      {vervalDatumGeformatteerd ? (
         <p>
           <span className="text-on-surface-variant">{labels.vervalDatum}:</span>{" "}
-          <span className="font-medium text-on-surface">{brief.vervalDatum}</span>
+          <span className="font-medium text-on-surface">{vervalDatumGeformatteerd}</span>
         </p>
       ) : null}
     </div>
@@ -485,7 +515,7 @@ export function BriefDocument({
     ) {
       const adresEerst = huidige.id === "adresblok";
       gerenderdeSecties.push(
-        <div key="adres-en-datum" className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+        <div key="adres-en-datum" className="grid grid-cols-1 md:grid-cols-2 print:grid-cols-2 gap-8 mb-10">
           {adresEerst ? renderAdresblok() : renderDatumKenmerk()}
           {adresEerst ? renderDatumKenmerk() : renderAdresblok()}
         </div>,
@@ -552,11 +582,12 @@ export function BriefDocument({
                 {paragraaf}
               </p>
             ))}
+            {extraInhoud}
           </section>,
         );
         break;
       case "vordering_overzicht":
-        if (brief.openstaandBedrag || brief.incassokostenBedrag) {
+        if (brief.openstaandBedrag || brief.incassokostenBedrag || brief.renteBedrag) {
           gerenderdeSecties.push(
             <section
               key="vordering_overzicht"
@@ -587,6 +618,12 @@ export function BriefDocument({
                   <>
                     <span className="text-on-surface-variant">{labels.incassokosten}:</span>
                     <span className="font-semibold text-right">{brief.incassokostenBedrag}</span>
+                  </>
+                ) : null}
+                {brief.renteBedrag ? (
+                  <>
+                    <span className="text-on-surface-variant">{labels.rente}:</span>
+                    <span className="font-semibold text-right">{brief.renteBedrag}</span>
                   </>
                 ) : null}
               </div>
@@ -669,31 +706,37 @@ export function BriefDocument({
   return (
     <div className={`space-y-4 ${className}`}>
       {alleWaarschuwingen.length > 0 ? (
-        <Melding toon="aandacht" titel="Sjabloonvariabelen ontbreken" label="Let op">
-          De volgende variabelen zijn nog niet ingevuld op het document:{" "}
-          <strong className="font-semibold">
-            {alleWaarschuwingen.map((w) => `{${w}}`).join(", ")}
-          </strong>
-          . Controleer de factuur- en relatiegegevens of pas de brieftekst aan.
-        </Melding>
+        <div className="print:hidden">
+          <Melding toon="aandacht" titel="Sjabloonvariabelen ontbreken" label="Let op">
+            De volgende variabelen zijn nog niet ingevuld op het document:{" "}
+            <strong className="font-semibold">
+              {alleWaarschuwingen.map((w) => `{${w}}`).join(", ")}
+            </strong>
+            . Controleer de factuur- en relatiegegevens of pas de brieftekst aan.
+          </Melding>
+        </div>
       ) : null}
 
-      <article
+      <A4DocumentBlad
         lang={effectieveTaal}
         data-regio={effectieveRegio}
         data-taal={effectieveTaal}
-        className={`briefdocument sjabloon-document-preview mx-auto bg-surface-container-lowest text-on-surface p-8 sm:p-12 text-body-md border border-outline-variant shadow-sm transition-all rounded-lg print:border-none print:shadow-none print:p-0 print:m-0 print:w-full ${
-          printModus ? "max-w-[210mm] min-h-[297mm]" : "w-full"
-        }`}
-        style={{
-          boxSizing: "border-box",
-          fontFamily: lettertype,
-          padding: marge,
-          fontSize: lettergrootte,
-        }}
+        volledigBlad={printModus}
+        beperkBreedte={printModus}
+        margeMm={stijl.margeMm}
+        className="briefdocument sjabloon-document-preview bg-surface-container-lowest text-on-surface p-8 sm:p-12 text-body-md shadow-sm transition-all"
+        style={
+          {
+            boxSizing: "border-box",
+            fontFamily: lettertype,
+            fontSize: lettergrootte,
+            "--brief-pagina-marge-boven": `${paginaMargeMm}mm`,
+            "--brief-pagina-marge-links": `${paginaMargeMm}mm`,
+          } as CSSProperties
+        }
       >
         {gerenderdeSecties}
-      </article>
+      </A4DocumentBlad>
     </div>
   );
 }
