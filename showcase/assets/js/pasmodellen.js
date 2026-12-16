@@ -2017,6 +2017,16 @@
     dikte: 0.085,
     faceZ: 0.07,
     envMap: null,
+    glansTexture: null,
+    glansMat: null,
+    glansVoor: null,
+    glansAchter: null,
+    glansGeometrieen: {},
+    glansActief: false,
+    glansStart: 0,
+    glansDuur: 0,
+    glansRichting: 1,
+    glansVolgende: 0,
     chipGroep: null,
     chipTexture: {},
     reliefs: { voor: null, achter: null },
@@ -2512,6 +2522,173 @@
       return tex;
     },
 
+    glansGeometrie(stand, inkeping = 'geen') {
+      const sleutel = `${stand}:${inkeping || 'geen'}`;
+      if (this.glansGeometrieen[sleutel]) return this.glansGeometrieen[sleutel];
+      const THREE = this.THREE;
+      const land = stand !== 'staand';
+      const W = land ? 8.56 : 5.4;
+      const H = land ? 5.4 : 8.56;
+      const R = 0.36;
+      const w = W / 2;
+      const h = H / 2;
+      const shape = new THREE.Shape();
+      shape.moveTo(-w + R, -h);
+      shape.lineTo(w - R, -h);
+      shape.absarc(w - R, -h + R, R, -Math.PI / 2, 0, false);
+      const yN = -0.229 * H;
+      if (inkeping === 'rond') {
+        const half = 0.112 * H;
+        const diepte = 0.0235 * W;
+        shape.lineTo(w, yN - half);
+        shape.quadraticCurveTo(w - 2 * diepte, yN, w, yN + half);
+      } else if (inkeping === 'vierkant') {
+        const half = 0.0634 * H;
+        const diepte = 0.028 * W;
+        const knik = 0.012 * W;
+        shape.lineTo(w, yN - half);
+        shape.lineTo(w - diepte + knik, yN - half);
+        shape.quadraticCurveTo(w - diepte, yN - half, w - diepte, yN - half + knik);
+        shape.lineTo(w - diepte, yN + half - knik);
+        shape.quadraticCurveTo(w - diepte, yN + half, w - diepte + knik, yN + half);
+        shape.lineTo(w, yN + half);
+      }
+      shape.lineTo(w, h - R);
+      shape.absarc(w - R, h - R, R, 0, Math.PI / 2, false);
+      shape.lineTo(-w + R, h);
+      shape.absarc(-w + R, h - R, R, Math.PI / 2, Math.PI, false);
+      shape.lineTo(-w, -h + R);
+      shape.absarc(-w + R, -h + R, R, Math.PI, Math.PI * 1.5, false);
+      const geo = new THREE.ShapeGeometry(shape, 12);
+      const pos = geo.attributes.position;
+      let uv = geo.attributes.uv;
+      if (!uv) {
+        uv = new THREE.Float32BufferAttribute(new Float32Array(pos.count * 2), 2);
+        geo.setAttribute('uv', uv);
+      }
+      for (let i = 0; i < pos.count; i++) {
+        uv.setXY(i, (pos.getX(i) + w) / W, (pos.getY(i) + h) / H);
+      }
+      uv.needsUpdate = true;
+      geo.computeBoundingSphere();
+      this.glansGeometrieen[sleutel] = geo;
+      return geo;
+    },
+
+    /* Glanstreep: een zachte diagonale lichtband op een transparant doek.
+       De kaart toont het middelste derde deel; zo kan de band van links naar
+       rechts (of andersom) over de kaart schuiven zonder naden. */
+    maakGlansTextuur() {
+      if (this.glansTexture) return this.glansTexture;
+      const THREE = this.THREE;
+      const c = document.createElement('canvas');
+      c.width = 1536;
+      c.height = 324;
+      const x = c.getContext('2d');
+      x.clearRect(0, 0, c.width, c.height);
+      x.save();
+      x.translate(c.width / 2, c.height / 2);
+      x.rotate(-0.42);
+      const g = x.createLinearGradient(-520, 0, 520, 0);
+      g.addColorStop(0, 'rgba(255,255,255,0)');
+      g.addColorStop(0.25, 'rgba(255,255,255,0)');
+      g.addColorStop(0.4, 'rgba(255,250,236,0.18)');
+      g.addColorStop(0.475, 'rgba(255,255,255,0.55)');
+      g.addColorStop(0.5, 'rgba(255,255,255,0.95)');
+      g.addColorStop(0.525, 'rgba(255,252,242,0.55)');
+      g.addColorStop(0.6, 'rgba(255,255,255,0.16)');
+      g.addColorStop(0.75, 'rgba(255,255,255,0)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g;
+      x.fillRect(-800, -800, 1600, 1600);
+      x.restore();
+      x.save();
+      x.translate(c.width / 2, c.height / 2);
+      x.rotate(-0.42);
+      const g2 = x.createLinearGradient(-520, 0, 520, 0);
+      g2.addColorStop(0, 'rgba(255,255,255,0)');
+      g2.addColorStop(0.33, 'rgba(255,255,255,0)');
+      g2.addColorStop(0.345, 'rgba(255,255,255,0.32)');
+      g2.addColorStop(0.36, 'rgba(255,255,255,0)');
+      g2.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g2;
+      x.fillRect(-800, -800, 1600, 1600);
+      x.restore();
+      const tex = new THREE.CanvasTexture(c);
+      if ('encoding' in tex) tex.encoding = THREE.sRGBEncoding;
+      tex.wrapS = THREE.ClampToEdgeWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.repeat.set(1 / 3, 1);
+      tex.offset.set(2 / 3, 0);
+      tex.generateMipmaps = false;
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.needsUpdate = true;
+      this.glansTexture = tex;
+      return tex;
+    },
+
+    werkGlans(stand, inkeping = 'geen') {
+      if (!this.groep || !this.THREE) return;
+      const THREE = this.THREE;
+      const geo = this.glansGeometrie(stand, inkeping);
+      const hoogte = (Number.isFinite(this.faceZ) ? this.faceZ : 0.07) + 0.035;
+      if (!this.glansMat) {
+        this.glansMat = new THREE.MeshBasicMaterial({
+          map: this.maakGlansTextuur(),
+          transparent: true,
+          opacity: 0,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          side: THREE.FrontSide,
+          toneMapped: false,
+        });
+        this.glansVoor = new THREE.Mesh(geo, this.glansMat);
+        this.glansVoor.frustumCulled = false;
+        this.glansAchter = new THREE.Mesh(geo, this.glansMat);
+        this.glansAchter.frustumCulled = false;
+        this.glansAchter.rotation.y = Math.PI;
+        this.groep.add(this.glansVoor);
+        this.groep.add(this.glansAchter);
+      } else {
+        this.glansVoor.geometry = geo;
+        this.glansAchter.geometry = geo;
+      }
+      this.glansVoor.position.z = hoogte;
+      this.glansAchter.position.z = -hoogte;
+    },
+
+    werkGlansBij(nu) {
+      if (!this.glansMat || !this.glansTexture) return;
+      const mag = !mediaReduce.matches && !html.classList.contains('animaties-uit');
+      if (!mag) {
+        if (this.glansActief) {
+          this.glansActief = false;
+          this.glansMat.opacity = 0;
+        }
+        this.glansVolgende = 0;
+        return;
+      }
+      if (!this.glansActief) {
+        if (!this.glansVolgende) this.glansVolgende = nu + 3000 + Math.random() * 7000;
+        if (nu < this.glansVolgende) return;
+        this.glansActief = true;
+        this.glansStart = nu;
+        this.glansDuur = 1050 + Math.random() * 450;
+        this.glansRichting = Math.random() < 0.5 ? 1 : -1;
+      }
+      const p = (nu - this.glansStart) / this.glansDuur;
+      if (p >= 1) {
+        this.glansActief = false;
+        this.glansMat.opacity = 0;
+        this.glansVolgende = nu + 3000 + Math.random() * 7000;
+        return;
+      }
+      const envelope = Math.sin(Math.PI * Math.pow(Math.max(0, p), 0.9));
+      this.glansMat.opacity = 0.55 * envelope;
+      this.glansTexture.offset.x = this.glansRichting > 0 ? (2 / 3) * (1 - p) : (2 / 3) * p;
+    },
+
     chipPlaats() {
       const voor = $('[data-pm-kaart] .pm-voor');
       const chip = voor ? voor.querySelector('.pm-chip') : null;
@@ -2910,6 +3087,7 @@
         this.edgeMat.needsUpdate = true;
       }
       this.maakChipGroep(bank, profiel);
+      this.werkGlans(stand, bank.inkeping || 'geen');
       this.zetCamera();
       if (this.klaar) this.render();
     },
@@ -2985,6 +3163,7 @@
       this.groep.rotation.x = THREE.MathUtils.degToRad(rx);
       this.groep.rotation.z = THREE.MathUtils.degToRad((info.zweefRy || 0) * 0.14);
       this.groep.position.y = (info.zweefY || 0) * 0.02;
+      this.werkGlansBij(nu);
       this.render();
     },
   };
@@ -3558,6 +3737,14 @@
         textuurBreedte: t ? t.textuurBreedte : 0,
         textuurKlein: t ? t.textuurKlein : false,
         voltooid: t ? t.voltooid : 0,
+        glans: t
+          ? {
+              actief: t.glansActief,
+              volgende: Math.round(t.glansVolgende),
+              opacity: t.glansMat ? +t.glansMat.opacity.toFixed(3) : 0,
+              offset: t.glansTexture ? +t.glansTexture.offset.x.toFixed(3) : 0,
+            }
+          : null,
         dpr: window.devicePixelRatio || 1,
         canvas: t && t.canvas ? [t.canvas.width, t.canvas.height] : null,
       };
