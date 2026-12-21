@@ -1298,13 +1298,6 @@
       <span class="pm-rand" style="--z:0.65" aria-hidden="true"></span>
       ${gezichtHtml(bank)}
       ${achterHtml(bank)}`;
-    const voorVlak = kaart.querySelector('.pm-voor');
-    if (voorVlak) {
-      const leeslicht = document.createElement('span');
-      leeslicht.className = 'pm-leeslicht';
-      leeslicht.setAttribute('aria-hidden', 'true');
-      voorVlak.insertBefore(leeslicht, voorVlak.firstChild);
-    }
     kaart.style.setProperty('--rand-1', bank.rand[0]);
     kaart.style.setProperty('--rand-2', bank.rand[1]);
     const stage = $('[data-pm-stage]');
@@ -1672,6 +1665,7 @@
   let textuurTimer = 0;
 
   const RUST_RY = -7;
+  const TEKST_LOD_BIAS = -0.5;
   const draai = {
     rx: 0,
     ry: RUST_RY,
@@ -1687,11 +1681,9 @@
   let animatieTimer = 0;
   let autoAan = true;
   let zweef = 0;
-  const KLEINE_KAART_GRENS = 320;
-  let kleinStand = false;
 
   function rustHoek() {
-    return kleinStand ? 0 : RUST_RY;
+    return RUST_RY;
   }
 
   function geefDisplayBreedte() {
@@ -1700,39 +1692,6 @@
       if (breedte > 0) return breedte;
     }
     return kaartEl ? kaartEl.clientWidth : 0;
-  }
-
-  function isKleineKaart() {
-    const breedte = geefDisplayBreedte();
-    return breedte > 0 && breedte < KLEINE_KAART_GRENS;
-  }
-
-  /* Onder 320 px: rechtop, geen zweefstand en de kleine tekststijl. */
-  function werkKleinStand(nieuw = isKleineKaart()) {
-    if (!kaartEl) return;
-    nieuw = !!nieuw;
-    if (nieuw === kleinStand) {
-      kaartEl.classList.toggle('pm-klein', nieuw);
-      return;
-    }
-    const oudeRust = kleinStand ? 0 : RUST_RY;
-    const wasRust = !draai.sleep && Math.abs(draai.ry - oudeRust) < 0.01;
-    kleinStand = nieuw;
-    kaartEl.classList.toggle('pm-klein', nieuw);
-    if (wasRust) {
-      draai.rx = 0;
-      draai.ry = rustHoek();
-      draai.laatste = performance.now();
-      zetDraai();
-      if (threeScene && threeScene.actief) {
-        threeScene.weergave.rx = 0;
-        threeScene.weergave.ry = draai.ry;
-      }
-    }
-    if (nieuw) stopZweef();
-    pasAlleFitsToe();
-    planFit();
-    werkAutoKnopBij();
   }
 
   function zetDraai() {
@@ -1814,7 +1773,7 @@
   }
 
   function magBewegen() {
-    return autoAan && !kleinStand && !html.classList.contains('animaties-uit') && !mediaReduce.matches;
+    return autoAan && !html.classList.contains('animaties-uit') && !mediaReduce.matches;
   }
 
   function magVloeiendScrollen() {
@@ -1824,27 +1783,25 @@
   function werkAutoKnopBij() {
     const knop = $('[data-pm-auto]');
     if (!knop) return;
-    const mag = !kleinStand && !html.classList.contains('animaties-uit') && !mediaReduce.matches;
+    const mag = !html.classList.contains('animaties-uit') && !mediaReduce.matches;
     knop.disabled = !mag;
     knop.setAttribute('aria-pressed', String(mag && autoAan));
-    knop.title = kleinStand
-      ? 'Op dit formaat staat de pas recht voor je'
-      : !mag
-        ? 'Beweging staat uit via de schakelaar of je systeeminstelling'
-        : autoAan
-          ? 'Laat de pas zachter zweven'
-          : 'Laat de pas weer zweven';
+    knop.title = !mag
+      ? 'Beweging staat uit via de schakelaar of je systeeminstelling'
+      : autoAan
+        ? 'Laat de pas zachter zweven'
+        : 'Laat de pas weer zweven';
     if (!mag) stopZweef();
   }
 
   function zweeflus(nu) {
     let doel = 0;
-    if (magBewegen() && !kleinStand && !draai.sleep && nu - draai.laatste > 1200) doel = 1;
+    if (magBewegen() && !draai.sleep && nu - draai.laatste > 1200) doel = 1;
     zweef += (doel - zweef) * 0.06;
     let zRy = 0;
     let zRx = 0;
     let zY = 0;
-    if (zweef > 0.004 && magBewegen() && !kleinStand && !draai.sleep) {
+    if (zweef > 0.004 && magBewegen() && !draai.sleep) {
       const t = nu / 1000;
       zRy = Math.sin(t * 0.6) * 4.2 * zweef;
       zRx = Math.cos(t * 0.47) * 1.25 * zweef;
@@ -2003,12 +1960,11 @@
     hoogte: 0,
     cssBron: '',
     cssPx: '',
-    fontDatas: { signatuur: '', jetbrains: '' },
+    fontDatas: { signatuur: '', inter: '' },
     logoData: {},
     logoWit: {},
     token: 0,
     textuurBreedte: 0,
-    textuurKlein: false,
     voltooid: 0,
     hertekenTimer: 0,
     laatsteTijd: 0,
@@ -2034,10 +1990,6 @@
       return kaartEl ? kaartEl.clientWidth : 0;
     },
 
-    isKlein(breedte = this.geefDisplayBreedte()) {
-      return breedte > 0 && breedte < KLEINE_KAART_GRENS;
-    },
-
     /* Figuurbreedte op het scherm × 2 (supersampling) × pixelverhouding. */
     gewensteTextuurBreedte(weergaveBreedte = this.geefDisplayBreedte()) {
       const weergave = weergaveBreedte > 0 ? weergaveBreedte : kaartEl ? kaartEl.clientWidth : 320;
@@ -2061,8 +2013,8 @@
       if (this.fontDatas.signatuur) {
         css = css.replace(/url\((["']?)\.\.\/fonts\/mr-de-haviland-latin\.woff2\1\)/g, () => `url("${this.fontDatas.signatuur}")`);
       }
-      if (this.fontDatas.jetbrains) {
-        css = css.replace(/url\((["']?)\.\.\/fonts\/jetbrains-mono-latin\.woff2\1\)/g, () => `url("${this.fontDatas.jetbrains}")`);
+      if (this.fontDatas.inter) {
+        css = css.replace(/url\((["']?)\.\.\/fonts\/inter-latin-wght-normal\.woff2\1\)/g, () => `url("${this.fontDatas.inter}")`);
       }
       /* De showroom-CSS zet alles op border-box; de textuur-CSS heeft geen
          deca.css en moet die basisregel daarom zelf meenemen. Zonder deze
@@ -2131,7 +2083,18 @@
         reflectivity: 0.46,
         envMapIntensity: 0.85,
       });
+      /* Scherpere tekst: de pas wordt in de textuur twee keer zo groot getekend als op het scherm (zie
+         gewensteTextuurBreedte) en de mipmap kiest daardoor een verkleinde, zachtere laag. Een LOD-bias van
+         -0,5 kiest een halve stap fijner: naam en IBAN worden zichtbaar scherper zonder kartelranden. */
+      const scherp = (sh) => {
+        sh.fragmentShader = sh.fragmentShader.replace(
+          '#include <map_fragment>',
+          THREE.ShaderChunk.map_fragment.replace('texture2D( map, vUv )', 'texture2D( map, vUv, ' + TEKST_LOD_BIAS.toFixed(2) + ' )')
+        );
+      };
+      this.frontMat.onBeforeCompile = scherp;
       this.backMat = this.frontMat.clone();
+      this.backMat.onBeforeCompile = scherp;
       this.edgeMat = new THREE.MeshPhysicalMaterial({
         color: 0x9aa5b8,
         roughness: 0.4,
@@ -2175,11 +2138,11 @@
         this.cssBron = await cssAntwoord.text();
         /* Beide fonts moeten ook in de SVG-textuur beschikbaar zijn; daarom
            zetten we ze als data-URL in de CSS die bij de textuur hoort. */
-        const fontDatas = { signatuur: '', jetbrains: '' };
+        const fontDatas = { signatuur: '', inter: '' };
         await Promise.all(
           [
             ['signatuur', 'mr-de-haviland-latin.woff2'],
-            ['jetbrains', 'jetbrains-mono-latin.woff2'],
+            ['inter', 'inter-latin-wght-normal.woff2'],
           ].map(async ([sleutel, bestand]) => {
             try {
               const fontAntwoord = await fetch('assets/fonts/' + bestand);
@@ -2201,8 +2164,8 @@
           if (document.fonts && document.fonts.load) {
             await Promise.all([
               document.fonts.load('400 16px "Mr De Haviland"'),
-              document.fonts.load('500 16px "JetBrains Mono"'),
-              document.fonts.load('600 16px "JetBrains Mono"'),
+              document.fonts.load('560 16px "Inter"'),
+              document.fonts.load('640 16px "Inter"'),
             ]);
           }
         } catch (_) {
@@ -2759,10 +2722,9 @@
       return geo;
     },
 
-    async maakCanvas(bron, W, H, klein, cssPx) {
+    async maakCanvas(bron, W, H, cssPx) {
       if (!bron) throw new Error('geen pasvlak');
       const wrap = document.createElement('div');
-      wrap.className = klein ? 'pm-klein' : '';
       wrap.setAttribute(
         'style',
         `width:${W}px;height:${H}px;position:relative;overflow:hidden;background:#101426;--d-sans:"Inter","Helvetica Neue",Arial,sans-serif;--d-mono:ui-monospace,"SF Mono","Roboto Mono",Menlo,Consolas,monospace;`
@@ -2828,8 +2790,6 @@
       const land = bank.stand !== 'staand';
       this.stand = land ? 'liggend' : 'staand';
       const weergaveBreedte = this.geefDisplayBreedte();
-      const klein = this.isKlein(weergaveBreedte);
-      werkKleinStand(klein);
       werkSignatuurBij(staat.naam);
       pasAlleFitsToe();
       const W = this.gewensteTextuurBreedte(weergaveBreedte);
@@ -2840,8 +2800,8 @@
       if (!bronVoor || !bronAchter) return;
       try {
         const [voorCanvas, achterCanvas] = await Promise.all([
-          this.maakCanvas(bronVoor, W, H, klein, cssPx),
-          this.maakCanvas(bronAchter, W, H, klein, cssPx),
+          this.maakCanvas(bronVoor, W, H, cssPx),
+          this.maakCanvas(bronAchter, W, H, cssPx),
         ]);
         if (token !== this.token || !this.actief) return;
         const profiel = materiaalVoor(bank);
@@ -2872,7 +2832,6 @@
           if (set.ruw) set.ruw.dispose();
         });
         this.textuurBreedte = W;
-        this.textuurKlein = klein;
         this.voltooid += 1;
         this.zetBank(bank);
         if (!this.klaar) {
@@ -2948,12 +2907,10 @@
       this.renderer.setSize(w, h, false);
       this.zetCamera();
       const weergaveBreedte = this.geefDisplayBreedte();
-      const klein = this.isKlein(weergaveBreedte);
-      werkKleinStand(klein);
       if (this.klaar) {
         const doelW = this.gewensteTextuurBreedte(weergaveBreedte);
         const afwijking = this.textuurBreedte > 0 ? Math.abs(doelW - this.textuurBreedte) / this.textuurBreedte : 1;
-        if (klein !== this.textuurKlein || afwijking > 0.06) this.planTextuurHerteken(180);
+        if (afwijking > 0.06) this.planTextuurHerteken(180);
         this.render();
       }
     },
@@ -3478,7 +3435,6 @@
   if (kaartEl) {
     bouwKaart();
     bouwOpties();
-    werkKleinStand();
     zetDraai();
     werkSoortBij();
     werkBankkeuzeBij();
@@ -3495,7 +3451,6 @@
     requestAnimationFrame(zweeflus);
     startThree();
     const bijFormaat = () => {
-      werkKleinStand();
       planFit();
     };
     window.addEventListener('resize', bijFormaat);
@@ -3552,11 +3507,9 @@
       const t = threeScene;
       return {
         three: !!(t && t.actief && t.klaar),
-        klein: kleinStand,
         rustRy: rustHoek(),
         displayBreedte: +geefDisplayBreedte().toFixed(1),
         textuurBreedte: t ? t.textuurBreedte : 0,
-        textuurKlein: t ? t.textuurKlein : false,
         voltooid: t ? t.voltooid : 0,
         dpr: window.devicePixelRatio || 1,
         canvas: t && t.canvas ? [t.canvas.width, t.canvas.height] : null,

@@ -4314,137 +4314,59 @@
 }
 
 /* ==========================================================================
-   10. Kleine pas (onder 320 px): leesbare naam en IBAN
+   10. Leesbaarheid: één opmaak op elke maat
    ========================================================================== */
 
-/* Vaste mono-font voor de IBAN in de kleine stand: de nul is gedot, de 1 en I
-   hebben duidelijke voetjes. Zo ziet de IBAN er op elke computer hetzelfde uit.
-   (SIL Open Font License, zie assets/fonts/JetBrainsMono-OFL.txt) */
+/* Er is geen aparte kleine stand meer (voorheen onder 320 px een andere letter,
+   een lichtlaag en een rechte pas). Daardoor was een pas van 330 px slechter
+   leesbaar dan een van 300 px en sprong het ontwerp bij het schalen. De pas
+   heeft nu op elke maat dezelfde opmaak en dezelfde rusthoek; de scherpte van
+   de tekst komt uit de LOD-bias van de textuur (zie pasmodellen.js). */
+
+/* Inter (Folio) voor IBAN en pasnummer, met cijfers van gelijke breedte. De
+   nul van JetBrains Mono heeft een punt en las op een pas van 280 px als een 8.
+   (SIL Open Font License, zie assets/fonts/Inter-OFL.txt) */
 @font-face {
-  font-family: "JetBrains Mono";
+  font-family: "Inter";
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2");
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
 }
 
-.pm-klein .pm-fit--naam {
-  font-weight: 700;
+/* Ook de overige tekst die in --d-mono staat (onder meer de regel onder de
+   Knab-pas en de achterkant) komt zo in Inter. */
+.pm-voor,
+.pm-achter {
+  --d-mono: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
-.pm-klein .pm-fit--iban {
-  font-family: "JetBrains Mono", var(--d-mono);
-  font-size: 4cqw;
-  font-weight: 600;
-  letter-spacing: 0.07em;
+.pm-voor .pm-fit--iban,
+.pm-voor .pm-fit--nummer {
+  font-family: "Inter", var(--d-sans);
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
 }
 
-/* Op klein formaat is er geen ruimte om de plaatshouder te dimmen. */
-.pm-klein .pm-fit > .is-leeg {
-  opacity: 1;
+/* Witte Rabobank-pas: de lijnen lopen door naam en IBAN; een witte halo achter
+   de tekst en een donkerder IBAN. */
+.pas-rabo .pm-fit--iban {
+  color: #333d58;
 }
 
-/* Zachte lichtlaag achter de gegevens, alleen op klein formaat. De gradients
-   per pas staan hieronder; de laag ligt boven de achtergrond en onder de
-   logo's, chip en gegevens, zodat er geen zichtbaar kader ontstaat. */
-.pm-leeslicht {
-  display: none;
+.pas-rabo .pm-gegevens .pm-fit > span {
+  text-shadow: 0 0 0.3cqw #fff, 0 0 0.7cqw #fff, 0 0 1.1cqw #fff;
 }
 
-.pm-klein .pm-leeslicht {
-  display: block;
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
+/* Zilveren ABN AMRO-creditcard: de tekst verbleekte door de metaalglans. */
+.pas-abn-credit:not(.pas-abn-credit--goud) .pm-gegevens {
+  color: #0b1218;
 }
 
-/* Witte tekst op een felle pas: een zachte donkere voet, alsof het licht
-   van onderen wegvalt. Alleen op klein formaat. */
-.pas-abn .pm-leeslicht,
-.pas-bunq .pm-leeslicht,
-.pas-knab-credit .pm-leeslicht,
-.pas-triodos .pm-leeslicht {
-  background: linear-gradient(
-    to top,
-    rgba(2, 30, 28, 0.58) 0%,
-    rgba(2, 30, 28, 0.5) 24%,
-    rgba(2, 30, 28, 0.3) 42%,
-    rgba(2, 30, 28, 0) 64%
-  );
-}
-
-.pas-ing .pm-leeslicht {
-  background: linear-gradient(
-    to top,
-    rgba(92, 32, 0, 0.56) 0%,
-    rgba(92, 32, 0, 0.48) 24%,
-    rgba(92, 32, 0, 0.28) 42%,
-    rgba(92, 32, 0, 0) 64%
-  );
-}
-
-.pas-knab-credit .pm-leeslicht {
-  background: linear-gradient(
-    to top,
-    rgba(2, 34, 44, 0.62) 0%,
-    rgba(2, 34, 44, 0.54) 24%,
-    rgba(2, 34, 44, 0.32) 42%,
-    rgba(2, 34, 44, 0) 64%
-  );
-}
-
-.pas-asn-credit .pm-leeslicht {
-  background: linear-gradient(
-    to top,
-    rgba(92, 18, 20, 0.5) 0%,
-    rgba(92, 18, 20, 0.44) 24%,
-    rgba(92, 18, 20, 0.26) 42%,
-    rgba(92, 18, 20, 0) 64%
-  );
-}
-
-/* Donkere tekst op een lichte pas: een zachte lichte glans achter de gegevens
-   in plaats van een donkere voet. */
-.pas-rabo .pm-leeslicht {
-  background: linear-gradient(
-    to top,
-    rgba(255, 255, 255, 0.88) 0%,
-    rgba(255, 255, 255, 0.8) 34%,
-    rgba(255, 255, 255, 0.4) 52%,
-    rgba(255, 255, 255, 0) 72%
-  );
-}
-
-.pas-revolut-credit .pm-leeslicht {
-  background: linear-gradient(
-    to top,
-    rgba(255, 255, 255, 0.64) 0%,
-    rgba(255, 255, 255, 0.52) 30%,
-    rgba(255, 255, 255, 0.2) 50%,
-    rgba(255, 255, 255, 0) 68%
-  );
-}
-
-/* Nieuwe banken: waar nodig een zachte lichtlaag op klein formaat. */
-.pas-regio .pm-leeslicht {
-  background: linear-gradient(
-    to top,
-    rgba(255, 255, 255, 0.76) 0%,
-    rgba(255, 255, 255, 0.58) 34%,
-    rgba(255, 255, 255, 0.2) 54%,
-    rgba(255, 255, 255, 0) 72%
-  );
-}
-
-.pas-nn-credit .pm-leeslicht {
-  background: linear-gradient(
-    to top,
-    rgba(2, 12, 26, 0.58) 0%,
-    rgba(2, 12, 26, 0.46) 30%,
-    rgba(2, 12, 26, 0.14) 52%,
-    rgba(2, 12, 26, 0) 68%
-  );
+.pas-abn-credit:not(.pas-abn-credit--goud) .pm-fit--nummer {
+  font-weight: 640;
 }
 
 /* Einde pasmodellen.css */
